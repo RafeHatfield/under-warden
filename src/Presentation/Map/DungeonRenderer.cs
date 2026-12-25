@@ -652,7 +652,7 @@ public sealed class DungeonRenderer
 
         var screenPos = renderer.GridToScreen(gx, gy);
 
-        return new Sprite2D
+        var propSprite = new Sprite2D
         {
             Texture = texture,
             Position = screenPos,
@@ -677,9 +677,27 @@ public sealed class DungeonRenderer
             ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 5 : 2),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             // Non-blocking overlays (puddles, grates) are 0.7 alpha like bones — subtle atmosphere
-            Modulate = isOverlay ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
+            Modulate = isOverlay && !onWallTop ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
+            LightMask = onWallTop ? ReviewLighting.PropLightMask : 1,
             FlipH = flipH,
         };
+        // Optional sibling files: `<tile>_side.png` is a prop's right side, which answers where the lamp
+        // stands; `<tile>_contact.png` (48x48, 8 px margin) is the soft shade where it meets the floor.
+        var stem = texturePath[..^4];
+        if (ResourceLoader.Exists(stem + "_side.png"))
+            propSprite.AddChild(new Sprite2D
+            {
+                Texture = GD.Load<Texture2D>(stem + "_side.png"), Centered = false, LightMask = ReviewLighting.PropLightMask,
+                Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://src/Presentation/assets/shaders/wall_side.gdshader") },
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            });
+        if (ResourceLoader.Exists(stem + "_contact.png"))
+            propSprite.AddChild(new Sprite2D
+            {
+                Texture = GD.Load<Texture2D>(stem + "_contact.png"), Centered = false,
+                Position = new Vector2(-8, -8), ZIndex = -1, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            });
+        return propSprite;
     }
 
     /// <summary>
@@ -758,7 +776,8 @@ public sealed class DungeonRenderer
         {
             bool isPropOverlay = sprite.Modulate.A < 1f; // non-blocking overlays always have A=0.7
 
-            if (map.IsVisible(gx, gy))
+            // A thing hung on a wall is seen when the floor in front of that wall is seen.
+            if (map.IsVisible(gx, gy) || (!map.IsWalkable(gx, gy) && gy + 1 < map.Height && map.IsWalkable(gx, gy + 1) && map.IsVisible(gx, gy + 1)))
             {
                 sprite.Visible = true;
                 sprite.Modulate = isPropOverlay
