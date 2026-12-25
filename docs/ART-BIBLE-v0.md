@@ -1,8 +1,8 @@
 # The Under-Warden — ART-BIBLE v0
 
-**Status: v0.15 — DRAFT. Two clauses have been derived from rendered assets on the device (§6.3)
+**Status: v0.16 — DRAFT. Two clauses have been derived from rendered assets on the device (§6.3)
 or ruled at the gate on them (§8.3); §6.5 and §3.1 are measured against the asset bar and ruled,
-awaiting the device gate; §3 is ratified for walls and §3.2 RULED for objects. Everything else
+awaiting the device gate; §3 is ratified for walls, and §3.2 (re-ruled 2026-12-25) is RULED for walls' sides and for objects. Everything else
 in this document still has not been derived.**
 
 This bible is written *before* pixel work, deliberately. It records decisions taken in
@@ -153,15 +153,21 @@ been declared finalised does not reopen because a later tier raised the standard
 
 - **Orthogonal square grid. Portrait orientation. Not isometric.**
 - **Volume lives in what stands up, not in the ground plane.** The floor stays flat. **Walls**
-  (continuous runs) present exactly two visible planes: a **front face** and a **top surface**.
-  **Objects** present three: front, top, and a **right side receding at 45°** — cabinet
-  oblique, **RULED for objects 2026-09-12, §3.2**. Round objects keep a true-circle top and a
-  vertical body (§3.2). Wall ends, corners and pillars follow the objects (§3.2, follow-up).
+  present a **front face** and a **top surface**, straight on, and a **narrow right side** 6 px wide
+  wherever floor lies to their right, both ends cut on one slope (**RULED 2026-12-25, §3.2**).
+  **Objects** present front, top and a **right side**, in **slim oblique**: receding at 45°, the
+  slanted line half as long as the true depth. Round objects keep an upright body and an oval top.
+  A lone wall square is a round column. The working manual is [DRAWING-METHOD.md](DRAWING-METHOD.md).
 
 ⚠ **The two-plane clause below was drafted for objects and walls together and ratified for
 WALLS only** — the 2026-09-09 walk was of a scene with no objects in it (Rafe, 2026-09-11). The
 object half was provisional until §3.2 ruled it. Where the prose beneath says *"objects and
 walls"*, read *walls*; §3.2 is the object law.
+
+⚠ **AND SINCE 2026-12-25 A WALL HAS A SIDE.** "Two-plane, no side face" below is the 2026-09-09
+ratification, kept as the record. It still governs the front and the top: straight on, never
+slanted. What it no longer forbids is the strip of §3.2 — which is also what every blind seat in the
+trail below kept asking for.
 
 **Rationale.** Isometry is a way of showing volume, and its cost is paid entirely by the ground
 plane — diagonal grids waste screen corners, visible tile count drops, and portrait is the
@@ -371,81 +377,128 @@ value, joints at half-tile pitch. `tools/sighted_round/WALL-RECIPE.md` §2.3.
 a top plane is *material describing the wrong thing*, repeated in every cell. The tile was not
 badly drawn — it was a picture of the wrong surface, thirty times over.
 
-### 3.2 Object projection — RULED (Rafe, on device, 2026-09-12). Cabinet oblique, receding RIGHT, ½ depth.
+### 3.2 The drawing method — RULED (Rafe, 2026-12-25). Floor flat, walls with a narrow side, objects slim oblique.
 
-**Every object in the game stands in space the same way: a square-on front face, the top
-visible, and the RIGHT side receding up-right at 45° with the receding run at ½ of true
-depth.** Three planes. This is a §1.1.4 one-way door, walked and ruled on the handset across
-two rounds (`docs/OBJECT-PROJECTION-RULING.md`), and it is object law, not provisional.
+**One method for everything, so that hundreds of assets fit the same room.** Exact sizes, pictures, the
+worked example and every version turned down are in **[DRAWING-METHOD.md](DRAWING-METHOD.md)**. This
+clause is the law; that page is how to follow it. Sizes are native px on a 32 px square.
 
-**The geometry, exactly, because a law that says "cabinet" without numbers is a label.** World
-axes: x right, d into the scene (north), z up. Screen (y down):
+1. **The floor never changes.** Seen straight down. Rafe: *"The floor tiling in particular I'm very happy
+   with & don't want to lose … Let's make sure we don't lose that."* Its art, layout and polish are frozen.
+   Only light, cast shadow and the soft shade at a wall's foot may follow a new outline.
+   `tests/Content/FloorArtUnchangedTests.cs` and `tools/drawing_method/check_floor.sh` enforce it.
+2. **Walls stay straight on, and show a narrow right side.** Roof and front art are untouched. Where floor
+   lies to a wall's right, a strip **6 px wide** runs down its right edge inside its own square, made of the
+   wall's own front, turned.
+3. **Both open ends of that side are cut on one slope: from the roof's corner to the floor.** Rafe: *"What
+   about matching the angle of cut to the floor front & back?"* 16 rows down across the 6 columns, drawn as
+   3 rows for every column. One dark edge, one plain end stone beside it, nothing crossing the cut.
+   One-square-thick walls and stubs take both cuts.
+4. **Closed corners turn at the strip's inner edge.** Where a strip runs into another wall's front, it carries
+   on up to that wall's lip and meets its front on the same slope.
+5. **A wall square with floor on all four sides is a round column.** Drawing only: the map still says wall.
+6. **Objects are slim oblique.** The front square on; a point *d* deep is drawn 0.354·d right and 0.354·d
+   up, so the receding line is ½·d long. That is the strict technical-drawing cabinet, which the 2026-09-12
+   text named and did not build.
+7. **Round things** keep an upright body and an **oval** lid, no side. **Things against a wall** are at most
+   8 px deep. **Things hung on a wall** show their front only.
+8. **Light is never painted in.** The right side of walls and objects is its own drawing and answers where the
+   lamp stands. Every object has a soft shade at its foot. Cast shadows come from footprints (§12.1a).
 
-    (x, d, z)  →  ( x + ½·d ,  −(z + ½·d) )
+**Characters are unaffected**, and the hero, the fire, the barricades, wood color and generated art are
+**not solved** under this clause. The open list is in the manual.
 
-The receding run is **½ of the depth on each screen axis** — the way a pixel artist steps a 45°
-edge — so the receding *edge* is 0.71·d long. This is the build Rafe walked (`projOdeep`: k=½,
-right). ⚠ Strict technical-drawing cabinet draws the receding *edge* at ½·d (a per-axis run of
-0.35·d), a visibly shallower side; the round's brief mislabelled the depths, and Rafe's ruling
-used the textbook name for the ½ build he walked. **The law records the walked geometry.** If
-the strict figure is ever wanted, that is a rebuild and a re-walk under §13.1, never a relabel.
-The authority for the projection is `tools/tier2_props/projection_mesh.py` — each object as a
-model, the projection as one function — and every re-authored object is generated from its
-projected template, because generation cannot be told a projection (§13.7 platform fact,
-2026-09-12: 16/16 Pro candidates returned the model's own view against a reference *and* an
-instruction).
+**Why this one.** A strip of constant width gives a wall depth without leaning it against the floor grid. An
+object, with air around it, needs its slant: on the narrow side it *"doesn't work for things like the chairs &
+the table"*. Slim keeps the slant from fighting the straight wall behind it.
 
-**Rejected, and why, in Rafe's words.** *True isometric* — reads wrong on this floor; the
-diamond fights the orthogonal grid (§3's own rationale, confirmed at the walk). *Flat front +
-top* (the walls' grammar on objects, candidate W) — *"if we're doing dynamic lighting it should
-count for something"*: a two-plane object has no surface for the carried lamp to turn, so the
-rig's one expressive act — form revealed by a moving light — is wasted on every prop. The
-walls can afford two planes because they are mass and run; an object has to be a thing.
+**Status.** Ruled on pictures from the real renderer, in the test room `tier1_drawing_method.json`. ⚠ **The
+walk on the handset (§13.2) has not happened yet.** The props already in the game (marker, barricades, fire)
+were made under the clause below and have not been redrawn.
 
-**The round exception.** A cylinder has no front face to keep true, and oblique makes its ends
-oblong — round one's honest archetype (the barrel, whose lid *"slides sideways and the body
-leans"* under oblique) showed the cheat rather than hiding it. So **round and cylindrical objects
-keep a true-circle top and a vertical body**: the ellipse of the lid states the camera, and
-nothing shears. Barrels, cauldrons, wells, round pillars, tree trunks if there are ever any.
+#### 3.2.1 SUPERSEDED 2026-12-25 — the ruling of 2026-09-12, kept as the record
 
-**Characters are unaffected.** Sprites are front-facing (§7.4: heraldic, planted) and stay so;
-this clause is for what stands *in* the room, not who walks through it.
+⚠ **Nothing in this subsection is in force.** What it got wrong: ½ of the depth on *each* axis is too deep
+against a wall, and a half-depth face on wall ends hung a leaning piece on a straight wall — the dark wedge of
+#211. What survived it: objects are oblique and recede right, true isometric and flat front-and-top stay
+rejected, round things are the exception, geometry is authored and never prompted, and shadows come from
+footprints.
 
-**Rationale, recorded so the ruling can be re-derived.** Cabinet is the technical-drawing
-convention for exactly this problem — a true front elevation with depth indicated, never a
-rotated view — and its ½ is the depth at which a side reads as a side without the front ceasing
-to be an elevation. Right is the drafting convention and the pixel-art norm (the receding axis
-runs up-right; the light side of a cabinet drawing is the front); no fixed light motivates it
-here (§6.3 — the lamp moves), so it is a whole-game constant chosen by convention and it stays
-chosen. Consistency is the actual law: one projection per scene was what made round two
-judgeable at all, and it is what makes a room read.
-
-**Walls, and what follows.** Continuous wall runs stay two-plane — §3 walls, ratified 2026-09-09,
-untouched by this ruling. But where a wall *ends* — a run's terminus, a corner, a free-standing
-pillar — it becomes an object in the room's terms and must agree with the objects beside it: a
-**right/east face at ½ depth**. **RATIFIED for wall ends and pillars (Rafe, props walk on the
-handset, 2026-09-13): *"a wall turning a corner."*** Built as `Tier1EastFace` (#211): a cell with
-floor to its east that is not a north–south run draws a parallelogram 16×32 native hanging off the
-reveal's right edge, each column sampling one column of the cell's OWN face so the courses recede,
-value 0.75 of the face with a 1-px seam at the arris (§12.1 form). **The corridor jamb is the
-exception and is REOPENED under #211:** at the same walk it *"reads as a hard diagonal edge, not a
-face; the lit wedge in the corridor above it has a straight edge that looks like the occluder's
-shadow mask, not a surface"* — a bounded round with a measured bar, not a re-ruling of the face.
-
-**Filed separately, not projection:** props that do not sit against walls — the depth order
-under the top band (which of prop and wall draws over which, and where a prop's base sits in
-the cell) is placement law, and the round-two walk raised it as such.
-
-**Shadows (cast-shadows round, 2026-09-12).** An object's shadow is cast by the engine from its
-FOOTPRINT — the cabinet base parallelogram, or the round exception's circle — never from its
-sprite, and never baked (§6.3). Its sprite is exempt from receiving shadows, which is what keeps
-the ½-depth side lit under any lamp. See §12.1a's status.
-
-**What re-authors under this clause.** The boundary marker stone, the three-variant barricade
-family and the orc fire — B-PROP-001/002/003 — are re-authored from projected templates at the
-ruled geometry (the fire is the round exception: ring true-circle, nothing sheared), and the
-§12 cold-naming walk resumes on projection-correct objects. Round two's review block
-(ids 9850–9884) stays a review block: nothing from the ruling instrument enters the prop set.
+> **Object projection — RULED (Rafe, on device, 2026-09-12). Cabinet oblique, receding RIGHT, ½ depth.**
+>
+> **Every object in the game stands in space the same way: a square-on front face, the top
+> visible, and the RIGHT side receding up-right at 45° with the receding run at ½ of true
+> depth.** Three planes. This is a §1.1.4 one-way door, walked and ruled on the handset across
+> two rounds (`docs/OBJECT-PROJECTION-RULING.md`), and it is object law, not provisional.
+>
+> **The geometry, exactly, because a law that says "cabinet" without numbers is a label.** World
+> axes: x right, d into the scene (north), z up. Screen (y down):
+>
+>     (x, d, z)  →  ( x + ½·d ,  −(z + ½·d) )
+>
+> The receding run is **½ of the depth on each screen axis** — the way a pixel artist steps a 45°
+> edge — so the receding *edge* is 0.71·d long. This is the build Rafe walked (`projOdeep`: k=½,
+> right). ⚠ Strict technical-drawing cabinet draws the receding *edge* at ½·d (a per-axis run of
+> 0.35·d), a visibly shallower side; the round's brief mislabelled the depths, and Rafe's ruling
+> used the textbook name for the ½ build he walked. **The law records the walked geometry.** If
+> the strict figure is ever wanted, that is a rebuild and a re-walk under §13.1, never a relabel.
+> The authority for the projection is `tools/tier2_props/projection_mesh.py` — each object as a
+> model, the projection as one function — and every re-authored object is generated from its
+> projected template, because generation cannot be told a projection (§13.7 platform fact,
+> 2026-09-12: 16/16 Pro candidates returned the model's own view against a reference *and* an
+> instruction).
+>
+> **Rejected, and why, in Rafe's words.** *True isometric* — reads wrong on this floor; the
+> diamond fights the orthogonal grid (§3's own rationale, confirmed at the walk). *Flat front +
+> top* (the walls' grammar on objects, candidate W) — *"if we're doing dynamic lighting it should
+> count for something"*: a two-plane object has no surface for the carried lamp to turn, so the
+> rig's one expressive act — form revealed by a moving light — is wasted on every prop. The
+> walls can afford two planes because they are mass and run; an object has to be a thing.
+>
+> **The round exception.** A cylinder has no front face to keep true, and oblique makes its ends
+> oblong — round one's honest archetype (the barrel, whose lid *"slides sideways and the body
+> leans"* under oblique) showed the cheat rather than hiding it. So **round and cylindrical objects
+> keep a true-circle top and a vertical body**: the ellipse of the lid states the camera, and
+> nothing shears. Barrels, cauldrons, wells, round pillars, tree trunks if there are ever any.
+>
+> **Characters are unaffected.** Sprites are front-facing (§7.4: heraldic, planted) and stay so;
+> this clause is for what stands *in* the room, not who walks through it.
+>
+> **Rationale, recorded so the ruling can be re-derived.** Cabinet is the technical-drawing
+> convention for exactly this problem — a true front elevation with depth indicated, never a
+> rotated view — and its ½ is the depth at which a side reads as a side without the front ceasing
+> to be an elevation. Right is the drafting convention and the pixel-art norm (the receding axis
+> runs up-right; the light side of a cabinet drawing is the front); no fixed light motivates it
+> here (§6.3 — the lamp moves), so it is a whole-game constant chosen by convention and it stays
+> chosen. Consistency is the actual law: one projection per scene was what made round two
+> judgeable at all, and it is what makes a room read.
+>
+> **Walls, and what follows.** Continuous wall runs stay two-plane — §3 walls, ratified 2026-09-09,
+> untouched by this ruling. But where a wall *ends* — a run's terminus, a corner, a free-standing
+> pillar — it becomes an object in the room's terms and must agree with the objects beside it: a
+> **right/east face at ½ depth**. **RATIFIED for wall ends and pillars (Rafe, props walk on the
+> handset, 2026-09-13): *"a wall turning a corner."*** Built as `Tier1EastFace` (#211): a cell with
+> floor to its east that is not a north–south run draws a parallelogram 16×32 native hanging off the
+> reveal's right edge, each column sampling one column of the cell's OWN face so the courses recede,
+> value 0.75 of the face with a 1-px seam at the arris (§12.1 form). **The corridor jamb is the
+> exception and is REOPENED under #211:** at the same walk it *"reads as a hard diagonal edge, not a
+> face; the lit wedge in the corridor above it has a straight edge that looks like the occluder's
+> shadow mask, not a surface"* — a bounded round with a measured bar, not a re-ruling of the face.
+>
+> **Filed separately, not projection:** props that do not sit against walls — the depth order
+> under the top band (which of prop and wall draws over which, and where a prop's base sits in
+> the cell) is placement law, and the round-two walk raised it as such.
+>
+> **Shadows (cast-shadows round, 2026-09-12).** An object's shadow is cast by the engine from its
+> FOOTPRINT — the cabinet base parallelogram, or the round exception's circle — never from its
+> sprite, and never baked (§6.3). Its sprite is exempt from receiving shadows, which is what keeps
+> the ½-depth side lit under any lamp. See §12.1a's status.
+>
+> **What re-authors under this clause.** The boundary marker stone, the three-variant barricade
+> family and the orc fire — B-PROP-001/002/003 — are re-authored from projected templates at the
+> ruled geometry (the fire is the round exception: ring true-circle, nothing sheared), and the
+> §12 cold-naming walk resumes on projection-correct objects. Round two's review block
+> (ids 9850–9884) stays a review block: nothing from the ruling instrument enters the prop set.
 
 ---
 
@@ -2364,7 +2417,8 @@ the lamps illuminate but never shadow; deeper mass, the floor and the walls behi
 edge casts. Objects the same way (§3.2): a prop's sprite is drawn north of its footprint on
 screen, exactly where a lamp from the south throws the footprint's shadow, so props never
 self-shadow *by mask* — measured Δ +0.00 on every sprite's interior — and their footprints
-(the cabinet base parallelogram, or the round exception's circle) cast onto the floor.
+(the slanted base, or the round exception's circle; a lone wall square casts from its column's foot, §3.2)
+cast onto the floor.
 
 **The shadow is the ambient, and on this engine that is a black shadow colour.** Measured, after
 two wrong guesses: `Light2D.ShadowColor`'s RGB is the fraction of the lamp that *leaks* into a
@@ -3255,6 +3309,13 @@ Recorded so they are not re-derived; deliberately not law.
 ---
 
 *Revision history:*
+
+- *v0.16 — 2026-12-25. **§3.2 RE-RULED: THE DRAWING METHOD.** Walls gain a narrow right side, 6 px wide, both
+  ends cut on the slope from roof to floor; lone wall squares become round columns; objects go from ½ depth
+  per axis to slim oblique (0.354 per axis); round lids are ovals; things against a wall are at most 8 px
+  deep; the floor is frozen and two checks guard it. The 2026-09-12 ruling stays as §3.2.1, superseded,
+  including the half-depth east face on wall ends (#211). Manual and full history of what was tried:
+  `docs/DRAWING-METHOD.md`. Handset walk pending.*
 
 - *v0.15 — 2026-09-12. **§12.1a's occluder pass BUILT AND MEASURED** — the void is dark by
   occlusion, faces and caps untouched (40.16 → 39.61, 52.92 → 52.92), unexcavated mass at ambient

@@ -4,6 +4,8 @@
     python3 tools/tier2_props/projection_props.py generate    # templates -> 3 seeds each (REST)
     python3 tools/tier2_props/projection_props.py land        # pick by hold, land into the prop ids
 
+⚠ SUPERSEDED for new objects 2026-12-25: draw them slim (0.354), see docs/DRAWING-METHOD.md.
+
 Cabinet oblique, receding RIGHT, k = 1/2 per screen axis — projection_mesh.RULED, the geometry of
 the build Rafe walked. Each prop is a MODEL projected through that function (structure authored),
 and generation supplies surface at init_image_strength 150 (§13.7: generation cannot be told a
