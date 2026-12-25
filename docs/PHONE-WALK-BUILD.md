@@ -38,14 +38,30 @@ dotnet --version                          # 8.0.x
 dotnet workload list | grep ios           # a line starting with ios
 python3 -c "import numpy, PIL; print('ok')"
 command -v claude zsh                     # two paths
-ls /Users/rafehatfield/development/assets/oryx/oryx_ultimate_fantasy_1.2/uf_examples/uf_example_1.png
 xcrun devicectl list devices              # Rafe's iPhone, connected and unlocked
 ```
 
-The `ls` file is the critic's reference picture. It is licensed art that lives only on this Mac, never in the repo. The
-other pictures the critic uses are in `.claude/skills/frame-critic/`.
+Every picture the critic uses is in the repo. Nothing outside it is needed: the Oryx picture it once used is retired.
 
-If something is missing, tell Rafe what and stop. Installing or updating anything is their call.
+**This Mac is new to the project** (2026-12-25; October's builds came from another one). Rafe has approved these
+installs on it, from their official sources: the .NET 8 SDK, its `ios` workload (`dotnet workload install ios`), `numpy`
+and `Pillow`. `global.json` asks for SDK 8.0.422 or a newer 8.0 feature release.
+If .NET went into the home folder, put it on the path in every terminal you use here, or Godot's export won't find it:
+
+```bash
+export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH"
+```
+
+Also check these, which a new Mac may lack and which aren't in that approval:
+
+```bash
+xcodebuild -version
+security find-identity -v -p codesigning | grep "Apple Development"
+ls ~/Library/Application\ Support/Godot/export_templates      # 4.7.2.stable.mono
+```
+
+If anything outside the approved list is missing, tell Rafe what and stop. Installing or updating it, or signing in to
+anything, is their call.
 
 ## 3. Build once and import
 
@@ -65,8 +81,9 @@ build.
 .claude/skills/frame-critic/run_frame_critic.sh
 ```
 
-It takes its own picture of the test room, then five fresh reviewers judge it blind, one after another. Close heavy apps
-first: it refuses under 40% free memory. Let it finish. Don't use `--no-capture`: that replays an old picture and must
+It takes its own picture of the test room, then five fresh reviewers judge it blind, one after another,
+beside the last room Rafe approved and one picture Rafe rejected.
+Close heavy apps first: it refuses under 40% free memory. Let it finish. Don't use `--no-capture`: that replays an old picture and must
 never open the gate.
 
 | Exit | Means | Do |
@@ -141,7 +158,8 @@ git push origin art/wall-side-and-oblique
 
 ## 8. Hand it to Rafe
 
-Tell Rafe that **UW Drawing** is on the phone, how the critic judged it, and what was routed. Three rooms joined by two
+Tell Rafe that **UW Drawing** is on the phone, how the critic judged it, and what was routed. Include how many of the
+five reviewers put the new room above the last approved one (`panel.above_reference` in `CRITIC-VERDICT.json`). Three rooms joined by two
 hallways. Worth a look: wall ends and corners, the round columns, and whether the objects sit in the room. The hero, fire,
 barricades and wood color are older art and come next. The worn path is still too shiny: that is #184.
 

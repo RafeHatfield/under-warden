@@ -31,7 +31,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 # ── THE FRAME-CRITIC GATE COMES FIRST ─────────────────────────────────────────────────────────
 #
 # An art round is judged by EYES ON DELIVERED FRAMES and by nothing else. A fresh blind seat is
-# shown this build's capture, the asset bar, the last frame Rafe approved and one known-bad frame
+# shown this build's capture, the last frame Rafe approved and one known-bad frame
 # he personally culled, shuffled and unlabelled, and asked which it would ship. That verdict —
 # for THIS EXACT BUILD, tracked changes and untracked files folded in — is what opens this gate.
 #

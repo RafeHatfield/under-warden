@@ -6,7 +6,7 @@
 #   .claude/skills/frame-critic/run_frame_critic.sh --no-capture      # replay on the frame on disk
 #   .claude/skills/frame-critic/run_frame_critic.sh --build-frame <p> # the plant self-test
 #
-# What it captures, what it crops, which frame Rafe last approved and where the asset bar lives
+# What it captures, what it crops, and which frame Rafe last approved
 # are all in docs/FRAME-CRITIC.json. Nothing content-specific lives in this skill.
 #
 # EXIT: 0 PASS · 1 FAIL · 2 VOID · 3 STOP (a loop guard fired; read STALL-REPORT.md) · 4 refused

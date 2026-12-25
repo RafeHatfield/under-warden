@@ -1,6 +1,6 @@
 # The Under-Warden — ART-BIBLE v0
 
-**Status: v0.16 — DRAFT. Two clauses have been derived from rendered assets on the device (§6.3)
+**Status: v0.17 — DRAFT. Two clauses have been derived from rendered assets on the device (§6.3)
 or ruled at the gate on them (§8.3); §6.5 and §3.1 are measured against the asset bar and ruled,
 awaiting the device gate; §3 is ratified for walls, and §3.2 (re-ruled 2026-12-25) is RULED for walls' sides and for objects. Everything else
 in this document still has not been derived.**
@@ -2617,8 +2617,12 @@ finds no defect should suspect its own rigour before crediting the work.
 The visual bar is a **blind side-by-side against shipped commercial games**, asking *"which of
 these looks like the shipped game?"* — and the answer must be Yarl, or a tie.
 
-**Reference set — three bars, each assigned to one question. The assignment is what keeps a bar
-from becoming a style target.**
+**Reference set — bars, each assigned to one question. The assignment is what keeps a bar
+from becoming a style target.** There were three. **RULED (Rafe, 2026-12-25): the asset bar, Oryx, is
+retired** — *"What do we need from Oryx, I thought we were clear we had moved on?"*, then *"Yes, do both"*
+to dropping it from the critic. No Oryx picture is shown to a critic, and no machine needs the library to
+build or judge Yarl. Numbers and laws this bible already took from it stand as recorded, each on its own
+register derivation (the origination rule, below).
 
 - **Shattered Pixel Dungeon — the structure bar.** Grid, readability, portrait layout, how much
   information fits legibly on a phone. It solves Yarl's exact problem. The gameplay bar; the
@@ -2626,7 +2630,7 @@ from becoming a style target.**
 - **Rogue Wizards — the scene bar.** Light, material, depth, and above all cohesion: everything
   made to the same standard, nothing left provisional. Landscape and isometric, so its
   projection is explicitly **not** a target (§3).
-- **Oryx Ultimate Fantasy — the asset bar.** Per-sprite craft: the standard a single Yarl asset
+- **~~Oryx Ultimate Fantasy — the asset bar.~~ RETIRED 2026-12-25; kept as the record.** Per-sprite craft: the standard a single Yarl asset
   must meet or beat on a like-for-like look. Recorded in the owner's words, because they are the
   bar speaking: *clean, small, detailed, serious; the threats are threatening; a tasteful
   palette without being overdone; a baseline of animation; wow factor.* This library is also the
@@ -2655,7 +2659,7 @@ judged against the best.
 
 | bar | location | status |
 |---|---|---|
-| **Oryx Ultimate Fantasy** — asset bar | **`~/development/assets/oryx`** — the full library, licensed, local | available for measurement |
+| **Oryx Ultimate Fantasy** — asset bar | not needed on any machine | **retired** (Rafe, 2026-12-25) |
 | **Shattered Pixel Dungeon** — structure bar | not on this machine; **Rafe supplies captures** | outstanding |
 | **Rogue Wizards** — scene bar | not on this machine | outstanding |
 
@@ -2672,7 +2676,7 @@ that way: the brief named SPD, nothing on the machine matched, and the recipe we
 **MEASUREMENTS LEAVE; PIXELS NEVER DO.** A tool may read a licensed local library and emit
 numbers — `measure_bar.py` is the pattern: it wrote `bar_measurements.json` and nothing else.
 **No bar pixel enters this repo, in any composite, reference, or corpus (§1.3), and a known path
-does not relax that by one pixel.** The path above is an instruction for measurement tools, not
+does not relax that by one pixel.** A path recorded here is an instruction for measurement tools, not
 an invitation to the asset pipeline.
 
 **The origination rule — LAW.** The bar may *occasion* a law; only the register may *justify*
@@ -3309,6 +3313,10 @@ Recorded so they are not re-derived; deliberately not law.
 ---
 
 *Revision history:*
+
+- *v0.17 — 2026-12-25. **§13.3: THE ASSET BAR (ORYX) IS RETIRED** on Rafe's word. The frame critic's deck
+  is the build, the last frame Rafe approved and the plant. No pass rule was edited; what the smaller deck
+  does to two of them is written in the critic's SKILL.md, section 3.*
 
 - *v0.16 — 2026-12-25. **§3.2 RE-RULED: THE DRAWING METHOD.** Walls gain a narrow right side, 6 px wide, both
   ends cut on the slope from roof to floor; lone wall squares become round columns; objects go from ½ depth

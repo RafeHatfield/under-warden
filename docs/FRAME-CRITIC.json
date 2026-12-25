@@ -12,12 +12,7 @@
     "the evidence failure LOOP-PROCESS §2.3 exists to forbid.",
     "",
     "`crop` is applied identically to every Yarl frame in the deck — build, plant and approved —",
-    "so the crop can never be the tell that identifies one of them. The asset bar has its own,",
-    "because it is a different game at a different tile size.",
-    "",
-    "`asset_bar.image` points OUTSIDE the repo and is never copied into it. Bible §13.3:",
-    "measurements leave, pixels never do. The seat sees the crop in its own working directory,",
-    "which is also outside the repo."
+    "so the crop can never be the tell that identifies one of them."
   ],
   "surface": "combined",
   "capture": {
@@ -52,42 +47,17 @@
     1001
   ],
   "_asset_bar_note": [
-    "⚠ THE CROP WAS WRONG IN TWO DIFFERENT WAYS AND BOTH WERE FOUND BY SEATS CULLING THE BAR.",
-    "The bar is the reference the whole comparison rests on: a seat that rejects it for a framing",
-    "artefact never makes the comparison it was seated to make.",
+    "RETIRED (Rafe, 2026-12-25). Rafe: 'What do we need from Oryx, I thought we were clear we had",
+    "moved on?' Then 'Yes, do both', to 'Should I drop Oryx from the critic and have those installed",
+    "on this Mac?'",
     "",
-    "  1. OUT OF BOUNDS. The box inherited from tools/tier1_floors/run_seats.py is",
-    "     (336, 240, 720, 528) against a source that is 720x504, so the bottom 24 rows fell off",
-    "     the image. PIL pads that with black and says nothing.",
-    "         WORST — 'The frame is padded. Content ends at row 239. Rows 240-263 are pure ...'",
-    "     frame_critic.py now REFUSES an out-of-bounds box rather than padding it.",
+    "There is no `asset_bar` entry any more, and its absence is the setting: frame_critic.py deals the",
+    "commercial picture only when the entry exists. The deck is three frames: the build, the last",
+    "frame Rafe approved, and the plant. Don't add it back without a new word from Rafe.",
     "",
-    "  2. INSIDE THE IMAGE, OUTSIDE THE PICTURE. Shifting the same window up to (336, 216, 720,",
-    "     504) cleared the padding and still ran into the source's own WHITE PAPER MARGIN — the",
-    "     example sheet's artwork occupies x 24-695, y 24-479 and everything outside that is white.",
-    "         WORST — 'There is a pure white (255,255,255) margin occupying x 360-383 ...'",
-    "",
-    "     (304, 192, 688, 480) is the same 384x288 window placed wholly inside the artwork. It",
-    "     shows floor, a wall run, water and props — a fair comparison frame.",
-    "",
-    "STANDING RULE FOR THIS FIELD: after changing it, LOOK AT THE CROP. The out-of-bounds check is",
-    "mechanical and exact; 'inside the image but outside the picture' is not something a script",
-    "should be trusted to judge, and a weak detector for it would be worse than reading the",
-    "verdict — which is how both of these were found.",
-    "",
-    "tools/tier1_floors/run_seats.py still carries the original box. It belongs to an open art",
-    "session and this PR does not touch that session's work — but its comparative-seat results",
-    "were taken through a padded bar and that is worth knowing before any of them are cited."
+    "What it changes in the verdict is written down in SKILL.md section 3. The old crop's two faults",
+    "and how they were found are in this file's history."
   ],
-  "asset_bar": {
-    "image": "/Users/rafehatfield/development/assets/oryx/oryx_ultimate_fantasy_1.2/uf_examples/uf_example_1.png",
-    "crop": [
-      304,
-      192,
-      688,
-      480
-    ]
-  },
   "approved_capture": {
     "path": ".claude/skills/frame-critic/approved/shadowed-2026-09-13.png",
     "sha256": "baaefba3a0e9e1e162188a74d9fa806ee5c51af3579be84627e0f93177f0d5ab",

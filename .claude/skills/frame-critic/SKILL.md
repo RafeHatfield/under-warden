@@ -8,7 +8,7 @@ description: Judge an art round the only way art rounds are judged in this proje
 **An art round is judged by eyes on delivered frames. Nothing else judges it.**
 
 A fresh blind `claude -p` seat is shown a small deck of finished pictures — this build's capture,
-the asset bar, the last frame Rafe approved, and one **picture-plant** he personally culled —
+the last frame Rafe approved, and one **picture-plant** he personally culled —
 shuffled and unlabelled. It ranks them, says which it would ship, and flags anything with an
 obvious defect. That is the verdict.
 
@@ -18,7 +18,7 @@ obvious defect. That is the verdict.
 
 ```
 exit 0  PASS   the seat would ship this frame, flagged nothing in it, and ranked it at or
-               above the last Rafe-approved frame and near the asset bar. Any round.
+               above the last Rafe-approved frame. Any round.
         PASS-INSTALL  against a SEEDED reference: ranked ABOVE it, with no unrouted flags.
                Same exit, same gate. See §4a.
 exit 1  FAIL   any of those missing; the flip list is in CRITIC-VERDICT.json, verbatim
@@ -76,14 +76,31 @@ CRITIC-VERDICT.
 
 ## 3. The deck
 
-Four frames, shuffled, unlabelled, named `1.png`–`4.png` in a working directory **outside the
+Three frames, shuffled, unlabelled, named `1.png`–`3.png` in a working directory **outside the
 repo**:
 
 1. **the build** — captured fresh by the command in `docs/FRAME-CRITIC.json`
-2. **the asset bar** — the commercial bar (§13.3: measurements leave, pixels never do; the crop
-   is written outside the repo and nowhere else)
-3. **the last Rafe-approved capture of the same surface**
-4. **the picture-plant** — one frame from `morgue/`, matching this round's surface
+2. **the last Rafe-approved capture of the same surface**
+3. **the picture-plant** — one frame from `morgue/`, matching this round's surface
+
+> **RULED (Rafe, 2026-12-25): the asset bar is out of the deck.** There used to be a fourth frame, a
+> commercial picture from the Oryx library. *"What do we need from Oryx, I thought we were clear we
+> had moved on?"*, then *"Yes, do both"* to dropping it from the critic. `docs/FRAME-CRITIC.json` has
+> no `asset_bar` entry, and the code deals that frame only when the entry exists.
+>
+> **No pass rule was edited. Two of them reach less far, and it is written here so nobody finds it by
+> surprise:**
+>
+> - `PASS` also asked for a rank near the bar. With no bar in the deck, that term is always met.
+> - A seat counts as ranking the build *below* the reference only from two places under it, because
+>   one place under stands in for a tie. In a deck of three, that needs the seat to put the build
+>   last, under the plant as well. So `INSTALL-LATEST` is refused on rank only when four of five
+>   seats do that. That refusal never fired in the 17 readable five-seat rounds before this date
+>   either, with the bar in.
+>
+> So read `above_reference` in the verdict too, and tell Rafe that number. It is the plain count of
+> seats that preferred the build to the approved frame. Rounds judged before this date had four
+> frames, and older passages in this file speak of the bar: they are the record.
 
 The same crop is applied to every Yarl frame so the crop can never become the tell. The shuffle
 is seeded from the build id and the round number, so the deck is reproducible from the verdict
@@ -359,7 +376,7 @@ evidence.
 
 ### The signal
 
-**Where the build ranked** in that round's blind shuffled deck, against the asset bar, the last
+**Where the build ranked** in that round's blind shuffled deck, against the last
 Rafe-approved frame and the plant. Normalised so decks of different sizes compare:
 
 ```
@@ -667,13 +684,13 @@ the real `guards()` rather than a copy of it.
 
 ## 8. Configuration
 
-`docs/FRAME-CRITIC.json` — surface, capture command, crop, asset bar, approved capture. Editing
+`docs/FRAME-CRITIC.json` — surface, capture command, crop, approved capture. Editing
 it is how a session moves the critic to a new surface. **Nothing content-specific lives in this
 skill**, so that a content change has nothing here to break.
 
 `approved_capture` is **read off the record, never chosen.** It is the frame Rafe approved, with
 his words and the commit. If the record contains no approval for a surface, it is `null` and the
-deck runs three frames — picking one yourself means choosing the baseline your own work is judged
+deck runs two frames — picking one yourself means choosing the baseline your own work is judged
 against, which is the conflict the comparative frame exists to remove.
 
 ---
