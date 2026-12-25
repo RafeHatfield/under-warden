@@ -1,0 +1,400 @@
+{
+  "name": "tier1_drawing_method",
+  "_what": [
+    "THE DRAWING METHOD, ONE WALK (ART-BIBLE 3.2, Rafe 2026-12-25). Three rooms joined by two hallways.",
+    "",
+    "North room: every way a wall can end. A stub three squares tall, a block, a short wall, and two lone squares, which draw as round columns.",
+    "Middle room: closed corners, open hallway ends, and furniture standing in the room and against a wall.",
+    "South room: stones, an altar, rubble, an anvil, and a barricade.",
+    "",
+    "THE OBJECTS (ids 9940-9958) ARE STAND-INS drawn by script to test the slim oblique geometry. No theme or prop pool names them, and none is a finished asset. The fire is the existing prop.",
+    "This is a room for walking, not for a gated capture: its one legibility point is a presence check."
+  ],
+  "width": 17,
+  "height": 24,
+  "player": {
+    "x": 7,
+    "y": 12
+  },
+  "carve": [
+    {
+      "x0": 1,
+      "y0": 1,
+      "x1": 15,
+      "y1": 1
+    },
+    {
+      "x0": 1,
+      "y0": 2,
+      "x1": 4,
+      "y1": 2
+    },
+    {
+      "x0": 6,
+      "y0": 2,
+      "x1": 15,
+      "y1": 2
+    },
+    {
+      "x0": 1,
+      "y0": 3,
+      "x1": 10,
+      "y1": 3
+    },
+    {
+      "x0": 13,
+      "y0": 3,
+      "x1": 15,
+      "y1": 3
+    },
+    {
+      "x0": 1,
+      "y0": 4,
+      "x1": 2,
+      "y1": 4
+    },
+    {
+      "x0": 4,
+      "y0": 4,
+      "x1": 10,
+      "y1": 4
+    },
+    {
+      "x0": 13,
+      "y0": 4,
+      "x1": 15,
+      "y1": 4
+    },
+    {
+      "x0": 1,
+      "y0": 5,
+      "x1": 2,
+      "y1": 5
+    },
+    {
+      "x0": 4,
+      "y0": 5,
+      "x1": 8,
+      "y1": 5
+    },
+    {
+      "x0": 10,
+      "y0": 5,
+      "x1": 15,
+      "y1": 5
+    },
+    {
+      "x0": 1,
+      "y0": 6,
+      "x1": 2,
+      "y1": 6
+    },
+    {
+      "x0": 4,
+      "y0": 6,
+      "x1": 8,
+      "y1": 6
+    },
+    {
+      "x0": 10,
+      "y0": 6,
+      "x1": 12,
+      "y1": 6
+    },
+    {
+      "x0": 14,
+      "y0": 6,
+      "x1": 15,
+      "y1": 6
+    },
+    {
+      "x0": 1,
+      "y0": 7,
+      "x1": 15,
+      "y1": 7
+    },
+    {
+      "x0": 7,
+      "y0": 8,
+      "x1": 7,
+      "y1": 8
+    },
+    {
+      "x0": 7,
+      "y0": 9,
+      "x1": 7,
+      "y1": 9
+    },
+    {
+      "x0": 1,
+      "y0": 10,
+      "x1": 15,
+      "y1": 10
+    },
+    {
+      "x0": 1,
+      "y0": 11,
+      "x1": 15,
+      "y1": 11
+    },
+    {
+      "x0": 1,
+      "y0": 12,
+      "x1": 15,
+      "y1": 12
+    },
+    {
+      "x0": 1,
+      "y0": 13,
+      "x1": 15,
+      "y1": 13
+    },
+    {
+      "x0": 1,
+      "y0": 14,
+      "x1": 15,
+      "y1": 14
+    },
+    {
+      "x0": 1,
+      "y0": 15,
+      "x1": 15,
+      "y1": 15
+    },
+    {
+      "x0": 9,
+      "y0": 16,
+      "x1": 9,
+      "y1": 16
+    },
+    {
+      "x0": 9,
+      "y0": 17,
+      "x1": 9,
+      "y1": 17
+    },
+    {
+      "x0": 1,
+      "y0": 18,
+      "x1": 15,
+      "y1": 18
+    },
+    {
+      "x0": 1,
+      "y0": 19,
+      "x1": 15,
+      "y1": 19
+    },
+    {
+      "x0": 1,
+      "y0": 20,
+      "x1": 15,
+      "y1": 20
+    },
+    {
+      "x0": 1,
+      "y0": 21,
+      "x1": 15,
+      "y1": 21
+    },
+    {
+      "x0": 1,
+      "y0": 22,
+      "x1": 15,
+      "y1": 22
+    }
+  ],
+  "legibility": [
+    {
+      "x": 7,
+      "y": 13,
+      "expect": "lit",
+      "why": "the lamp reaches the floor beside the player",
+      "bound_lum": 0.05,
+      "bound_derivation": "presence check only; this room is walked, not measured"
+    }
+  ],
+  "props": [
+    {
+      "tileId": 9952,
+      "x": 3,
+      "y": 10,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: shelf"
+    },
+    {
+      "tileId": 9948,
+      "x": 5,
+      "y": 9,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: banner",
+      "on": "wall"
+    },
+    {
+      "tileId": 9947,
+      "x": 11,
+      "y": 10,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: weapon_rack"
+    },
+    {
+      "tileId": 9943,
+      "x": 10,
+      "y": 13,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: table",
+      "w": 2,
+      "h": 1,
+      "layout": [
+        9943,
+        9944
+      ]
+    },
+    {
+      "tileId": 9945,
+      "x": 12,
+      "y": 13,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: chair"
+    },
+    {
+      "tileId": 9820,
+      "x": 13,
+      "y": 12,
+      "blocks": true,
+      "why": "stand-in: fire (existing prop)",
+      "shape": "round",
+      "light": {
+        "color": "ff8a3c",
+        "energy": 1.6,
+        "radiusTiles": 4.0,
+        "_what": "B-PROP-003: the sprite receives, the ENGINE emits (#205). Warm, static, its own shadows. RAISED at the shadow walk (Rafe, 2026-09-13): 'the fire glows but doesn't light its surroundings or cast; it needs real radius and energy so the barricade beside it throws a shadow away from it' — 0.9 / 2.5 tiles -> 1.6 / 4.0 tiles, and the rig panel's `fire` row sets energy live. RULED at the props walk (Rafe, 2026-09-13): 'the fire is good' — energy 1.6, reach 4.0 tiles, tint ff8a3c, flicker ON (§9.2's tended exception). All three are required here; the engine supplies no default."
+      }
+    },
+    {
+      "tileId": 9958,
+      "x": 2,
+      "y": 12,
+      "blocks": true,
+      "shape": "round",
+      "why": "stand-in: barrel"
+    },
+    {
+      "tileId": 9957,
+      "x": 3,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: chest"
+    },
+    {
+      "tileId": 9946,
+      "x": 14,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: candelabra"
+    },
+    {
+      "tileId": 9942,
+      "x": 6,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: barricade_l"
+    },
+    {
+      "tileId": 9951,
+      "x": 12,
+      "y": 18,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: anvil"
+    },
+    {
+      "tileId": 9953,
+      "x": 4,
+      "y": 18,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: stone",
+      "w": 1,
+      "h": 2,
+      "layout": [
+        9953,
+        9954
+      ]
+    },
+    {
+      "tileId": 9955,
+      "x": 6,
+      "y": 21,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: altar",
+      "w": 2,
+      "h": 1,
+      "layout": [
+        9955,
+        9956
+      ]
+    },
+    {
+      "tileId": 9820,
+      "x": 10,
+      "y": 20,
+      "blocks": true,
+      "why": "stand-in: fire (existing prop)",
+      "shape": "round",
+      "light": {
+        "color": "ff8a3c",
+        "energy": 1.6,
+        "radiusTiles": 4.0,
+        "_what": "B-PROP-003: the sprite receives, the ENGINE emits (#205). Warm, static, its own shadows. RAISED at the shadow walk (Rafe, 2026-09-13): 'the fire glows but doesn't light its surroundings or cast; it needs real radius and energy so the barricade beside it throws a shadow away from it' — 0.9 / 2.5 tiles -> 1.6 / 4.0 tiles, and the rig panel's `fire` row sets energy live. RULED at the props walk (Rafe, 2026-09-13): 'the fire is good' — energy 1.6, reach 4.0 tiles, tint ff8a3c, flicker ON (§9.2's tended exception). All three are required here; the engine supplies no default."
+      }
+    },
+    {
+      "tileId": 9950,
+      "x": 3,
+      "y": 21,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: tombstone"
+    },
+    {
+      "tileId": 9950,
+      "x": 14,
+      "y": 20,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: tombstone"
+    },
+    {
+      "tileId": 9949,
+      "x": 12,
+      "y": 21,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: rubble"
+    },
+    {
+      "tileId": 9940,
+      "x": 1,
+      "y": 20,
+      "blocks": true,
+      "shape": "box",
+      "why": "stand-in: barricade_x",
+      "w": 2,
+      "h": 1,
+      "layout": [
+        9940,
+        9941
+      ]
+    }
+  ]
+}
