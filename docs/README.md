@@ -58,6 +58,7 @@ _Last verified: 2026-07-12 against commit 86b6f10_
 ## Art
 
 - [DRAWING-METHOD.md](DRAWING-METHOD.md) — **How to draw anything in the game**: floor, walls, columns and objects, with exact sizes, pictures, one asset start to finish, and every version tried and turned down
+- [PHONE-WALK-BUILD.md](PHONE-WALK-BUILD.md) — Putting the drawing-method build on Rafe's phone, step by step, for a session on the Mac
 - [ART-BIBLE-v0.md](ART-BIBLE-v0.md) — **The art direction. The only live one.** Still a draft; clauses are marked LOCKED / PROVISIONAL / PLACEHOLDER and a PLACEHOLDER is not usable as a gate. The revision is stated in the file's own status line — this index does not mirror it.
 - [ART-LOOP-PROCESS-v0.md](ART-LOOP-PROCESS-v0.md) — **How art work is done and certified.** The bible says what is correct; this says how a round runs and what may land. Two gates: a blind LLM critic ends a round, only Rafe in-scene lands an asset. §1.2 is the eyes-only rule: anything that gates an art round is a picture judged by eyes, instruments gate nothing, and no build installs without a frame-critic verdict.
 - [FRAME-CRITIC.json](FRAME-CRITIC.json) — what the frame critic captures and what it shows the seat: surface, capture command, crop, asset bar, approved capture. The one file an art session edits when it moves to a new surface; the mechanism is `.claude/skills/frame-critic`.

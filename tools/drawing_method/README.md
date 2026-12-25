@@ -16,6 +16,7 @@ script that runs the engine under `xvfb-run`.
 | `land.py` | Writes the stand-ins as tiles 9940 to 9958. The output is the same every run |
 | `column.py` | Writes the round column that lone wall squares become |
 | `pictures.py` | Draws the diagrams in the document |
+| `bind_pass.py` | Ties Rafe's one-build pass on the worn path check to the build that goes to the phone, once. See [PHONE-WALK-BUILD.md](../../docs/PHONE-WALK-BUILD.md) |
 
 **To add an object to the test room**
 
