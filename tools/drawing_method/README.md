@@ -14,7 +14,7 @@ script that runs the engine under `xvfb-run`.
 | `oblique.py` | The slim oblique geometry. `Obj.part` for flat fronts with a depth, `Obj.round` for round things |
 | `objects.py` | The fifteen stand-ins. Copy `table()` or `chair()` to start a new object |
 | `land.py` | Writes the stand-ins as tiles 9940 to 9958. The output is the same every run |
-| `templates.py` | Draws the templates the art generator paints over, and writes them as tiles 9960 to 9963 |
+| `templates.py` | Draws the templates the art generator paints over, and writes them as tiles 9960 to 9963 and 9980 to 9985 |
 | `generate.py` | Sends the templates to the art generator, checks the angle held, and splits the result into the method's layers. Spends nothing without `--go` |
 | `column.py` | Writes the round column that lone wall squares become |
 | `pictures.py` | Draws the diagrams in the document |
@@ -45,24 +45,30 @@ splits the result into the game's layers. That is what makes it cheap to repeat,
 
 ```
 python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
-python3 tools/drawing_method/generate.py                     # lists the 30 pictures, sends nothing
-python3 tools/drawing_method/generate.py --go --credits 30
+python3 tools/drawing_method/generate.py                     # lists round two's 45 pictures, sends nothing
+python3 tools/drawing_method/generate.py --go --credits 45
 python3 tools/drawing_method/generate.py --check
 ```
 
 Commit `tools/drawing_method/generated/raw/` (pictures and ledger) to the branch. It is safe to run again: a picture that
 is there isn't made twice. It stops at the limit, on any refusal, and after the first call that costs other than 1 credit.
 
-**The 30:** each object at three strengths (150, 225, 300: how tightly it must keep to the template) with three seeds, and
+It works on round two unless told `--round 1`.
+
+**Round one, 30:** chest, barrel and barricade. Each object at three strengths (150, 225, 300: how tightly it must keep to the template) with three seeds, and
 once with no template at all. That last one should fail the check. If it passes, the check is worthless.
 
+**Round two, 45:** chair, candle stand, banner, weapon rack and standing stone: thin parts, air between parts, cloth, metal
+and a tall two-tile thing. Strengths 110, 150 and 225, three seeds. No pictures without a template: round one settled that.
+
 `--check` calls a picture HOLDS, TONE ONLY (the shape held but a face lost its light or dark, which `--place` puts back) or
-FAILS. Then `--place chest=<picture> barrel=<picture> barricade=<picture>` writes tiles 9970 to 9973, and
-`scenes/tier1_generated_test.json` is the room to see them in.
+FAILS. Then `--place chest=<picture> barrel=<picture> barricade=<picture>` writes tiles 9970 to 9973 (round two:
+9990 to 9995). The rooms to see them in are `scenes/tier1_generated_test.json` and, still holding round two's templates,
+`scenes/tier1_generated_test_2.json`.
 
 ### What came back (2026-12-26, 30 pictures, 30 credits)
 
-In the room: `chest_s150_1339`, `barrel_s225_1339`, `barricade_s150_1337`. **Not judged by Rafe yet.**
+In the room: `chest_s150_1339`, `barrel_s225_1339`, `barricade_s150_1337`. Rafe, on seeing them in the room: "These are excellent."
 
 - **The angle holds.** All 27 templated pictures kept the shape (outline 0.95 to 1.00, no drift). The three without a
   template came back in the generator's own view, in red wood with black lines, and failed.

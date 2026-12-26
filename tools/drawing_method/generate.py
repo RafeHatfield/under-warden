@@ -2,13 +2,13 @@
 
     python3 tools/drawing_method/generate.py                     # says what it would do. Spends nothing
     python3 tools/drawing_method/generate.py --selftest          # proves the check can fail. Spends nothing
-    python3 tools/drawing_method/generate.py --go --credits 30   # SPENDS. Only on Rafe's word for that number
+    python3 tools/drawing_method/generate.py --go --credits 45   # SPENDS. Only on Rafe's word
     python3 tools/drawing_method/generate.py --check             # measures what is in generated/raw/
-    python3 tools/drawing_method/generate.py --place chest=chest_s225_1338 barrel=... barricade=...
+    python3 tools/drawing_method/generate.py --place chair=chair_s150_1338 banner=...
 
 Needs PIXELLAB_API_TOKEN in the environment for --go. Never paste it into a chat or a file.
 Every call is a row in generated/raw/ledger.jsonl with its picture beside it. It never makes a picture twice,
-stops at the credit limit, and stops at once if a call costs more than the 1 credit it cost in September 2026.
+works on the newest round unless told --round 1, stops at the credit limit, and stops at once if a call costs more than the 1 credit it cost in September 2026.
 """
 import argparse
 import os
@@ -21,24 +21,40 @@ from PIL import Image
 import templates as tp
 
 RAW = os.path.join(HERE, "generated", "raw")
-STRENGTHS, SEEDS = (150, 225, 300), (1337, 1338, 1339)
+SEEDS = (1337, 1338, 1339)
+# what each round asked for: objects, strengths (lower = the generator repaints more), and one try with no template?
+ROUNDS = {1: (("chest", "barrel", "barricade"), (150, 225, 300), True),
+          2: (("chair", "candle_stand", "banner", "weapon_rack", "standing_stone"), (110, 150, 225), False)}
+ROUND = 2
 WORDS = dict(
     chest="a closed wooden chest: old grey-brown oak boards with worn grain, two black iron straps with rivets over the "
           "front and lid, an iron lock plate",
     barrel="an old wooden barrel standing upright: worn grey-brown oak staves with grain, three dark iron hoops, a "
            "plank lid sunk inside the rim",
     barricade="a rough wooden barricade: five thick sharpened wooden stakes with pale cut points, leaning left behind "
-              "one heavy dark log, each lashed to it with hemp rope")
+              "one heavy dark log, each lashed to it with hemp rope",
+    chair="an old wooden chair: worn grey-brown oak, plank seat, ladder back with two slats, four square legs, empty space "
+          "between the legs and the slats",
+    candle_stand="an old brass candle stand on a wide round foot: three pale wax candles with small still flames, dull "
+                 "tarnished brass",
+    banner="a small torn war banner hanging from a wooden rod by three iron rings: faded dark red cloth in folds, thin "
+           "tarnished gold edging, a pale bone skull in the middle, ragged hem",
+    weapon_rack="a wooden weapon rack: dark plank back board, a grey-brown oak ledge, holding a steel sword, a steel axe and "
+                "an iron spiked mace, upright, side by side",
+    standing_stone="a tall weathered standing stone: rough grey rock with chips and cracks, one dark carved rune, two turns "
+                   "of hemp rope tied round it low down, on a rough stone base")
 TAIL = (". Keep the exact shape, outline and faces of the input. Matte, worn, muted colors, soft dark brown edges, no "
         "black outline, no glow, no cast shadow, transparent background.")
 
 
 def jobs():
-    """Nine tries an object, and one with no template: what the generator does when nothing holds it."""
-    for n in WORDS:
-        for s in STRENGTHS:
+    """Every picture of the round: nine tries an object, and in round 1 one with no template, to see what the
+    generator does when nothing holds it."""
+    names, strengths, bare = ROUNDS[ROUND]
+    for n in names:
+        for s in strengths:
             for q in SEEDS: yield n, s, q
-        yield n, 0, 1337
+        if bare: yield n, 0, 1337
 
 
 def tag(n, s, q): return f"{n}_s{s:03d}_{q}" if s else f"{n}_no_template"
@@ -131,7 +147,7 @@ def load(n):
 
 
 def show(name, g, t, k):
-    r = measure(g, t, k); b = holds(r, measure(t, t, k)); print(f"{name:38}" + "".join(f"{k} {v:5.2f}  " for k, v in r.items()) + ("HOLDS" if not b else ("TONE ONLY, --place mends it: " if all("as the front" in x for x in b) else "FAILS: ") + ", ".join(b))); return not b
+    r = measure(g, t, k); b = holds(r, measure(t, t, k)); print(f"{name:38}" + "".join(f"{k} {v:5.2f}  " for k, v in r.items()) + ("HOLDS" if not b else "SHAPE HELD, repainted a lot, look at it" if b == ["light and dark fall elsewhere"] and r["outline"] >= .95 else ("TONE ONLY, --place mends it: " if all("as the front" in x for x in b) else "FAILS: ") + ", ".join(b))); return not b
 
 
 def selftest():
@@ -143,15 +159,15 @@ def selftest():
         flat = t.copy(); F = k[..., 0] > 0
         for p, dy, dx in ((1, 1, 0), (2, 0, -1)):                           # top and side take the front's own tone
             for y, x in zip(*np.where(k[..., p] > 0)):
-                q = next(((y + j * dy, x + j * dx) for j in range(1, 12) if 0 <= y + j * dy < 32 and x + j * dx >= 0 and F[y + j * dy, x + j * dx]), None)
+                q = next(((y + j * dy, x + j * dx) for j in range(1, 12) if 0 <= y + j * dy < len(t) and x + j * dx >= 0 and F[y + j * dy, x + j * dx]), None)
                 if q: flat[y, x, :3] = t[q][:3]
-        cases = [("no shading between faces", flat), ("moved 2 px", np.roll(t, 2, 1))] + ([("mirrored", t[:, ::-1])] if n != "barrel" else [])
+        cases = [("no shading between faces", flat), ("moved 2 px", np.roll(t, 2, 1))] + ([("mirrored", t[:, ::-1])] if (k[..., 2] > 0).sum() > 40 else [])
         K0 = obl.K; obl.K = .5
         try:
             o = tp.ALL[n](); ys, xs = np.where(o.cls > 0); q = np.dstack([o.rgb, (o.cls > 0) * 255.])[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-            ty, tx = np.where(t[..., 3] > 0); d = np.zeros_like(t); w = min(q.shape[1], 64 - tx.min(), t.shape[1] - tx.min()); h = min(q.shape[0], ty.max() + 1)
+            ty, tx = np.where(t[..., 3] > 0); d = np.zeros_like(t); w = min(q.shape[1], t.shape[1] - tx.min()); h = min(q.shape[0], ty.max() + 1)
             d[ty.max() + 1 - h:ty.max() + 1, tx.min():tx.min() + w] = q[-h:, :w]                  # same bottom left corner
-            if n != "barrel": cases.append(("the old deep slant", d))
+            if (k[..., 2] > 0).sum() > 40: cases.append(("the old deep slant", d))
         finally: obl.K = K0
         for w, a in cases: ok &= not show(f"{n}: {w}", a, t, k)
     print("\nSELFTEST", "PASSED: every wrong one was caught" if ok else "FAILED"); return 0 if ok else 1
@@ -166,7 +182,8 @@ def check():
 # ── into the game ────────────────────────────────────────────────────────────────────────────
 def settle(g, t, k):
     """A generated picture as a sprite of the method, with no hand work: cut to the template's outline (a pixel the
-    generator left empty takes its nearest painted neighbor), a black outline replaced, each face brought to its template's brightness."""
+    generator left empty takes its nearest painted neighbor), a black outline replaced, each face brought to its template's brightness and
+    most of the way to its color, so that one object's wood does not come out redder than the next one's."""
     A, B = g[..., 3] > 127, t[..., 3] > 0; o = np.where(B[..., None], g, 0); py, px = np.where(A & B)
     for y, x in zip(*np.where(B & ~A)): j = np.argmin((py - y) ** 2 + (px - x) ** 2); o[y, x] = g[py[j], px[j]]
     o[B, 3] = 255
@@ -175,22 +192,22 @@ def settle(g, t, k):
     L, Q = o[..., :3] @ LUM, t[..., :3] @ LUM
     for i in range(3):
         m = (k[..., i] > 0) & B
-        if m.any(): o[m, :3] *= np.clip(Q[m].mean() / max(1, L[m].mean()), .6, 1.7)
+        if m.any():
+            o[m, :3] *= np.clip(Q[m].mean() / max(1, L[m].mean()), .6, 1.7)
+            tint = t[m][:, :3].mean(0) / np.maximum(1, o[m][:, :3].mean(0)); o[m, :3] *= 1 + .7 * (np.clip(tint, .7, 1.4) - 1)
     return np.clip(o, 0, 255).astype(np.uint8)
 
 
 def place(picks):
-    i = 9970                                                                # 9970 to 9973: the generated ones
-    for n in tp.ALL:
-        if n in picks:
-            t, k = load(n); ids = tp.place(i, settle(native(Image.open(f"{RAW}/{picks[n]}.png")), t, k), k); print(n, picks[n], ids)
-        i += 2 if n == "barricade" else 1
+    for n, pick in picks.items():
+        t, k = load(n); print(n, pick, tp.place(tp.IDS[n][1], settle(native(Image.open(f"{RAW}/{pick}.png")), t, k), k, n not in tp.HUNG))
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--go", action="store_true"); a.add_argument("--credits", type=int, default=0)
     a.add_argument("--selftest", action="store_true"); a.add_argument("--check", action="store_true"); a.add_argument("--place", nargs="+")
-    a = a.parse_args()
+    a.add_argument("--round", type=int, default=ROUND)
+    a = a.parse_args(); ROUND = a.round
     if a.selftest: sys.exit(selftest())
     elif a.check: check()
     elif a.place: place(dict(x.split("=") for x in a.place))
