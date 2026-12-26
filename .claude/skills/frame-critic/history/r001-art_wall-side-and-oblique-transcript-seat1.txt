@@ -1,0 +1,40 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+BEST_WHY: 3 is the only frame where the props show the fiction's repair work. The A-frame of crossed timbers in the doorway gap (top centre, about x 505–565, y 390–450) is lashed where the timbers cross, and it sits on the threshold line instead of floating over it. The three X-braced timber stops along the bottom-left wall (about x 185–310, y 650–705) are each angled a little differently and have darker end grain, so they read as cut and set rather than one stamp repeated. The light falls off as a gradient across the floor without a hard rectangular boundary. The floor slabs fade from warm to cold steadily toward the bottom-left, so the darkness looks like distance, not a mask edge. It also has the only right-hand wall edge drawn with a lit face (about x 690, y 100–450), which gives the room some closure.
+
+WORST: 2
+WORST_WHY: The two central props are flat orange boxes with no texture or wear: the upright post (about x 265–297, y 548–622) and the plank lying on the floor (about x 392–492, y 592–632). They have one fill, one darker side and nothing else, so they read as placeholder blocks dropped into a textured room. The chest, the shelf (top right, about x 640–750, y 460–505) and the small banded barrel (about x 585–615, y 592–630) come from a different, cleaner generic fantasy-RPG asset set. A red-and-gold treasure chest is "adventure" furniture, the wrong register for an indifferent filing system. The lit area is a hard-edged box: there is a visible horizontal cut where the brightened floor stops (about y 635, from x 260 to 495) and a vertical cut on the left at the wall line. That looks like a light rectangle pasted on, not light from a figure.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the hard rectangular boundary of the brightened floor. There is a straight horizontal cut at about y 635 under the post and log bundle, and a straight vertical cut at x 180. Replace them with a radial falloff centred on the figure.
+- The pale upright post (about x 260–295, y 537–640) is brighter than the floor it stands on, even though it is further from the light than the floor beside the figure. Make its value follow the same falloff, or it reads as self-lit.
+- The plank and crate stack (top left, about x 190–300, y 475–515) has no wood grain, no binding and no wear. It needs the same lashings and end-grain treatment the log bundle at about x 380–500 has.
+- Remove the large faint polygon outlines across the black void (upper left, about x 0–440, y 0–390, and the right-hand mass at about x 570–750, y 70–390). They form straight-edged cells unrelated to any stone or wall, like a Voronoi overlay. Either make them read as rock or drop them.
+- The wall-top surfaces (the horizontal band at about y 390–425, and the vertical runs at x 440–500 and x 570–630) are a blotchy grain-noise texture with no stone edges. Draw actual block or rubble edges on them so they don't read as a noise filter.
+- The long hairline cracks across the floor (from about x 300, y 600 up to x 445, y 515, and the arc at about x 570–750, y 640–720) run at a constant one-pixel width straight across slab joints. Vary their width, break them at joints and give them a lit edge, or remove them.
+- The floor's scattered lighter and darker rectangles (across the lower half, about y 650–860) repeat at similar sizes with no relation to the slab grid. Align them to slab boundaries.
+- The figure is drawn at a coarser pixel scale and a far more saturated cyan-and-orange palette than anything else in the frame. Bring its palette into the environment's range and match its pixel density.
+
+FLIP 2:
+- Replace the flat orange post (about x 265–297, y 548–622) and the flat orange plank (about x 392–492, y 592–632) with textured timber: grain, end grain, chips, rope or pin repairs.
+- Remove the treasure chest and the shelf (top right, about x 640–750, y 460–505). Replace them with salvage or repair props that fit soldiers holding a line: a lashed stake rack, a coil of rope, hide stretched over a frame.
+- Redraw the barrel (about x 585–615, y 592–630) in the environment's rendering: the same noise and value range as the floor, a shadow underneath, and light falloff from the figure.
+- Remove the hard rectangular boundary of the brightened floor (the horizontal cut at about y 635, the vertical cut at x 180). Use a falloff centred on the figure.
+- Ground every prop with a contact shadow. None of the props in this frame has one, so all of them float.
+- The same environment fixes as for 1: the polygon cells in the void (upper left and right masses), the noise-textured wall tops with no stone edges (y 390–425, x 440–500, x 570–630), the constant-width hairline cracks across slab joints, and the floor rectangles that don't follow the slab grid.
+- Match the figure's pixel density and palette to the environment.
+
+FLIP 3:
+- Centre the light on the figure. Right now the brightest floor is at about x 480–560, y 470–530, well to the right of the figure (x 410, y 490). The figure stands in dimmer light than the floor beside it, which contradicts "the only light there is."
+- The pale upright post (about x 260–295, y 537–640) is brighter than the floor around it. Bring its value into the falloff.
+- The leftmost X-brace (about x 185–215, y 650–705) sits across the wall-base line and overlaps the wall ledge instead of standing on the floor. Move it onto the floor or seat it against the wall face.
+- Remove the polygon cells drawn across the black void (upper left, about x 0–440, y 0–390, and the right mass at about x 570–690, y 70–390), or turn them into actual rock mass.
+- Replace the noise-textured wall tops (the band at about y 390–425, the vertical runs at x 440–500 and x 570–690) with drawn blocks or rubble that have edges.
+- The hairline cracks across the floor (the diagonal from about x 300, y 600 up to x 445, y 515, the arc at about x 570–750, y 640–720, and the long line down through x 360–410, y 640–860) are constant-width and run straight through slab joints. Break them at the joints and vary their width, or remove them.
+- The figure is drawn at a coarser pixel scale and a far more saturated cyan-and-orange palette than anything else in the frame. Bring its palette into the environment's range and match its pixel density.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

@@ -1,0 +1,44 @@
+RANK: 3 > 2 > 1
+
+BEST: 3
+
+BEST_WHY: The props in 3 match the fiction. The A-frame trestle blocking the north doorway (about x535, y420) sits in the gap and straddles the threshold, so it reads as a barricade someone put there. The three X-braced timber stakes along the south wall (about x200–290, y680) are a repeated field fortification with lashing at the crossings. The rope-bound post at about x275, y590 has a visible binding band near its base. Next to them is a banded, coopered barrel at about x340, y675. Together these say "soldiers holding a line with salvaged timber and rope" without any text. 3 is also the only frame where the right-hand corridor wall (x690, y110–430) has a drawn inner edge and a cast-shadow face, so the passage has depth instead of being a flat dark slab. This is the strongest frame, and it still has defects. See FLIP 3.
+
+WORST: 1
+
+WORST_WHY: Two of the main props are untextured placeholder blocks. The upright at about x280, y585 is a flat orange box with one hard highlight face. The "plank" at about x440, y610 is the same flat orange slab lying down. Neither has grain, lashing, wear or outline, and the same saturated orange is used on both. Next to them, the chest (x660, y480), the shelf (x725, y485) and the barrel (x598, y610) are real pixel sprites with outlines and shading, so the two blocks look like collision boxes nobody replaced. The light pool around the figure also has a hard rectangular edge: a brighter axis-aligned box runs roughly x255–495, y455–635, and its straight right and bottom edges cut across floor tiles. It reads as a light texture that's been clipped, not as falloff. This frame looks the most like the free game.
+
+FLAGGED: 1, 2, 3
+
+The following faults show at a glance:
+- **All three:** In the dark area at upper left (x0–440, y0–390) and in the large north-east wall mass (x570–750, y70–390), the wall tops are split into large flat polygon facets with straight seams. That's a cellular-noise pattern, not cut stone or rock. It's the first thing your eye lands on when it leaves the lit area, and it reads as generated.
+- **All three:** Long single hairline cracks run across the floor with no regard for the tile grid. One goes from about x230, y580 up to x445, y515. Another arcs from about x570, y720 to x750, y640. Each crosses ten or more flagstones without a break or a change in width. That's an overlay run over the frame, not damage to the stones.
+- **1:** Orange placeholder blocks and the clipped rectangular light box, as described above.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the flat orange upright (x280, y585) and the flat orange slab (x440, y610) with real sprites. Give them a dark outline, wood grain or hide texture, at least three shade steps, and visible lashing or driven pins. Use a desaturated timber brown, not saturated orange.
+- Remove the hard rectangular edge on the light pool (x255–495, y455–635). Falloff should be radial or follow the geometry, with no straight edge that crosses a tile.
+- Bring the chest (x660, y480) and shelf (x725, y485) to the same palette and value range as the rest of the props. They are currently the most saturated, cleanest objects in the frame, which reads as a stock asset pack against a world described as worn.
+- Do everything in the "all frames" list below.
+
+FLIP 2:
+- Texture the upright post at about x275, y590. It's a flat pale pink-grey column with no grain, chipping or wear. Its only detail is the rope band at its base. Give it the same detail level as the strapped crate at x245, y495.
+- The brazier at about x600, y545 casts a second orange light pool that's as strong as the figure's. The brief says the figure carries the only light. Either remove its light emission or make it a cold, unlit fixture, so the falloff centres on the figure.
+- The lashed plank bundle at about x440, y615 floats on the floor with no contact shadow. Add a one- or two-pixel dark contact shadow under its lower edge, and do the same for the crate and post.
+- Do everything in the "all frames" list below.
+
+FLIP 3:
+- Re-centre the light on the figure. The brightest floor area is around x450–560, y480–560, to the right of the figure at x405, y490. The figure itself stands in a dimmer patch. Either the brazier at x600, y545 should stop emitting light, or the figure's light should dominate.
+- The three X-braced stakes at x200–290, y680 overlap the south wall's top edge. Their upper ends draw over the wall band. Move them one row north, or clip them behind the wall's top edge, so they stand on the floor.
+- The rope-bound post at x275, y590 has the same flat, untextured pale shaft as in 2. Add grain and wear to it.
+- Do everything in the "all frames" list below.
+
+These fixes apply to 1, 2 and 3:
+- Replace the cellular polygon wall-top fill (upper-left mass and north-east mass) with a hand-placed rock or masonry tile set: irregular blocks with varied joint depth and no long straight seams that cross whole tiles.
+- Delete the global hairline-crack overlay. Put any cracks inside individual flagstones, vary their width, and stop them at joints.
+- Remove the scattered pale rectangles on the floor (for example around x395–420, y530–560 and x630–700, y520–560). They're single-tile value spikes that read as noise, not as worn or replaced stones.
+- Separate the wall's top surface from the lit floor by value. Along the north wall band (y425–455) the wall top and the nearest lit floor sit at almost the same brown. Darken and cool the wall tops one or two value steps so the room's outline reads at a glance.
+- Give the south-wall face (the brick strip at about y680–700, below the lit room) the same drawn front face and top edge as the north wall. At the moment it dissolves straight into the dark floor below it.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

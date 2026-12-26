@@ -61,7 +61,7 @@ namespace UnderWarden.Presentation.Map;
 /// the wall side would double the darkening and put a dark edge on every side of every wall tile,
 /// which is the definition of a ring.
 /// </summary>
-public static class Tier1BoundaryWall
+public static partial class Tier1BoundaryWall
 {
     private const int T = 32;
 
@@ -190,7 +190,6 @@ public static class Tier1BoundaryWall
 
     private const string BindNode = "Tier1Binding";
     private const string FaceNode = "Tier1Face";
-    private const string EastFaceNode = "Tier1EastFace"; // #211: the wall end's east face (§3.2)
 
     /// <summary>
     /// Does this overlay child cover EXACTLY its parent cell, and nothing of the cell next door?
@@ -225,7 +224,7 @@ public static class Tier1BoundaryWall
     /// <summary>Drop any overlay this class put on a cell, so a re-lay never stacks two.</summary>
     private static void ClearOverlays(Sprite2D s)
     {
-        foreach (var n in new[] { FaceNode, BindNode, EastFaceNode })
+        foreach (var n in new[] { FaceNode, BindNode }.Concat(SideNodes))
         {
             var old = s.GetNodeOrNull<Sprite2D>(n);
             if (old != null) { s.RemoveChild(old); old.QueueFree(); }
@@ -376,7 +375,7 @@ public static class Tier1BoundaryWall
 
         int face = 0, top = 0, voidCells = 0, missing = 0, faceSuppressed = 0;
         int firstSurface = 0, occludedMass = 0;   // the light-mask split, reported
-        int eastFaces = 0;                         // #211: east faces on wall ends, corners, pillars
+        int sides = 0, columns = 0;                // §3.2: strips on east-open walls, lone squares as columns
         int bound = 0, capLaid = 0, capVoid = 0;
         var ageHist = new int[System.Math.Max(1, 8)];
         var ageMap = new Dictionary<(int X, int Y), int>();
@@ -388,6 +387,9 @@ public static class Tier1BoundaryWall
                 if (!map.IsWallTile(x, y)) continue;
                 if (!tileLayer.TileSprites.TryGetValue((x, y), out var node) || node is not Sprite2D s)
                     continue;
+
+                // A lone wall square is a round column standing on the floor (Tier1WallSide.cs).
+                if (IsColumn(map, x, y) && AddColumn(s, x, y)) { columns++; continue; }
 
                 // VoidRing == 0 MEANS NO VOID, and it is not a degenerate setting — it is the
                 // remedy for §12.1's ring outline. `RingOf` is a classification that changes at a
@@ -654,97 +656,9 @@ public static class Tier1BoundaryWall
                     }
                 }
 
-                // ── #211: A WALL END, CORNER OR PILLAR GAINS THE EAST FACE AT ½ DEPTH (§3.2) ──
-                //
-                // RULED with the object projection (Rafe, 2026-09-12): continuous runs stay
-                // two-plane; where a wall ENDS it becomes an object in the room's terms and must
-                // agree with the objects beside it — a right/east face receding at 45° at ½ depth.
-                // The cell qualifies when floor lies to its EAST and it is not a north-south run
-                // (north and south both wall): the east end of an E-W run, a corner, a pillar,
-                // and the corridor mouth's jamb (the first wall end in every room — r002's seat
-                // asked for exactly this: "the wall face band is simply cut where the corridor
-                // passes through it").
-                //
-                // Geometry, in native px on a 32 cell whose face is the lower 16 rows: the block
-                // is one cell deep in plan, so the receding run is ½ x 32 = 16 right and 16 up.
-                // The parallelogram hangs off the reveal's right edge: (32,32)-(32,16)-(48,0)-(48,16)
-                // — its top-right corner meets the cap's back edge, its bottom-left the face's
-                // foot. Each output column samples one column of the cell's OWN face, so the
-                // courses recede diagonally rather than run flat — a side, not a stretched front.
-                // Value 0.75 of the face and a 1px seam at the arris: the side separates from the
-                // front by the seam where they meet (§12.1 form), the ratio matching the ½-depth
-                // sides the landed §3.2 props carry.
-                bool eastOpen = map.InBounds(x + 1, y) && !map.IsWallTile(x + 1, y);
-                bool nsRun = map.InBounds(x, y - 1) && map.IsWallTile(x, y - 1)
-                          && map.InBounds(x, y + 1) && map.IsWallTile(x, y + 1);
-                if (eastOpen && !nsRun && !isVoid && tex != null)
-                {
-                    var src = tex.GetImage();
-                    int tw = src.GetWidth(), th = src.GetHeight();
-                    int half = th / 2, run = tw / 2;
-                    var side = Image.CreateEmpty(run, th, false, Image.Format.Rgba8);
-                    for (int u = 0; u < run; u++)
-                    {
-                        for (int v = 0; v < th; v++)
-                        {
-                            int lo = half - u, hi = th - u;          // the strip slides up 1px per column
-                            if (v < lo || v >= hi) continue;
-                            int sy = half + (v - lo);                // the face's rows, top to bottom
-                            int sx = Mathf.Min(tw - 1, tw - run + u);// the face's right half, one column each
-                            var c = src.GetPixel(sx, Mathf.Clamp(sy, 0, th - 1));
-                            if (c.A <= 0.01f) c = src.GetPixel(sx, th - 1);
-                            float k = u == 0 ? 0.5f : 0.75f;         // the arris seam, then the side
-                            side.SetPixel(u, v, new Color(c.R * k, c.G * k, c.B * k, 1f));
-                        }
-                    }
-                    var ef = new Sprite2D
-                    {
-                        Name = EastFaceNode, Texture = ImageTexture.CreateFromImage(side),
-                        Centered = s.Centered, Position = new Vector2(tw, 0),
-                        TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                        // ── DEPTH BY FOOT ROW, NOT BY LAYER KIND — #211 first slice ─────────────
-                        //
-                        // LAW (Rafe, R1b-r004 ruling, 2026-10-12): "a floor prop standing in an
-                        // opening is in front of the wall it stands between; it draws over the
-                        // jamb's east face (the wedge), never under it. Depth order is by foot
-                        // row, not by layer kind (walls over props)."
-                        //
-                        // This was +5, set when the EAST floor cell's overlay children reached +4
-                        // and drew over a face at +1. Two things changed: the floor overlays no
-                        // longer draw (BAKED-BY-FLOOR — the incident is in the floor's own
-                        // pixels), and +5 on a row-r wall is 2r+5, which is ABOVE a prop at rows r
-                        // and r+1 (2r+2, 2r+4) and an entity at rows r..r+2. The Λ at the corridor
-                        // mouth (8,11) lost its west half under the face of (7,11) that way.
-                        //
-                        // +1 keeps the face over the floor tile it hangs across (2r) and puts it
-                        // under every prop (+2) and entity (2r+1, later in the tree) standing at
-                        // its foot row or nearer. ⚠ If the floor overlays are ever drawn again,
-                        // the occlusion/event/grit children (+2..+4) will draw over this face —
-                        // the problem the +5 solved; that is #211's to settle, not a reason to
-                        // put walls back over props.
-                        ZIndex = 1,
-                        // ── THE EAST FACE RECEIVES SHADOW — #211 round 1 (Rafe's jamb cull) ──
-                        //
-                        // Measured, not guessed: at the corridor mouth the lamp is SOUTH-WEST of
-                        // the jamb, the corridor floor the face hangs over sits in the jamb's own
-                        // shadow at ratio 0.54, and the face — inheriting the first-surface
-                        // exemption below from its parent — was lit at 1.00: a parallelogram at
-                        // full light pasted over a shadowed floor, its 45° top edge parallel to
-                        // the shadow's 45° boundary 32 px above it. "A hard diagonal edge, not a
-                        // face; a straight edge that looks like the occluder's shadow mask." The
-                        // pillar's face passed on the same mask only because the lamp happened
-                        // to be on its side.
-                        //
-                        // §12.1a: the FIRST surface the lamp meets is exempt; everything behind
-                        // it receives. An east face is the first surface only when the lamp is
-                        // east of the cell. So it takes the GROUND mask, and its own cell's
-                        // occluder does the facing for free — lamp west: in the cell's shadow
-                        // with the floor beside it; lamp east: lit. No rig value moves.
-                        LightMask = 1,
-                    };
-                    s.AddChild(ef);
-                    eastFaces++;
-                }
+                // ── THE SIDE ── a wall with floor to its east shows a narrow right side (§3.2).
+                if (!isVoid && map.InBounds(x + 1, y) && !map.IsWallTile(x + 1, y)
+                    && AddSide(s, cfg, map, x, y)) sides++;
 
                 // #212's cap-band re-lay over an against-wall prop lived here and is GONE — LAW
                 // (Rafe, 2026-09-13): a prop against a wall "is never overdrawn by the cap".
@@ -770,11 +684,17 @@ public static class Tier1BoundaryWall
                 int lmask = adjacentFloor ? ReviewLighting.PropLightMask : 1;
                 s.LightMask = lmask;
                 foreach (var ch in s.GetChildren())
-                    if (ch is CanvasItem cci && ch.Name != EastFaceNode)   // #211: the east face receives (above)
+                    if (ch is CanvasItem cci)
                         cci.LightMask = lmask;
                 if (adjacentFloor) firstSurface++; else occludedMass++;
             }
         }
+
+        // Inside corners last: each one draws in the cell ABOVE its strip, which must be laid by now.
+        for (int y = 1; y < map.Height; y++)
+            for (int x = 0; x < map.Width - 1; x++)
+                if (map.IsWallTile(x, y) && !map.IsWallTile(x + 1, y) && map.IsWallTile(x, y - 1) && map.IsWallTile(x + 1, y - 1))
+                    AddInsideCorner(cfg, tileLayer, x, y);
 
         string ages = string.Join("/", System.Linq.Enumerable.Range(0, 4).Select(i => ageHist[i]));
 
@@ -805,7 +725,7 @@ public static class Tier1BoundaryWall
              + $"edge_check={cfg.EdgeCheck.Count}/OK bindings={bound}({kinds}) "
              + $"cap={capLaid}+{capVoid}void "
              + $"lightmask(first_surface={firstSurface},occluded_mass={occludedMass}) "
-             + $"east_faces={eastFaces}(ground-mask) "
+             + $"sides={sides} columns={columns} "
              + $"age0..3={ages} traffic=spine:{tf.SpineLength:F0}/routes:{tf.Routes} "
              + $"manifest={manifestResPath}";
     }

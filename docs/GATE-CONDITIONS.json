@@ -44,11 +44,12 @@
    "_lower_bound_reason": "THE polish_by_age FLOOR. The mask is max(polish_by_age, LanePolish) and polish_by_age reaches 0.45, so below about 0.3 the age layer takes over and the lane gain stops biting: 0.6->0.3 buys 5.4 points of the specular's share (28.8% -> 23.4% at the standing case, shoulder nulled) while 0.3->0.2 buys 1.3 and costs 0.03 of lane-vs-flank. 0.3 sits at that knee. This is the REASON for the lower bound, recorded per the ruling — it is not itself an assertion, because the assertion is the window.",
    "_superseded": "was const:POLISH_LANE_GAIN==0.6 — a copied value that went on asserting after its premises moved. Bible §13.12.",
    "exception": {
-    "ruled": "RULED (Rafe, 2026-10-16): 'One-build exception for the lane-window-held check on the R1 build (c8932ed3). The worn path crossing the hot tiles between lamp and fire is #184's problem and was exposed, not caused, by the Λ rerouting traffic through the new bay. The walk doesn't depend on the floor. This exception covers this build and no other; #184 owns the fix and the check runs un-excepted from the next build on. Record on #184 that a blocked corridor reroutes wear onto the brightest tiles; that's the case the fix has to handle.'",
+    "ruled": "RULED (Rafe, 2026-12-25): 'Yes, this build only', answering 'Can this one phone build skip the worn path check?' The build is the drawing-method walk of PR #227 (walls with a side, round columns, slim oblique objects). It covers that one build's lane-window-held check and nothing else: not the art critic, not a later build, not the merge. #184 still owns the fix.",
     "owner": "#184",
-    "build_id": "4bfed5eedc397a8302d1fd634e7639103faf845df63de0f6d35cf14a128bf1ad",
-    "frame_sha256": "00a5be5788b15bd1131e553598ecf15f01699662754bec52b12bd78413fbf3ca",
-    "_binding": "The frame is c8932ed3's combined.png, byte-identical (on-lane 0.1051). The build id is c8932ed3's tree plus only the R1b-r005-GATE-STOP.md note and the precheck's exception code (185462fd) — no pixel input moved. Both must match or the exception lapses on its own; from the next build the check binds un-excepted."
+    "build_id": "961844195524d92194b694c3b5c2e7b2a2cac4d09a5f10dbb096e927cf4547c5",
+    "frame_sha256": "db59292d4ec473b857e3527de84c617e0f89c47418ad694d8f696e719877f771",
+    "_binding": "UNBOUND matches no build, so the check still binds. The critic captures its own frame and that frame is part of the build, so the build that ships cannot be named before the critic has run on it. tools/drawing_method/bind_pass.py fills both in once, for the tree the critic gate opened on, and refuses a second build. Measured on this tree before the critic (2026-12-25): on-lane 0.1060, lane-vs-flank 0.5062, floor 0.1440; it was 0.1051 on October's frame.",
+    "_superseded": "Rafe's exception of 2026-10-16 covered build c8932ed3 (id 4bfed5ee...) only and lapsed with it. Its full words are in this file's history."
    }
   },
   {

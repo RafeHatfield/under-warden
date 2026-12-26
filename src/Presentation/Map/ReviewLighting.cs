@@ -234,13 +234,25 @@ public sealed class ReviewLighting
                 if (!map.IsWallTile(x, y)) continue;
                 root.AddChild(new LightOccluder2D
                 {
-                    Occluder = poly,
+                    Occluder = Tier1BoundaryWall.IsColumn(map, x, y) ? ColumnFoot(mode) : poly,
                     Position = new Vector2(x * _tileW, y * _tileH),
                 });
                 n++;
             }
         }
         _occluderCount = n;
+    }
+
+    /// <summary>The shadow shape of a lone wall square drawn as a column: its round foot, not the whole tile.</summary>
+    private OccluderPolygon2D ColumnFoot(string mode)
+    {
+        var p = new Vector2[16];
+        for (int i = 0; i < p.Length; i++)
+        {
+            float a = Mathf.Tau * i / p.Length;
+            p[i] = new Vector2((16 + 10 * Mathf.Cos(a)) * _tileW / 32f, (24.5f + 4 * Mathf.Sin(a)) * _tileH / 32f);
+        }
+        return new OccluderPolygon2D { CullMode = ParseCull(mode), Polygon = p };
     }
 
     private int _occluderCount, _propOccluderCount;
@@ -251,7 +263,8 @@ public sealed class ReviewLighting
     /// <summary>
     /// Object occluders from FOOTPRINTS (§3.2). A box prop's base is read off its own sprite —
     /// the opaque extent of the bottom rows of its bottom cell — and projected as the cabinet
-    /// base parallelogram (½·depth up and right); a round prop's is the plan circle. Never the
+    /// base parallelogram (½·depth up and right, the slant the landed props were drawn at; slim
+    /// objects slant less, and at this depth the difference is about 2 px); a round prop's is the plan circle. Never the
     /// sprite: the sprite is what the shadow must not be shaped by.
     /// </summary>
     public void AddPropOccluders(IReadOnlyList<PlacedProp> props, TileLayer layer, Node2D gameView,

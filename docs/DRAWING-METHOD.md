@@ -1,0 +1,427 @@
+# The drawing method
+
+**Settled by Rafe, 2026-12-25.** This is how everything in Under Warden is drawn so that it fits together: the
+floor, the walls, and every object that stands in a room. The law is [ART-BIBLE §3.2](ART-BIBLE-v0.md). This page is
+the working manual behind it: exact sizes, the special cases, one asset from start to finish, and every version that
+was tried and turned down, so that nobody has to work it out again.
+
+![Three rooms drawn by this method](drawing-method/three-rooms.png)
+
+**On one page:**
+
+| What | How it is drawn |
+|---|---|
+| **Floor** | Straight down, flat. **It never changes.** |
+| **Walls** | Straight on: roof and front as they are, plus a narrow right side, 6 px wide. Every open end is cut on one slope. |
+| **A lone wall square** | A round column. |
+| **Objects** | Slim oblique: the front square on, the top and right side slanting back at 45 degrees, half as long as the true depth. |
+| **Round things** | An oval top on an upright body. No side. |
+| **People and monsters** | Facing us, no top or side. Not part of this method yet. |
+
+Sizes are in **art pixels**. A square of the map is 32 by 32 art pixels and shows at twice that on the phone. Rows count
+down from the top of a square and columns count from its left, both from 0. North is up. "Back" is the north end of a
+thing and "front" is the end nearest to us.
+
+**Contents:** 1 Why it works · 2 The floor · 3 Walls · 4 Columns · 5 Objects · 6 Special cases · 7 Light and shadow ·
+8 One asset, start to finish · 9 Everything we tried and turned down · 10 The tools · 11 Still open
+
+---
+
+## 1. Why it works
+
+We want mostly fronts and tops, with enough side to give depth. Three facts drive all of it.
+
+- **The floor is seen straight down, so nothing may lean the floor.** Walls are long and share edges with the floor
+  grid, so they have to stay straight on too.
+- **A wall can show depth without leaning.** A strip of constant width down its right edge reads as its side, because it
+  is made of the wall's own stones and catches the lamp differently.
+- **An object is small and has air around it, so it can lean.** Its slanted top and side are what make a table a table.
+  Kept slim, the slant doesn't fight the straight walls behind it.
+
+What ties walls and objects together is that **both show their right side, never the left**, both get taller up the
+screen, and one lamp lights both.
+
+## 2. The floor
+
+The floor is finished. Rafe: *"The floor tiling in particular I'm very happy with & don't want to lose, I think it is
+unique & wonderful something that will make us stand out."*
+
+- Never change its drawings, its tile choice, its layout, its cracks or its polish.
+- Never slant it, and never draw perspective into it.
+- Only two things on it may move, and only because a wall's outline moved: the **soft shade** along the foot of a wall,
+  and **light and cast shadow**. Neither touches a stone.
+- Where a cut wall end or a column uncovers floor that used to be hidden under a wall square, the same floor pattern
+  runs on into it. The painter already does this (`Tier1AshlarFloor.Behind`). Don't fill it with a flat color.
+
+Two checks guard it, and both must pass before any art change lands. See [section 10](#10-the-tools).
+
+## 3. Walls
+
+![Wall geometry, pixel by pixel](drawing-method/geometry-walls.png)
+
+![The same cases in the game](drawing-method/walls-in-game.png)
+
+### 3.1 The parts of a wall square
+
+| Part | Where | Notes |
+|---|---|---|
+| Roof | rows 0 to 15, or 0 to 31 when there is no floor in front | The existing roof art, untouched |
+| Front | rows 16 to 31, only when floor lies in front (south) | The existing front art, untouched. A closed corner borrows a sliver of its neighbor's (3.5) |
+| Side | columns 26 to 31, only when floor lies to the right (east) | The strip. New |
+
+Nothing sticks out of the square. A wall with floor on its left, or behind it, shows nothing there: we look from the
+front and slightly from the right.
+
+### 3.2 The side
+
+- **Width: always 6.** On every wall, at every length. (5 and 8 were drawn too. At 8, an object with the same strip no longer
+  fitted in one square.)
+- **Made from the wall's own front**, turned a quarter, so its stones run along the wall. The strip's six columns, from
+  the roof outward, are the front art's rows 16, 18, 19, 20, 21, 22, and row *v* of the strip is column *v* of the
+  front. Columns 4 and 5 are read half a square further along, so the two courses of stone break joint.
+- **Brightness, against the front art:** column 0 is the lit lip, ×2.1. The others go from ×1.32 beside the lip to about
+  ×1.23 at the outer edge, with the seam between the two courses (column 3) at ×0.95.
+  (Row 17 of the front art is skipped: it is the thin dark line under the front's own lip.)
+- **The roof's last column (25) is lit too**, ×1.35. It is the brighter of the two, and together they are the line that
+  turns the corner.
+- Which piece of front art a strip uses is keyed to the wall's place on the map, so a long wall doesn't break where
+  two squares meet.
+
+### 3.3 The one slope
+
+**Every open end is cut on the same line: from the roof's corner down to the floor.** The wall is 16 tall and the strip 6
+wide, so the true line falls 16 rows in 6 columns. Rafe: *"What about matching the angle of cut to the floor front & back?"*
+
+It is drawn as **3 rows down for every column**, all equal steps, which is a hair steeper (18 in 6). The exact line gives
+steps of 3, 3, 2, 3, 3, 2, and at this size that reads as a chipped edge. Equal steps read as a line.
+
+**Back end open** (floor behind the wall, to the north). The side begins lower in each column, and floor shows past it:
+
+| Strip column | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Side begins at row | 0 | 3 | 6 | 9 | 12 | 15 |
+
+**Front end open** (floor in front of the wall, to the south). The side ends lower in each column, and the front's stones
+run on beneath the line until it reaches the floor at the square's right edge:
+
+| Strip column | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Last row of side | 16 | 19 | 22 | 25 | 28 | 31 |
+
+(Column 0 runs one row past the roof, because row 16 is the front art's own lit lip.)
+
+**The edge.** In columns 1 to 5, the three rows of side that touch a cut are dark (×0.62). That gives one line, 1 px wide,
+stepping evenly. Column 0 has no dark edge, because the lit lip runs through.
+
+**The end stone.** Counted straight down from the square's top edge at a cut back, rows 0 to 16, or straight up from its
+bottom edge at a cut front, rows 31 to 15, the side is a **single plain tone** with no seams and no light or dark stones:
+the middle tone of the strip's own stones. Then comes one darker row (×0.7), row 17 or row 14, and then the normal stones.
+Column 0 keeps its lip throughout, and where the seam row meets the dark edge, the dark edge wins. This is what makes the edge clean: a seam or a bright stone
+crossing a steep cut breaks it into slivers.
+
+### 3.4 Which case is it?
+
+Ask these in order, for one wall square.
+
+1. **Floor on all four sides?** Not a wall. Draw a column (section 4).
+2. **No floor to its right?** No strip of its own. Leave the square as it is, unless it sits right above a closed corner
+   (step 4).
+3. **Floor to its right.** Draw the strip, then look at its two ends:
+   - **Floor behind it:** cut the back.
+   - **Floor in front of it:** cut the front.
+   - **Both:** the wall is one square thick. Both cuts land in one square, and what is left is a clean leaning band, 17
+     rows tall in every column. All of it is end stone.
+   - **Neither:** a middle piece. No cut.
+4. **Wall behind it, and wall to the right of that one?** The strip runs into another wall's front. That is a **closed
+   corner**: the top left of a room, or the closed end of a hallway. See 3.5.
+5. **Wall behind it, and floor to the right of that one?** The strip simply carries on into the next square.
+6. **Wall in front of it, and wall to the right of that one?** This is the bottom left corner of a room, or an L with its
+   foot to the right. The strip runs straight down to the bottom of its square and stops there, on the edge of the other
+   wall's roof. **No cut**: the end isn't open, and the wall in front hides its foot.
+
+A **stub** (two or three squares going up the screen) needs nothing special: the square farthest up gets the back cut, and
+the one nearest us gets the front cut.
+
+### 3.5 Closed corners
+
+Rafe: *"The closed hallway end, room top left look great."* These are settled, so leave them alone.
+
+The roof must turn at the strip's **inner** edge. So in the square **above** the strip, the side carries on up, from the
+floor to that wall's lip (row 16), and meets its front along the same slope:
+
+| Strip column | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Side begins at row | 17 | 20 | 23 | 25 | 28 | 31 |
+
+This square has no floor to its right, so it is the one exception to step 2 above. Left and below that line is side. Right
+and above it is the other wall's front, run on to the corner. The two rows of side that touch the line are dark, as at a
+cut, except in column 0 (column 5 only has one row). There is no plain end stone here, and the roof's column 25 is lit from
+row 16 down. (This one keeps its uneven steps. Between two walls
+the edge is soft, and Rafe approved it as drawn.)
+
+### 3.6 Adding a wall case we haven't met
+
+Doors, arches, broken walls and low walls will come. None has been drawn yet. This is how the settled cases carry over:
+
+- The side stays 6 wide, on the right, inside the wall's own square.
+- An open end is always cut from the roof's corner to the floor: **as many rows down as the wall's front is tall, across
+  6 columns.** Keep the steps as even as you can. The dark edge is as many rows as the step, and the end stone is one row
+  taller than the wall's front.
+- *Untested, a place to start:* a **low wall** whose front is 8 tall keeps its foot on row 31 and its 16 rows of roof. So
+  its front is rows 24 to 31, its roof rows 8 to 23, and floor shows in rows 0 to 7. Its cuts fall about 8 rows, in steps
+  of 1, 1, 2, 1, 1, 2.
+- An opening in a wall that runs left to right is two wall ends facing each other. The left one shows its side. The right
+  one shows none. In a wall that runs up the screen, the far piece gets a cut front and the near piece a cut back.
+- One dark edge, an end stone beside it, and nothing crossing the cut.
+
+## 4. Columns
+
+A wall square with floor on **all four sides** is drawn as a round column. Rafe: *"The round columns are excellent."* Keep
+the height as it is. The dungeon generator makes one on about one floor in 15 (55 on 800 floors).
+
+- 22 wide at the foot and 28 tall. It fills columns 5 to 26 and rows 1 to 28 of its square. Three drums on one axis: a
+  base 22 wide and 3 tall, a shaft 16 wide and 14 tall, a cap 20 wide and 3 tall. Each has a curved foot and an oval top
+  two fifths as tall as it is wide, and those ovals make up the rest of the height.
+- Cut from the walls' own stone: front art wrapped round the drums, roof art on the lid, lit a little from the left.
+- **Drawing only.** The map still says wall there, so it blocks movement and sight as before.
+- Real floor shows all round it. It throws a shadow from a round foot, 20 by 8, not from the whole square.
+
+Two squares side by side are not a column. They are a short wall, drawn by section 3.
+
+## 5. Objects
+
+![Object geometry](drawing-method/geometry-objects.png)
+
+**Slim oblique.** The front is drawn square on, as if there were no depth at all. A point *d* deep is then drawn
+**0.354 × d to the right and 0.354 × d up**, rounded to whole pixels. Round twice, separately: how far a part is shifted
+because it stands back, and how long its own slant is. The slanted line comes out half as long as the
+true depth, at 45 degrees.
+
+**The steps, for asset number 100:**
+
+1. **Draw the front.** Flat, square on, no slant. This is where people recognize the thing, so spend the effort here.
+2. **Cut it into parts** if air shows through it: four legs and a slab, not one table-shaped block.
+3. **Give each part four numbers,** besides its width and height: its left edge, how high its foot is above the floor, how
+   far back it stands, and how deep it is.
+4. **Lay the parts down back to front.** A nearer part covers whatever is behind it, sides included. For each part, the
+   code or the artist adds:
+   - the **top**, slanting up and right from the front's upper edge, 30% lighter than the front
+   - the **right side**, slanting up and right from its right edge, a third darker (×0.66).
+5. **Edges, 1 px:** the front's top edge is a little lighter (×1.12) and its right edge a little darker (×0.8). The
+   outline at the left and the foot is ×0.62, and the far edge of the top and side ×0.66. All of these recolor pixels the
+   shape already has, so nothing grows. **No black outline anywhere.**
+6. **Fit it in whole squares** (32, 64), counting the slant, and center it from side to side. A thing 27 wide and 14 deep
+   is already 32. It may be taller than a wall's front.
+7. **Stand it on row 29** of its bottom square. That is its last filled row, and 2 rows stay clear beneath it.
+8. **Add the shade at its foot** (section 7).
+9. **Set it off from the stone:** muted colors, clearly lighter, darker or cooler than what is behind it. The stand-ins use
+   oak (118, 90, 56), dark wood (88, 66, 42), stone (122, 116, 98), dark stone (96, 92, 78), iron (70, 68, 66) and brass
+   (150, 116, 54). The woods are a starting point only: wood color is still open.
+10. **Put it in the test room and ask someone what it is.** If they can't name it, fix the front first.
+
+**How deep is it?** Use a believable depth at the same scale as the front: a chair 14, a chest 14, an altar 22, a table 22.
+
+**Against a wall, at most 8 deep** (a quarter of a square, so 3 px of slant). Any deeper and the slant fights the
+straight wall right behind it.
+
+## 6. Special cases
+
+![The fifteen stand-ins](drawing-method/special-cases.png)
+
+| Case | What to do |
+|---|---|
+| **Round** (barrel, pot, stump) | An upright body and an oval lid. No side, no slant. The lid is two fifths to half as tall as it is wide. (Its depth is its width, so there is no other number to pick.) Curve the foot to match, and darken the body toward both edges. |
+| **Thin** (candle stand, spear) | Poles 2 wide and 2 or 3 deep. Give it a solid base with real depth, because the base is what makes it stand. |
+| **Leaning** (stakes, props) | Draw the lean in the front, left or right. Each beam is its own part with its own depth. Never lean something toward us. *Barricades are not solved: see section 11.* |
+| **Standing against a wall** (shelf, rack) | At most 8 deep. It must reach down onto the floor in front of the wall, or it looks hung up. You don't have to do anything for that: draw it on row 29 like the rest, and the game slides it down. |
+| **Hung on a wall** (banner) | Front only, with a rod 2 deep. No shade at its foot. It is no taller than the wall's front, 16. It is lit like the wall. |
+| **Ragged** (rubble) | Many small lumps, each a part 4 deep, laid back to front. |
+| **Tall** (standing stone) | One front over two squares. Its slant is still set by depth, not by height. |
+| **Wide** (altar, table) | One drawing across two squares, then sliced. Never two drawings side by side. |
+| **Things on things** (cup on a table) | The same rules, starting at the table top's height and partway back. |
+| **Flat on the floor** (rug, puddle, crack) | Straight down, like the floor. |
+| **Mixed** (anvil on a stump, a frame over a well) | Each part by its own rule: the anvil slants, the stump is round. A round thing doesn't lean, so center what stands on it over the middle of its oval lid, not where the slant would put it. |
+
+## 7. Light and shadow
+
+- **Never paint light or a cast shadow into the art.** The lamp moves. Top, front and side differ in tone only so that
+  the shapes read in the dark.
+- **The right side is its own drawing**, so that the lamp can light it separately. It gets its full light and a bit more
+  (×1.15) when the lamp stands to its right, and about half (×0.55) when the lamp is on its left. Walls and objects share
+  this (`wall_side.gdshader`).
+- **Shade at the foot.** Every object gets a soft dark patch where it meets the floor. It is a separate image too: black,
+  a band 6 rows tall centered on the lowest pixel of each column that comes near the ground, blurred by 1.8 px, 80% at its
+  strongest. `contact()` draws it. This is what stops things looking like stickers.
+- **Shade along walls.** The floor painter already lays it. At a cut back corner it follows the cut, within 6 px across
+  and 18 px down. Floor seen past the cut is darker right at the wall (×0.38) and opens up to its own tone 6 px away.
+- **Cast shadows** come from the engine, from the shape of the foot: the whole square for a wall, a rounded foot for a
+  column or a round thing, a slanted box for anything else. Never from the drawing's outline.
+- **Walls and objects never receive shadow on themselves.** Only the floor and the far rock do.
+
+**Files.** An object is sliced into 32 by 32 squares, numbered left to right and then top to bottom, one id each. Every
+square has `<id>.png` (front and top) and, if any side shows in it, `<id>_side.png`. The whole object has **one** shade,
+`<id>_contact.png`, on its bottom left square: 48 tall and 16 wider than the object, so it reaches 8 px past it on
+every side. The game picks up the last two by name.
+
+## 8. One asset, start to finish
+
+**A table**, 42 wide, 14 tall and 22 deep. It is `table()` in `tools/drawing_method/objects.py`.
+
+![The table in six steps](drawing-method/worked-example.png)
+
+```python
+o = Obj(64, 32)                                                       # two squares wide
+o.part(R(3, 11, WOOD2, "woodv"), 10, d=18, D=3)                       # back legs: 18 back, so 6 right and 6 up
+o.part(R(3, 11, WOOD2, "woodv"), 45, d=18, D=3)
+o.part(R(3, 11, WOOD,  "woodv"),  9, d=1,  D=3)                       # front legs: a lighter wood, nearer the lamp
+o.part(R(3, 11, WOOD,  "woodv"), 46, d=1,  D=3)
+o.part(R(42, 3, WOOD,  "woodh"),  8, z=11, d=0, D=22)                 # the slab: foot at 11, 22 deep, so 8 right and 8 up
+o.part(R(6, 2, PAPER), 15, z=14, d=8, D=6, seam=False)                # paper, on top (14) and 8 back
+o.round(6, 4, 28, BRASS, z=14, d=8, kind="iron", lid=(84, 56, 30))    # a round cup
+o.part(R(2, 5, WAX), 40, z=14, d=8, D=2)                              # a candle
+front, side = o.images()
+```
+
+`R(width, height, color, grain)` is a flat piece of front. In `part`, the number after the piece is its left edge, `z` is
+the height of its foot, `d` how far back it stands and `D` how deep it is. `images()` centers the finished thing on its
+squares, so the left edges only matter to each other.
+
+1. **The front:** a slab 42 by 3 on two legs 3 by 11. Already a table.
+2. **Back legs first**, in the darker wood, because they are farthest away.
+3. **Front legs** on top.
+4. **The slab.** Its top appears: 8 rows, because 22 × 0.354 = 7.8. It covers most of the back legs, and floor shows between
+   the rest. That gap is what a solid block can never give.
+5. **Things on it**, starting at 14 up and 8 back.
+6. **The shade** at the four feet.
+
+Check: 42 wide plus 8 of slant is 50, which fits in 64. `python3 tools/drawing_method/land.py` slices it and writes the tiles.
+
+**Does this page work on its own?** An AI reader who had only this page, and none of the code, drew these three from it: a
+bench, a well with a crank, and a cupboard for a wall. What they had to guess has since been written in.
+
+![Drawn from this page alone](drawing-method/from-this-page-alone.png)
+
+## 9. Everything we tried and turned down
+
+In the order it happened, so that the reasons build on each other. All of it was drawn in the real game.
+
+### 9.1 A half-depth side on wall ends (ruled Sept 12, replaced)
+### 9.2 Filled top, and plain corners
+
+![Wall side, first round](drawing-method/tried-wall-side-old.png)
+
+- **Half-depth side:** at a wall's end, a leaning side 16 px wide hung over the floor next door. The lit gap above it read
+  as a dark wedge (issue #211). A wall that is straight everywhere can't grow one leaning piece at its end.
+- **Filled top:** the roof stretched out over the side to close the gap. It left a ledge at every corner.
+- **Plain corners:** no side at all. Rafe: *"Plain corners are the only ones that work, however they're still wrong on the
+  pillar."* (In that round the pillar still had its old side.) Then he reopened it, because it threw the depth away:
+  *"What I want is mostly front & top like we have, but we need to see some side for depth."*
+
+### 9.3 A pillar that leans on both edges
+
+![Leaning pillar](drawing-method/tried-leaning-pillar.png)
+
+A true slanted box fixes the pillar alone. But it stands among straight walls, it covers half of the next walkable square,
+and it uncovers floor inside its own square.
+
+### 9.4 Three whole methods
+
+![Three methods](drawing-method/tried-three-methods.png)
+
+- **1. Front and top only:** the walls' look on everything. It had failed before: things were unrecognizable, or they
+  looked *"like stickers stuck on the background"*.
+- **3. True 45 degree oblique, floor and all:** Rafe: *"the floors can't be oblique."* The map is a square grid on a tall
+  phone screen, and the floor tiling has to stay.
+- **2. Narrow side:** a strip of constant width that runs straight up. This one became the walls.
+
+### 9.5 The narrow side on objects
+
+![Front and top only, against narrow side](drawing-method/tried-front-top-and-narrow.png)
+
+Rafe: *"The wall strip is excellent but it doesn't work for things like the chairs & the table. Actually on inspection most
+things are weird."* Boxes survive it. Anything with legs or gaps turns into a solid lump.
+
+### 9.6 Deep oblique
+
+![Narrow, slim, deep](drawing-method/tried-narrow-slim-deep.png)
+
+![Against a wall](drawing-method/tried-against-wall.png)
+
+With the slant drawn to the full half on each axis (the Sept 12 rule), things look good alone but slide away from a
+wall behind them, and they need more room. A fresh reader ranked slim first, and more of the slim
+objects were named right (15 of 15, against 14). It is also what Rafe judged when he said
+*"I think this might be our solution"*.
+
+### 9.7 A strip in shadow
+
+![The strip, before and after](drawing-method/tried-strip-tone.png)
+
+The first strip was darker than the front, and it read as a shadow or a gap. Lighter, with real stones, it reads as a side.
+
+### 9.8 A roof edge that runs straight out
+
+![Flat roof edge](drawing-method/tried-flat-roof-edge.png)
+
+The strip first ran to the very top of the square, so the roof seemed to step out over it. Rafe: *"The roof kind of goes
+straight out to the right, when it needs to go down."* The fix gave us the closed corners we keep. The free end still
+looked wrong, because its front corner was cut at another angle: *"The pillar still doesn't work."*
+
+### 9.9 The hallway's open end: a line that stops early, and one that turns outward
+
+![Hallway openings](drawing-method/tried-hallway-openings.png)
+
+- **Line ends a square early:** the bright line stops one square before the end. Rafe, on his own idea: *"My idea doesn't
+  work like I thought."* The last square then has no depth at all.
+- **Line turns outward:** the roof widens at 45 degrees over the strip. Rafe: it *"changes the perspective"*. It shows the
+  wall from another side.
+
+### 9.10 A square pier for lone squares
+
+![Lone squares](drawing-method/tried-lone-square.png)
+
+A wall square standing alone never looked right as a wall. A slanted pier works but looks like furniture. The round
+column won: it has no corners to argue about.
+
+### 9.11 The corner cuts: 45 degrees, and the notch at the floor
+
+![Wall ends](drawing-method/tried-wall-ends.png)
+
+- **45 at the back, notch at the floor:** cutting off the strip's top right corner was Rafe's idea, and it was the turning
+  point: *"everything in the top right half is just cut off"*. Then the front looked wrong: a small notch at the floor,
+  leaning the other way.
+- **45 at both ends:** parallel and tidy, but the side stops partway down the front, as if the wall were hollow.
+- **Floor angle, first draft:** Rafe's idea: match the slope to the floor, front and back. The right shape with a ragged
+  edge, because seams and bright stones crossed the cut and the steps were uneven.
+- **Floor angle, final:** equal steps, one dark edge, one plain end stone. This is the rule in section 3.
+
+**The lesson under all of it: both ends of a wall must be cut on the same line, and that line is the wall's own height.**
+
+## 10. The tools
+
+Everything is in [`tools/drawing_method/`](../tools/drawing_method/README.md), with instructions.
+
+| To do this | Run |
+|---|---|
+| Check that the floor hasn't changed | `tools/drawing_method/check_floor.sh`, and the fast tests |
+| Take a picture of a room | `tools/drawing_method/capture.sh <room.json> <out.png>` |
+| Draw a new object | Add a function to `objects.py`, then run `land.py` |
+| Redraw the column | `column.py` |
+| Redraw the diagrams on this page | `pictures.py` |
+
+The walls draw themselves: `src/Presentation/Map/Tier1WallSide.cs` holds every number in section 3 as a named constant.
+
+**The test room** is `src/Presentation/assets/tier0_harness/scenes/tier1_drawing_method.json`: three rooms and two hallways
+with every wall case and the fifteen objects. **Those objects are stand-ins.** They are drawn by script to prove the
+geometry, and they are not in the game's own prop lists.
+
+## 11. Still open
+
+- **Barricades.** The weakest things in the room, whatever the angle. They need a new design, not a new projection.
+- **Wood color.** Too clean and too orange beside the stone.
+- **The hero.** Flat, bright and outlined in black, so now the most pasted-on thing in the room.
+- **The fire.** Still drawn straight down, so it looks like a badge. It needs a bowl or a ring of stones.
+- **Generated art.** No drawing from the art generator has been tried with this method. It can't be told an angle, so
+  it has to be given a template drawn by `oblique.py` to paint over.
+- **The props already in the game** (marker stone, barricades) were made at the old, deeper slant.
+- **The old template tool**, `tools/tier2_props/projection_mesh.py`, still defaults to the old slant. Use its `SLIM`
+  setting for anything new.

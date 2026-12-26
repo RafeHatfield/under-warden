@@ -1,0 +1,34 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+
+BEST_WHY: In 1 the props are the only set drawn in the same material language as the room. The three X-shaped barricades along the bottom-left wall (x≈185–310, y≈650–705) and the A-frame brace in the north doorway (x≈505–565, y≈390–450) are dark-cored timber. Each has a lit upper edge and a shadowed lower edge, so they read as lashed, load-bearing repairs and not as icons. The brace also sits physically in the gap of the wall run and is lit from the floor side, which ties it to the room. The barrel at x≈320–365, y≈650–705 has stave lines and a rim highlight that fit the floor's value range. The pillar at x≈260–300, y≈540–640 is desaturated to sit on the floor without glowing. The light pool around the figure and the brazier at x≈580–620, y≈525–570 falls off smoothly into the blue-grey of the lower corridor, with no hard boundary. None of this makes it shippable, though. The defects are listed under FLIP 1.
+
+WORST: 2
+
+WORST_WHY: The pillar (x≈265–297, y≈548–622) and the plank (x≈392–490, y≈590–630) are flat, fully saturated orange slabs. Each has one darker side face, no grain and no wear, and they look like untextured placeholder boxes. They are also the brightest, most saturated things in the frame, brighter than the figure who carries the light. Around the figure the lit floor stops at a hard rectangle (left edge near x≈260, bottom edge near y≈635, right edge near x≈490), which reads as a light mask snapped to the tile grid, not as falloff. The chest and the shelf at the far right (x≈640–750, y≈460–505) are lit as if they stood in the pool, although they are well outside it. The chest is a stock fantasy "loot chest" with clean bands, nothing like the rope-and-hide repair world. The room has no visible light source other than the figure, so the warm haze across x≈470–640 has nothing driving it.
+
+FLAGGED: 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the large polygonal facet lines over the unexplored void (top-left x≈0–440, y≈0–390, and the right-hand block x≈570–690, y≈70–380). They are a Voronoi-style overlay and look like a filter was run over the black.
+- The long thin black "cracks" are drawn as single-pixel curves. One runs from x≈445,y≈515 to x≈235,y≈580, and the arcs sit at x≈560–750, y≈640–720. They cross tile joints without changing direction, and they continue into the walls and void. Either clip them per tile and break them at joints, or remove them.
+- The wall tops (e.g. the column x≈440–500, y≈70–390, and the run x≈120–180, y≈390–700) are uniform brown mottled noise. Replace this with authored stone or rubble courses so they look like a material, not a grunge texture.
+- Near the figure (x≈390–470, y≈480–580) a few floor tiles are much brighter than their neighbours as whole flat squares. This reads as random per-tile brightness stamping. Vary value inside each stone, not per whole tile.
+- The top edge of the south wall (y≈680–710) and the north wall face (y≈420–455) share the floor's warm value inside the pool. Darken the wall face by at least one clear step so the wall/floor boundary holds when it is lit.
+
+FLIP 2:
+- Redraw the pillar and plank with timber grain, edge wear and value shading. Desaturate them to the floor's range, the way the pillar in 1 is.
+- Replace the rectangular lit area around the figure with radial falloff that is not aligned to the tile grid.
+- Light the chest and shelf at x≈640–750 by their real distance from the figure (much darker), or move them into the pool.
+- Replace the stock banded chest with something that fits the fiction: a lashed crate, a hide-wrapped bundle or a pinned box.
+- Fix the shared surface defects listed under FLIP 1: void facets, crack lines, noise on the wall tops, per-tile brightness stamping, and wall/floor value separation.
+
+FLIP 3:
+- The crate at x≈190–305, y≈475–515 is a flat orange box with a single darker band. Give it plank seams, rope or pin details, and shading, and pull its saturation down to the floor's level.
+- The log bundle at x≈380–500, y≈590–640 is rendered at a higher saturation than everything around it and has almost no shadow. Add a contact shadow on the floor and drop its chroma.
+- The lit floor ends at a hard horizontal edge just below the pillar (y≈640, x≈260–380). Soften it into gradual falloff.
+- Fix the shared surface defects listed under FLIP 1: void facets, crack lines, noise on the wall tops, per-tile brightness stamping, and wall/floor value separation.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

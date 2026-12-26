@@ -2670,6 +2670,10 @@ public partial class Main : Node
         _litReferenceTile = (_state.Player.X, _state.Player.Y + 1);
         _legibility = spec.Legibility;
 
+        // Before anything is painted or shadowed: the floor's contact shade and the shadow shapes follow
+        // the outlines of walls that are only laid at the end (ART-BIBLE 3.2).
+        Tier1BoundaryWall.Active = (ReadStringArg("--boundary-wall") ?? marker?.BoundaryWall) is { Length: > 0 };
+
         var lighting = new ReviewLighting(marker?.Light ?? ReadLightParams());
         lighting.Attach(GetNode<Node2D>("GameView"), _renderer!.TileWidth, _renderer.TileHeight,
                         _state.Player.X, _state.Player.Y);

@@ -1,5 +1,9 @@
 # The object projection — a §1.1.4 one-way-door gate
 
+> **SUPERSEDED 2026-12-25.** This is the record of the September ruling, kept as it was. Objects are now *slim*
+> oblique (0.354 of the depth on each axis, not ½), and walls show a narrow side instead of a half-depth face at
+> their ends. The rule in force is ART-BIBLE §3.2, and the working manual is [DRAWING-METHOD.md](DRAWING-METHOD.md).
+
 **Rafe walks three candidates on the handset and rules ONE as the game's object law.** No seat
 rules this (§13.2, the eye rules on device); the instruments below order and expose, they do not
 decide.

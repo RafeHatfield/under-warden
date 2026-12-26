@@ -1,0 +1,36 @@
+RANK: 1 > 2 > 3
+
+BEST: 1
+
+BEST_WHY: The props follow the fiction and sit where they would actually be used. The orange timber A-frame trestle stands in the north doorway gap (around x500–565, y395–450), spanning the opening the way a real barricade would. Along the south wall the row of three X-shaped cheval-de-frise and the banded barrel (x185–365, y650–705) are lined up against the wall line instead of scattered across the floor. Every wall in the frame keeps a single straight-down projection. Wall faces are flat horizontal strips with the coursed top band (the row of small blocks at y425–450 under the lit wall top). Unlike 3, no face slants. Lit stones in the floor near the brazier (x570–640, y470–600) vary in value stone by stone, so they don't read as one stamped tile. It still isn't shippable; see FLIP 1.
+
+WORST: 3
+
+WORST_WHY: The projection breaks in three places. Next to the north doorway (x505–535, y395–450), at the right-hand wall end (x695–725, y390–450), and on the right side of the wall stub at the bottom (x375–405, y650–710), the wall faces are drawn as slanted dark parallelograms. That is an oblique side view pasted into a straight-down frame, and everywhere else the faces are flat horizontal strips. The orange A-frame trestle (x580–690, y405–465) is not in the doorway gap (x505–565). It sits on top of the wall-face strip, overlapping the coursed blocks, so the barricade blocks nothing and looks dropped onto the wall by mistake. The bottom wall stub (x310–375, y645–710) runs straight into the third cheval-de-frise with no gap or contact shadow, so the two read as overlapping sprites, not as objects placed against each other.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- The light is snapped to grid cells. You can see hard-edged bright squares at x395–445 y545–580, at x470–560 y455–520 and on the figure's own tile, all cut against duller neighbours. Make the falloff continuous per pixel, or dither it across cell edges, so no cell boundary shows up as a step in brightness.
+- The thin black crack curves cross the whole floor without regard to joints or stone edges, for example from x300,y600 up to x450,y515, and the long arc from x570,y720 to x750,y650 that carries on into the unlit floor. Delete them. Keep cracks only where they follow a joint or stay inside one stone, and vary their thickness.
+- The lit wall top (x440–500, y70–450) is a uniform mottled sponge texture, and the unlit wall mass in the upper left (x0–440, y0–390) is broken into large soft polygonal facets. Both read as procedural noise. Replace them with hand-placed rubble or block forms whose sizes relate to the 1-tile grid.
+- The dark rectangle with a hard edge at x200–440, y160–390 meets the lighter wall top along perfectly straight lines. Feather or dither that edge so it doesn't read as a debug fog-of-war overlay.
+- The trestle, cheval-de-frise and barrel are flat, saturated orange-brown with the same value whether near or far from the light. Shade them with the same falloff as the floor, and add worn ends, lashing and pinned joints so they look repaired, not freshly placed.
+
+FLIP 2:
+- The light is snapped to grid cells. The pale hard-edged square around the figure (x360–450, y455–520) and the stepped bright cells toward the brazier need continuous falloff with no visible cell edges.
+- The wall stub floating mid-floor (x310–375, y645–710) connects to nothing. Join it to the south wall or remove it.
+- The broken timber with rope (x380–500, y595–640) and the plank crate (x190–300, y475–515) are drawn in flat, unshaded orange at full saturation. The crate sits in the dimmer corner yet is as bright as the timber in the hotspot. Apply the light falloff to both and give each a cast shadow on the floor.
+- The faint circular ring decal on the floor at about x570–630, y465–520 is pale and blurred, unlike any other floor mark. Remove it, or redraw it as cut or worn into the stones.
+- The north corridor (x505–565) is an open gap with nothing in it, so the frontier "line" this room is meant to hold doesn't show. Add the barricade or repair work in the gap.
+- Remove the full-floor crack curves and replace the sponge and faceted wall-top textures, as listed in FLIP 1.
+
+FLIP 3:
+- Redraw the three slanted wall faces (x505–535 y395–450, x695–725 y390–450, x375–405 y650–710) as flat horizontal strips with the same projection as the rest of the walls.
+- Move the A-frame trestle off the wall strip (x580–690) and into the doorway gap at x505–565, standing on floor tiles.
+- Separate the bottom wall stub (x310–375) from the third cheval-de-frise. Either leave a gap or draw a contact shadow so the overlap reads as deliberate placement.
+- Fix the grid-snapped light squares around the figure (x360–450, y455–580), as in FLIP 1.
+- Remove the full-floor crack curves and replace the sponge and faceted wall-top textures, as in FLIP 1.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

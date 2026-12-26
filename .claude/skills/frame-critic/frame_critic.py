@@ -6,12 +6,13 @@
 WHAT THIS IS
 ------------
 A fresh blind `claude -p` seat is shown a small deck of finished frames — this build's capture,
-the asset bar, the last frame Rafe approved, and ONE PICTURE-PLANT drawn from the morgue — and
+the last frame Rafe approved, and ONE PICTURE-PLANT drawn from the morgue — and
 asked to rank them, say which it would ship, and flag anything with an obvious defect. The deck
 is shuffled and unlabelled. The seat gets no code, no coordinates, no thresholds, no bible.
 
     PASS   the seat would ship this frame, flagged no defect in it, AND ranked it at or above
-           the last Rafe-approved frame and near the asset bar (§5's visual bar as a rank).
+           the last Rafe-approved frame. (Near the asset bar too, only when the config has an
+           `asset_bar`: retired, Rafe 2026-12-25, SKILL.md section 3.)
            Reachable at any round; the guards below never gate it.
     FAIL   any of those missing; the flip list is recorded verbatim
     VOID   the seat did not catch the plant. Findings are NOT READ (LOOP-PROCESS §4)
@@ -2212,7 +2213,7 @@ def main():
         print("     That is a statement about the build, not about the judge, and it is not")
         print("     part of the verdict. It is the most important line in this round.")
     if how["every_frame_flagged"]:
-        print("   note: the seat flagged EVERY frame, including the commercial bar. The plant")
+        print("   note: the seat flagged EVERY frame in the deck. The plant")
         print("         check still holds (it declined to ship a culled frame) but the flag")
         print("         carries no discrimination this round.")
 

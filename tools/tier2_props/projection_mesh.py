@@ -41,9 +41,12 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 KW = 0.31            # W's top:face proportion, from the props manifest (top_rows 10 of 32)
-DEPTH = {"OL": 1.0 / 3, "OR": 1.0 / 3, "Odeep": 0.5, "RULED": 0.5}
-SIDE = {"OL": -1.0, "OR": +1.0, "Odeep": +1.0, "RULED": +1.0}
-# RULED (Rafe, on device, 2026-09-12; bible §3.2): cabinet oblique, receding RIGHT, k = 1/2 per
+DEPTH = {"OL": 1.0 / 3, "OR": 1.0 / 3, "Odeep": 0.5, "RULED": 0.5, "SLIM": 0.354}
+SIDE = {"OL": -1.0, "OR": +1.0, "Odeep": +1.0, "RULED": +1.0, "SLIM": +1.0}
+# ⚠ SUPERSEDED 2026-12-25 (bible §3.2, docs/DRAWING-METHOD.md): new objects are SLIM, k = 0.354, and round
+# lids are ovals. RULED stays at ½ because the landed props and their measurements were made with it.
+#
+# RULED (Rafe, on device, 2026-09-12; bible §3.2 as it then stood): cabinet oblique, receding RIGHT, k = 1/2 per
 # screen axis — the geometry of the build walked as projOdeep. Every object in the game is
 # generated from a template rendered through this function. Round objects are the exception
 # (true-circle top, vertical body): see round_exception() below.

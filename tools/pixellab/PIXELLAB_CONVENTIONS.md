@@ -6,6 +6,10 @@
 > [`docs/ART-BIBLE-v0.md`](../../docs/ART-BIBLE-v0.md) §§1.3 and the archived track in
 > [`docs/archive/oryx-track/`](../../docs/archive/oryx-track/). Generation tooling is re-decided at ART-BIBLE v0 §14, Phase 4.
 
+> **⚠️ Projection notice — 2026-12-25.** The **two-plane rule** below (*"no side faces"*, and discarding any candidate that
+> shows one) is **retired**. Objects now show a front, a top and a right side, in slim oblique: see
+> [`docs/DRAWING-METHOD.md`](../../docs/DRAWING-METHOD.md). The generator can't be told an angle, so give it a template.
+
 ---
 
 **Primary sprite generation tool as of 2026-04-24.**

@@ -973,6 +973,7 @@ public static class Tier1AshlarFloor
 
         var crackCache = new Dictionary<(int, int), List<(int X, int Y)>>();
         int laid = 0, channel = 0, missing = 0, polished = 0, mouths = 0, occCells = 0;
+        int openCells = 0; ulong openHash = 0;     // the floor's fingerprint, see CellHash
 
         // §4.2: A STEP THAT DOES NOTHING MUST GO RED. If the shader fails to load, the floor
         // still lays and still looks almost right — the chroma and the joints carry on — and the
@@ -1019,7 +1020,10 @@ public static class Tier1AshlarFloor
             var outImg = PaintCell(cfg, atlas, grainImg, pos.X, pos.Y, fw, fe, traffic,
                                    isChannel, crackCache, mouthHere, out bool anyWorn,
                                    out var polishImg, occHere,
-                                   bake?.AlphaBySide);
+                                   bake?.AlphaBySide, Tier1BoundaryWall.ContactFade(map, pos.X, pos.Y));
+
+            if (NoWallBeside(map, pos.X, pos.Y))
+            { openCells++; openHash += CellHash(pos.X, pos.Y, outImg, polishImg); }
 
             // NO FLIP, NO ROTATION. Orientation is meaning on an edge-matched tile, and the
             // coursing has a direction: turning one would stand its bed joints on end.
@@ -1047,7 +1051,44 @@ public static class Tier1AshlarFloor
             if (anyWorn) channel++;
         }
 
+        // The floor that runs on UNDER a wall cell, where a wall's cut back corner or a round column
+        // lets it show. Same world-keyed bond, same painter; no laid tile is touched.
+        Behind.Clear();
+        BehindMaterial.Clear();
+        for (int y = 0; y < map.Height; y++)
+            for (int x = 0; x < map.Width - 1; x++)
+            {
+                if (!Tier1BoundaryWall.ShowsFloorBehind(map, x, y)) continue;
+                int fw = EdgeFamily(x, y, cfg.VertSalt, cfg.Seed, cfg.Families);
+                int fe = EdgeFamily(x + 1, y, cfg.VertSalt, cfg.Seed, cfg.Families);
+                int fn = EdgeFamily(x, y, cfg.HorizSalt, cfg.Seed, cfg.Families);
+                int fs = EdgeFamily(x, y + 1, cfg.HorizSalt, cfg.Seed, cfg.Families);
+                int idx = TileIndex(fn, fe, fs, fw, cfg.Families);
+                if (!atlasCache.TryGetValue(idx, out var under))
+                {
+                    if (!cfg.Atlas.TryGetValue(idx, out var path) || (under = LoadImage(path)) == null) continue;
+                    atlasCache[idx] = under;
+                }
+                byte own = traffic[x, y];
+                traffic[x, y] = traffic[x + 1, y];      // worn like the floor it joins, for this paint only
+                Behind[(x, y)] = PaintCell(cfg, under, grainImg, x, y, fw, fe, traffic, isChannel, crackCache,
+                                           false, out _, out var underPolish);
+                traffic[x, y] = own;
+                if (polishShader == null) continue;
+                var bm = new ShaderMaterial
+                { Shader = Tier1BoundaryWall.IsColumn(map, x, y) ? polishShader : GD.Load<Shader>(BehindShaderPath) };
+                bm.SetShaderParameter("polish_tex", ImageTexture.CreateFromImage(underPolish));
+                bm.SetShaderParameter("polish_exp", (float)cfg.PolishExp);
+                bm.SetShaderParameter("polish_gain", (float)cfg.PolishGain);
+                bm.SetShaderParameter("shoulder_knee", (float)cfg.ShoulderKnee);
+                bm.SetShaderParameter("shoulder_ceiling", (float)cfg.ShoulderCeiling);
+                bm.SetShaderParameter("spec_shade", (float)cfg.SpecShade);
+                bm.SetShaderParameter("albedo_median", (float)cfg.AlbedoMedian);
+                BehindMaterial[(x, y)] = bm;
+            }
+
         return $"[Tier1] ashlar floor: laid={laid} channel_cells={channel} missing={missing} "
+             + $"open_floor={openCells}:{openHash:x16} "
              + $"families={cfg.Families} seed={cfg.Seed} atlases={atlasCache.Count} "
              + $"edge_check={cfg.EdgeCheck.Count}/OK stone_check={cfg.StoneCheck.Count}/OK "
              + $"paint_check={cfg.PaintCheck.Count}/OK "
@@ -1065,12 +1106,35 @@ public static class Tier1AshlarFloor
     /// </summary>
     private const string PolishShaderPath = "res://src/Presentation/assets/shaders/tier1_polish.gdshader";
 
+    private const string BehindShaderPath = "res://src/Presentation/assets/shaders/wall_side_floor.gdshader";
+
+    /// <summary>Floor painted for the wall cells where some shows (<see cref="Tier1BoundaryWall.ShowsFloorBehind"/>).</summary>
+    public static readonly Dictionary<(int, int), Image> Behind = new();
+    public static readonly Dictionary<(int, int), ShaderMaterial> BehindMaterial = new();
+
+    private static bool NoWallBeside(GameMap map, int x, int y)
+        => !map.IsWallTile(x, y - 1) && !map.IsWallTile(x + 1, y) && !map.IsWallTile(x, y + 1) && !map.IsWallTile(x - 1, y);
+
+    /// <summary>
+    /// The floor's fingerprint, one cell of it. Summed over every cell with no wall beside it (so no
+    /// contact shade), it is the same number for as long as the floor's own pixels are the same.
+    /// tools/drawing_method/check_floor.sh compares it with the committed one.
+    /// </summary>
+    private static ulong CellHash(int x, int y, Image colour, Image polish)
+    {
+        ulong h = 0xCBF29CE484222325UL ^ ((ulong)(uint)x << 32 | (uint)y);
+        foreach (byte b in colour.GetData()) h = (h ^ b) * 0x100000001B3UL;
+        foreach (byte b in polish.GetData()) h = (h ^ b) * 0x100000001B3UL;
+        return h;
+    }
+
     private static Image PaintCell(Config cfg, Image atlas, Image grainImg, int tx, int ty,
                                    int fw, int fe, byte[,]? traffic, System.Func<int, int, bool>? isChannel,
                                    Dictionary<(int, int), List<(int X, int Y)>> crackCache,
                                    bool isMouth, out bool anyWorn, out Image polish,
                                    (int SideMask, int Layers)? occlusion = null,
-                                   Image?[]? occlusionAlpha = null)
+                                   Image?[]? occlusionAlpha = null,
+                                   System.Func<int, int, int, double>? occFade = null)
     {
         var drops = new int[Courses];
         for (int c = 0; c < Courses; c++)
@@ -1477,7 +1541,7 @@ public static class Tier1AshlarFloor
                         if ((occ.SideMask & (1 << side)) == 0) continue;
                         var img = occlusionAlpha[side];
                         if (img == null) continue;
-                        keep *= 1.0 - img.GetPixel(px, py).A;
+                        keep *= 1.0 - img.GetPixel(px, py).A * (occFade?.Invoke(side, px, py) ?? 1.0);
                     }
                     if (keep >= 1.0) continue;
                     int rungs = OcclusionRungs(cfg, 1.0 - keep, occ.Layers);

@@ -187,10 +187,10 @@ public static class FloorIncidentPlanner
             var occ = new List<int>(2);
             if (cfg.OcclusionIds.Length >= 4)
             {
-                if (map.IsWallTile(x, y - 1)) occ.Add(cfg.OcclusionIds[0]);   // N
-                if (map.IsWallTile(x + 1, y)) occ.Add(cfg.OcclusionIds[1]);   // E
-                if (map.IsWallTile(x, y + 1)) occ.Add(cfg.OcclusionIds[2]);   // S
-                if (map.IsWallTile(x - 1, y)) occ.Add(cfg.OcclusionIds[3]);   // W
+                if (map.IsWallTile(x, y - 1) && !Tier1BoundaryWall.IsColumn(map, x, y - 1)) occ.Add(cfg.OcclusionIds[0]);   // N
+                if (map.IsWallTile(x + 1, y) && !Tier1BoundaryWall.IsColumn(map, x + 1, y)) occ.Add(cfg.OcclusionIds[1]);   // E
+                if (map.IsWallTile(x, y + 1) && !Tier1BoundaryWall.IsColumn(map, x, y + 1)) occ.Add(cfg.OcclusionIds[2]);   // S
+                if (map.IsWallTile(x - 1, y) && !Tier1BoundaryWall.IsColumn(map, x - 1, y)) occ.Add(cfg.OcclusionIds[3]);   // W
             }
 
             result[(x, y)] = new FloorIncident(gritId, eventId, channelId, kind, neglected,
