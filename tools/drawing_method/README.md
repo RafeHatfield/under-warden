@@ -45,8 +45,8 @@ splits the result into the game's layers. That is what makes it cheap to repeat,
 
 ```
 python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
-python3 tools/drawing_method/generate.py                     # lists batch two's 198 pictures, sends nothing
-python3 tools/drawing_method/generate.py --go --credits 198
+python3 tools/drawing_method/generate.py                     # lists round five's 54 pictures, sends nothing
+python3 tools/drawing_method/generate.py --go --credits 54
 python3 tools/drawing_method/generate.py --check
 ```
 
@@ -151,3 +151,19 @@ What was new:
 - **The bed breaks the "8 deep against a wall" rule.** It lies along the wall and is 20 deep, because a bed 8 deep is a bench.
 
 The table, bed and sarcophagus are two squares wide here and the game gives each one square. The alchemy table already has three.
+
+### Second tries, doors, stairs and flat things (templates 2026-12-26, nothing generated yet)
+
+Templates 10730 to 10752, generated from 10760. Rooms: `scenes/tier1_doors_across.json`, `tier1_doors_up.json`, `tier1_flat_things.json`.
+
+- **Second tries** (`urn_tall`, `stalagmite_wet`, `mushroom_bent`): Rafe couldn't tell what the urn was, the stalagmites looked like
+  shark teeth and the mushroom stalk was too straight.
+- **The rules for doors, stairs and flat things are proposed, not approved.** They are at the top of `fixtures.py`.
+- **54 pictures:** the three second tries, two doors, the stairs, the mat, the grate and the drain, at 150 and 225, three seeds.
+- **Two doors, not six.** The locked one is the closed one with a lock drawn on, and the open one is cut from the same leaf, so
+  that a door is still the same door when it opens. That step of `--place` is not written yet.
+- **Not generated:** bones, straw, moss, puddle and cobweb. They are thin or see-through, and the generator breaks those up.
+- A scene can now say `"on": "flat"` for something that lies in or on the floor.
+
+The game would need: a second door picture for walls that run up the screen in place of the quarter turn it does today, two squares
+tall; no fade on grates, drains and mats (it draws all of them at 70% today); and cobwebs in the top corners of a room only.

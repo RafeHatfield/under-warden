@@ -2,7 +2,7 @@
 
     python3 tools/drawing_method/generate.py                     # says what it would do. Spends nothing
     python3 tools/drawing_method/generate.py --selftest          # proves the check can fail. Spends nothing
-    python3 tools/drawing_method/generate.py --go --credits 198  # SPENDS. Only on Rafe's word
+    python3 tools/drawing_method/generate.py --go --credits 54  # SPENDS. Only on Rafe's word
     python3 tools/drawing_method/generate.py --check             # measures what is in generated/raw/
     python3 tools/drawing_method/generate.py --place crate=crate_s150_1338 sack=own:...
 
@@ -27,9 +27,12 @@ ROUNDS = {1: (("chest", "barrel", "barricade"), (150, 225, 300), True),
           2: (("chair", "candle_stand", "banner", "weapon_rack", "standing_stone"), (110, 150, 225), False),
           3: (("crate", "shelf", "sack", "brazier", "bench", "statue", "statue_small", "altar", "fountain", "planter", "candle", "rubble",
                "rubble_slab", "rubble_chips", "signpost", "chest_open", "chest_empty"), (110, 150, 225), False),
-          4: (tuple(tp.FIRST), (150, 225), False)}                          # 110 held 2 of 45 in round 3, so it is gone
+          4: (tuple(tp.FIRST), (150, 225), False),                          # 110 held 2 of 45 in round 3, so it is gone
+          # Two doors, not six: the locked one is the closed one with a lock on it, and the open one is cut from the same leaf. Bones,
+          # straw, moss, water and web stay as drawn: they are thin or see-through, and the generator breaks those up.
+          5: ((*tp.SECOND, "door_across", "door_up", "stairs_down", "prayer_mat", "grate", "drain"), (150, 225), False)}
 STRENGTHS = dict(chest_open=(150, 225, 300), chest_empty=(150, 225, 300))   # these two must stay the chest Rafe liked
-ROUND = 4
+ROUND = 5
 WORDS = dict(
     chest="a closed wooden chest: old grey-brown oak boards with worn grain, two black iron straps with rivets over the "
           "front and lid, an iron lock plate",
@@ -135,6 +138,22 @@ WORDS = dict(
                      "growing from a crack in brown earth",
     glowing_mushroom="one big mushroom with two tiny ones beside it: a wide domed dull sea-green cap with a few pale spots, dark gills, a "
                      "thick pale stem with a ragged skirt",
+    urn_tall="an old burial urn: dark slate-glazed clay, small foot, egg-shaped body, thin neck, two open loop handles, a domed lid sealed with "
+             "cracked dark red wax, two thin pale painted lines with a tiny worn skull between them",
+    stalagmite_wet="a cluster of natural stalagmites: wet lumpy grey rock columns of different heights with blunt round tips, bulging drip rings, "
+                   "melted together at one wide base, a few wet glints",
+    mushroom_bent="a cluster of five pale mushrooms growing from one clump: fat bent stalks leaning outward and swelling at the foot, round tan "
+                  "caps, dark gills, a little brown earth",
+    door_across="a low heavy old wooden door seen from the front: upright worn grey-brown oak planks with dark gaps, two black iron straps with "
+                "rivets, a small iron ring handle, a thick wooden post at each side",
+    door_up="a heavy old wooden door seen edge on: one long worn oak plank edge running straight up, beside it a narrow slice of its dark plank face "
+            "with two thin iron straps",
+    stairs_down="a square opening in a stone floor seen from above: a flush worn grey stone rim, five stone steps going down to the right into "
+                "black darkness, a rough stone block wall behind them",
+    prayer_mat="a small old woven prayer mat lying flat, seen from directly above: faded dark red wool with a pointed arch, a dark blue border "
+               "with pale marks, two pale worn patches near the bottom, short fringes",
+    grate="a square iron drain grate set flush in a floor, seen from directly above: dull black iron frame and bars, darkness below",
+    drain="a round stone floor drain seen from directly above: a worn grey stone ring of blocks, two iron bars across a dark clogged hole",
     vine="several thin pale green vines hanging down, a few small dull leaves, ragged ends, empty space between them")
 TAIL = (". Keep the exact shape, outline and faces of the input. Matte, worn, muted colors, soft dark brown edges, no "
         "black outline, no glow, no cast shadow, transparent background.")
@@ -246,7 +265,7 @@ def show(name, g, t, k):
 def selftest():
     """The check must pass the template itself, and fail each way a generator can lose the angle."""
     ok = True; import oblique as obl
-    for n in tp.ALL:
+    for n in (n for n in tp.ALL if any(n in r[0] for r in ROUNDS.values())):         # what stays as drawn is never measured
         t, k = load(n); g = lambda a: native(Image.fromarray(a.astype(np.uint8)))
         ok &= show(n + ": itself", g(tp.init(t, n)), t, k)
         flat = t.copy(); F = k[..., 0] > 0
@@ -262,7 +281,7 @@ def selftest():
             ty, tx = np.where(t[..., 3] > 0); d = np.zeros_like(t); w = min(q.shape[1], t.shape[1] - tx.min()); h = min(q.shape[0], ty.max() + 1)
             d[ty.max() + 1 - h:ty.max() + 1, tx.min():tx.min() + w] = q[-h:, :w]                  # same bottom left corner
             thin = q.shape[1] - (tx.max() + 1 - tx.min()) < 2 and not holds(measure(d, t, k), m)
-            if (k[..., 2] > 0).sum() > 40:
+            if (k[..., 2] > 0).sum() > 40 and n not in tp.FIX:                 # walls and floor things never lean, at any slant
                 if thin: print(f"{n}: 8 deep, so it leans only 1 px more at the old slant. The check can't see that; --place cuts it to the outline")
                 else: cases.append(("the old deep slant", d))
         finally: obl.K = K0

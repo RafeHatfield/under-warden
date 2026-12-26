@@ -10,12 +10,12 @@ FUNGUS, FUNGUS_D, GLOW, VINE, VINE_D = (152, 146, 130), (112, 98, 80), (104, 142
 
 
 # ── three shapes the first two batches did not need ─────────────────────────────────────────────
-def turned(o, cx, z, widths, col, d=0, rough=.05, bands={}):
+def turned(o, cx, z, widths, col, d=0, rough=.05, bands={}, shoulder=1.24, flat=4.6):
     """A round thing turned on a wheel: one width for each row, from its foot up. No side. Where it narrows, the shoulder
     below catches the light, as a lid does. `bands` paints whole rows lighter or darker, and they curve with the foot."""
     n = rn(K * d); g = np.random.default_rng(int(cx * 11 + z)); X = M + cx + n + .5; grain = 1 + rough * g.normal(0, 1, 64)
     for v, w in enumerate(widths):
-        r = w / 2; e = max(1., w / 4.6); cy = o.g - z - n - v - 1 - e
+        r = w / 2; e = max(1., w / flat); cy = o.g - z - n - v - 1 - e
         for y in range(int(cy - e) - 1, o.g):
             for x in range(int(X - r) - 1, int(X + r) + 2):
                 u = (x + .5 - X) / r if w % 2 == 0 else (x - X + .5) / r
@@ -23,7 +23,7 @@ def turned(o, cx, z, widths, col, d=0, rough=.05, bands={}):
                 drop = e * math.sqrt(1 - u * u); q = y - cy
                 if q > drop + .5 or q < -drop - .5: continue
                 if q >= drop - .5: f = (1.1 - .12 * u - .42 * abs(u) ** 2.2) * bands.get(v, 1); f *= .62 if v == 0 or abs(u) > .93 else 1; k = 1
-                else: f = 1.24; k = 2
+                else: f = shoulder; k = 2
                 o.put(y, x, np.array(col) * f * grain[(x * 7 + y * 3) % 64], k)
     return o
 
@@ -550,6 +550,67 @@ def vine():
     for x in range(1, 29):                                                                                                     # where it comes over the edge
         if x % 9 != 5: px(0, x, (V if x % 3 else L) * r.uniform(.8, 1.05)); (x % 4) and px(1, x, D_)
     return flat(o, a, 1)
+
+
+# ── second tries: Rafe couldn't tell the urn, the stalagmites read as shark teeth, the mushroom stalks were too straight ──
+def urn_tall():
+    """A burial urn by its outline first: a small foot, an egg of a body widest at the shoulder, a thin neck, two loop handles with
+    air inside them, a domed lid. Dark glaze, a pale painted band, a ring of cracked wax under the lid."""
+    o = Obj(32, 32); c = 15; G, W2 = (80, 80, 90), (132, 46, 38); H = tuple(q * 1.3 for q in G); S = dict(shoulder=1.1, flat=6.5)
+    h = [".hhh.", "hh.hh", "h...h", "h....", "h....", "hh...", ".hh..", "..hh."]
+    for s, x in ((0, c - 9), (1, c + 5)): flat(o, shape([r[::-1] if s else r for r in h], dict(h=H if not s else tuple(q * .72 for q in H))), x, z=12)
+    turned(o, c, 0, (11, 10, 6, 5, 7, 10, 13, 15, 16, 17, 17, 17, 16, 14, 11, 8, 6, 5, 5, 5), G, bands={2: .75, 3: .75, 8: 1.75, 9: .6, 12: 1.75, 13: .6}, **S)
+    for i, r in enumerate((".bbb.", "bdbdb", ".bbb.")):                                                                   # a small worn skull between the two painted lines
+        for x, q in enumerate(r):
+            if q != ".": o.put(o.g - 14 + i, M + c - 2 + x, np.array((150, 142, 122) if q == "b" else (40, 38, 42)), 1)
+    turned(o, c, 20, (9,), W2, **S); turned(o, c, 21, (10, 9, 6, 3), G, shoulder=1.35, flat=6.5); o.part(R(2, 2, H), c, z=26, d=0, D=0)
+    for x, n in ((c - 2, 4), (c + 2, 2)):
+        for q in range(n): o.dot(x, 19 - q, np.array(W2) * (1.1 - .1 * q))
+    return o
+
+
+def stalagmite_wet():
+    """Grown by dripping, so nothing on it is straight or sharp: knobbly columns with round tips, no two alike, melted together
+    into one wide wet foot."""
+    o = Obj(32, 32); g = np.random.default_rng(21); C = np.array((104, 104, 98))
+    def drip(cx, d, W, lean, seed):
+        r = np.random.default_rng(seed); n = rn(K * d); wob = np.convolve(r.normal(0, 1, len(W) + 6), np.ones(5) / 5, "same")
+        for v, w in enumerate(W):
+            w = w + 1.5 * wob[v + 3]; e = max(.8, w / 5); m = M + cx + n + lean * (v / len(W)) ** 1.6 + .8 * wob[v]; cy = o.g - 1 - n - v - e
+            for x in range(int(m - w / 2) - 1, int(m + w / 2) + 2):
+                u = (x + .5 - m) / (w / 2)
+                if abs(u) > 1: continue
+                y = int(round(cy + e * math.sqrt(1 - u * u))); top = v == len(W) - 1
+                f = 1.16 - .34 * u - .3 * abs(u) ** 3 + .12 * wob[v + 1] + (.16 if W[min(v + 1, len(W) - 1)] < W[v] - 1 else 0) - (.2 if v and W[v - 1] < W[v] - 1 else 0)
+                if v < 2: f *= .74
+                for q in range(2 + top): o.put(y - q, x, C * f * (1 + .05 * g.normal()), 1)
+    drip(20, 11, (15, 13, 11, 9, 8, 10, 9, 7, 7, 8, 7, 5, 6, 5, 4), 2, 3)
+    drip(11, 7, (21, 18, 15, 13, 12, 12, 11, 10, 12, 11, 9, 9, 8, 10, 9, 8, 7, 6, 8, 7, 5, 5, 6, 5, 4), -2, 5)
+    drip(24, 2, (13, 11, 9, 8, 7, 7, 6, 5, 4), 1, 8); drip(6, 1, (11, 9, 7, 6, 5), -.5, 9); drip(15, 0, (15, 11, 7, 5), 0, 12)
+    for x, z in ((8, 14), (8, 13), (7, 19), (9, 9), (9, 8), (19, 16), (19, 15), (23, 7), (6, 4), (13, 3)):                    # wet: a few hard glints
+        y, q = o.g - z - 3, M + x
+        if o.cls[y, q]: o.rgb[y, q] = np.minimum(235, o.rgb[y, q] * 1.45 + 22)
+    return o
+
+
+def mushroom_bent():
+    """Five mushrooms from one clump: fat stalks that bend outward and swell at the foot, each its own length and lean."""
+    o = Obj(32, 32); C1, C2, S = (152, 142, 124), (136, 118, 104), np.array(FUNGUS); g = np.random.default_rng(4)
+    o.part(poly(22, 3, [(0, 3), (2, 1), (8, 0), (15, 1), (20, 0), (22, 3)], (92, 84, 66), "stone"), 4, z=0, d=1, D=8)
+    def grow(x0, x1, z, d, wb, wt, r, col, up, bow, spots=()):
+        n = rn(K * d)
+        for v in range(z + 1):
+            q = v / z; m = M + n + x0 + (x1 - x0) * q ** 1.4 + bow * math.sin(math.pi * q); w = wt + (wb - wt) * (1 - q) ** 2.2
+            for x in range(int(m - w / 2 - 1), int(m + w / 2 + 2)):
+                u = (x + .5 - m) / (w / 2)
+                if abs(u) <= 1: o.put(o.g - 1 - n - v, x, S * (1.08 - .28 * u - .26 * abs(u) ** 3) * (.7 if v == 0 else 1) * (1 + .04 * g.normal()), 1)
+        ball(o, x1, z, r, col, d=d, up=up, down=.4); Y = o.g - z - n - r * .4
+        for x in range(int(M + x1 + n - r), int(M + x1 + n + r + 2)):
+            u = (x + .5 - M - x1 - n) / r
+            if abs(u) < .9: o.put(int(round(Y + r * .4 * math.sqrt(1 - u * u) - .5)), x, np.array(FUNGUS_D) * (.6 if x % 2 else .85), 1)
+        for u, v in spots: y, x = int(Y + v * r), int(M + x1 + n + u * r); o.rgb[y, x:x + 2] = np.minimum(255, o.rgb[y, x:x + 2] * 1.3 + 16)
+    grow(16, 20.5, 14, 8, 7, 4, 6, C2, .75, 1.5); grow(14, 9.5, 17, 6, 9, 5, 8, C1, .85, -2, ((-.3, -.45), (.3, -.6), (.45, -.1)))
+    grow(18, 25.5, 8, 2, 6, 3.4, 5, C1, 1.0, .5); grow(9, 4.5, 6, 1, 6, 3, 4.4, C2, .7, -.6); grow(15, 15.5, 4, 0, 6, 4, 4.6, C1, .9, .8, ((-.3, -.5),)); return o
 
 
 ALL = dict(table=table, desk=desk, fireplace=fireplace, cauldron=cauldron, bed=bed, nightstand=nightstand, wardrobe=wardrobe,

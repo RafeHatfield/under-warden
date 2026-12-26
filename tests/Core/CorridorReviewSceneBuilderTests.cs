@@ -558,13 +558,27 @@ public class CorridorReviewSceneBuilderTests
         });
     }
 
+    /// <summary>A grate or an open door's leaf lies on the floor: it blocks nothing and is drawn as it is, but the cell must be floor.</summary>
+    [Test]
+    public void ParseSpec_AFlatPropLiesOnFloor_BlocksNothing_AndIsRefusedOnAWall()
+    {
+        var state = CorridorReviewSceneBuilder.Build(CorridorReviewSceneBuilder.ParseSpecJson(
+            WithProps(@"{ ""tileId"": 9820, ""x"": 6, ""y"": 16, ""on"": ""flat"" }")));
+        Assert.That(state.Props[0].BlocksMovement, Is.False);
+        Assert.That(state.Props[0].OnWallTop, Is.True, "drawn as it is: no fade, no cast shadow");
+        Assert.That(state.Map.IsWalkable(6, 16), Is.True);
+
+        Assert.That(() => CorridorReviewSceneBuilder.Build(CorridorReviewSceneBuilder.ParseSpecJson(
+            WithProps(@"{ ""tileId"": 9820, ""x"": 12, ""y"": 16, ""on"": ""flat"" }"))), Throws.InvalidOperationException);
+    }
+
     [Test]
     public void Props_WithAnUnknownSurface_AreRefused()
     {
         var ex = Assert.Throws<InvalidOperationException>(
             () => CorridorReviewSceneBuilder.ParseSpecJson(
                 WithProps(@"{ ""tileId"": 9820, ""x"": 12, ""y"": 16, ""on"": ""ceiling"" }")));
-        Assert.That(ex!.Message, Does.Contain("\"floor\" or \"wall\""));
+        Assert.That(ex!.Message, Does.Contain("\"floor\", \"wall\" or \"flat\""));
     }
 
     [Test]

@@ -1,0 +1,216 @@
+{
+  "name": "tier1_flat_things",
+  "_what": [
+    "DOORS, STAIRS AND FLAT THINGS: stairs, and things that lie flat. The rules in tools/drawing_method/fixtures.py are proposed, not approved.",
+    "Templates 10730 to 10752. Review only. No theme or prop pool names these ids."
+  ],
+  "width": 17,
+  "height": 24,
+  "player": {
+    "x": 7,
+    "y": 12
+  },
+  "carve": [
+    {
+      "x0": 1,
+      "y0": 1,
+      "x1": 15,
+      "y1": 1
+    },
+    {
+      "x0": 1,
+      "y0": 2,
+      "x1": 15,
+      "y1": 2
+    },
+    {
+      "x0": 1,
+      "y0": 3,
+      "x1": 15,
+      "y1": 3
+    },
+    {
+      "x0": 1,
+      "y0": 4,
+      "x1": 15,
+      "y1": 4
+    },
+    {
+      "x0": 1,
+      "y0": 5,
+      "x1": 15,
+      "y1": 5
+    },
+    {
+      "x0": 1,
+      "y0": 6,
+      "x1": 15,
+      "y1": 6
+    },
+    {
+      "x0": 1,
+      "y0": 7,
+      "x1": 15,
+      "y1": 7
+    },
+    {
+      "x0": 7,
+      "y0": 8,
+      "x1": 7,
+      "y1": 8
+    },
+    {
+      "x0": 7,
+      "y0": 9,
+      "x1": 7,
+      "y1": 9
+    },
+    {
+      "x0": 4,
+      "y0": 10,
+      "x1": 11,
+      "y1": 10
+    },
+    {
+      "x0": 4,
+      "y0": 11,
+      "x1": 11,
+      "y1": 11
+    },
+    {
+      "x0": 4,
+      "y0": 12,
+      "x1": 11,
+      "y1": 12
+    },
+    {
+      "x0": 4,
+      "y0": 13,
+      "x1": 11,
+      "y1": 13
+    },
+    {
+      "x0": 4,
+      "y0": 14,
+      "x1": 11,
+      "y1": 14
+    },
+    {
+      "x0": 4,
+      "y0": 15,
+      "x1": 11,
+      "y1": 15
+    }
+  ],
+  "legibility": [
+    {
+      "x": 7,
+      "y": 13,
+      "expect": "lit",
+      "why": "the lamp reaches the floor beside the player",
+      "bound_lum": 0.05,
+      "bound_derivation": "presence check only; this room is walked, not measured"
+    }
+  ],
+  "props": [
+    {
+      "tileId": 10742,
+      "x": 11,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: stairs_down"
+    },
+    {
+      "tileId": 10743,
+      "x": 5,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: prayer_mat"
+    },
+    {
+      "tileId": 10744,
+      "x": 5,
+      "y": 11,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: bones_a"
+    },
+    {
+      "tileId": 10745,
+      "x": 9,
+      "y": 13,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: bones_b"
+    },
+    {
+      "tileId": 10746,
+      "x": 9,
+      "y": 11,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: bones_c"
+    },
+    {
+      "tileId": 10747,
+      "x": 4,
+      "y": 12,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: straw"
+    },
+    {
+      "tileId": 10748,
+      "x": 7,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: puddle"
+    },
+    {
+      "tileId": 10749,
+      "x": 9,
+      "y": 14,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: moss"
+    },
+    {
+      "tileId": 10750,
+      "x": 11,
+      "y": 12,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: grate"
+    },
+    {
+      "tileId": 10751,
+      "x": 10,
+      "y": 10,
+      "blocks": true,
+      "shape": "box",
+      "on": "flat",
+      "why": "template: drain"
+    },
+    {
+      "tileId": 10752,
+      "x": 4,
+      "y": 9,
+      "blocks": true,
+      "shape": "box",
+      "on": "wall",
+      "why": "template: cobweb"
+    }
+  ]
+}

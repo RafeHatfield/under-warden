@@ -188,9 +188,11 @@ public static class CorridorReviewSceneBuilder
                 // seating does with it (see Build).
                 string on = e.TryGetProperty("on", out var onEl) ? (onEl.GetString() ?? "floor")
                                                                  : "floor";
-                if (on != "floor" && on != "wall")
+                // "flat" lies in or on the floor (a grate, a stair, an open door's leaf): the cell must be floor, it blocks
+                // nothing, and it is drawn as it is. No cast shadow, no fade, and no step back from a wall behind it.
+                if (on != "floor" && on != "wall" && on != "flat")
                     throw new InvalidOperationException(
-                        $"{where} declares `on: \"{on}\"`; it is \"floor\" or \"wall\".");
+                        $"{where} declares `on: \"{on}\"`; it is \"floor\", \"wall\" or \"flat\".");
 
                 int pw = e.TryGetProperty("w", out var wEl) ? wEl.GetInt32() : 1;
                 int ph = e.TryGetProperty("h", out var hEl) ? hEl.GetInt32() : 1;
@@ -408,7 +410,7 @@ public static class CorridorReviewSceneBuilder
                     if (!map.InBounds(cx, cy))
                         throw new InvalidOperationException($"{at} is off the map.");
                     bool isFloor = map.GetTileKind(cx, cy) == TileKind.Floor;
-                    if (pp.On == "floor" && !isFloor)
+                    if (pp.On != "wall" && !isFloor)
                         throw new InvalidOperationException(
                             $"{at} is not floor. A prop stands on the walked surface; a sprite "
                             + "over solid rock is drawn, lit, and meaningless. If this is meant "
@@ -429,7 +431,7 @@ public static class CorridorReviewSceneBuilder
 
             placed.Add(new PlacedProp($"review_{pp.TileId}", pp.X, pp.Y, pp.W, pp.H,
                                       pp.Blocks && pp.On == "floor", pp.TileId,
-                                      TileLayout: pp.Layout, OnWallTop: pp.On == "wall",
+                                      TileLayout: pp.Layout, OnWallTop: pp.On != "floor",
                                       Footprint: pp.Footprint, Light: pp.Light));
 
             // 2. MARK EVERY CELL, not just the anchor. MarkPropCell is what keeps the floor

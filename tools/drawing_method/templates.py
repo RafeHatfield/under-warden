@@ -414,7 +414,10 @@ import first_theme as ft                                                    # th
 FIRST = {n: f or (lambda: barrel(water=True)) for n, f in ft.ALL.items()}; ALL.update(FIRST); _i = 10000
 WIDE = dict(table=2, bed=2, sarcophagus=2, alchemy_table=3)
 for _n in FIRST: IDS[_n] = (_i, _i + 50); _i += WIDE.get(_n, 1)
-HUNG = {"banner", "chain", "pipe_across", "pipe_upright", "vine"}                                                           # on the wall: no shade at a foot
+import fixtures as fx                                                       # second tries, then doors, stairs and flat things: 10730 up, and 30 above that
+SECOND = dict(urn_tall=ft.urn_tall, stalagmite_wet=ft.stalagmite_wet, mushroom_bent=ft.mushroom_bent); FIX = fx.ALL; ALL.update(SECOND); ALL.update(FIX); _i = 10730
+for _n in (*SECOND, *FIX): IDS[_n] = (_i, _i + 30); _i += 2 if _n.startswith("door_up") else 1
+HUNG = {"banner", "chain", "pipe_across", "pipe_upright", "vine"} | {n for n in FIX if not n.startswith("door_across")}                                                           # on the wall: no shade at a foot
 
 
 def built(name):
@@ -437,11 +440,18 @@ def init(whole, name, grain=6):
     return a.astype(np.uint8).repeat(2, 0).repeat(2, 1)
 
 
-def place(first, whole, planes, foot=True):
+def see(name):
+    """How solid each pixel is, for the few things the floor shows through (water, moss, web). The generator is given the solid picture."""
+    return getattr(ALL[name](), "alpha", None) if name in FIX else None
+
+
+def place(first, whole, planes, foot=True, alpha=None):
     """Write one object as game tiles from its picture and its plane map: front and top, the right side by itself,
     and the shade at the foot. The same three files land.py writes. Returns the ids."""
     A = ob.ROOT + "/src/Presentation/assets/tier1_ashlar/tier1_ashlar_"; H, W = whole.shape[:2]; i = first
-    k = planes[..., 2] > 0; f = whole.copy(); f[k] = 0; s = whole.copy(); s[~k] = 0
+    k = planes[..., 2] > 0; f = whole.copy(); f[k] = 0
+    if alpha is not None: f[..., 3] = np.round(f[..., 3] * alpha).astype(np.uint8)
+    s = whole.copy(); s[~k] = 0
     for r in range(0, H, 32):
         for c in range(0, W, 32):
             Image.fromarray(f[r:r + 32, c:c + 32]).save(f"{A}{i}.png")
@@ -456,7 +466,7 @@ if __name__ == "__main__":
     for n in ALL:
         w, p = built(n)
         for suffix, a in (("", w), ("_planes", p), ("_init", init(w, n))): Image.fromarray(a).save(f"{OUT}/{n}{suffix}.png")
-        ys, xs = np.where(w[..., 3] > 0); ids = place(IDS[n][0], w, p, n not in HUNG)
+        ys, xs = np.where(w[..., 3] > 0); ids = place(IDS[n][0], w, p, n not in HUNG, see(n))
         print(n, ids, "columns", xs.min(), xs.max(), "rows", ys.min(), ys.max())
     for q in ("", "_contact"): Image.open(ob.ROOT + f"/src/Presentation/assets/tier1_walls/tier1_wall_column{q}.png").save(ob.ROOT + f"/src/Presentation/assets/tier1_ashlar/tier1_ashlar_{PILLAR}{q}.png")
     print("pillar", [PILLAR], "the round column, copied")
