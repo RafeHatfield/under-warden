@@ -103,32 +103,64 @@ public static class RoutePolyline
     }
 
     /// <summary>Distance in TILES from a world position to the nearest point of any line, plus that line's weight and tangent.</summary>
+    /// <remarks>Lines must not change once they have been asked about: which of their segments matter is remembered per tile.</remarks>
     public static (double Dist, double Weight, double Tx, double Ty) Nearest(
         IReadOnlyList<Line> lines, double x, double y)
     {
         double best = double.MaxValue, bw = 0, btx = 1, bty = 0;
-        foreach (var line in lines)
+        foreach (var (line, i) in Candidates(lines, x, y))
         {
             var p = line.Points;
-            for (int i = 0; i + 1 < p.Count; i++)
+            double d = SegmentDistance(p[i], p[i + 1], x, y);
+            if (d < best)
             {
-                double ax = p[i].X, ay = p[i].Y, bx = p[i + 1].X, by = p[i + 1].Y;
-                double dx = bx - ax, dy = by - ay;
-                double L2 = dx * dx + dy * dy;
-                double t = L2 < 1e-12 ? 0.0
-                    : System.Math.Clamp(((x - ax) * dx + (y - ay) * dy) / L2, 0.0, 1.0);
-                double cx = ax + t * dx, cy = ay + t * dy;
-                double d = System.Math.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
-                if (d < best)
-                {
-                    var lo = p[System.Math.Max(i - TangentSpan, 0)];
-                    var hi = p[System.Math.Min(i + 1 + TangentSpan, p.Count - 1)];
-                    best = d; bw = line.Weight;
-                    btx = hi.X - lo.X; bty = hi.Y - lo.Y;
-                }
+                var lo = p[System.Math.Max(i - TangentSpan, 0)];
+                var hi = p[System.Math.Min(i + 1 + TangentSpan, p.Count - 1)];
+                best = d; bw = line.Weight;
+                btx = hi.X - lo.X; bty = hi.Y - lo.Y;
             }
         }
         return (best, bw, btx, bty);
+    }
+
+    private static double SegmentDistance((double X, double Y) a, (double X, double Y) b, double x, double y)
+    {
+        double dx = b.X - a.X, dy = b.Y - a.Y;
+        double L2 = dx * dx + dy * dy;
+        double t = L2 < 1e-12 ? 0.0
+            : System.Math.Clamp(((x - a.X) * dx + (y - a.Y) * dy) / L2, 0.0, 1.0);
+        double cx = a.X + t * dx, cy = a.Y + t * dy;
+        return System.Math.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+    }
+
+    // The floor painter asks several times for every pixel. A review room's route has a few dozen segments and a dungeon floor's has
+    // hundreds, which took over a minute a floor. Only a few of them can be nearest to any point of one tile, so each tile keeps those,
+    // in their own order: the answer is the same to the last bit.
+    [System.ThreadStatic] private static IReadOnlyList<Line>? _indexed;
+    [System.ThreadStatic] private static Dictionary<(int, int), List<(Line Line, int Segment)>>? _byTile;
+
+    private static List<(Line Line, int Segment)> Candidates(IReadOnlyList<Line> lines, double x, double y)
+    {
+        if (!ReferenceEquals(_indexed, lines) || _byTile == null) { _indexed = lines; _byTile = new(); }
+        var tile = ((int)System.Math.Floor(x), (int)System.Math.Floor(y));
+        if (_byTile.TryGetValue(tile, out var known)) return known;
+
+        double cx = tile.Item1 + 0.5, cy = tile.Item2 + 0.5;
+        var all = new List<(Line Line, int Segment, double Dist)>();
+        double nearest = double.MaxValue;
+        foreach (var line in lines)
+            for (int i = 0; i + 1 < line.Points.Count; i++)
+            {
+                double d = SegmentDistance(line.Points[i], line.Points[i + 1], cx, cy);
+                all.Add((line, i, d));
+                nearest = System.Math.Min(nearest, d);
+            }
+        // No point of the tile is further from its middle than 0.7072, so whatever is nearest to such a point is at most twice that
+        // further from the middle than the middle's own nearest.
+        var keep = new List<(Line, int)>();
+        foreach (var (line, i, d) in all)
+            if (d <= nearest + 2 * 0.7072) keep.Add((line, i));
+        return _byTile[tile] = keep;
     }
 
     /// <summary>
@@ -139,8 +171,13 @@ public static class RoutePolyline
     /// </summary>
     public static double Strength(IReadOnlyList<Line> lines, double x, double y)
     {
-        if (lines.Count == 0) return 0.0;
-        var (d, w, _, _) = Nearest(lines, x, y);
+        return lines.Count == 0 ? 0.0 : Strength(Nearest(lines, x, y));
+    }
+
+    /// <summary>As above, for a caller that has already asked what is nearest.</summary>
+    public static double Strength((double Dist, double Weight, double Tx, double Ty) nearest)
+    {
+        var (d, w, _, _) = nearest;
         if (d >= Reach) return 0.0;
         double u = 1.0 - d / Reach;
         return w * u * u * (3.0 - 2.0 * u);
@@ -149,8 +186,13 @@ public static class RoutePolyline
     /// <summary>The travel axis at a world position: 0 = E-W, 1 = NE-SW, 2 = N-S, 3 = NW-SE, -1 = off every route.</summary>
     public static int Axis(IReadOnlyList<Line> lines, double x, double y)
     {
-        if (lines.Count == 0) return -1;
-        var (d, _, tx, ty) = Nearest(lines, x, y);
+        return lines.Count == 0 ? -1 : Axis(Nearest(lines, x, y));
+    }
+
+    /// <summary>As above, for a caller that has already asked what is nearest.</summary>
+    public static int Axis((double Dist, double Weight, double Tx, double Ty) nearest)
+    {
+        var (d, _, tx, ty) = nearest;
         if (d >= Reach) return -1;
         double ang = System.Math.Atan2(ty, tx) * 180.0 / System.Math.PI;
         ang = ((ang % 180.0) + 180.0) % 180.0;

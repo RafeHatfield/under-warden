@@ -407,12 +407,19 @@ Everything is in [`tools/drawing_method/`](../tools/drawing_method/README.md), w
 | Draw a new object | Add a function to `objects.py`, then run `land.py` |
 | Redraw the column | `column.py` |
 | Redraw the diagrams on this page | `pictures.py` |
+| Take a picture of a real game floor | `Godot --path . --art-scene-capture --capture-out <out.png> --capture-width 750 --capture-height 1334 --floor <depth> --seed <n> [--stand x,y]` |
 
 The walls draw themselves: `src/Presentation/Map/Tier1WallSide.cs` holds every number in section 3 as a named constant.
 
 **The test room** is `src/Presentation/assets/tier0_harness/scenes/tier1_drawing_method.json`: three rooms and two hallways
 with every wall case and the fifteen objects. **Those objects are stand-ins.** They are drawn by script to prove the
 geometry, and they are not in the game's own prop lists.
+
+**What the game draws** is named in three files: `config/props.yaml` (objects: picture, squares, `wall_side` and `shape`),
+`config/tile_themes_first_theme.yaml` (doors, stairs, chests, signs, bones) and
+`src/Presentation/assets/look/first_theme.json` (floor, walls, light). `GameLook.cs` lays it over a generated floor. The
+objects there were painted over templates by the art generator: branch `art/generated-object-test` has the templates, the
+generator's settings and every runner-up. To put it on the phone: [PHONE-GAME-BUILD](PHONE-GAME-BUILD.md).
 
 ## 11. Still open
 

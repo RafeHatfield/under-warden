@@ -1,17 +1,24 @@
 # Room Props Definition
 #
 # Each prop has:
-#   tile_ids:        Array of tile IDs from the Oryx 16bf world_24x24 sheet.
+#   tile_ids:        Array of tile IDs. From 9000 up they are the new 32 px drawings (docs/DRAWING-METHOD.md) in
+#                    src/Presentation/assets/tier1_ashlar; below that, the old Oryx 16bf world_24x24 sheet, which only
+#                    props that no room uses still name.
 #                    Leave [] if no tile has been chosen yet.
 #                    If multiple IDs are listed, one is chosen randomly at placement time.
 #   footprint:       [width, height] in tiles. Use [1,1] for most props.
 #   blocks_movement: true = furniture/obstacle. false = floor overlay (puddles, grates, moss).
 #   placement:       wall_adjacent | center | corner | free_standing | floor_overlay
+#   wall_side:       Which wall a prop may use. Leave it out when any will do.
+#                      back         stands with its back to a wall. Goes to a wall behind it (north, whose front we see), then to a
+#                                   side wall; never with its back to the room.
+#                      hung         hangs on the front of a wall to the north, off the floor. Nowhere else.
+#                      hung_corner  hangs in the top left or top right corner of a room, mirrored in the right one.
+#   shape:           box (default), round or flat. How its shadow falls; flat lies in the floor, at full strength, with no shadow.
 #   tags:            Grouping hints used by archetype recipes.
 #   display_name:    Short human-readable name shown in the inspect panel.
 #   description:     One-sentence atmospheric description shown on long-press inspect.
 #
-# Browse tools/sprite_browser_16bf_world.html to find tile IDs.
 # List multiple IDs for variants: tile_ids: [123, 124, 125]
 
 props:
@@ -23,10 +30,11 @@ props:
   barrel:
     display_name: "Barrel"
     description: "A battered wooden barrel, stained with something best left unidentified."
-    tile_ids: [268]
+    tile_ids: [9971]
     footprint: [1, 1]
     blocks_movement: true
     placement: corner
+    shape: round
     tags: [storage, dungeon_basic]
 
   barrel_open:
@@ -41,7 +49,7 @@ props:
   crate:
     display_name: "Crate"
     description: "A heavy wooden crate, nailed shut with iron spikes."
-    tile_ids: [327]
+    tile_ids: [9920]
     footprint: [1, 1]
     blocks_movement: true
     placement: corner
@@ -50,7 +58,7 @@ props:
   chest_closed:
     display_name: "Chest"
     description: "A wooden chest bound with iron straps — could hold anything."
-    tile_ids: [328]
+    tile_ids: [9970]
     footprint: [1, 1]
     blocks_movement: true
     placement: corner
@@ -59,16 +67,17 @@ props:
   sack:
     display_name: "Sack"
     description: "A rough burlap sack, tied at the neck with fraying rope."
-    tile_ids: [5102]
+    tile_ids: [9922]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [storage, dungeon_basic]
 
   rubble:
     display_name: "Rubble"
     description: "Chunks of broken stone — a reminder that these tunnels are older than anyone alive."
-    tile_ids: [5078, 5079]
+    tile_ids: [9933, 9934, 9935]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
@@ -77,28 +86,32 @@ props:
   cobweb:
     display_name: "Cobweb"
     description: "Thick webs cling to the corner — something large made its home here."
-    tile_ids: [144,145,146,147,148,149]
+    tile_ids: [10752]
     footprint: [1, 1]
     blocks_movement: false
     placement: corner
+    shape: flat
+    wall_side: hung_corner
     tags: [scatter, dungeon_basic]
 
   pillar:
     display_name: "Pillar"
     description: "A stone column supporting the ceiling — or at least trying to."
-    tile_ids: [5093, 5094, 5095]
+    tile_ids: [9919]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [structure, dungeon_basic, grand]
 
   bones_pile:
     display_name: "Bones"
     description: "A heap of old bones, picked clean long ago."
-    tile_ids: [90,91,92,93,94,95,96]
+    tile_ids: [10744, 10745, 10746]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [scatter, dungeon_basic, crypt]
 
   skeleton_prop:
@@ -117,55 +130,63 @@ props:
   table:
     display_name: "Table"
     description: "A crude wooden table, scarred by years of use."
-    tile_ids: [5052, 5053, 5054, 5055]
-    footprint: [1, 1]
+    tile_ids: []
+    footprint: [2, 1]
     blocks_movement: true
     placement: center
+    tile_layouts:
+      - [10050, 10051]
     tags: [furniture, living]
 
   chair:
     display_name: "Chair"
     description: "A simple wooden chair — someone sat here, once."
-    tile_ids: [5051, 5056, 5057]
+    tile_ids: [9990]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
-    tags: [furniture, living, flippable]
+    tags: [furniture, living]
 
   bed:
     display_name: "Bed"
     description: "A straw pallet on a rough frame — creature comforts are relative down here."
-    tile_ids: [5058, 5059]
-    footprint: [1, 1]
+    tile_ids: []
+    footprint: [2, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
+    tile_layouts:
+      - [10055, 10056]
     tags: [furniture, bedroom]
 
   nightstand:
     display_name: "Nightstand"
     description: "A small bedside table, its single drawer left hanging open."
-    tile_ids: [5106, 5107]
+    tile_ids: [10057]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, bedroom]
 
   wardrobe:
     display_name: "Wardrobe"
     description: "A tall wooden wardrobe, its doors warped by damp."
-    tile_ids: [315,316]
+    tile_ids: [10058]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, bedroom]
 
   desk:
     display_name: "Desk"
     description: "A writing desk cluttered with old papers, none of which tell you anything useful."
-    tile_ids: [5062, 5063, 5064]
+    tile_ids: [10052]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, library]
 
   bookshelf:
@@ -180,37 +201,41 @@ props:
   shelf:
     display_name: "Shelf"
     description: "A wooden shelf fixed to the wall, mostly empty now."
-    tile_ids: [5096, 5097, 5098]
+    tile_ids: [9921]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, storage]
 
   candelabra:
     display_name: "Candelabra"
     description: "An ornate iron candelabra, its candles long burned to stubs."
-    tile_ids: [5080, 5081]
+    tile_ids: [9991]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [light, living, grand]
 
   candle:
     display_name: "Candle"
     description: "A stub of tallow candle, still faintly warm."
-    tile_ids: [99]
+    tile_ids: [9932]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: round
     tags: [light, living]
 
   fireplace:
     display_name: "Fireplace"
     description: "A stone hearth, long cold — the ashes are older than your boots."
-    tile_ids: [97]
+    tile_ids: [10053]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, kitchen]
 
   rug:
@@ -235,65 +260,72 @@ props:
   throne:
     display_name: "Throne"
     description: "A high-backed stone throne — whoever sat here commanded absolute authority."
-    tile_ids: [322]
+    tile_ids: [10077]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, grand, throne_room]
 
   banner:
     display_name: "Banner"
     description: "A tattered banner hanging from the wall, its sigil faded beyond recognition."
-    tile_ids: [1545, 1546, 1547, 1548, 1549, 1550]
+    tile_ids: [9992]
     footprint: [1, 1]
     blocks_movement: false
     placement: wall_adjacent
+    wall_side: hung
     tags: [decor, grand]
 
   statue:
     display_name: "Statue"
     description: "A carved stone figure, its features worn smooth by time and neglect."
-    tile_ids: [376]
-    footprint: [1, 1]
+    tile_ids: []
+    footprint: [1, 2]
     blocks_movement: true
     placement: free_standing
+    tile_layouts:
+      - [9925, 9926]
     tags: [decor, grand, shrine]
 
   brazier:
     display_name: "Brazier"
     description: "A bronze bowl on a wrought-iron stand, the coals still faintly glowing."
-    tile_ids: [434]          # Base tile (bowl on stand)
-    overlay_tile_id: 97      # Flame tile rendered on top at same position
+    tile_ids: [9923]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [light, grand, shrine]
 
   fountain:
     display_name: "Fountain"
     description: "A stone fountain, the water inside dark and perfectly still."
-    tile_ids: [486,487]
+    tile_ids: [9930]
     footprint: [1, 1]
     blocks_movement: true
     placement: center
+    shape: round
     tags: [structure, grand, fountain_room]
 
   bench:
     display_name: "Bench"
     description: "A long stone bench, cold to the touch."
-    tile_ids: [5060, 5061]
+    tile_ids: [9924]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [furniture, grand]
 
   planter:
     display_name: "Planter"
     description: "A stone planter holding the desiccated remains of something that once grew."
-    tile_ids: [274]
+    tile_ids: [9931]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [decor, grand]
 
   # ---------------------------------------------------------------------------
@@ -303,25 +335,29 @@ props:
   altar:
     display_name: "Altar"
     description: "A ritual altar stained dark — whatever was offered here, it wasn't willing."
-    tile_ids: [488,489,490,491,492,493]
-    footprint: [1, 1]
+    tile_ids: []
+    footprint: [2, 1]
     blocks_movement: true
     placement: center
+    tile_layouts:
+      - [9928, 9929]
     tags: [ritual, shrine]
 
   sarcophagus:
     display_name: "Sarcophagus"
     description: "A stone coffin, sealed with care by hands long dead."
-    tile_ids: [265,266,267]
-    footprint: [1, 1]
+    tile_ids: []
+    footprint: [2, 1]
     blocks_movement: true
     placement: center
+    tile_layouts:
+      - [10068, 10069]
     tags: [ritual, crypt]
 
   tombstone:
     display_name: "Tombstone"
     description: "A worn grave marker — the name has long since weathered away."
-    tile_ids: [87,88,89]
+    tile_ids: [10070]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
@@ -330,19 +366,21 @@ props:
   urn:
     display_name: "Urn"
     description: "A funerary urn, sealed with wax that has cracked and darkened with age."
-    tile_ids: [380,381,382,383,384,385]
+    tile_ids: [10760]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [ritual, crypt]
 
   prayer_mat:
     display_name: "Prayer Mat"
     description: "A woven prayer mat, worn thin at the knees."
-    tile_ids: [347]
+    tile_ids: [10743]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [ritual, shrine]
 
   # ---------------------------------------------------------------------------
@@ -352,34 +390,37 @@ props:
   forge:
     display_name: "Forge"
     description: "A stone forge, the firebox cold but still reeking of char and iron."
-    tile_ids: [5011]
+    tile_ids: [10062]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [forge, workshop]
 
   anvil:
     display_name: "Anvil"
     description: "A heavy iron anvil, its face pocked with the marks of countless strikes."
-    tile_ids: [5001]
+    tile_ids: [10063]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [forge, workshop]
 
   weapon_rack:
     display_name: "Weapon Rack"
     description: "A wooden rack that once held weapons — stripped bare by whoever came before."
-    tile_ids: [323,324]
+    tile_ids: [9993]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [armory, workshop]
 
   armor_stand:
     display_name: "Armor Stand"
     description: "An iron stand shaped like a torso — the armor it held is long gone."
-    tile_ids: [5002]
+    tile_ids: [10059, 10060]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
@@ -388,25 +429,27 @@ props:
   tool_rack:
     display_name: "Tool Rack"
     description: "A wall-mounted rack of rusted tools, none of them useful in a fight."
-    tile_ids: [5089, 5090]
+    tile_ids: [10064]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [forge, workshop]
 
   workbench:
     display_name: "Workbench"
     description: "A scarred wooden workbench, its surface stained with oil and metal filings."
-    tile_ids: [5082, 5083]
+    tile_ids: [10065]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [forge, workshop, laboratory]
 
   coal_pile:
     display_name: "Coal Pile"
     description: "A mound of coal, grey with age — whoever used the forge is long gone."
-    tile_ids: [5008]
+    tile_ids: [10066]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
@@ -415,16 +458,17 @@ props:
   water_barrel:
     display_name: "Water Barrel"
     description: "A barrel of water, kept for the quench tank — you wouldn't want to drink it."
-    tile_ids: [5084, 5085]
+    tile_ids: [10067]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    shape: round
     tags: [forge, kitchen]
 
   training_dummy:
     display_name: "Training Dummy"
     description: "A stuffed sackcloth figure on a post — whoever trained here meant business."
-    tile_ids: [5087, 5088]
+    tile_ids: [10061]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
@@ -437,40 +481,43 @@ props:
   cauldron:
     display_name: "Cauldron"
     description: "A large iron cauldron, its interior encrusted with the residue of old brews."
-    tile_ids: [374,375]
+    tile_ids: [10054]
     footprint: [1, 1]
     blocks_movement: true
     placement: center
+    shape: round
     tags: [laboratory, kitchen]
 
   alchemy_table:
     display_name: "Alchemy Table"
     description: "A long table covered in alembics and retorts, most of them shattered."
-    tile_ids: []             # Not used — multi-tile prop uses tile_layouts below
+    tile_ids: []
     footprint: [3, 1]
     blocks_movement: true
     placement: wall_adjacent
-    tags: [laboratory]
-    # Multi-tile: three tiles side by side (left, centre, right).
+    wall_side: back
     tile_layouts:
-      - [605, 606, 607]
+      - [10078, 10079, 10080]
+    tags: [laboratory]
 
   shelf_bottles:
     display_name: "Bottle Shelf"
     description: "A shelf lined with old bottles — most are empty, a few hold dark residue."
-    tile_ids: [5099, 5100, 5101]
+    tile_ids: [10081]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [laboratory, library]
 
   globe:
     display_name: "Globe"
     description: "A brass celestial globe, its surface etched with stars that no longer match the sky."
-    tile_ids: [5012]
+    tile_ids: [10082]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [decor, library, laboratory]
 
   # ---------------------------------------------------------------------------
@@ -480,16 +527,17 @@ props:
   chain:
     display_name: "Chain"
     description: "Iron chains bolted to the wall — the manacles at the end are still fastened."
-    tile_ids: [5007]
+    tile_ids: [10075]
     footprint: [1, 1]
     blocks_movement: false
     placement: wall_adjacent
+    wall_side: hung
     tags: [prison]
 
   cage:
     display_name: "Cage"
     description: "An iron cage, its door hanging open — whatever was inside got out."
-    tile_ids: [5065, 5066]
+    tile_ids: [10073]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
@@ -498,28 +546,31 @@ props:
   iron_bars:
     display_name: "Iron Bars"
     description: "A section of iron bars set into the wall — solid, and going nowhere."
-    tile_ids: [5015]
+    tile_ids: [10074]
     footprint: [1, 1]
     blocks_movement: true
     placement: wall_adjacent
+    wall_side: back
     tags: [prison]
 
   bucket:
     display_name: "Bucket"
     description: "A dented iron bucket — you don't want to know what it was used for."
-    tile_ids: [5005]
+    tile_ids: [10076]
     footprint: [1, 1]
     blocks_movement: false
     placement: free_standing
+    shape: round
     tags: [prison, kitchen]
 
   straw_pile:
     display_name: "Straw"
     description: "A thin layer of straw on the stone floor — a prisoner's bed."
-    tile_ids: [5091, 5092]
+    tile_ids: [10747]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [prison, scatter]
 
   # ---------------------------------------------------------------------------
@@ -529,55 +580,61 @@ props:
   grate:
     display_name: "Grate"
     description: "An iron drainage grate, set flush with the floor — something moves below."
-    tile_ids: [5014]
+    tile_ids: [10750]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [sewer]
 
   pipe_horizontal:
     display_name: "Pipe"
     description: "A corroded iron pipe running along the wall, faintly dripping."
-    tile_ids: []  # deferred — PixelLab pipes pending
+    tile_ids: [10083]
     footprint: [1, 1]
     blocks_movement: false
     placement: wall_adjacent
+    wall_side: hung
     tags: [sewer]
 
   pipe_vertical:
     display_name: "Pipe"
     description: "A corroded iron pipe running up the wall, its top lost in the dark above."
-    tile_ids: []  # deferred — PixelLab pipes pending
+    tile_ids: [10084]
     footprint: [1, 1]
     blocks_movement: false
     placement: wall_adjacent
+    wall_side: hung
     tags: [sewer]
 
   puddle:
     display_name: "Puddle"
     description: "A shallow puddle of brackish water, seeping from somewhere overhead."
-    tile_ids: [5110]
+    tile_ids: [10748]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [sewer, natural]
 
   moss_patch:
     display_name: "Moss"
     description: "A patch of damp moss, clinging to the stone where water collects."
-    tile_ids: [5016]
+    tile_ids: [10749]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [sewer, natural]
 
   drain:
     display_name: "Drain"
     description: "A stone drain, slow and clogged — the floor is perpetually damp around it."
-    tile_ids: [5010]
+    tile_ids: [10781]
     footprint: [1, 1]
     blocks_movement: false
     placement: floor_overlay
+    shape: flat
     tags: [sewer]
 
   # ---------------------------------------------------------------------------
@@ -587,28 +644,31 @@ props:
   mushroom_cluster:
     display_name: "Mushroom Cluster"
     description: "A cluster of pale fungi growing from a crack in the floor."
-    tile_ids: [5108, 5109]
+    tile_ids: [10762]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [natural, mushroom_garden]
 
   glowing_mushroom:
     display_name: "Glowing Mushroom"
     description: "A large mushroom pulsing with faint bioluminescent light."
-    tile_ids: [5067, 5068, 5069]
+    tile_ids: [10086]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [natural, mushroom_garden, light]
 
   vine:
     display_name: "Vine"
     description: "Thick, pale vines trailing down the wall from some unseen source above."
-    tile_ids: [5086]
+    tile_ids: [10087]
     footprint: [1, 1]
     blocks_movement: false
     placement: wall_adjacent
+    wall_side: hung
     tags: [natural, mushroom_garden]
 
   rock:
@@ -623,8 +683,9 @@ props:
   stalagmite:
     display_name: "Stalagmite"
     description: "A pointed stone column rising from the floor, built up over centuries of drip."
-    tile_ids: [218, 219]     # Oryx stone mound/cone — these ARE stalagmites (formerly misassigned to pillar)
+    tile_ids: [10731]
     footprint: [1, 1]
     blocks_movement: true
     placement: free_standing
+    shape: round
     tags: [natural, dungeon_basic]

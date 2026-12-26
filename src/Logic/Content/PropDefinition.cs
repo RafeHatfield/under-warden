@@ -18,6 +18,12 @@ public enum PropPlacement
 }
 
 /// <summary>
+/// Which wall a prop may use. We look at a room from the front, so only a wall to the north shows us its front:
+/// that is the only place to hang a thing, and the best place to stand one with its back to the wall.
+/// </summary>
+public enum PropWallSide { Any, Back, Hung, HungCorner }
+
+/// <summary>
 /// Deserialized prop definition from config/props.yaml.
 /// Props are purely presentational/layout data — they describe visual furniture and
 /// obstacles placed in rooms. No game mechanics live here; those belong in the ECS layer.
@@ -53,6 +59,22 @@ public sealed class PropDefinition
     /// </summary>
     [YamlMember(Alias = "overlay_tile_id")]
     public int? OverlayTileId { get; set; }
+
+    /// <summary>Which wall the prop may use: "back", "hung", "hung_corner", or empty for any. See config/props.yaml.</summary>
+    [YamlMember(Alias = "wall_side")]
+    public string WallSideRaw { get; set; } = "";
+
+    /// <summary>"box", "round" or "flat": how its shadow falls. Carried to <see cref="ECS.PlacedProp.Footprint"/>.</summary>
+    [YamlMember(Alias = "shape")]
+    public string Shape { get; set; } = "box";
+
+    public PropWallSide WallSide => WallSideRaw switch
+    {
+        "back"        => PropWallSide.Back,
+        "hung"        => PropWallSide.Hung,
+        "hung_corner" => PropWallSide.HungCorner,
+        _             => PropWallSide.Any,
+    };
 
     public int FootprintW => Footprint.Count > 0 ? Footprint[0] : 1;
     public int FootprintH => Footprint.Count > 1 ? Footprint[1] : 1;

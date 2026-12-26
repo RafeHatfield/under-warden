@@ -109,7 +109,7 @@ public static class MidRunSerializer
                 r.X, r.Y, r.Width, r.Height, r.Shape, r.Archetype, r.IsDeadEnd, r.IsGrandShrine, r.IsVault, r.MaintenanceState)).ToArray(),
             Props = state.Props.Count == 0 ? null : state.Props.Select(p => new PlacedPropDto(
                 p.PropId, p.X, p.Y, p.FootprintW, p.FootprintH, p.BlocksMovement, p.TileId, p.OverlayTileId,
-                p.TileLayout?.ToArray(), p.FlipH)).ToArray(),
+                p.TileLayout?.ToArray(), p.FlipH, p.OnWallTop, p.Footprint)).ToArray(),
             LockedDoors = state.LockedDoors.OrderBy(kv => kv.Key.X).ThenBy(kv => kv.Key.Y)
                 .Select(kv => new LockedDoorDto(kv.Key.X, kv.Key.Y, kv.Value)).ToArray(),
 
@@ -286,7 +286,8 @@ public static class MidRunSerializer
     };
 
     private static PlacedProp BuildProp(PlacedPropDto d) => new(d.PropId, d.X, d.Y, d.FootprintW, d.FootprintH,
-        d.BlocksMovement, d.TileId, d.OverlayTileId, d.TileLayout, d.FlipH);
+        d.BlocksMovement, d.TileId, d.OverlayTileId, d.TileLayout, d.FlipH,
+        d.OnWallTop, d.Footprint);
 
     private static WeighingState? BuildWeighing(WeighingStateDto? d)
     {

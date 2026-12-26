@@ -188,6 +188,9 @@ public static partial class Tier1BoundaryWall
         return cap + 1;
     }
 
+    /// <summary>The game lays walls on every floor and has no use for the age map in its log. Review builds do.</summary>
+    public static bool Quiet { get; set; }
+
     private const string BindNode = "Tier1Binding";
     private const string FaceNode = "Tier1Face";
 
@@ -328,7 +331,8 @@ public static partial class Tier1BoundaryWall
     /// </param>
     public static string Apply(TileLayer tileLayer, GameMap map, string manifestResPath,
                                int voidChoice, string? bindingManifest = null,
-                               string? capManifest = null, int? voidRingOverride = null)
+                               string? capManifest = null, int? voidRingOverride = null,
+                               System.Func<int, int, bool>? only = null, TrafficField.Result? worn = null)
     {
         var cfg = Load(manifestResPath, out string status);
         if (cfg == null) return $"[Tier1] boundary wall: NOT APPLIED — {status}";
@@ -370,7 +374,8 @@ public static partial class Tier1BoundaryWall
         // two systems on purpose: sharing a mutable field between the floor painter and the wall
         // painter would couple two things that only need to AGREE, and agreement here is free —
         // it is a pure function of the map.
-        var tf = TrafficField.ComputeFromMap(map);
+        // `only` and `worn`: as in Tier1AshlarFloor.Apply, for the walls round a hidden door that was found.
+        var tf = worn ?? TrafficField.ComputeFromMap(map);
         var traffic = tf.Field;
 
         int face = 0, top = 0, voidCells = 0, missing = 0, faceSuppressed = 0;
@@ -385,6 +390,7 @@ public static partial class Tier1BoundaryWall
             for (int x = 0; x < map.Width; x++)
             {
                 if (!map.IsWallTile(x, y)) continue;
+                if (only != null && !only(x, y)) continue;
                 if (!tileLayer.TileSprites.TryGetValue((x, y), out var node) || node is not Sprite2D s)
                     continue;
 
@@ -693,7 +699,8 @@ public static partial class Tier1BoundaryWall
         // Inside corners last: each one draws in the cell ABOVE its strip, which must be laid by now.
         for (int y = 1; y < map.Height; y++)
             for (int x = 0; x < map.Width - 1; x++)
-                if (map.IsWallTile(x, y) && !map.IsWallTile(x + 1, y) && map.IsWallTile(x, y - 1) && map.IsWallTile(x + 1, y - 1))
+                if (map.IsWallTile(x, y) && !map.IsWallTile(x + 1, y) && map.IsWallTile(x, y - 1) && map.IsWallTile(x + 1, y - 1)
+                    && (only == null || only(x, y - 1)))
                     AddInsideCorner(cfg, tileLayer, x, y);
 
         string ages = string.Join("/", System.Linq.Enumerable.Range(0, 4).Select(i => ageHist[i]));
@@ -712,8 +719,11 @@ public static partial class Tier1BoundaryWall
                 am.Append(ageMap.TryGetValue((ax, ay), out int av) ? (char)('0' + av) : '.');
             am.Append('\n');
         }
-        GD.Print(am.ToString().TrimEnd());
-        Diag.Log(am.ToString().TrimEnd());
+        if (!Quiet)
+        {
+            GD.Print(am.ToString().TrimEnd());
+            Diag.Log(am.ToString().TrimEnd());
+        }
         string kinds = boundKinds.Count == 0 ? "-"
             : string.Join(",", boundKinds.OrderBy(k => k.Key).Select(k => $"{k.Key}:{k.Value}"));
         return $"[Tier1] boundary wall: family={cfg.Family} face={face} top={top} "

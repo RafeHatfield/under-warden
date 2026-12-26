@@ -1,0 +1,23 @@
+{
+  "_what": [
+    "THE NORMAL GAME'S LOOK: which floor, walls, light and shadows it draws. Same keys as a review build's marker",
+    "(tier0_harness/REVIEW_BUILD.json.template) and the same values, so the game looks like the rooms Rafe walked and approved",
+    "on 2026-12-25 and 26. The template says what each key is for and who ruled it. Read by src/Presentation/Map/GameLook.cs.",
+    "The pictures for objects are in config/props.yaml; those for doors, stairs, chests, signs and bones in the themeConfig.",
+    "This is the first theme (floors 1 to 6). Deeper floors have no theme of their own yet, so they borrow it."
+  ],
+  "themeConfig": "res://config/tile_themes_first_theme.yaml",
+  "tileSize": 32,
+  "tileScale": 2.0,
+  "ashlarFloor": "res://src/Presentation/assets/tier1_ashlar/MANIFEST.json",
+  "floorOverlays": "res://src/Presentation/assets/tier1_floors/MANIFEST.json",
+  "boundaryWall": "res://src/Presentation/assets/tier1_walls/MANIFEST.json",
+  "wallBindings": "res://src/Presentation/assets/tier1_bindings/MANIFEST.json",
+  "wallCap": "res://src/Presentation/assets/tier1_cap/MANIFEST.json",
+  "voidRing": 0,
+  "light": { "ambient": "1a1a22", "ambientLevel": 1.5, "color": "ffb066", "energy": 1.6, "radiusTiles": 6.0, "falloff": 1.0 },
+  "occluders": "all",
+  "shadowSoftness": 12.0,
+  "shadowDarkness": 0.8,
+  "fireFlicker": true
+}

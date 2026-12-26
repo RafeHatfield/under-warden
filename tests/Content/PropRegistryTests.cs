@@ -37,7 +37,7 @@ public class PropRegistryTests
         var registry = LoadRegistry();
         var barrel = registry.Get("barrel");
         Assert.That(barrel, Is.Not.Null);
-        Assert.That(barrel!.TileIds, Is.EqualTo(new List<int> { 268 }));
+        Assert.That(barrel!.TileIds, Is.EqualTo(new List<int> { 9971 }));
     }
 
     // ─── Multi-tile props ────────────────────────────────────────────────────
@@ -57,10 +57,20 @@ public class PropRegistryTests
     [Test]
     public void OverlayTileId_ParsedCorrectly()
     {
-        var registry = LoadRegistry();
-        var brazier = registry.Get("brazier");
-        Assert.That(brazier, Is.Not.Null);
-        Assert.That(brazier!.OverlayTileId, Is.EqualTo(97));
+        // No prop in the file has a second picture on top since the brazier lost its painted flame.
+        const string yaml = """
+            props:
+              lamp:
+                id: lamp
+                tile_ids: [1]
+                overlay_tile_id: 97
+              bare:
+                id: bare
+                tile_ids: [1]
+            """;
+        var registry = new ContentLoader().LoadProps(yaml);
+        Assert.That(registry.Get("lamp")!.OverlayTileId, Is.EqualTo(97));
+        Assert.That(registry.Get("bare")!.OverlayTileId, Is.Null);
     }
 
     // ─── Footprint ───────────────────────────────────────────────────────────
