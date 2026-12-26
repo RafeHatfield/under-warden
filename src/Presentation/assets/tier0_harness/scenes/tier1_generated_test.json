@@ -2,8 +2,8 @@
   "name": "tier1_generated_test",
   "_what": [
     "THE GENERATED ART TEST. The middle room of tier1_drawing_method, with three objects drawn twice:",
-    "the walked stand-in on the left (barricade: at the back), and the new template the art generator is asked to paint over",
-    "on the right (barricade: in front). Templates: tools/drawing_method/templates.py, ids 9960 to 9963.",
+    "the walked stand-in on the left (barricade: at the back), and the generated one on the right (barricade: in front).",
+    "Generated over our templates by tools/drawing_method/generate.py, ids 9970 to 9973.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -355,33 +355,33 @@
       ]
     },
     {
-      "tileId": 9960,
+      "tileId": 9970,
       "x": 5,
       "y": 11,
       "blocks": true,
       "shape": "box",
-      "why": "template: chest"
+      "why": "generated: chest"
     },
     {
-      "tileId": 9961,
+      "tileId": 9971,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: barrel"
+      "why": "generated: barrel"
     },
     {
-      "tileId": 9962,
+      "tileId": 9972,
       "x": 10,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "template: barricade",
+      "why": "generated: barricade",
       "w": 2,
       "h": 1,
       "layout": [
-        9962,
-        9963
+        9972,
+        9973
       ]
     }
   ]

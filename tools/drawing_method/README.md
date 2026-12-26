@@ -59,3 +59,21 @@ once with no template at all. That last one should fail the check. If it passes,
 `--check` calls a picture HOLDS, TONE ONLY (the shape held but a face lost its light or dark, which `--place` puts back) or
 FAILS. Then `--place chest=<picture> barrel=<picture> barricade=<picture>` writes tiles 9970 to 9973, and
 `scenes/tier1_generated_test.json` is the room to see them in.
+
+### What came back (2026-12-26, 30 pictures, 30 credits)
+
+In the room: `chest_s150_1339`, `barrel_s225_1339`, `barricade_s150_1337`. **Not judged by Rafe yet.**
+
+- **The angle holds.** All 27 templated pictures kept the shape (outline 0.95 to 1.00, no drift). The three without a
+  template came back in the generator's own view, in red wood with black lines, and failed.
+- **The check is too strict on round lids.** It failed two loose barrels only because their lids were redrawn. Look at them.
+- **Splitting took no hand work.** `--place` cut each picture into front and top, side, and shade. It trimmed 0 to 14 px that
+  crossed the template's outline and filled 2 to 21 px.
+- **Loose (150) is the useful end.** At 300 the generator hands back nearly the template. At 150 it repaints grain, lid boards
+  and rivets, and it can redesign a lid. Take a few seeds and pick by eye.
+- **It adds surface, not design.** At game size the gain over the template is clear on the chest and small on the barrel and
+  the barricade. So the template is where the quality and the work are: one per object, drawn first.
+- **Half the generator's detail is dropped.** It paints at twice our pixel size, and the game keeps every second pixel.
+- **Wood is still too orange in the lamp's light**, though the pictures themselves are brown. That is not the generator's doing.
+
+Not tried: metal, cloth, bone, thin things, tall things, and anything built from many parts with air between them.

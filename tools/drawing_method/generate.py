@@ -166,8 +166,10 @@ def check():
 # ── into the game ────────────────────────────────────────────────────────────────────────────
 def settle(g, t, k):
     """A generated picture as a sprite of the method, with no hand work: cut to the template's outline (a pixel the
-    generator left empty keeps the template's), a black outline replaced, each face brought to its template's brightness."""
-    A, B = g[..., 3] > 127, t[..., 3] > 0; o = np.where((A & B)[..., None], g, t); o[~B] = 0; o[B, 3] = 255
+    generator left empty takes its nearest painted neighbor), a black outline replaced, each face brought to its template's brightness."""
+    A, B = g[..., 3] > 127, t[..., 3] > 0; o = np.where(B[..., None], g, 0); py, px = np.where(A & B)
+    for y, x in zip(*np.where(B & ~A)): j = np.argmin((py - y) ** 2 + (px - x) ** 2); o[y, x] = g[py[j], px[j]]
+    o[B, 3] = 255
     pad = np.pad(B, 1); edge = B & ~(pad[2:, 1:-1] & pad[:-2, 1:-1] & pad[1:-1, 2:] & pad[1:-1, :-2]); L = o[..., :3] @ LUM
     dark = edge & (L < 30); o[dark] = t[dark]
     L, Q = o[..., :3] @ LUM, t[..., :3] @ LUM
