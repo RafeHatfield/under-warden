@@ -39,11 +39,13 @@ public class FloorArtUnchangedTests
             "A file the floor is made from has changed. The floor never changes: see docs/DRAWING-METHOD.md.");
     }
 
-    /// <summary>Test-room objects (9940 to 9958, tools/drawing_method/land.py) share the folder but are not floor.</summary>
+    /// <summary>Test-room objects share the folder but are not floor: the stand-ins (9940 to 9958, land.py), the art
+    /// generator's templates (9960 to 9963, templates.py) and its results (9970 to 9973, generate.py), all in
+    /// tools/drawing_method.</summary>
     private static bool IsStandIn(string file)
     {
         var parts = Path.GetFileNameWithoutExtension(file).Split('_');
-        return parts.Length > 2 && int.TryParse(parts[2], out int id) && id is >= 9940 and <= 9958;
+        return parts.Length > 2 && int.TryParse(parts[2], out int id) && id is (>= 9940 and <= 9958) or (>= 9960 and <= 9963) or (>= 9970 and <= 9973);
     }
 
     private static string RepoRoot()

@@ -14,6 +14,8 @@ script that runs the engine under `xvfb-run`.
 | `oblique.py` | The slim oblique geometry. `Obj.part` for flat fronts with a depth, `Obj.round` for round things |
 | `objects.py` | The fifteen stand-ins. Copy `table()` or `chair()` to start a new object |
 | `land.py` | Writes the stand-ins as tiles 9940 to 9958. The output is the same every run |
+| `templates.py` | Draws the templates the art generator paints over, and writes them as tiles 9960 to 9963 |
+| `generate.py` | Sends the templates to the art generator, checks the angle held, and splits the result into the method's layers. Spends nothing without `--go` |
 | `column.py` | Writes the round column that lone wall squares become |
 | `pictures.py` | Draws the diagrams in the document |
 | `bind_pass.py` | Ties Rafe's one-build pass on the worn path check to the build that goes to the phone, once. See [PHONE-WALK-BUILD.md](../../docs/PHONE-WALK-BUILD.md) |
@@ -32,3 +34,28 @@ script that runs the engine under `xvfb-run`.
 
 **On the phone:** the room is walked as a review build of its own, beside the real game. See
 `tools/tier0_harness/build_review_app.sh` and set `TIER0_SCENE` to the room above.
+
+## Generated art: the test
+
+The generator can't be told an angle, so `templates.py` draws the object's shape, faces, bands and ropes, and the
+generator only repaints the surface. Because the shape doesn't move, the template's own map of front, top and side also
+splits the result into the game's layers. That is what makes it cheap to repeat, and it only works if the shape holds.
+
+**Making the pictures** needs a machine that has `PIXELLAB_API_TOKEN` in its environment, and Rafe's word for the credits:
+
+```
+python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
+python3 tools/drawing_method/generate.py                     # lists the 30 pictures, sends nothing
+python3 tools/drawing_method/generate.py --go --credits 30
+python3 tools/drawing_method/generate.py --check
+```
+
+Commit `tools/drawing_method/generated/raw/` (pictures and ledger) to the branch. It is safe to run again: a picture that
+is there isn't made twice. It stops at the limit, on any refusal, and after the first call that costs other than 1 credit.
+
+**The 30:** each object at three strengths (150, 225, 300: how tightly it must keep to the template) with three seeds, and
+once with no template at all. That last one should fail the check. If it passes, the check is worthless.
+
+`--check` calls a picture HOLDS, TONE ONLY (the shape held but a face lost its light or dark, which `--place` puts back) or
+FAILS. Then `--place chest=<picture> barrel=<picture> barricade=<picture>` writes tiles 9970 to 9973, and
+`scenes/tier1_generated_test.json` is the room to see them in.
