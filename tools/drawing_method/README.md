@@ -155,7 +155,7 @@ The table, bed and sarcophagus are two squares wide here and the game gives each
 What came back (05a02267): 91 pictures hold the angle, 8 to look at, 15 with only the tone off (`--place` mends that), 84 fail.
 Strength 225 is the safe one for round, thin and figure-like things; 150 holds for boxes and gives them more of their own detail.
 
-- **30 of the 33 are in the rooms as generated.** The other three (urn, stalagmites, mushroom cluster) have second templates and wait for them.
+- **30 of the 33 are in the rooms as generated.** The other three (urn, stalagmites, mushroom cluster) were drawn again, see below.
 - **Gained most:** desk, tool rack, sarcophagus, bed, wardrobe, fireplace, throne, alchemy table.
 - **No picture passes, and it doesn't matter:** coal pile, chain, bucket and vine. The check compares light and dark, and that has no
   meaning on a heap or on a chain two pixels thick. By eye they look right, but they gain little over the template.
@@ -178,7 +178,7 @@ globe=globe_s225_1338 pipe_across=pipe_across_s225_1338 pipe_upright=pipe_uprigh
 glowing_mushroom=glowing_mushroom_s225_1337 vine=own:vine_s225_1337
 ```
 
-### Second tries, doors, stairs and flat things (templates 2026-12-26, nothing generated yet)
+### Second tries, doors, stairs and flat things (2026-12-26, 54 credits)
 
 Templates 10730 to 10752, generated from 10760. Rooms: `scenes/tier1_doors_across.json`, `tier1_doors_up.json`, `tier1_flat_things.json`.
 
@@ -188,9 +188,24 @@ Templates 10730 to 10752, generated from 10760. Rooms: `scenes/tier1_doors_acros
   the drawings in the rooms: "They're awesome, ship it".
 - **54 pictures:** the three second tries, two doors, the stairs, the mat, the grate and the drain, at 150 and 225, three seeds.
 - **Two doors, not six.** The locked one is the closed one with a lock drawn on, and the open one is cut from the same leaf, so
-  that a door is still the same door when it opens. That step of `--place` is not written yet.
+  that a door is still the same door when it opens. `doors()` in `generate.py` does it when `--place` gets both doors at once.
 - **Not generated:** bones, straw, moss, puddle and cobweb. They are thin or see-through, and the generator breaks those up.
 - A scene can now say `"on": "flat"` for something that lies in or on the floor.
+
+What came back (8b8833b3): 12 hold, 2 with only the tone off, 40 fail.
+
+- **Generated ones in the rooms:** urn, mushroom cluster, both doors (and the four made from them) and the drain.
+- **The drawing stays:** stalagmites (the generator loses the rings that make them read as dripped stone), stairs, prayer mat, grate.
+- **Why the flat ones fail:** the generator cuts away the background, and it takes a flat frame that touches the picture's edge for
+  background. The stairs lost their stone rim, the grate its bars, the front-facing door its planks in four of six. The check reports
+  this as "slid 3 px", but nothing slid. For flat things, draw them by hand.
+
+Picks:
+
+```
+urn_tall=urn_tall_s225_1339 mushroom_bent=mushroom_bent_s225_1339 drain=drain_s225_1339
+door_across=door_across_s150_1339 door_up=door_up_s225_1338
+```
 
 The game would need: a second door picture for walls that run up the screen in place of the quarter turn it does today, two squares
 tall; no fade on grates, drains and mats (it draws all of them at 70% today); and cobwebs in the top corners of a room only.

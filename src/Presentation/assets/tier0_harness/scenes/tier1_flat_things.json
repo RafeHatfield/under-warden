@@ -2,7 +2,7 @@
   "name": "tier1_flat_things",
   "_what": [
     "DOORS, STAIRS AND FLAT THINGS: stairs, and things that lie flat. The rules in tools/drawing_method/fixtures.py are approved (Rafe, 2026-12-26).",
-    "Templates 10730 to 10752. Review only. No theme or prop pool names these ids."
+    "Drawn 10730 to 10752, generated 10760 to 10781; the stairs and the flat things but the drain stay as drawn. Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
   "height": 24,
@@ -120,7 +120,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: stairs_down"
+      "why": "drawn: stairs_down"
     },
     {
       "tileId": 10743,
@@ -129,7 +129,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: prayer_mat"
+      "why": "drawn: prayer_mat"
     },
     {
       "tileId": 10744,
@@ -138,7 +138,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: bones_a"
+      "why": "drawn: bones_a"
     },
     {
       "tileId": 10745,
@@ -147,7 +147,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: bones_b"
+      "why": "drawn: bones_b"
     },
     {
       "tileId": 10746,
@@ -156,7 +156,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: bones_c"
+      "why": "drawn: bones_c"
     },
     {
       "tileId": 10747,
@@ -165,7 +165,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: straw"
+      "why": "drawn: straw"
     },
     {
       "tileId": 10748,
@@ -174,7 +174,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: puddle"
+      "why": "drawn: puddle"
     },
     {
       "tileId": 10749,
@@ -183,7 +183,7 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: moss"
+      "why": "drawn: moss"
     },
     {
       "tileId": 10750,
@@ -192,16 +192,16 @@
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: grate"
+      "why": "drawn: grate"
     },
     {
-      "tileId": 10751,
+      "tileId": 10781,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: drain"
+      "why": "generated: drain"
     },
     {
       "tileId": 10752,
@@ -210,7 +210,7 @@
       "blocks": true,
       "shape": "box",
       "on": "wall",
-      "why": "template: cobweb"
+      "why": "drawn: cobweb"
     }
   ]
 }

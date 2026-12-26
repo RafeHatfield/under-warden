@@ -2,7 +2,7 @@
   "name": "tier1_doors_up",
   "_what": [
     "DOORS, STAIRS AND FLAT THINGS: doors in walls that run up the screen: closed on the left, open and locked on the right. The rules in tools/drawing_method/fixtures.py are approved (Rafe, 2026-12-26).",
-    "Templates 10730 to 10752. Review only. No theme or prop pool names these ids."
+    "Drawn 10730 to 10752, generated 10760 to 10781; the stairs and the flat things but the drain stay as drawn. Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
   "height": 24,
@@ -260,58 +260,58 @@
       }
     },
     {
-      "tileId": 10736,
+      "tileId": 10766,
       "x": 4,
       "y": 11,
       "blocks": true,
       "shape": "box",
       "on": "wall",
-      "why": "template: door_up"
+      "why": "generated: door_up"
     },
     {
-      "tileId": 10737,
+      "tileId": 10767,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: door_up"
+      "why": "generated: door_up"
     },
     {
-      "tileId": 10738,
+      "tileId": 10768,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
       "on": "wall",
-      "why": "template: door_up_open"
+      "why": "generated: door_up_open"
     },
     {
-      "tileId": 10739,
+      "tileId": 10769,
       "x": 10,
       "y": 11,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: door_up_open"
+      "why": "generated: door_up_open"
     },
     {
-      "tileId": 10740,
+      "tileId": 10770,
       "x": 10,
       "y": 13,
       "blocks": true,
       "shape": "box",
       "on": "wall",
-      "why": "template: door_up_locked"
+      "why": "generated: door_up_locked"
     },
     {
-      "tileId": 10741,
+      "tileId": 10771,
       "x": 10,
       "y": 14,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: door_up_locked"
+      "why": "generated: door_up_locked"
     }
   ]
 }

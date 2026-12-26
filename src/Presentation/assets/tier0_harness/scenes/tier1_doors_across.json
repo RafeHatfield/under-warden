@@ -2,7 +2,7 @@
   "name": "tier1_doors_across",
   "_what": [
     "DOORS, STAIRS AND FLAT THINGS: doors in walls that run across: closed, open, locked. The rules in tools/drawing_method/fixtures.py are approved (Rafe, 2026-12-26).",
-    "Templates 10730 to 10752. Review only. No theme or prop pool names these ids."
+    "Drawn 10730 to 10752, generated 10760 to 10781; the stairs and the flat things but the drain stay as drawn. Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
   "height": 24,
@@ -206,49 +206,49 @@
       }
     },
     {
-      "tileId": 10733,
+      "tileId": 10763,
       "x": 4,
       "y": 9,
       "blocks": true,
       "shape": "box",
       "on": "floor",
-      "why": "template: door_across"
+      "why": "generated: door_across"
     },
     {
-      "tileId": 10734,
+      "tileId": 10764,
       "x": 7,
       "y": 9,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: door_across_open"
+      "why": "generated: door_across_open"
     },
     {
-      "tileId": 10735,
+      "tileId": 10765,
       "x": 10,
       "y": 9,
       "blocks": true,
       "shape": "box",
       "on": "floor",
-      "why": "template: door_across_locked"
+      "why": "generated: door_across_locked"
     },
     {
-      "tileId": 10733,
+      "tileId": 10763,
       "x": 5,
       "y": 16,
       "blocks": true,
       "shape": "box",
       "on": "floor",
-      "why": "template: door_across"
+      "why": "generated: door_across"
     },
     {
-      "tileId": 10734,
+      "tileId": 10764,
       "x": 9,
       "y": 16,
       "blocks": true,
       "shape": "box",
       "on": "flat",
-      "why": "template: door_across_open"
+      "why": "generated: door_across_open"
     }
   ]
 }

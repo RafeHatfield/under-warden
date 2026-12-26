@@ -332,11 +332,34 @@ def own(g, t, k):
     return T, K
 
 
+def doors(across, up):
+    """The other four doors, from the two generated ones, so that a door is still the same door when it opens. The lock, the handle and the
+    shapes are the templates' own; the wood and the straps are the generated ones. Returns {name: (sprite, planes)}."""
+    T = {n: load(n) for n in ("door_across", "door_across_open", "door_across_locked", "door_up", "door_up_open", "door_up_locked")}
+    out, new = {}, lambda n, m: np.abs(T[n + "_locked"][0] - T[n][0])[..., :3].sum(-1) * m > 24
+    for n, g in (("door_across", across), ("door_up", up)):                          # locked: whatever the lock changes, on the generated door
+        t = T[n + "_locked"][0]; o = g.astype(float).copy(); m = new(n, t[..., 3] > 0); o[m] = t[m]; o[t[..., 3] == 0] = 0; out[n + "_locked"] = o
+    leaf = across[14:32, 9:28].astype(float).copy(); leaf[:, 0, :3] *= .75          # open, up the screen: the front again, its hinge end cut off
+    o = np.zeros_like(T["door_up_open"][0]); o[16:34, 7:26] = leaf; out["door_up_open"] = o
+    t = T["door_across_open"][0]; o = t.copy(); L = across[..., :3].astype(float) @ LUM; wood = lambda c: c[..., 0] > c[..., 2] * 1.15
+    for y, x in zip(*np.where(t[..., 3] > 0)):
+        if y > 12 and (x < 3 or x > 28): o[y, x] = across[y, x]; continue            # open, across: the generated posts, and its grain on the drawn edge
+        gy, gx = 16 + y % 14, 5 + (x * 7 + y // 14 * 5) % 20
+        if wood(t[y, x, :3]) and wood(across[gy, gx, :3].astype(float)): o[y, x, :3] *= np.clip(L[gy, gx] / np.median(L[17:31, 4:28]), .8, 1.2)
+    out["door_across_open"] = o
+    return {n: (np.clip(o, 0, 255).astype(np.uint8), T[n][1]) for n, o in out.items()}
+
+
 def place(picks):
+    done = {}
     for n, pick in picks.items():
         t, k = load(n); keep = pick.startswith("own:"); g = native(Image.open(f"{RAW}/{pick.removeprefix('own:')}.png"))
         if keep: t, k = own(g, t, k)
-        print(n, pick, tp.place(tp.IDS[n][1], liked(settle(g, t, k), t, k) if n in STRENGTHS else settle(g, t, k), k, n not in tp.HUNG))
+        o = done[n] = liked(settle(g, t, k), t, k) if n in STRENGTHS else settle(g, t, k)
+        if n == "door_up": m = load("door_up_locked")[0][..., 3] == 0; h = m & (t[..., 3] > 0); h[44:48, 17:21] |= t[44:48, 17:21, 3] > 0; h[:, :19] = False; o[h] = t[h]  # its handle
+        print(n, pick, tp.place(tp.IDS[n][1], o, k, n not in tp.HUNG, tp.see(n)))
+    if "door_across" in done and "door_up" in done:
+        for n, (o, k) in doors(done["door_across"], done["door_up"]).items(): print(n, "from the two doors", tp.place(tp.IDS[n][1], o, k, n not in tp.HUNG))
 
 
 if __name__ == "__main__":
