@@ -46,7 +46,7 @@ splits the result into the game's layers. That is what makes it cheap to repeat,
 ```
 python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
 python3 tools/drawing_method/generate.py                     # lists batch one's 153 pictures, sends nothing
-python3 tools/drawing_method/generate.py --go --credits 153
+python3 tools/drawing_method/generate.py --go --credits 297
 python3 tools/drawing_method/generate.py --check
 ```
 
@@ -122,3 +122,21 @@ candle, signpost, open chest, empty chest, and:
 
 The altar and the tall statue need a wider or taller footprint in `config/props.yaml`, where both are one square today.
 The review room gives rubble a shadow as if it stood tall. That is the room's doing, not the drawing's.
+
+### Batch two: the first theme's own rooms, floors 1 to 6 (templates 2026-12-26, nothing generated yet)
+
+`first_theme.py`: 32 objects, 33 templates (two armor stands). Ids 10000 to 10037, generated 10050 to 10087. Rooms:
+`scenes/tier1_first_theme_*.json`. What each thing is comes from its description in `config/props.yaml`.
+
+297 pictures: 33 templates, three strengths, three seeds. Look at what batch one says about strength 110 first: on round two
+nothing with a side held at 110, so dropping it there would save a third.
+
+What was new:
+
+- **A ball** (`ball()`, the globe and the mushroom caps): a plain circle from every side, so no top and no side. Only its
+  shading makes it round: lightest a third of the way down and a little left, darkest underneath.
+- **Turned things** (`turned()`, urn, cauldron, bucket, stems): one width for each row, with a lit shoulder where it narrows.
+- **Iron is drawn a little blue.** Under the orange lamp plain grey turns tan: a breastplate read as a shirt, coal as brown rubble.
+- **The bed breaks the "8 deep against a wall" rule.** It lies along the wall and is 20 deep, because a bed 8 deep is a bench.
+
+The table, bed and sarcophagus are two squares wide here and the game gives each one square. The alchemy table already has three.

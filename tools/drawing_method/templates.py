@@ -12,33 +12,10 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import objects as ob
-from oblique import *
+from kit import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "generated", "templates")
-R = ob.R
-# Aged wood, less orange than the stand-ins': the lamp adds the warmth. Section 11, "Wood color".
-OAK, OAK_D, GREY_W, PALE_W = (104, 88, 62), (72, 60, 44), (98, 92, 78), (124, 106, 76)
-STEEL, STEEL_L, HEMP, END = (58, 58, 60), (112, 112, 112), (142, 124, 88), (138, 118, 84)
-
-
-def planks(w, h, col, seams, kind="woodh"):
-    """A front of horizontal boards: a dark line at each seam row, a light one under it."""
-    a = R(w, h, col, kind)
-    for y in seams:
-        a[y, :, :3] *= .5
-        if y + 1 < h: a[y + 1, :, :3] *= 1.12
-    return a
-
-
-def strap(a, x, w=3, col=STEEL):
-    """An iron band down a front, with a rivet near each end."""
-    a[:, x:x + w, :3] = col
-    a[:, x, :3] = np.array(col) * 1.35; a[:, x + w - 1, :3] = np.array(col) * .7
-    for y in (1, a.shape[0] - 2): a[y, x + 1, :3] = STEEL_L
-    return a
-
-
 def chest():
     """A box and a lid that overhangs it by 1, on two runners. The straps go up the front and over the top."""
     o = Obj(32, 32)
@@ -55,7 +32,7 @@ def chest():
     return o
 
 
-def barrel():
+def barrel(water=False):
     """Staves, three hoops, an oval lid sunk in its rim. Round: no side (section 6)."""
     o = Obj(32, 32); h, e, cx = 17, 5.0, M + 15.5                           # stave height, half the lid's height
     half = lambda v: 9.6 + 1.5 * np.sin(np.pi * np.clip(v / h, 0, 1))      # the bulge
@@ -71,8 +48,9 @@ def barrel():
             lid = ((x - cx) / 9.6) ** 2 + ((y - (base - h)) / e) ** 2
             if lid <= 1.04:
                 c = np.array(PALE_W) * (1.0 if lid > .66 else .86) * (1 + .04 * rng.normal())
-                if lid <= .66 and (x - int(cx)) % 4 == 0: c = c * .66
-                if .5 < lid <= .66 and y < base - h: c = c * .6              # the rim stands above the boards
+                if water and lid <= .66: c = np.array((46, 60, 64)) * (.6 if y < base - h - 1.6 else 1.5 if y == int(base - h + 1) and 1 < x - cx < 6 or y == int(base - h + 2) and -5 < x - cx < -2 else 1)
+                if lid <= .66 and not water and (x - int(cx)) % 4 == 0: c = c * .66
+                if not water and .5 < lid <= .66 and y < base - h: c = c * .6              # the rim stands above the boards
                 o.put(y, x, c, 2)
             elif abs(u) <= 1 and 0 <= v <= h + .5:
                 ang = np.arcsin(np.clip(u, -1, 1)); st = (ang + np.pi / 2) / (np.pi / 7); f = 1.1 - .42 * abs(u) ** 2.4
@@ -82,7 +60,7 @@ def barrel():
                     if z <= v < z + 2.4: c = np.array(STEEL) * (1.35 if v < z + 1 else .85)
                 if v > h - .6: f *= .62
                 o.put(y, x, c * f, 1)
-    o.put(int(base - h + 2), int(cx) + 3, np.array((26, 22, 18)), 2)        # the bung
+    if not water: o.put(int(base - h + 2), int(cx) + 3, np.array((26, 22, 18)), 2)        # the bung
     return o
 
 
@@ -109,20 +87,6 @@ def barricade():
 
 
 # ── round two: air between parts, thin metal, cloth, steel against a wall, a tall stone ─────────
-BRASS_O, BRASS_D, WAX_O, BLADE, BLADE_D = (138, 114, 66), (92, 74, 42), (178, 168, 138), (150, 152, 152), (96, 98, 102)
-ROCK, ROCK_D, RED, BONE_O = (118, 113, 100), (92, 88, 78), (108, 42, 36), (166, 156, 128)
-
-
-def shape(rows, key, k=None):
-    """A small front drawn as text: one letter per pixel, '.' is air, key gives each letter its color."""
-    a = np.zeros((len(rows), max(map(len, rows)), 4))
-    for y, r in enumerate(rows):
-        for x, c in enumerate(r):
-            if c in key: a[y, x, :3] = key[c]; a[y, x, 3] = 255
-    if k: n = fill(a.shape[1], a.shape[0], (100, 100, 100), k); a[..., :3] *= n[..., :3] / 100
-    return a
-
-
 def chair():
     """Four legs, a plank seat, and a ladder back that floor shows through. Parts go in back to front."""
     o = Obj(32, 32); x, w = 6, 17
@@ -205,19 +169,6 @@ def standing_stone():
 
 
 # ── batch one: what the game places at every depth ──────────────────────────────────────────────
-DARK_IN, GOLD, GOLD_L, BURLAP, IRON_D, EMBER = (30, 25, 21), (164, 128, 56), (214, 178, 92), (128, 110, 80), (52, 50, 50), (176, 74, 34)
-S4 = dict(l=(146, 141, 126), m=(118, 113, 100), d=(88, 84, 74), k=(46, 44, 40), s=(164, 160, 146))                  # carved stone, lit to dark
-
-
-def lines(o, x, z, h, d, D, w, along=(), across=(), k=.6):
-    """Seams on the top of a part already laid down: `along` runs back with the slant from these columns of the front,
-    `across` runs left to right at these steps back."""
-    X, Y, t = M + x + rn(K * d), o.g - z - h - rn(K * d), rn(K * D)
-    for j in range(1, t + 1):
-        for xx in range(w):
-            if (xx in along or j in across) and o.cls[Y - j, X + xx + j] == 2: o.rgb[Y - j, X + xx + j] *= k
-
-
 def crate():
     """Nailed boards in a frame: a dark gap inside the frame, one cross board, nail heads at the corners."""
     o = Obj(32, 32); w, h = 22, 16; a = planks(w, h, OAK, (6, 9)); a[3:-3, 3:-3, :3] *= .8
@@ -459,7 +410,11 @@ IDS = dict(chest=(9960, 9970), barrel=(9961, 9971), barricade=(9962, 9972), chai
 _i = 9900                                                                   # batch one: 9900 up, and the generated one 20 above it
 for _n in list(ALL)[8:]: IDS[_n] = (_i, _i + 20); _i += 2 if _n in ("statue", "altar") else 1
 PILLAR = _i                                                                 # not a template: the walls' round column, as it is
-HUNG = {"banner"}                                                           # on the wall: no shade at a foot
+import first_theme as ft                                                    # the first theme's own rooms: 10000 up, and the generated one 50 above it
+FIRST = {n: f or (lambda: barrel(water=True)) for n, f in ft.ALL.items()}; ALL.update(FIRST); _i = 10000
+WIDE = dict(table=2, bed=2, sarcophagus=2, alchemy_table=3)
+for _n in FIRST: IDS[_n] = (_i, _i + 50); _i += WIDE.get(_n, 1)
+HUNG = {"banner", "chain", "pipe_across", "pipe_upright", "vine"}                                                           # on the wall: no shade at a foot
 
 
 def built(name):
