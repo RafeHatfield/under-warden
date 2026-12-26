@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_laboratory",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE LABORATORY, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,51 +313,51 @@
       ]
     },
     {
-      "tileId": 10028,
+      "tileId": 10078,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: alchemy_table",
+      "why": "generated: alchemy_table",
       "w": 3,
       "h": 1,
       "layout": [
-        10028,
-        10029,
-        10030
+        10078,
+        10079,
+        10080
       ]
     },
     {
-      "tileId": 10031,
+      "tileId": 10081,
       "x": 9,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: bottle_shelf"
+      "why": "generated: bottle_shelf"
     },
     {
-      "tileId": 10031,
+      "tileId": 10081,
       "x": 11,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: bottle_shelf"
+      "why": "generated: bottle_shelf"
     },
     {
-      "tileId": 10032,
+      "tileId": 10082,
       "x": 5,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "template: globe"
+      "why": "generated: globe"
     },
     {
-      "tileId": 10004,
+      "tileId": 10054,
       "x": 10,
       "y": 13,
       "blocks": true,
       "shape": "round",
-      "why": "template: cauldron"
+      "why": "generated: cauldron"
     }
   ]
 }

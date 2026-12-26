@@ -1,7 +1,7 @@
 {
   "name": "tier1_doors_across",
   "_what": [
-    "DOORS, STAIRS AND FLAT THINGS: doors in walls that run across: closed, open, locked. The rules in tools/drawing_method/fixtures.py are proposed, not approved.",
+    "DOORS, STAIRS AND FLAT THINGS: doors in walls that run across: closed, open, locked. The rules in tools/drawing_method/fixtures.py are approved (Rafe, 2026-12-26).",
     "Templates 10730 to 10752. Review only. No theme or prop pool names these ids."
   ],
   "width": 17,

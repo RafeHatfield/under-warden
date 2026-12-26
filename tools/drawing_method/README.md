@@ -135,7 +135,7 @@ chest_empty_s225_1339 own:rubble_s150_1337 rubble_slab_s225_1338 rubble_chips_s2
 - **Rubble fails the check and is fine.** Loose stones may change outline. The slab and chips were cut back to the template.
 - Where the drawing is a clear figure, 150 is better than 225. Where it is a box or a tub, 225 keeps it straight.
 
-### Batch two: the first theme's own rooms, floors 1 to 6 (templates 2026-12-26, nothing generated yet)
+### Batch two: the first theme's own rooms, floors 1 to 6 (2026-12-26, 198 credits)
 
 `first_theme.py`: 32 objects, 33 templates (two armor stands). Ids 10000 to 10037, generated 10050 to 10087. Rooms:
 `scenes/tier1_first_theme_*.json`. What each thing is comes from its description in `config/props.yaml`.
@@ -152,13 +152,40 @@ What was new:
 
 The table, bed and sarcophagus are two squares wide here and the game gives each one square. The alchemy table already has three.
 
+What came back (05a02267): 91 pictures hold the angle, 8 to look at, 15 with only the tone off (`--place` mends that), 84 fail.
+Strength 225 is the safe one for round, thin and figure-like things; 150 holds for boxes and gives them more of their own detail.
+
+- **30 of the 33 are in the rooms as generated.** The other three (urn, stalagmites, mushroom cluster) have second templates and wait for them.
+- **Gained most:** desk, tool rack, sarcophagus, bed, wardrobe, fireplace, throne, alchemy table.
+- **No picture passes, and it doesn't matter:** coal pile, chain, bucket and vine. The check compares light and dark, and that has no
+  meaning on a heap or on a chain two pixels thick. By eye they look right, but they gain little over the template.
+- **Weak:** the stand with armor (it reads as a crumpled shirt; the bare one is clearer). The glowing mushroom turns olive in
+  the lamp and gives no light of its own yet. The upright pipe still looks cut short.
+- `own:` is wrong for the bucket: it loses the handle. Right for the chain and the vine.
+
+Picks:
+
+```
+table=table_s150_1337 desk=desk_s150_1339 fireplace=fireplace_s150_1338 cauldron=cauldron_s225_1339
+bed=bed_s225_1339 nightstand=nightstand_s225_1337 wardrobe=wardrobe_s225_1338
+armor_stand=armor_stand_s225_1339 armor_stand_full=armor_stand_full_s225_1337
+training_dummy=training_dummy_s225_1339 forge=forge_s225_1338 anvil=anvil_s225_1338
+tool_rack=tool_rack_s225_1339 workbench=workbench_s225_1338 coal_pile=coal_pile_s225_1337
+water_barrel=water_barrel_s150_1338 sarcophagus=sarcophagus_s225_1338 tombstone=tombstone_s225_1339
+cage=cage_s150_1338 iron_bars=iron_bars_s150_1338 chain=own:chain_s225_1337 bucket=bucket_s225_1338
+throne=throne_s225_1339 alchemy_table=alchemy_table_s225_1339 bottle_shelf=bottle_shelf_s225_1339
+globe=globe_s225_1338 pipe_across=pipe_across_s225_1338 pipe_upright=pipe_upright_s225_1337
+glowing_mushroom=glowing_mushroom_s225_1337 vine=own:vine_s225_1337
+```
+
 ### Second tries, doors, stairs and flat things (templates 2026-12-26, nothing generated yet)
 
 Templates 10730 to 10752, generated from 10760. Rooms: `scenes/tier1_doors_across.json`, `tier1_doors_up.json`, `tier1_flat_things.json`.
 
 - **Second tries** (`urn_tall`, `stalagmite_wet`, `mushroom_bent`): Rafe couldn't tell what the urn was, the stalagmites looked like
   shark teeth and the mushroom stalk was too straight.
-- **The rules for doors, stairs and flat things are proposed, not approved.** They are at the top of `fixtures.py`.
+- **The rules for doors, stairs and flat things are approved.** They are at the top of `fixtures.py`. Rafe, 2026-12-26, on
+  the drawings in the rooms: "They're awesome, ship it".
 - **54 pictures:** the three second tries, two doors, the stairs, the mat, the grate and the drain, at 150 and 225, three seeds.
 - **Two doors, not six.** The locked one is the closed one with a lock drawn on, and the open one is cut from the same leaf, so
   that a door is still the same door when it opens. That step of `--place` is not written yet.

@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_library_kitchen",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE LIBRARY AND THE KITCHEN, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,49 +313,49 @@
       ]
     },
     {
-      "tileId": 10002,
+      "tileId": 10052,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: desk"
+      "why": "generated: desk"
     },
     {
-      "tileId": 10032,
+      "tileId": 10082,
       "x": 5,
       "y": 11,
       "blocks": true,
       "shape": "round",
-      "why": "template: globe"
+      "why": "generated: globe"
     },
     {
-      "tileId": 10003,
+      "tileId": 10053,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: fireplace"
+      "why": "generated: fireplace"
     },
     {
-      "tileId": 10004,
+      "tileId": 10054,
       "x": 11,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "template: cauldron"
+      "why": "generated: cauldron"
     },
     {
-      "tileId": 10000,
+      "tileId": 10050,
       "x": 4,
       "y": 13,
       "blocks": true,
       "shape": "box",
-      "why": "template: table",
+      "why": "generated: table",
       "w": 2,
       "h": 1,
       "layout": [
-        10000,
-        10001
+        10050,
+        10051
       ]
     },
     {
@@ -367,12 +367,12 @@
       "why": "generated: chair"
     },
     {
-      "tileId": 10017,
+      "tileId": 10067,
       "x": 9,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: water_barrel"
+      "why": "generated: water_barrel"
     }
   ]
 }

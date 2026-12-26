@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_bedroom",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE BEDROOM, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,47 +313,47 @@
       ]
     },
     {
-      "tileId": 10008,
+      "tileId": 10058,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: wardrobe"
+      "why": "generated: wardrobe"
     },
     {
-      "tileId": 10007,
+      "tileId": 10057,
       "x": 9,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: nightstand"
+      "why": "generated: nightstand"
     },
     {
-      "tileId": 10005,
+      "tileId": 10055,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: bed",
+      "why": "generated: bed",
       "w": 2,
       "h": 1,
       "layout": [
-        10005,
-        10006
+        10055,
+        10056
       ]
     },
     {
-      "tileId": 10000,
+      "tileId": 10050,
       "x": 9,
       "y": 13,
       "blocks": true,
       "shape": "box",
-      "why": "template: table",
+      "why": "generated: table",
       "w": 2,
       "h": 1,
       "layout": [
-        10000,
-        10001
+        10050,
+        10051
       ]
     },
     {

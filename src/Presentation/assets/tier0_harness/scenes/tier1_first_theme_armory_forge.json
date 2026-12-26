@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_armory_forge",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE ARMORY AND THE FORGE, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,76 +313,76 @@
       ]
     },
     {
-      "tileId": 10012,
+      "tileId": 10062,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: forge"
+      "why": "generated: forge"
     },
     {
-      "tileId": 10014,
+      "tileId": 10064,
       "x": 9,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: tool_rack"
+      "why": "generated: tool_rack"
     },
     {
-      "tileId": 10015,
+      "tileId": 10065,
       "x": 11,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: workbench"
+      "why": "generated: workbench"
     },
     {
-      "tileId": 10013,
+      "tileId": 10063,
       "x": 5,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "template: anvil"
+      "why": "generated: anvil"
     },
     {
-      "tileId": 10016,
+      "tileId": 10066,
       "x": 5,
       "y": 14,
       "blocks": false,
       "shape": "box",
-      "why": "template: coal_pile"
+      "why": "generated: coal_pile"
     },
     {
-      "tileId": 10017,
+      "tileId": 10067,
       "x": 4,
       "y": 13,
       "blocks": true,
       "shape": "round",
-      "why": "template: water_barrel"
+      "why": "generated: water_barrel"
     },
     {
-      "tileId": 10009,
+      "tileId": 10059,
       "x": 9,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: armor_stand"
+      "why": "generated: armor_stand"
     },
     {
-      "tileId": 10010,
+      "tileId": 10060,
       "x": 11,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: armor_stand_full"
+      "why": "generated: armor_stand_full"
     },
     {
-      "tileId": 10011,
+      "tileId": 10061,
       "x": 10,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "template: training_dummy"
+      "why": "generated: training_dummy"
     }
   ]
 }

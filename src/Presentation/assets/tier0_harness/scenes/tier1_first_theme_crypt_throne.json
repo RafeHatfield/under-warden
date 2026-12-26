@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_crypt_throne",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE CRYPT AND THE THRONE ROOM, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -322,12 +322,12 @@
       "on": "wall"
     },
     {
-      "tileId": 10027,
+      "tileId": 10077,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: throne"
+      "why": "generated: throne"
     },
     {
       "tileId": 9992,
@@ -339,58 +339,58 @@
       "on": "wall"
     },
     {
-      "tileId": 10018,
+      "tileId": 10068,
       "x": 9,
       "y": 11,
       "blocks": true,
       "shape": "box",
-      "why": "template: sarcophagus",
+      "why": "generated: sarcophagus",
       "w": 2,
       "h": 1,
       "layout": [
-        10018,
-        10019
+        10068,
+        10069
       ]
     },
     {
-      "tileId": 10021,
+      "tileId": 10730,
       "x": 9,
       "y": 13,
       "blocks": true,
       "shape": "round",
-      "why": "template: urn"
+      "why": "second template, not generated yet: urn"
     },
     {
-      "tileId": 10021,
+      "tileId": 10730,
       "x": 11,
       "y": 13,
       "blocks": true,
       "shape": "round",
-      "why": "template: urn"
+      "why": "second template, not generated yet: urn"
     },
     {
-      "tileId": 10020,
+      "tileId": 10070,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: tombstone"
+      "why": "generated: tombstone"
     },
     {
-      "tileId": 10020,
+      "tileId": 10070,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "template: tombstone"
+      "why": "generated: tombstone"
     },
     {
-      "tileId": 10022,
+      "tileId": 10731,
       "x": 10,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: stalagmite"
+      "why": "second template, not generated yet: stalagmite"
     }
   ]
 }

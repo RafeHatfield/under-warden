@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_prison",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE PRISON, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,62 +313,62 @@
       ]
     },
     {
-      "tileId": 10024,
+      "tileId": 10074,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: iron_bars"
+      "why": "generated: iron_bars"
     },
     {
-      "tileId": 10024,
+      "tileId": 10074,
       "x": 11,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: iron_bars"
+      "why": "generated: iron_bars"
     },
     {
-      "tileId": 10025,
+      "tileId": 10075,
       "x": 5,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: chain",
+      "why": "generated: chain",
       "on": "wall"
     },
     {
-      "tileId": 10025,
+      "tileId": 10075,
       "x": 9,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: chain",
+      "why": "generated: chain",
       "on": "wall"
     },
     {
-      "tileId": 10023,
+      "tileId": 10073,
       "x": 10,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: cage"
+      "why": "generated: cage"
     },
     {
-      "tileId": 10026,
+      "tileId": 10076,
       "x": 5,
       "y": 13,
       "blocks": false,
       "shape": "round",
-      "why": "template: bucket"
+      "why": "generated: bucket"
     },
     {
-      "tileId": 10023,
+      "tileId": 10073,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: cage"
+      "why": "generated: cage"
     }
   ]
 }

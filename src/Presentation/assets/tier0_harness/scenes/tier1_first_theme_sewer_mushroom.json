@@ -2,7 +2,7 @@
   "name": "tier1_first_theme_sewer_mushroom",
   "_what": [
     "BATCH TWO OF THE GENERATED ART: THE SEWER AND THE MUSHROOM CAVE, floors 1 to 6. The middle room of tier1_drawing_method with that room's own objects.",
-    "For now it holds our templates, ids 10000 to 10037 (tools/drawing_method/first_theme.py), beside a few objects already generated.",
+    "Generated pictures, ids 10050 to 10087. The urn, stalagmites and mushroom cluster are second templates (10730 to 10732), not generated yet.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,89 +313,89 @@
       ]
     },
     {
-      "tileId": 10033,
+      "tileId": 10083,
       "x": 4,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: pipe_across",
+      "why": "generated: pipe_across",
       "on": "wall"
     },
     {
-      "tileId": 10033,
+      "tileId": 10083,
       "x": 5,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: pipe_across",
+      "why": "generated: pipe_across",
       "on": "wall"
     },
     {
-      "tileId": 10034,
+      "tileId": 10084,
       "x": 6,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: pipe_upright",
+      "why": "generated: pipe_upright",
       "on": "wall"
     },
     {
-      "tileId": 10037,
+      "tileId": 10087,
       "x": 9,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: vine",
+      "why": "generated: vine",
       "on": "wall"
     },
     {
-      "tileId": 10037,
+      "tileId": 10087,
       "x": 11,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "template: vine",
+      "why": "generated: vine",
       "on": "wall"
     },
     {
-      "tileId": 10035,
+      "tileId": 10732,
       "x": 9,
       "y": 11,
       "blocks": true,
       "shape": "round",
-      "why": "template: mushroom_cluster"
+      "why": "second template, not generated yet: mushroom_cluster"
     },
     {
-      "tileId": 10035,
+      "tileId": 10732,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "template: mushroom_cluster"
+      "why": "second template, not generated yet: mushroom_cluster"
     },
     {
-      "tileId": 10036,
+      "tileId": 10086,
       "x": 11,
       "y": 13,
       "blocks": true,
       "shape": "round",
-      "why": "template: glowing_mushroom"
+      "why": "generated: glowing_mushroom"
     },
     {
-      "tileId": 10022,
+      "tileId": 10731,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: stalagmite"
+      "why": "second template, not generated yet: stalagmite"
     },
     {
-      "tileId": 10022,
+      "tileId": 10731,
       "x": 9,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: stalagmite"
+      "why": "second template, not generated yet: stalagmite"
     }
   ]
 }

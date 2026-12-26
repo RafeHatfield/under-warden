@@ -1,4 +1,4 @@
-"""Templates for what belongs to the walls and the floor: doors, stairs, and things that lie flat. PROPOSED rules, not yet approved:
+"""Templates for what belongs to the walls and the floor: doors, stairs, and things that lie flat. the rules Rafe approved on 2026-12-26 ("They're awesome, ship it"):
 
 DOOR    A door is a thin wall of planks, so it obeys the wall rules: it never leans. As tall as a wall's front, 16.
         In a wall that runs across: a flat front, and floor shows over its top edge.
