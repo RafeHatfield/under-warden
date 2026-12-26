@@ -2,7 +2,7 @@
   "name": "tier1_batch_one_b",
   "_what": [
     "BATCH ONE OF THE GENERATED ART, ROOM B: shrine and fountain. The middle room of tier1_drawing_method with the objects the game places at every depth.",
-    "For now it holds our templates, ids 9900 to 9919 (tools/drawing_method/templates.py). 9919 is the walls' own round column.",
+    "Generated over our templates by tools/drawing_method/generate.py, ids 9920 to 9938. Their templates are 9900 to 9918, in the same order. 9919 is the walls' own round column.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,80 +313,80 @@
       ]
     },
     {
-      "tileId": 9911,
+      "tileId": 9931,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: planter"
+      "why": "generated: planter"
     },
     {
-      "tileId": 9904,
+      "tileId": 9924,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: bench"
+      "why": "generated: bench"
     },
     {
-      "tileId": 9908,
+      "tileId": 9928,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: altar",
+      "why": "generated: altar",
       "w": 2,
       "h": 1,
       "layout": [
-        9908,
-        9909
+        9928,
+        9929
       ]
     },
     {
-      "tileId": 9905,
+      "tileId": 9925,
       "x": 9,
       "y": 11,
       "blocks": true,
       "shape": "box",
-      "why": "template: statue",
+      "why": "generated: statue",
       "w": 1,
       "h": 2,
       "layout": [
-        9905,
-        9906
+        9925,
+        9926
       ]
     },
     {
-      "tileId": 9907,
+      "tileId": 9927,
       "x": 11,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "template: statue_small"
+      "why": "generated: statue_small"
     },
     {
-      "tileId": 9910,
+      "tileId": 9930,
       "x": 9,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: fountain"
+      "why": "generated: fountain"
     },
     {
-      "tileId": 9903,
+      "tileId": 9923,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "round",
-      "why": "template: brazier"
+      "why": "generated: brazier"
     },
     {
-      "tileId": 9912,
+      "tileId": 9932,
       "x": 7,
       "y": 14,
       "blocks": false,
       "shape": "round",
-      "why": "template: candle"
+      "why": "generated: candle"
     },
     {
       "tileId": 9919,
@@ -394,7 +394,7 @@
       "y": 11,
       "blocks": true,
       "shape": "round",
-      "why": "template: pillar"
+      "why": "generated: pillar"
     }
   ]
 }

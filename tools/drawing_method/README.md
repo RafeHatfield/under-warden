@@ -45,8 +45,8 @@ splits the result into the game's layers. That is what makes it cheap to repeat,
 
 ```
 python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
-python3 tools/drawing_method/generate.py                     # lists batch one's 153 pictures, sends nothing
-python3 tools/drawing_method/generate.py --go --credits 297
+python3 tools/drawing_method/generate.py                     # lists batch two's 198 pictures, sends nothing
+python3 tools/drawing_method/generate.py --go --credits 198
 python3 tools/drawing_method/generate.py --check
 ```
 
@@ -105,7 +105,7 @@ In the room: `chair_s150_1337`, `own:candle_stand_s150_1339`, `own:banner_s110_1
 
 Not tried: creatures, bone, glass, moss, water, and anything that moves.
 
-### Batch one: what the game places at every depth (templates 2026-12-26, nothing generated yet)
+### Batch one: what the game places at every depth (2026-12-26, 153 credits)
 
 Templates 9900 to 9918, generated 9920 to 9938. Rooms: `scenes/tier1_batch_one_a.json` and `tier1_batch_one_b.json`.
 
@@ -123,13 +123,24 @@ candle, signpost, open chest, empty chest, and:
 The altar and the tall statue need a wider or taller footprint in `config/props.yaml`, where both are one square today.
 The review room gives rubble a shadow as if it stood tall. That is the room's doing, not the drawing's.
 
+**What came back.** The check held 2 of 45 at strength 110, 15 of 51 at 150, 38 of 51 at 225 and 6 of 6 at 300. All 27 rubbles failed it.
+
+Picked: `crate_s150_1338 shelf_s225_1339 sack_s225_1339 own:brazier_s150_1337 bench_s225_1338 planter_s225_1339 candle_s225_1338
+signpost_s225_1339 fountain_s225_1338 statue_s150_1338 statue_small_s225_1338 altar_s150_1338 chest_open_s225_1337
+chest_empty_s225_1339 own:rubble_s150_1337 rubble_slab_s225_1338 rubble_chips_s225_1338`
+
+- **Real gains:** the tall statue (hands and a true sword), the altar (cut blocks, a fringed cloth), the first rubble (one lump became
+  separate stones), the planter (its plant now stands off the wall). **Some:** crate, bench, sack, brazier.
+  **About even:** shelf, candle, signpost, fountain, both chests, the slab and the chips. **Still weak:** the small statue.
+- **Rubble fails the check and is fine.** Loose stones may change outline. The slab and chips were cut back to the template.
+- Where the drawing is a clear figure, 150 is better than 225. Where it is a box or a tub, 225 keeps it straight.
+
 ### Batch two: the first theme's own rooms, floors 1 to 6 (templates 2026-12-26, nothing generated yet)
 
 `first_theme.py`: 32 objects, 33 templates (two armor stands). Ids 10000 to 10037, generated 10050 to 10087. Rooms:
 `scenes/tier1_first_theme_*.json`. What each thing is comes from its description in `config/props.yaml`.
 
-297 pictures: 33 templates, three strengths, three seeds. Look at what batch one says about strength 110 first: on round two
-nothing with a side held at 110, so dropping it there would save a third.
+198 pictures: 33 templates, strengths 150 and 225, three seeds. 110 is gone: it held 2 of 45 in batch one.
 
 What was new:
 

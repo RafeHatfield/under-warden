@@ -372,12 +372,28 @@ def iron_bars():
 
 
 def chain():
-    """Bolted to the wall: two ring plates, two hanging chains, and the manacles still locked shut. Front only."""
-    o = Obj(32, 32, foot=1); k = dict(l=(168, 184, 202), i=(130, 142, 156), d=(84, 92, 104), k=(38, 38, 42))
-    for x, t in ((3, ["ddkkkdd", "liiiiid", "diikiid", "..lkd..", ".l...d.", ".l...d.", "..iid..", "...l...", "...i...", "..lid..", ".l...d.", ".llliid", "ll...id", "l.....d", "ii...dd", ".iiddd."][1:]),
-                 (18, ["liiiiid", "diikiid", "..lkd..", ".l...d.", ".l...d.", "..iid..", ".llliid", "ll...id", "l.....d", "ii...dd", ".iiddd."])):
-        flat(o, shape(t, k), x, z=15 - len(t))
-    return o
+    """Bolted to the wall: one heavy chain slung between two ring bolts, and a locked manacle hanging from each. The slung
+    chain is what says chain: two straight ones with a cuff below read as wine glasses. Front only."""
+    o = Obj(32, 32, foot=1); a = np.zeros((16, 30, 4)); L, I, D_, B = (172, 188, 206), (128, 140, 154), (74, 82, 94), (34, 34, 38)
+    def px(y, x, c): a[y, x, :3] = c; a[y, x, 3] = 255
+    path = [(int(round(1.5 + 7.2 * (1 - ((x - 14.5) / 11.5) ** 2))), x) for x in range(3, 27)]
+    for i, (y, x) in enumerate(path):                                                            # a link seen flat is a ring 4 wide, the next is edge on
+        q = i % 6; steep = abs(x - 14.5) > 8
+        if q < 4:
+            for dy in (-1, 0, 1):
+                if dy or q in (0, 3): px(max(0, y + dy), x, (L, I, D_)[dy + 1])
+                else: px(y, x, B)
+        else:
+            for dy in ((0, 1) if not steep else (-1, 0, 1)): px(max(0, y + dy), x, I if dy < 1 else D_)
+    for bx, s in ((0, 1), (24, -1)):
+        for y in range(4):
+            for x in range(6): px(y, bx + x, L if y == 0 else D_ if y == 3 or x == 5 else I)
+        px(1, bx + 1, B); px(1, bx + 4, B)
+        for y, r in enumerate((".li...", ".id...", "..li..", "..id..", ".lli..", "l...i.", "l....d", "i....d", "ii..dd", ".iddd.")):
+            for x, c in enumerate(r):
+                if c != ".": px(4 + y, bx + (x if s > 0 else 5 - x), dict(l=L, i=I, d=D_)[c])
+        for x in (2, 3): px(13, bx + x, I); px(14, bx + x, D_)                                     # the lock
+    return flat(o, a, 1)
 
 
 def bucket():
@@ -480,14 +496,17 @@ def pipe_across():
 
 
 def pipe_upright():
-    """On the wall, the full height of its front: the same pipe standing, one bolted collar, a bracket, rust. Front only."""
-    o = Obj(32, 32, foot=1); r = np.random.default_rng(6); a = np.zeros((16, 13, 4))
-    a[:, 3:10, :3] = np.array(PIPE)[None]; a[:, 3:10, 3] = 255; a[..., :3] *= 1 + .05 * r.normal(0, 1, (16, 13, 1))
-    for y, k in ((4, 1.2), (5, 1.05), (6, .55), (7, 1.12), (8, .75)): a[y, 1:12, :3] = np.array([PIPE[0]] * 2 + PIPE[1:6] + [PIPE[5]] * 2 + [PIPE[6]] * 2) * k; a[y, 1:12, 3] = 255
-    a[5, [2, 10], :3] = a[7, [2, 10], :3] = STEEL_L
-    for y, x in ((9, 5), (10, 5), (10, 6), (11, 5), (12, 6), (1, 7), (2, 7), (2, 8), (14, 7)): a[y, x, :3] = np.array((124, 80, 52)) * r.uniform(.85, 1.1)
-    a[12:14, :, :3] = np.array(STEEL) * np.array([1.4, .8])[:, None, None]; a[12:14, :, 3] = 255
-    return flat(o, a, 9)
+    """On the wall, the full height of its front: a thick pipe and a thin one side by side, held by one long bracket, so that it
+    reads as pipework. One pipe alone read as a stub. Front only."""
+    o = Obj(32, 32, foot=1); r = np.random.default_rng(6); a = np.zeros((16, 22, 4)); thin = [PIPE[0], PIPE[1], PIPE[3], PIPE[6]]
+    a[:, 3:10, :3] = np.array(PIPE)[None]; a[:, 3:10, 3] = 255; a[:, 14:18, :3] = np.array(thin)[None]; a[:, 14:18, 3] = 255
+    a[..., :3] *= 1 + .05 * r.normal(0, 1, (16, 22, 1))
+    for y, k in ((9, 1.2), (10, 1.0), (11, .55), (12, 1.1), (13, .72)): a[y, 1:12, :3] = np.array([PIPE[0]] * 2 + PIPE[1:6] + [PIPE[5]] * 2 + [PIPE[6]] * 2) * k; a[y, 1:12, 3] = 255
+    a[10, [2, 10], :3] = a[12, [2, 10], :3] = STEEL_L
+    a[3:5, :21, :3] = np.array(STEEL) * np.array([1.45, .8])[:, None, None]; a[3:5, :21, 3] = 255; a[3, [1, 11, 19], :3] = STEEL_L
+    for y, k in ((7, 1.2), (8, .7)): a[y, 13:19, :3] = np.array([PIPE[1], PIPE[1], PIPE[2], PIPE[4], PIPE[5], PIPE[6]]) * k; a[y, 13:19, 3] = 255
+    for y, x in ((5, 5), (6, 5), (6, 6), (7, 6), (8, 5), (14, 7), (15, 7), (1, 8), (9, 15), (10, 15), (11, 15), (11, 16), (5, 16)): a[y, x, :3] = np.array((124, 80, 52)) * r.uniform(.85, 1.1)
+    a[0, 3:10, :3] *= .55; a[0, 14:18, :3] *= .55; return flat(o, a, 5)
 
 
 def _cap(o, cx, z, r, col, d=0, stem=5, sw=4, spots=()):

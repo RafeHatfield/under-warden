@@ -2,7 +2,7 @@
   "name": "tier1_batch_one_a",
   "_what": [
     "BATCH ONE OF THE GENERATED ART, ROOM A: storage. The middle room of tier1_drawing_method with the objects the game places at every depth.",
-    "For now it holds our templates, ids 9900 to 9919 (tools/drawing_method/templates.py). 9919 is the walls' own round column.",
+    "Generated over our templates by tools/drawing_method/generate.py, ids 9920 to 9938. Their templates are 9900 to 9918, in the same order. 9919 is the walls' own round column.",
     "Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
@@ -313,84 +313,84 @@
       ]
     },
     {
-      "tileId": 9900,
+      "tileId": 9920,
       "x": 4,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: crate"
+      "why": "generated: crate"
     },
     {
-      "tileId": 9900,
+      "tileId": 9920,
       "x": 5,
       "y": 11,
       "blocks": true,
       "shape": "box",
-      "why": "template: crate"
+      "why": "generated: crate"
     },
     {
-      "tileId": 9902,
+      "tileId": 9922,
       "x": 4,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "template: sack"
+      "why": "generated: sack"
     },
     {
-      "tileId": 9901,
+      "tileId": 9921,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "template: shelf"
+      "why": "generated: shelf"
     },
     {
-      "tileId": 9916,
+      "tileId": 9936,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "template: signpost"
+      "why": "generated: signpost"
     },
     {
-      "tileId": 9913,
-      "x": 5,
-      "y": 13,
-      "blocks": false,
-      "shape": "box",
-      "why": "template: rubble"
-    },
-    {
-      "tileId": 9914,
-      "x": 9,
-      "y": 14,
-      "blocks": false,
-      "shape": "box",
-      "why": "template: rubble_slab"
-    },
-    {
-      "tileId": 9915,
-      "x": 9,
-      "y": 11,
-      "blocks": false,
-      "shape": "box",
-      "why": "template: rubble_chips"
-    },
-    {
-      "tileId": 9917,
+      "tileId": 9937,
       "x": 9,
       "y": 12,
       "blocks": true,
       "shape": "box",
-      "why": "template: chest_open"
+      "why": "generated: chest_open"
     },
     {
-      "tileId": 9918,
+      "tileId": 9938,
       "x": 11,
       "y": 13,
       "blocks": true,
       "shape": "box",
-      "why": "template: chest_empty"
+      "why": "generated: chest_empty"
+    },
+    {
+      "tileId": 9933,
+      "x": 5,
+      "y": 13,
+      "blocks": false,
+      "shape": "box",
+      "why": "generated: rubble"
+    },
+    {
+      "tileId": 9934,
+      "x": 9,
+      "y": 14,
+      "blocks": false,
+      "shape": "box",
+      "why": "generated: rubble_slab"
+    },
+    {
+      "tileId": 9935,
+      "x": 9,
+      "y": 11,
+      "blocks": false,
+      "shape": "box",
+      "why": "generated: rubble_chips"
     },
     {
       "tileId": 9970,

@@ -2,7 +2,7 @@
 
     python3 tools/drawing_method/generate.py                     # says what it would do. Spends nothing
     python3 tools/drawing_method/generate.py --selftest          # proves the check can fail. Spends nothing
-    python3 tools/drawing_method/generate.py --go --credits 297  # SPENDS. Only on Rafe's word
+    python3 tools/drawing_method/generate.py --go --credits 198  # SPENDS. Only on Rafe's word
     python3 tools/drawing_method/generate.py --check             # measures what is in generated/raw/
     python3 tools/drawing_method/generate.py --place crate=crate_s150_1338 sack=own:...
 
@@ -27,7 +27,7 @@ ROUNDS = {1: (("chest", "barrel", "barricade"), (150, 225, 300), True),
           2: (("chair", "candle_stand", "banner", "weapon_rack", "standing_stone"), (110, 150, 225), False),
           3: (("crate", "shelf", "sack", "brazier", "bench", "statue", "statue_small", "altar", "fountain", "planter", "candle", "rubble",
                "rubble_slab", "rubble_chips", "signpost", "chest_open", "chest_empty"), (110, 150, 225), False),
-          4: (tuple(tp.FIRST), (110, 150, 225), False)}
+          4: (tuple(tp.FIRST), (150, 225), False)}                          # 110 held 2 of 45 in round 3, so it is gone
 STRENGTHS = dict(chest_open=(150, 225, 300), chest_empty=(150, 225, 300))   # these two must stay the chest Rafe liked
 ROUND = 4
 WORDS = dict(
@@ -116,7 +116,7 @@ WORDS = dict(
          "gaps between the bars",
     iron_bars="a small barred opening: five thick dull iron bars with one flat cross bar, set in a frame of rough grey stone blocks, "
               "plain darkness behind",
-    chain="two old iron chains hanging side by side from bolted iron plates, each ending in a closed iron manacle, dull worn metal",
+    chain="one heavy old iron chain slung between two bolted iron plates, a closed iron manacle hanging below each plate, dull worn metal",
     bucket="a small old dented iron bucket with a thin wire handle, empty and dark inside, dull worn metal with a seam",
     throne="an old carved stone throne: a high back with four points and a worn carved crest, thick square arms, a plain worn seat, on one "
            "broad stone step, all one grey stone",
@@ -129,8 +129,8 @@ WORDS = dict(
           "on a turned brass foot",
     pipe_across="a thick old iron pipe running straight across: dull grey-green metal, one bolted collar in the middle, two dark iron "
                 "brackets, patches of brown rust, a small damp drip stain",
-    pipe_upright="a short straight thick old iron pipe standing upright: dull grey-green metal, one bolted collar, one dark iron bracket, "
-                 "patches of brown rust",
+    pipe_upright="two old iron pipes standing upright side by side, one thick and one thin: dull grey-green metal, one bolted collar, one "
+                 "long dark iron bracket across both, patches of brown rust",
     mushroom_cluster="a cluster of five pale mushrooms of different heights: round tan caps, thick pale stems, dark gills under the caps, "
                      "growing from a crack in brown earth",
     glowing_mushroom="one big mushroom with two tiny ones beside it: a wide domed dull sea-green cap with a few pale spots, dark gills, a "

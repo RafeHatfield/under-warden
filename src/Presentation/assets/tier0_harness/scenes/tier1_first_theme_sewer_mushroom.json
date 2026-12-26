@@ -332,7 +332,7 @@
     },
     {
       "tileId": 10034,
-      "x": 3,
+      "x": 6,
       "y": 9,
       "blocks": true,
       "shape": "box",
