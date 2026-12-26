@@ -194,13 +194,27 @@ def settle(g, t, k):
         m = (k[..., i] > 0) & B
         if m.any():
             o[m, :3] *= np.clip(Q[m].mean() / max(1, L[m].mean()), .6, 1.7)
-            tint = t[m][:, :3].mean(0) / np.maximum(1, o[m][:, :3].mean(0)); o[m, :3] *= 1 + .7 * (np.clip(tint, .7, 1.4) - 1)
+            tint = t[m][:, :3].mean(0) / np.maximum(1, o[m][:, :3].mean(0)); hue = lambda c: c / np.maximum(8, c.mean(-1, keepdims=True))
+            near = np.clip(1.5 - np.abs(hue(o[m][:, :3]) - hue(o[m][:, :3].mean(0))).max(1) / .3, 0, 1)[:, None]  # its main material only:
+            o[m, :3] *= 1 + .7 * near * (np.clip(tint, .7, 1.4) - 1)                                       # bone on red cloth stays bone
     return np.clip(o, 0, 255).astype(np.uint8)
+
+
+def own(g, t, k):
+    """For a round or flat hung thing only (no side to speak of, so no angle to lose): keep the picture's own outline, and give each new pixel the
+    face and the reference color of the nearest template pixel. A template cut would chop a redrawn candle arm."""
+    if (k[..., 2] > 0).sum() > 40: sys.exit("this object has a side, so it keeps its template's outline")
+    A, B = g[..., 3] > 127, t[..., 3] > 0; by, bx = np.where(B); T, K = np.zeros_like(t), np.zeros_like(k)
+    for y, x in zip(*np.where(A)):
+        j = np.argmin((by - y) ** 2 + (bx - x) ** 2); T[y, x] = t[by[j], bx[j]]; K[y, x] = k[by[j], bx[j]]
+    return T, K
 
 
 def place(picks):
     for n, pick in picks.items():
-        t, k = load(n); print(n, pick, tp.place(tp.IDS[n][1], settle(native(Image.open(f"{RAW}/{pick}.png")), t, k), k, n not in tp.HUNG))
+        t, k = load(n); keep = pick.startswith("own:"); g = native(Image.open(f"{RAW}/{pick.removeprefix('own:')}.png"))
+        if keep: t, k = own(g, t, k)
+        print(n, pick, tp.place(tp.IDS[n][1], settle(g, t, k), k, n not in tp.HUNG))
 
 
 if __name__ == "__main__":

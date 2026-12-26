@@ -63,8 +63,8 @@ and a tall two-tile thing. Strengths 110, 150 and 225, three seeds. No pictures 
 
 `--check` calls a picture HOLDS, TONE ONLY (the shape held but a face lost its light or dark, which `--place` puts back) or
 FAILS. Then `--place chest=<picture> barrel=<picture> barricade=<picture>` writes tiles 9970 to 9973 (round two:
-9990 to 9995). The rooms to see them in are `scenes/tier1_generated_test.json` and, still holding round two's templates,
-`scenes/tier1_generated_test_2.json`.
+9990 to 9995). The rooms to see them in are `scenes/tier1_generated_test.json` and `scenes/tier1_generated_test_2.json`.
+For a round or flat hung thing, `--place banner=own:<picture>` keeps the picture's own outline instead of the template's.
 
 ### What came back (2026-12-26, 30 pictures, 30 credits)
 
@@ -82,4 +82,25 @@ In the room: `chest_s150_1339`, `barrel_s225_1339`, `barricade_s150_1337`. Rafe,
 - **Half the generator's detail is dropped.** It paints at twice our pixel size, and the game keeps every second pixel.
 - **Wood is still too orange in the lamp's light**, though the pictures themselves are brown. That is not the generator's doing.
 
-Not tried: metal, cloth, bone, thin things, tall things, and anything built from many parts with air between them.
+### Round two (2026-12-26, 45 pictures, 45 credits)
+
+In the room: `chair_s150_1337`, `own:candle_stand_s150_1339`, `own:banner_s110_1338`, `weapon_rack_s150_1339`,
+`standing_stone_s225_1338`. **Not judged by Rafe yet.**
+
+| Strength | Hold | What it is good for |
+|---|---|---|
+| 225 | 14 of 15, and 1 tone fix | Anything whose marks matter. The rune came back as drawn |
+| 150 | 5 of 15, 2 tone fixes, 2 to look at | The most useful end for objects with parts |
+| 110 | 0 of 15, 1 to look at | Flat hung things, where there is no angle to lose |
+
+- **It adds most where the template is crude.** The weapon rack's blunt shapes became a sword and two axes, and the banner got
+  a better skull, folds and a gold hem. The candle stand got turned arms and a stem. The stone gained a little.
+  The chair is about even with its template.
+- **It invents.** Loose, the stone's rune became a cross or a T, and the mace became an axe. Hold tight (225), or redraw the mark after.
+- **The check is about angle, not looks.** It fails a redrawn candle arm or banner hem that is fine to use, so round and flat
+  things are judged by eye and keep their own outline. Things with a side must still pass or be cut to the template.
+- **Color.** `--place` pulls the object's main material most of the way to the template's color. On round one's chest that only
+  makes the right side less red. The chest in the room is the one Rafe liked, placed before this was added.
+- **Cost for one object:** 6 to 9 pictures, a template, and a look to choose.
+
+Not tried: creatures, bone, glass, moss, water, and anything that moves.

@@ -2,8 +2,8 @@
   "name": "tier1_generated_test_2",
   "_what": [
     "THE GENERATED ART TEST, ROUND TWO. The middle room of tier1_drawing_method, with five harder objects:",
-    "chair, candle stand, banner, weapon rack, standing stone. For now it holds our templates, ids 9980 to 9985.",
-    "Review only. No theme or prop pool names these ids."
+    "chair, candle stand, banner, weapon rack, standing stone. Generated over our templates by tools/drawing_method/generate.py,",
+    "ids 9990 to 9995. Their templates are 9980 to 9985, in the same order. Review only. No theme or prop pool names these ids."
   ],
   "width": 17,
   "height": 24,
@@ -321,50 +321,50 @@
       ]
     },
     {
-      "tileId": 9982,
+      "tileId": 9992,
       "x": 5,
       "y": 9,
       "blocks": true,
       "shape": "box",
-      "why": "new: banner",
+      "why": "generated: banner",
       "on": "wall"
     },
     {
-      "tileId": 9983,
+      "tileId": 9993,
       "x": 10,
       "y": 10,
       "blocks": true,
       "shape": "box",
-      "why": "new: weapon_rack"
+      "why": "generated: weapon_rack"
     },
     {
-      "tileId": 9980,
+      "tileId": 9990,
       "x": 5,
       "y": 14,
       "blocks": true,
       "shape": "box",
-      "why": "new: chair"
+      "why": "generated: chair"
     },
     {
-      "tileId": 9981,
+      "tileId": 9991,
       "x": 10,
       "y": 12,
       "blocks": true,
       "shape": "round",
-      "why": "new: candle_stand"
+      "why": "generated: candle_stand"
     },
     {
-      "tileId": 9984,
+      "tileId": 9994,
       "x": 4,
       "y": 11,
       "blocks": true,
       "shape": "box",
-      "why": "new: standing_stone",
+      "why": "generated: standing_stone",
       "w": 1,
       "h": 2,
       "layout": [
-        9984,
-        9985
+        9994,
+        9995
       ]
     }
   ]
