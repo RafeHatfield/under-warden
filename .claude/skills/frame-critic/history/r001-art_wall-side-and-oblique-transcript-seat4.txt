@@ -1,0 +1,45 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+BEST_WHY: The props are the best made of the three, and they are placed where the story makes sense. The A-frame barricade in 2 sits inside the corridor mouth at the top right of the room (around x505–565, y395–450). It is grounded on the floor and fills the gap, so it reads as a soldier's repair that blocks a passage. In 1 the same prop is perched on top of the wall. At the bottom left of 2, the three X-braces and the barrel (x185–365, y650–705) fill the gap in the south wall as one line of salvage. The barrel's banding is desaturated to roughly the value of the floor, and its base has a dark contact edge, so it sits on the stone instead of floating. That is the only prop in the set that reads as part of the world and not pasted on top of it. The wall-face strip along the north side of the room (y425–455) gets a proper end cap at the corridor (x490–500), and the small pinned fittings along it at x295 and x455 are legible.
+
+WORST: 1
+WORST_WHY: The geometry and the props don't agree with each other. The A-frame and its horizontal planks (x580–690, y405–465) are drawn over the top of the wall face east of the corridor, not on the floor. They overlap the wall strip and the dark wall-top above it, so the barricade blocks nothing. The corridor itself (x505–535, y395–450) has a slanted dark slab cutting into it that matches no wall edge around it. At the bottom, a dark parallelogram leans off the right side of the block in the south wall gap (x375–405, y650–710). It is a sheared shape that belongs to no tile and looks like a rendering glitch. The flaws all three frames share are listed under FLAGGED and the FLIP blocks.
+
+FLAGGED: 1, 2, 3
+
+- **All three:**
+  - The unlit wall mass is drawn as large flat polygons with hard straight seams and no texture. The clearest are the big top-left region (x0–440, y0–390) and the slanted planes inside the right-hand wall block (x570–690, y100–390). They look like a Voronoi or shatter filter, not stone.
+  - The pillar west of the figure (x262–297, y538–640) is a flat beige rectangle with one value, no texture and no edge treatment. It looks like a placeholder box.
+  - Long thin black crack curves run across the floor over dozens of tiles, ignoring the tile joints (for example from x300, y640 to x440, y515, and the arc at x570–750, y640–720). Real cracks would break at the joints, so these read as vector lines laid over the art.
+  - The lighting steps up tile by tile. Hard-edged brighter squares sit inside the pool, at about x395–430, y545–580 and x395–450, y470–500.
+- **1:** the barricade on the wall top and the sheared slab, both described under WORST_WHY.
+- **2:** The brightest, blown-out patch of floor (x450–570, y470–560) sits about two tiles to the right of the figure, not on it. The figure is supposed to be the only light, so the light reads as coming from the wrong place.
+- **3:** The tied timber bundle (x380–500, y590–640) and the crate (x190–305, y475–515) are saturated, cartoon orange with flat two-tone shading and no contact shadow. They sit on top of the scene, not in it.
+
+SHIP: NONE
+
+FLIP 1:
+- Move the A-frame and planks off the wall top and into the corridor mouth at x505–565. Its feet should land on floor tiles and it should be clipped behind the wall face where they meet.
+- Delete the slanted slab inside the corridor (x505–535, y395–450), or square it to the corridor walls.
+- Delete the sheared parallelogram at x375–405, y650–710. Give the block in the south gap a square, tile-aligned edge.
+- Replace the flat polygon fill in the unlit wall masses with a tiling stone-top texture. Keep the darkness, lose the hard faceted seams.
+- Give the pillar at x262–297, y538–640 a texture, a lit top edge, a shaded side and a contact shadow, or replace it with a drawn prop.
+- Cut the long procedural crack curves. Draw cracks per tile that stop at or follow the joints, only a few to a room.
+- Smooth the lighting so the falloff is continuous per pixel, not stepped per tile.
+
+FLIP 2:
+- Centre the light on the figure. Move the brightest patch from x450–570, y470–560 onto the figure's tile and pull the overexposed peak down so it stops clipping to flat yellow.
+- Replace the flat polygon fill in the unlit wall masses (x0–440, y0–390 and x570–690, y100–390) with textured stone tops. No hard faceted seams.
+- Texture and shade the beige pillar at x262–297, y538–640 and give it a contact shadow.
+- Replace the long floor crack curves with per-tile cracks that respect the joints.
+- Remove the per-tile brightness steps inside the light pool (around x395–450, y470–580).
+
+FLIP 3:
+- Bring the timber bundle (x380–500, y590–640) and the crate (x190–305, y475–515) down in saturation and value to sit with the barrel-and-stone palette. Add shading in several steps with a lit side, plus a dark contact shadow under each.
+- Draw the rope lashing on the bundle as wound turns that cross over and under the timber, not a flat band.
+- Replace the flat polygon fill in the unlit wall masses with textured stone tops.
+- Texture and shade the beige pillar at x262–297, y538–640 and give it a contact shadow.
+- Replace the long floor crack curves with per-tile cracks that respect the joints.
+- Remove the per-tile brightness steps inside the light pool.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

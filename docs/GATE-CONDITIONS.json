@@ -46,8 +46,8 @@
    "exception": {
     "ruled": "RULED (Rafe, 2026-12-25): 'Yes, this build only', answering 'Can this one phone build skip the worn path check?' The build is the drawing-method walk of PR #227 (walls with a side, round columns, slim oblique objects). It covers that one build's lane-window-held check and nothing else: not the art critic, not a later build, not the merge. #184 still owns the fix.",
     "owner": "#184",
-    "build_id": "UNBOUND",
-    "frame_sha256": "UNBOUND",
+    "build_id": "961844195524d92194b694c3b5c2e7b2a2cac4d09a5f10dbb096e927cf4547c5",
+    "frame_sha256": "db59292d4ec473b857e3527de84c617e0f89c47418ad694d8f696e719877f771",
     "_binding": "UNBOUND matches no build, so the check still binds. The critic captures its own frame and that frame is part of the build, so the build that ships cannot be named before the critic has run on it. tools/drawing_method/bind_pass.py fills both in once, for the tree the critic gate opened on, and refuses a second build. Measured on this tree before the critic (2026-12-25): on-lane 0.1060, lane-vs-flank 0.5062, floor 0.1440; it was 0.1051 on October's frame.",
     "_superseded": "Rafe's exception of 2026-10-16 covered build c8932ed3 (id 4bfed5ee...) only and lapsed with it. Its full words are in this file's history."
    }
