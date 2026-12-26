@@ -2,9 +2,9 @@
 
     python3 tools/drawing_method/generate.py                     # says what it would do. Spends nothing
     python3 tools/drawing_method/generate.py --selftest          # proves the check can fail. Spends nothing
-    python3 tools/drawing_method/generate.py --go --credits 45   # SPENDS. Only on Rafe's word
+    python3 tools/drawing_method/generate.py --go --credits 153  # SPENDS. Only on Rafe's word
     python3 tools/drawing_method/generate.py --check             # measures what is in generated/raw/
-    python3 tools/drawing_method/generate.py --place chair=chair_s150_1338 banner=...
+    python3 tools/drawing_method/generate.py --place crate=crate_s150_1338 sack=own:...
 
 Needs PIXELLAB_API_TOKEN in the environment for --go. Never paste it into a chat or a file.
 Every call is a row in generated/raw/ledger.jsonl with its picture beside it. It never makes a picture twice,
@@ -24,8 +24,11 @@ RAW = os.path.join(HERE, "generated", "raw")
 SEEDS = (1337, 1338, 1339)
 # what each round asked for: objects, strengths (lower = the generator repaints more), and one try with no template?
 ROUNDS = {1: (("chest", "barrel", "barricade"), (150, 225, 300), True),
-          2: (("chair", "candle_stand", "banner", "weapon_rack", "standing_stone"), (110, 150, 225), False)}
-ROUND = 2
+          2: (("chair", "candle_stand", "banner", "weapon_rack", "standing_stone"), (110, 150, 225), False),
+          3: (("crate", "shelf", "sack", "brazier", "bench", "statue", "statue_small", "altar", "fountain", "planter", "candle", "rubble",
+               "rubble_slab", "rubble_chips", "signpost", "chest_open", "chest_empty"), (110, 150, 225), False)}
+STRENGTHS = dict(chest_open=(150, 225, 300), chest_empty=(150, 225, 300))   # these two must stay the chest Rafe liked
+ROUND = 3
 WORDS = dict(
     chest="a closed wooden chest: old grey-brown oak boards with worn grain, two black iron straps with rivets over the "
           "front and lid, an iron lock plate",
@@ -42,7 +45,36 @@ WORDS = dict(
     weapon_rack="a wooden weapon rack: dark plank back board, a grey-brown oak ledge, holding a steel sword, a steel axe and "
                 "an iron spiked mace, upright, side by side",
     standing_stone="a tall weathered standing stone: rough grey rock with chips and cracks, one dark carved rune, two turns "
-                   "of hemp rope tied round it low down, on a rough stone base")
+                   "of hemp rope tied round it low down, on a rough stone base",
+    crate="a heavy old wooden crate: worn grey-brown oak boards in a pale board frame, one diagonal brace, dark gaps between "
+          "the boards, small iron nail heads at the corners, plank top",
+    shelf="an old wooden shelf standing against a wall, mostly empty: two boards in a grey-brown oak frame with a dark back, two "
+          "clay jars, a small wooden box, a coil of rope, a folded dark red cloth",
+    sack="a full burlap sack standing upright: rough coarse brown cloth with soft folds, one sewn patch, tied at the neck with "
+         "hemp rope",
+    brazier="an old brazier: a wide dull bronze bowl full of dark coals with a few dim red embers, on three splayed black iron "
+            "legs, no flame",
+    bench="a long old stone bench: one worn grey stone slab with a crack held by an iron cramp, on two rough stone blocks",
+    statue="a tall worn stone statue of a hooded robed figure facing forward, face lost in the shadow of the hood, both hands "
+           "resting on a stone sword held point down, on a square stepped stone plinth, all one grey stone",
+    statue_small="a small worn stone statue of a hooded robed figure facing forward, face lost in the shadow of the hood, hands "
+                 "folded into wide sleeves, on a low square stone plinth, all one grey stone",
+    altar="an old stone altar: a grey stone slab on a stone block with iron cramps, a stained dark red cloth with thin tarnished "
+          "gold edging down its middle, a dull bronze bowl, two pale candle stubs with small still flames",
+    fountain="a round stone fountain: a low round basin of worn grey stone blocks, still dark water, a short stone pillar in the "
+             "middle holding a small round bowl of dark water",
+    planter="a long stone planter against a wall: worn grey stone trough with two iron bands, dry earth, a dead leafless plant "
+            "with brittle brown stems and a few withered leaves",
+    candle="three pale tallow candle stubs of different heights melted together in one pool of wax, small still flames",
+    rubble="a low scatter of broken grey stone lumps with rough chipped faces and a little dust",
+    rubble_slab="a broken grey floor slab split in two, lying flat, with a few small stone chips",
+    rubble_chips="a thin scatter of small broken grey stones and chips",
+    signpost="an old wooden signpost: a wide worn grey-brown plank board held to one thick post by a black iron strap, a few dark "
+             "scratched lines of writing too worn to read, the post wedged in rough grey stones",
+    chest_open="an open old wooden chest, lid up and leaning back: brown oak boards with worn grain, two black iron straps, the dark "
+               "inside of the lid, a heap of dull tarnished gold coins",
+    chest_empty="an open old wooden chest, lid up and leaning back, empty: brown oak boards with worn grain, two black iron straps, "
+                "the dark inside of the lid, a bare dark hollow")
 TAIL = (". Keep the exact shape, outline and faces of the input. Matte, worn, muted colors, soft dark brown edges, no "
         "black outline, no glow, no cast shadow, transparent background.")
 
@@ -52,7 +84,7 @@ def jobs():
     generator does when nothing holds it."""
     names, strengths, bare = ROUNDS[ROUND]
     for n in names:
-        for s in strengths:
+        for s in STRENGTHS.get(n, strengths):
             for q in SEEDS: yield n, s, q
         if bare: yield n, 0, 1337
 
@@ -159,9 +191,10 @@ def selftest():
         flat = t.copy(); F = k[..., 0] > 0
         for p, dy, dx in ((1, 1, 0), (2, 0, -1)):                           # top and side take the front's own tone
             for y, x in zip(*np.where(k[..., p] > 0)):
-                q = next(((y + j * dy, x + j * dx) for j in range(1, 12) if 0 <= y + j * dy < len(t) and x + j * dx >= 0 and F[y + j * dy, x + j * dx]), None)
-                if q: flat[y, x, :3] = t[q][:3]
-        cases = [("no shading between faces", flat), ("moved 2 px", np.roll(t, 2, 1))] + ([("mirrored", t[:, ::-1])] if (k[..., 2] > 0).sum() > 40 else [])
+                q = [t[y + j * dy, x + j * dx, :3] for j in range(1, 9) if 0 <= y + j * dy < len(t) and x + j * dx >= 0 and F[y + j * dy, x + j * dx]][:3]
+                if q: flat[y, x, :3] = np.mean(q, 0)
+        m = measure(t, t, k); step = m["side"] < .9 or m["top"] > 1.15       # a sack has no faces, so no shading between them to lose
+        cases = [("no shading between faces", flat)] * step + [("moved 2 px", np.roll(t, 2, 1))] + ([("mirrored", t[:, ::-1])] if (k[..., 2] > 0).sum() > 40 else [])
         K0 = obl.K; obl.K = .5
         try:
             o = tp.ALL[n](); ys, xs = np.where(o.cls > 0); q = np.dstack([o.rgb, (o.cls > 0) * 255.])[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
@@ -200,6 +233,12 @@ def settle(g, t, k):
     return np.clip(o, 0, 255).astype(np.uint8)
 
 
+def liked(o, t, k):
+    """The open and empty chests keep the liked chest's own body, below the rim: templates.py drew it from that chest."""
+    yy, xx = np.mgrid[0:32, 0:32]; m = (t[..., 3] > 0) & ((k[..., 0] > 0) & (yy >= 21) | (k[..., 2] > 0) & (xx >= 25) & (yy >= 45 - xx))
+    o = o.copy(); o[m] = t[m]; return o
+
+
 def own(g, t, k):
     """For a round or flat hung thing only (no side to speak of, so no angle to lose): keep the picture's own outline, and give each new pixel the
     face and the reference color of the nearest template pixel. A template cut would chop a redrawn candle arm."""
@@ -214,7 +253,7 @@ def place(picks):
     for n, pick in picks.items():
         t, k = load(n); keep = pick.startswith("own:"); g = native(Image.open(f"{RAW}/{pick.removeprefix('own:')}.png"))
         if keep: t, k = own(g, t, k)
-        print(n, pick, tp.place(tp.IDS[n][1], settle(g, t, k), k, n not in tp.HUNG))
+        print(n, pick, tp.place(tp.IDS[n][1], liked(settle(g, t, k), t, k) if n in STRENGTHS else settle(g, t, k), k, n not in tp.HUNG))
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ script that runs the engine under `xvfb-run`.
 | `oblique.py` | The slim oblique geometry. `Obj.part` for flat fronts with a depth, `Obj.round` for round things |
 | `objects.py` | The fifteen stand-ins. Copy `table()` or `chair()` to start a new object |
 | `land.py` | Writes the stand-ins as tiles 9940 to 9958. The output is the same every run |
-| `templates.py` | Draws the templates the art generator paints over, and writes them as tiles 9960 to 9963 and 9980 to 9985 |
+| `templates.py` | Draws the templates the art generator paints over, and writes them as tiles 9960 to 9963 and 9980 to 9985, and batch one as 9900 to 9919 |
 | `generate.py` | Sends the templates to the art generator, checks the angle held, and splits the result into the method's layers. Spends nothing without `--go` |
 | `column.py` | Writes the round column that lone wall squares become |
 | `pictures.py` | Draws the diagrams in the document |
@@ -45,15 +45,15 @@ splits the result into the game's layers. That is what makes it cheap to repeat,
 
 ```
 python3 tools/drawing_method/generate.py --selftest          # must end in PASSED
-python3 tools/drawing_method/generate.py                     # lists round two's 45 pictures, sends nothing
-python3 tools/drawing_method/generate.py --go --credits 45
+python3 tools/drawing_method/generate.py                     # lists batch one's 153 pictures, sends nothing
+python3 tools/drawing_method/generate.py --go --credits 153
 python3 tools/drawing_method/generate.py --check
 ```
 
 Commit `tools/drawing_method/generated/raw/` (pictures and ledger) to the branch. It is safe to run again: a picture that
 is there isn't made twice. It stops at the limit, on any refusal, and after the first call that costs other than 1 credit.
 
-It works on round two unless told `--round 1`.
+It works on batch one (`--round 3`) unless told `--round 1` or `2`.
 
 **Round one, 30:** chest, barrel and barricade. Each object at three strengths (150, 225, 300: how tightly it must keep to the template) with three seeds, and
 once with no template at all. That last one should fail the check. If it passes, the check is worthless.
@@ -104,3 +104,21 @@ In the room: `chair_s150_1337`, `own:candle_stand_s150_1339`, `own:banner_s110_1
 - **Cost for one object:** 6 to 9 pictures, a template, and a look to choose.
 
 Not tried: creatures, bone, glass, moss, water, and anything that moves.
+
+### Batch one: what the game places at every depth (templates 2026-12-26, nothing generated yet)
+
+Templates 9900 to 9918, generated 9920 to 9938. Rooms: `scenes/tier1_batch_one_a.json` and `tier1_batch_one_b.json`.
+
+153 pictures: 17 templates, three strengths, three seeds. Crate, shelf, sack, brazier, bench, statue, altar, fountain, planter,
+candle, signpost, open chest, empty chest, and:
+
+- **Rubble, three templates.** The game puts about 74 on a floor, and one alone looks stamped. It must not be mirrored to get
+  more: a mirrored object shows its left side.
+- **Statue, two templates.** The tall one fills two squares, like the standing stone. The small one fits one square.
+- **Pillar, none.** 9919 is the walls' own round column, copied.
+- **Open and empty chest.** Their body is the liked chest's own pixels (tile 9970), and `--place` puts those pixels back
+  over whatever the generator made of them. Strengths 150, 225 and 300, because these two have to match. `Obj.at` pins the left
+  edge, so that the chest doesn't jump when it opens.
+
+The altar and the tall statue need a wider or taller footprint in `config/props.yaml`, where both are one square today.
+The review room gives rubble a shadow as if it stood tall. That is the room's doing, not the drawing's.

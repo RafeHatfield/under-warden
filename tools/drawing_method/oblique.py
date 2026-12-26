@@ -103,11 +103,15 @@ class Obj:
         n = rn(K * d); return s._round(w, h, M + x + n, col, z=z + n, d=0, **kw)
     def dot(s, x, z, c, d=0, k=1):
         n = rn(K * d); s.put(s.g - z - n - 1, M + x + n, np.array(c), k); return s
+    at = None                               # set it to pin the sprite's left edge, so that two states of one thing line up
+    def left(s, xs):
+        bw = xs[-1] - xs[0] + 1
+        return s.at if s.at is not None else int(xs[0] - (s.W0 - bw) // 2) if bw <= s.W0 else int(xs[0])
     def images(s):
         """(front and top, side) as two sprites, centred on the canvas. The side is separate so that the
         lamp can light it by where it stands. s.over says by how many px the object spills its tiles."""
         xs = np.where(s.cls.any(0))[0]; ys = np.where(s.cls.any(1))[0]; bw = xs[-1] - xs[0] + 1; bh = s.H - ys[0]
-        s.over = (max(0, bw - s.W0), max(0, bh - s.H0)); x0 = int(xs[0] - (s.W0 - bw) // 2) if bw <= s.W0 else int(xs[0])
+        s.over = (max(0, bw - s.W0), max(0, bh - s.H0)); x0 = s.left(xs)
         f = np.zeros((s.H, s.W, 4), np.uint8); q = f.copy(); o = s.rgb.astype(np.uint8)
         f[s.cls > 0, :3] = o[s.cls > 0]; f[s.cls > 0, 3] = 255
         q[s.cls == 3, :3] = o[s.cls == 3]; q[s.cls == 3, 3] = 255; f[s.cls == 3] = 0
