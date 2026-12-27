@@ -1,11 +1,11 @@
 """Potions and scrolls: known, and not known yet.
 
-Not known: the glass is smoked, so no color shows. The bottle has a paper tag with a question mark. The scroll is rolled up under a wax seal, and its tag is blank, because the question mark is Identify's sign.
+Not known: the glass is smoked, so no color shows. The bottle has a paper tag with a question mark. The scroll never has one, because the question mark is Identify's sign: see UNKNOWN_SCROLL.
 
 Potions. The SHAPE says what to do with it, before the name does:
   you DRINK it   clear glass, a neck and a cork. Each has an outline of its own
   you can THROW it   a jar or a ball, with no neck. Each is wrapped, tied or topped by the thing it does
-Scrolls. Unknown: rolled and sealed. Known: open on the floor, one big sign on the sheet. The ink says what kind of help it is.
+Scrolls. Known: open on the floor, one big sign on the sheet. The ink says what kind of help it is.
 Items also show in the bag, where there is no lamp, so their colors are only a little cooler than they should look.
 """
 from figure import *
@@ -129,14 +129,6 @@ def unknown_handled():
     f = Fig(near=-5); f.ball((0, 5.4, 0), (6.0, 5.4, 5.2), SMOKE, 'body')
     for s in (-1, 1): f.limb((s * 2.4, 13.2, 0), (s * 6.4, 13.8, 0), 1.1, 1.1, GLASS, f'h{s}').limb((s * 6.4, 13.8, 0), (s * 7.6, 10.6, 0), 1.1, 1.0, GLASS, f'h{s}').limb((s * 7.6, 10.6, 0), (s * 5.2, 7.8, 0), 1.0, .9, GLASS, f'h{s}')
     return _smoked(_shine(f, SMOKE, -3.2, 7.8, -4.2, 2), 10.6)
-def unknown_scroll():
-    """a long thin roll on the slant line, its near end toward us: the spiral is what says scroll. A cord, a wax seal, and a tag left blank, because a question mark is Identify's sign"""
-    P = V(*mix(PAPER, .12, 0)); f = Fig(near=0); q = lambda t, s=0., d=0.: (-8.6 + (t + s) * .707, 5.0 + (t - s) * .707, d)
-    f.limb(q(0), q(23), 3.7, 3.7, P, 'roll').limb(q(23.4), q(24.2), 4.3, 4.3, P, 'far', lift=.9).limb(q(1.0, 3.3, -1.6), q(22, 3.3, -1.6), .55, .55, P * .62, 'edge')
-    for t in (11.4, 13.4): f.limb(q(t, -3.6, -2.6), q(t, 3.6, -2.6), .75, .75, WAX, f'cord{t}')
-    f.ball(q(12.4, .4, -4), (2.5, 2.5, 1.2), (70, 66, 82), 'seal', lift=1.3)
-    f.stamp(q(0), ["..LLLLL..", ".LppppppL", "LpdddddpL", "LpdpppdpL", "LpdpddppL", "LpdpppppL", "Lppddddpm", ".mppppPm.", "..mmmmm.."], {'L': P * 1.25, 'p': P * 1.02, 'P': P, 'd': P * .42, 'm': P * .66})
-    T = V(*TAG); return f.limb(q(13.4, 3.4, -3), q(13.4, 6.2, -3), .5, .5, STRING, 'thread').stamp(q(13.8, 8.4, -4), ["..T..", ".TxT.", "TTTTt", "TTTTt", "TTTTt", "ttttt"], {'T': T, 't': T * .74, 'x': T * .4})
 UNKNOWN = dict(round=unknown, tall=unknown_tall, handled=unknown_handled)
 
 DRINK = dict(healing=healing, protection=protection, speed=speed, regeneration=regeneration, invisibility=invisibility, heroism=heroism, antidote=antidote)
@@ -144,31 +136,33 @@ THROW = dict(weakness=weakness, slowness=slowness, blindness=blindness, paralysi
 
 
 # ---- scrolls: open on the floor, leaning to the right as they go back, like the furniture. `flat_scroll` is the first way they were drawn
+# The signs lean with the paper (Rafe, 2026-12-27). They are set here square, as if the sheet lay flat, and open_scroll moves each row with the sheet:
+# only 3 px in all, so what is upright here gets clean steps and nothing smears. That works for strokes 2 px wide or more, and big plain shapes.
 YOU, KNOW, MOVE, THEM = (44, 78, 146), (52, 108, 62), (112, 58, 140), (146, 50, 34)
 SIGNS = {
- 'shield': (YOU, "########### #++++#++++# #++++#++++# #++++#++++# ########### #++++#++++# .#+++#+++#. .##++#++##. ..##+#+##.. ...#####... .....#....."),
- 'haste': (YOU, "##...##.... ###..###... .###..###.. ..###..###. ...###..### ...###..### ..###..###. .###..###.. ###..###... ##...##...."),
- 'invisibility': (YOU, ".........## ...#####.#. ..#....##.. .#..###.##. #..###.#..# .#..#.##.#. ..#.##..#.. ..######... .#......... #.........."),
- 'enchant_armor': (YOU, ".##.....##. ####...#### ########### ##.#####.## ...#####... ...##+##... ...#+++#... ...##+##... ...#####... ...#####..."),
- 'enchant_weapon': (YOU, ".....#..... ....###.... ....###..+. .+..###.+++ +++.###..+. .+..###.... ....###.... ....###.... ..#######.. .....#..... .....#....."),
- 'identify': (KNOW, "...#####... ..##...##.. ..##...##.. .......##.. ......##... .....##.... .....##.... ........... .....##.... .....##...."),
- 'light': (KNOW, ".....#..... .#...#...#. ..#.....#.. ....###.... ...#####... ##.#####.## ...#####... ....###.... ..#.....#.. .#...#...#. .....#....."),
- 'magic_mapping': (KNOW, "########### #.....#...# #.###.#.#.# #.#...#.#.# #.#.###.#.# #.#.....#.# #.#######.# #.........# #####.#####"),
- 'detect_monsters': (KNOW, "#.........# ##.......## .#########. .#########. .#..###..#. .#..###..#. .#########. ..#######.. ..#.#.#.#.. ..........."),
- 'teleport': (MOVE, "...#####... .##.....##. .#..###..#. #..#...#..# #.#..#..#.# #.#..#..#.# #..#...##.# .#..####.#. .##.....##. ...#####..."),
- 'blink': (MOVE, ".......#... ......###.. .......#... ........... ....#...... ...###..... ....#...... ........... .#......... ###........ .#........."),
- 'lightning': (THEM, "......###.. .....###... ....###.... ...###..... ..#######.. .....###... ....###.... ...###..... ..##....... .#........."),
- 'earthquake': (THEM, "#####.##### ####..##### ###..###### ####...#### ######..### #####..#### ####..##### ###...##### ####...#### ######..### #######.###"),
- 'confusion': (THEM, "........... ........#.. ###.....##. ...#..##### ....##..##. ....##..#.. ...#..##.#. ###...##### ........##. ........#.."),
- 'slow': (THEM, "........... ..#####.... .##...##... .#..#..#.#. .#.#.#.#.## .#.#...#.## .##.###..## ..##...#### ##########. ###########"),
- 'glue': (THEM, "....####... ....####... ....####... ....#####.. ....####### ....####### ...#.#.#.#. ...#.#.#.#. .#########. ########### .#########."),
- 'rage': (THEM, "##.......## ####...#### .####.####. ..##...##.. ........... ###########  #.#.#.#.#.# ########### .#.#.#.#.#. ..#######.."),
- 'yo_mama': (THEM, ".#########. ##...#...## #....#....# #....#....# #....#....# #.........# ##...#...## .#########. ..###...... ..##....... .#........."),
- 'disarm': (THEM, ".........## ........##. .......##.. ........... ....##..... .#.##...... ..###...... ...##...... ..#..#..... ##......... ##........."),
- 'fear': (THEM, "..#######.. .#########. ##..###..## ##..###..## ########### ####...#### ###.....### ###.....### ####...#### ########### #.##.#.##.#"),
- 'silence': (THEM, ".#########. ##.......## #.##...##.# #..##.##..# #...###...# #..##.##..# #.##...##.# ##.......## .#########. ..##....... .#........."),
- 'raise_dead': (THEM, "....#.#.... ..#.#.#.#.. ..#.#.#.#.. ..#.#.#.#.. #.#######.. ##.######.. .########.. ..######... ...####.... ##.####.### ###########"),
- 'dragon_fart': (THEM, ".#...#...#. ..#...#...# .#...#...#. ........... ....###.... ..#######.. .#########. ##..###..## ##..###..## ########### .#########."),
+ 'shield': (YOU, "############# ##+++++###### ##+++++###### ##+++++###### ##+++++###### ##+++++###### .##++++#####. .##++++#####. ..##+++####.. ...##+####... .....###....."),
+ 'haste': (YOU, "###..###..... .###..###.... ..###..###... ...###..###.. ....###..###. .....###..### ....###..###. ...###..###.. ..###..###... .###..###.... ###..###....."),
+ 'invisibility': (YOU, "....#####.... ...####+++... ...####+++... ...####+++... ....###++.... ..#####+++... .######++++.. #######+++++. #######+++++. #######+++++. #######+++++."),
+ 'enchant_armor': (YOU, "..##....##.. .####..####. ############ ############ ##.######.## ..########.. ..###++###.. ..##++++##.. ..##++++##.. ..###++###.. ..########.."),
+ 'enchant_weapon': (YOU, "...#......... ..###.....#.. ..###.....#.. ..###...##### ..###.....#.. ..###.....#.. ..###........ ..###........ #######...... #######...... ..###........ ..###........"),
+ 'identify': (KNOW, "..#######.. .#########. ###.....### ###.....### .......#### .....####.. ....###.... ....###.... ........... ....###.... ....###...."),
+ 'light': (KNOW, "......##...... .##...##...##. ..##......##.. .............. .....####..... ###..####..### ###..####..### .....####..... .............. ..##......##.. .##...##...##. ......##......"),
+ 'magic_mapping': (KNOW, "############# ############# ##.........## ##.........## ##..#####..## ##..#####..## ##..##.....## ##..##.....## ##..######### ##..#########"),
+ 'detect_monsters': (KNOW, "##.........## ##.........## ###.......### .###########. .###########. .##..###..##. .##..###..##. .###########. ..#########.. ..##.###.##.. ..##..#..##.."),
+ 'teleport': (MOVE, "....#####.... ..#########.. .###.....###. ##.........## ##...###...## ##...###...## ##...###...## ##.........## .###.....###. ..#########.. ....#####...."),
+ 'blink': (MOVE, ".........#... .........#... ........###.. ......####### ........###.. .....#...#... ....###..#... .....#....... ............. ##........... ##..........."),
+ 'lightning': (THEM, ".....#####... ....#####.... ....####..... ...####...... ...########.. ..########... .....####.... .....###..... ....###...... ....##....... ...#........."),
+ 'earthquake': (THEM, "#####...##### ####...###### ###...####### ####...###### ######...#### #######...### #####...##### ####...###### #####...##### ######...#### #######..####"),
+ 'confusion': (THEM, ".......##.... .......####.. ############# ############# .......####.. .......##.... ....##....... ..####....... ############# ############# ..####....... ....##......."),
+ 'slow': (THEM, "..#####...... .#######..... ###...###.#.# ##.....##.#.# ##..##.##.### ##.###.##.### ##.##..##.### ##.#########. ############. ############# .###########."),
+ 'glue': (THEM, "...#####..... ...#####..... ...#####..... ...######.... ...########## ...########## ...##..##..## ...##..##..## .############ ############# .###########."),
+ 'rage': (THEM, "##.........## ####.....#### .#####.#####. ..####.####.. ....##.##.... ............. ############# ##..##.##..## ##..##.##..## #############"),
+ 'yo_mama': (THEM, ".############. #####....##### #####....##### ######..###### ######..###### ############## ######..###### ######..###### .############. .####......... .##..........."),
+ 'disarm': (THEM, ".........#... ........###.. ........###.. ........###.. ........##... ....#...#.... ....##....... ....###...... .#########... .#########... ....###...... ....###......"),
+ 'fear': (THEM, "...#######... .###########. ##...###...## ##...###...## ##...###...## ############# .####...####. .###.....###. .###.....###. ..###...###.. ...#######..."),
+ 'silence': (THEM, ".###########. ###..###..### ###...#...### ####.....#### #####...##### ####.....#### ###...#...### ###..###..### .###########. .####........ .##.........."),
+ 'raise_dead': (THEM, ".....##...... ..##.##.##... ..##.##.##.## ..##.##.##.## ..##.##.##.## ..########### ##.########## ############. ..#########.. ############# #############"),
+ 'dragon_fart': (THEM, ".....##...##. ....##...##.. ...##...##... .....##...##. ............. ...#######... .###########. ##..#####..## ##..#####..## ############# .###########."),
 }
 def flat_scroll(kind):
     """RGBA, 24 x 26: the sheet, curled at the top and the bottom, and its sign"""
@@ -186,8 +180,8 @@ def flat_scroll(kind):
     return a
 
 
-LEAN = .38                                                                  # px to the right for each px up. The furniture's own slant is 1, and it smears the signs
-def open_scroll(kind, lean=LEAN, W=17, H=13, sign_leans=False):
+LEAN = .38                                                                  # px to the right for each px up. The furniture's own slant is 1, and it smears the sheet
+def open_scroll(kind, lean=LEAN, W=17, H=13):
     """RGBA, 32 x 28 (wider if it leans more): the sheet lies back over its far roll. Both rolls show their right end, as furniture shows its right side"""
     ink, rows = SIGNS[kind]; rows = rows.split(); P = V(*PAPER) * .88; K = V(*ink); h, w = len(rows), len(rows[0])
     off = lambda up: int(round(lean * up)); full = W + 3 + off(H + 3); C = max(32, full + 2); a = np.zeros((28, C, 4), np.uint8); x0 = (C - full) // 2
@@ -197,13 +191,54 @@ def open_scroll(kind, lean=LEAN, W=17, H=13, sign_leans=False):
             for x in range(W + 1): px(up + k, s + x, P * t * (.8 if x == 0 else 1))
         for k, (n, t) in enumerate(((1, .6), (2, .9), (2, 1.05), (1, 1.25))):
             for e in range(n): px(up + k, s + W + 1 + e, K * t)
-    roll(H + 2, off(H + 3)); oy = (H - h) // 2 + 3; mid = off(oy + h // 2)
+    roll(H + 2, off(H + 3)); oy = (H - h) // 2 + 3
     for up in range(3, H + 3):
         s = off(up)
         for x in range(1, W + 1): px(up, s + x, P * (1.12 if x > 1 else .86) * (.72 if up >= H + 1 else 1) * (.74 if x == W else 1))
         r = h - 1 - (up - oy)
         if 0 <= r < h:
             for x, ch in enumerate(rows[r]):
-                if ch != '.': px(up, (s if sign_leans else mid) + (W - w) // 2 + 1 + x, K if ch == '#' else K * .45 + P * .55)
+                if ch != '.': px(up, s + (W - w) // 2 + 1 + x, K if ch == '#' else K * .45 + P * .55)
     roll(0, 0)
     return a
+
+
+# ---- a scroll you haven't worked out: three ideas, Rafe picks. The ends are grey, because the ink's color would give away the kind
+def _unread(rows):
+    SIGNS['_'] = ((74, 68, 82), rows); a = open_scroll('_'); del SIGNS['_']; return a
+def scroll_writing():
+    """the scroll as you will know it, but in writing you can't read. Once you can, the writing becomes the sign"""
+    return _unread("##.#.###.#.## #.##.#.###.#. ............. ............. #.###.##.#... ###.#.#.##... ............. ............. ##.#.##.###.# #.###.#.#.##.")
+def scroll_sealed():
+    """the known scroll shut: its far roll has come down over the sheet, and one big seal holds it"""
+    a = _unread('.'); off = lambda up: int(round(LEAN * up)); RIB = (64, 62, 84); S=["..LLLL...",".LRRRRRr.","LRRRRRRRr","LRRdddRRr","LRRdRdRRr","LRRdddRRr","RRRRRRRrr",".rRRRRrr.","..rrrr..."]
+    for up in range(3,16):
+        for q in (0,1,2):
+            a[25-up,4+off(up)+7+q,:3]=np.clip(V(*RIB)*(1.35,1.1,.8)[q],0,255)
+    for dy,row in enumerate(S):
+        for i,ch in enumerate(row):
+            if ch!='.': a[25-(13-dy),4+off(9)+4+i]=(*np.clip(V(*RIB)*{'L':1.9,'R':1.3,'r':.85,'d':.62}[ch],0,255),255)
+    return a
+def scroll_letter():
+    """not a scroll at all: a letter folded up and sealed, on the same slant"""
+    a = np.zeros((28, 32, 4), np.uint8); P = V(*PAPER) * .88; off = lambda up: int(round(LEAN * up)); W=21; H=15; x0=2
+    def px(up,x,c): a[24-up,x0+x]=(*np.clip(c,0,255),255)
+    for up in range(H):
+        s=off(up)
+        for x in range(W):
+            t=1.04
+            fl=min(x,W-1-x)*.62                                       # the flap comes down to a point in the middle
+            if up>H-1-fl-1.6 and up<=H-1-fl-.4: t=.62
+            elif up>H-1-fl-.4: t=1.2
+            elif up<fl*.8-1.4: t=.94
+            if x==0: t*=.84
+            if x==W-1: t*=.7
+            if up==0: t*=.62
+            if up==H-1: t=1.34
+            px(up,s+x,P*t)
+    S=["..LLL...",".LRRRRr.","LRRddRRr","LRdRRdRr","LRdRRdRr","RRRddRRr",".rRRRrr.","..rrr..."]
+    for dy,row in enumerate(S):
+        for i,ch in enumerate(row):
+            if ch!='.': px(10-dy,off(7)+7+i,V(126,44,52)*{'L':1.7,'R':1.15,'r':.8,'d':.6}[ch])
+    return a
+UNKNOWN_SCROLL = dict(writing=scroll_writing, sealed=scroll_sealed, letter=scroll_letter)

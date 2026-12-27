@@ -497,7 +497,8 @@ back. The skeleton's ribs need a dark row between every two light ones. A spider
 
 Drawn on 2026-12-27. Rafe the same day: *"I love them, great art direction! Tar is the weakest but as long as it is distinct perhaps it doesn't matter
 too much"*, *"I love the scroll icons but yes let's see what they look like slanted"*, and of sunburst, *"as a throwable let's keep it"*. So the fifteen potions and
-the twenty-three signs stand. The slant and the unidentified pair below wait on him.
+the kinds stand. Later that day, on everything drawn: *"These are wonderful, we are very aligned. The unidentified scroll is the only one I don't like. Also should we
+also put the symbol on the scroll at same angle as the scroll?"* So the signs were drawn again, tilted. He hasn't seen the tilted ones or the three new unidentified scrolls yet.
 
 ![In a room](drawing-method/items-in-room.png)
 
@@ -505,7 +506,11 @@ the twenty-three signs stand. The slant and the unidentified pair below wait on 
 
 ![Scrolls](drawing-method/items-scrolls.png)
 
-![Not identified yet](drawing-method/items-unidentified.png)
+![Every sign, upright as before and tilted with the paper](drawing-method/scroll-signs-tilted.png)
+
+![At phone size](drawing-method/scroll-signs-tilted-in-room.png)
+
+![Not identified yet, three ideas](drawing-method/unidentified-scroll-three-ideas.png)
 
 ![Flat, as first drawn, and slanted](drawing-method/tried-scrolls-flat.png)
 
@@ -513,10 +518,14 @@ the twenty-three signs stand. The slant and the unidentified pair below wait on 
 - **A potion you only drink is a corked glass bottle.** One that can also be thrown looks like what it does: a wilted neck for weakness, a blindfold
   for blindness, a ball tied up in rope for paralysis, a lit rag for fire.
 - **A known scroll lies open with one big sign.** The sheet slants to the right as it goes back, 0.38 px for each px up, and both rolls show their right end.
-  The furniture's full slant (1 for 1) was tried and smears the signs. The sign itself stays upright on the slanted sheet, or it stops being readable at phone size.
-  The ink says what kind of help it is: blue for you and your gear, green to know, purple to move, red for what it does to others.
-- **Not worked out yet = a paper tag.** Every unidentified potion is the one smoked glass bottle, so no color shows (Rafe: *"One look."*). Its tag has a question mark.
-  The unidentified scroll is a long thin roll with a spiral end toward us, a cord and a wax seal. Its tag is blank, because the question mark is Identify's sign.
+  The furniture's full slant (1 for 1) was tried and smears the sheet.
+- **The sign leans with its paper.** Set it square in `SIGNS`, as if the sheet lay flat, and each row moves with the sheet: 3 px in all. The first signs broke up when they were leaned,
+  because their lines were 1 px thin. So: strokes 2 px or more, one big plain shape, and look at it leaned. Four squares in a shield turned into a face.
+  Invisibility was a crossed-out eye and is now half a person fading away; confusion was two crossing arrows and is now two that point opposite ways. Weakest: disarm, light, dragon fart.
+- **The ink says what kind of help it is:** blue for you and your gear, green to know, purple to move, red for what it does to others.
+- **Not worked out yet.** Every unidentified potion is the one smoked glass bottle, so no color shows (Rafe: *"One look."*). Its tag has a question mark.
+  The scroll waits on Rafe's pick of three (`UNKNOWN_SCROLL`): writing nobody can read, a dark seal over the sheet, or a sealed letter. Its ends are grey, since the ink would give the kind away.
+  Tried and dropped: a tied roll that looked like a parcel, and a long roll with a spiral end and a tag, which he didn't like. A roll with a ribbon and bow read as a sweet.
   Today the game shows three black bottles and one blank sheet, and each kind of potion always gets the same one of the three (`AppearancePool.cs`).
 - **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
 - Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet.
@@ -525,7 +534,7 @@ the twenty-three signs stand. The slant and the unidentified pair below wait on 
 
 Drawn on 2026-12-27. Shown to Rafe the same day. He hasn't ruled on them yet.
 
-![In a room, with the unidentified scroll beside Identify](drawing-method/items-gear-in-room.png)
+![In a room, with an unidentified scroll that has since been dropped](drawing-method/items-gear-in-room.png)
 
 ![Weapons and armor](drawing-method/items-weapons-armor.png)
 
