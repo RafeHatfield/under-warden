@@ -437,7 +437,13 @@ generator's settings and every runner-up. To put it on the phone: [PHONE-GAME-BU
 ## 12. People, monsters and small items
 
 Rafe picked the slant on 2026-12-27, from two ways shown side by side: *"B, same slant"*. The other way was straight on, like a
-wall's front. The slant is his ruling. The rest of this section is how it is drawn, and he hasn't ruled on it yet.
+wall's front. The slant is his ruling. Later that day he looked at Sasha and the twelve monsters:
+
+> *"Sasha is great, [orc] brute is cool. Normal orc is a bit misshapen, maybe too much shoulder or the head is wrong, not sure. Let's use wow
+> model as homage but make sure we are different. Orc shaman doesn't work, the staff is great but not sure about the rest. Skeleton is close
+> but needs work. Skirmisher good but face is weird. Necromancer is excellent. Troll needs a rework. Slimes are good. Spiders close."*
+
+So Sasha in the red coat, the brute, the necromancer and the slimes stand. The orc, shaman, troll, skeleton, skirmisher and both spiders were redrawn as below, and wait on him.
 
 ![Sasha and the monsters in two rooms](drawing-method/figures-in-rooms.png)
 
@@ -451,7 +457,7 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
 2. **Round parts never lean.** Heads, limbs, bellies and flasks stay upright and show a little of their top, as a barrel shows its lid.
    Only flat parts slant: a chest plate, a buckle, a shield, the cut end of a scroll. (Slanting everything was tried. Everyone looked
    as if they were falling over.)
-3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36, a troll 44, a brute 50 with his tree trunk.
+3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36 (42 with his topknot), a troll 44 (52 with what is stuck in him), a brute 50 with his tree trunk.
    Heads may reach into the square above. At most about 40 wide, so that two neighbors overlap only at the elbows.
 4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round.
 5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots.
@@ -461,14 +467,28 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
    comes out tan and vanishes into the floor. Sasha is always at the lamp. A monster is judged one and a half squares away.
 9. **In the dark, the top carries it.** Two things make a monster readable past the lamp, and neither touches the lighting: its lightest color goes
    on its head and shoulders, and the top edge of that part is lit (x1.5), the same lit edge that walls and objects have.
-10. **No faces on monsters:** a helm's shadow, a hood, or nothing. Two of anything reads as eyes, so a slime holds one bone and a spider wears one bar.
+10. **Faces are set by hand, pixel by pixel** (`stamp()` in `figure.py`), because at 12 px wide a rounded shape can't hold one. A brow that slopes in, two dark
+    pits, a wide jaw, two tusks. Orcs and the troll have one. The brute has his helm's shadow and the necromancer his hood. ⚠ The art bible (1.1) says
+    creatures have no readable faces. Rafe's "wow model as homage" pulls the other way, and he hasn't been asked to change that rule yet.
+    On a slime, two of anything reads as eyes, so it holds one bone.
 11. **Edges and tones.** Five tones for each color. The left and foot edges are a darker shade of the thing itself, never black. A nearer part shades the one behind it.
 12. **Feet.** The nearest foot stands on the objects' floor line, with the objects' soft shade, but only under what touches the floor.
-13. **Hands, hips, back and head are named points,** so that gear can be laid on later.
+13. **Homage, never a copy.** From the World of Warcraft look we take only the broad feel: heavy jaw, tusks, big hands, a head carried forward of the chest.
+    No Blizzard character, armor, face or symbol is followed, and none of their pictures goes into a drawing or a generator. Ours have traits of their own:
+    - **Orcs wear the oath rope,** pale and knotted, round the waist, the forearms or a beard. The Unshriven are bound to the line they hold.
+      Nothing else on an orc is there for looks (art bible 7.3).
+    - **The troll heals over whatever is stuck in him.** Four hundred years of orc steel still stands in his back. In the second version, an arm that was cut off has grown back, pale and too big.
+14. **Hands, hips, back and head are named points,** so that gear can be laid on later.
 
-**Still weak:** the slimes are plain, the cave spider is small and grey, and the brute and the soldier are alike in the dark. The troll's face is muddled.
+![Orc, shaman and troll: before, and two ways to choose from](drawing-method/tried-orc-shaman-troll.png)
+
+![Skeleton, skirmisher and spiders: before and now](drawing-method/tried-skeleton-spiders.png)
+
+What the redraw taught: the first orc's head sat *between* two square shoulders, so he had no neck and no jaw. Now it hangs in front of a sloping
+back. The skeleton's ribs need a dark row between every two light ones. A spider's legs need air around each one, with the far pairs darker.
+
 **Not done:** items beyond one potion and one scroll, anything in the engine, dead bodies (the game turns the living picture on its side).
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, the orc soldier, a potion, a scroll) and `monsters.py` (the other eleven).
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll) and `monsters.py` (all twelve monsters, and the second versions in `OTHERS`).
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)

@@ -1,4 +1,4 @@
-"""The first four: Sasha, an Unshriven orc, a potion and a scroll. Numbers only; figure.py draws them."""
+"""Sasha, a potion and a scroll. Numbers only; figure.py draws them."""
 from figure import *
 
 def seen(tiles, **cols):
@@ -8,8 +8,6 @@ def seen(tiles, **cols):
     return {k: tuple(np.clip(V(*c) / g, 6, 235)) for k, c in cols.items()}
 
 
-Q = seen(1.5, orc=(94, 109, 74), orc_d=(78, 90, 62), iron=(112, 116, 120), hide=(84, 68, 54), hemp=(152, 128, 86), tusk=(214, 198, 158), timber=(116, 84, 54), strap=(48, 38, 32), dark=(22, 18, 18))
-ORC, ORC_D, IRON, HIDE, HEMP, TUSK, TIMBER, OSTRAP, ODARK = Q.values()
 # Small items also show in the bag, where there is no lamp, so they are only a little cooler than they should look.
 GLASS, CORK, PAPER, INK, WAXR, STRING = (132, 158, 168), (118, 94, 66), (176, 172, 152), (104, 92, 76), (126, 44, 38), (138, 120, 86)
 
@@ -41,34 +39,6 @@ def sasha(coat='red'):
     return f
 
 
-def orc():
-    """An Unshriven soldier who has stood here four hundred years. Planted, club grounded. The helm's shadow hides his eyes."""
-    f = Fig(near=-5)
-    for sx, g, dd in ((-1, 'R', 0), (1, 'L', 1.6)):
-        f.limb((sx * 4.0, 12, 1 + dd), (sx * 5.2, 6.6, .4 + dd), 3.5, 3.0, HIDE, 'leg' + g).limb((sx * 5.2, 6.6, .4 + dd), (sx * 5.4, 2.4, .6 + dd), 2.8, 2.6, ORC_D, 'shin' + g)
-        f.limb((sx * 5.4, 1.8, .8 + dd), (sx * 6.0, 1.4, -2.6 + dd), 2.2, 1.9, HIDE, 'foot' + g)
-        for z in (4.2, 6.6): f.box((sx * 5.35, z, .5 + dd), (3.1, .6, 3.1), HEMP, 'bind' + g + str(z), lift=.92)
-    f.skirt(7.2, 14, 7.6, 6.6, .66, HIDE, 'kilt', d=1.4)
-    f.limb((0, 14, 1.4), (0, 22.6, 1.8), 6.6, 8.4, HIDE, 'body', deep=.66)
-    f.box((0, 21.2, -3.6), (5.6, 3.4, 1.2), IRON, 'plate', lean=6).box((0, 13.6, 1.2), (7.1, 1.2, 5.0), OSTRAP, 'belt').box((0, 13.6, -4.2), (1.6, 1.5, .8), IRON, 'buckle')
-    f.limb((-6.6, 25.4, -4.4), (6.6, 14.8, -4.6), .7, .7, OSTRAP, 'cord')
-    # arms: his right grounds the club, his left hangs in a fist
-    f.ball((-9.0, 24.6, 1.4), (4.4, 3.8, 4.2), IRON, 'capR').ball((9.2, 24.4, 2.2), (4.2, 3.6, 4.0), HIDE, 'capL')
-    f.limb((-10.2, 23, 1.2), (-11.6, 17, .4), 3.1, 2.7, ORC, 'armR').limb((-11.6, 17, .4), (-10.8, 11.6, -2.2), 2.8, 2.3, ORC, 'armR')
-    f.limb((10.2, 23, 2), (12.0, 17, 1.4), 3.1, 2.7, ORC, 'armL').limb((12.0, 17, 1.4), (11.4, 11.4, -.4), 2.8, 2.3, ORC, 'armL')
-    f.box((11.7, 14, .6), (2.9, .7, 2.9), HEMP, 'wrapL')
-    f.limb((-10.9, 15.6, -4.2), (-11.6, 7.4, -4.2), 1.2, 1.7, TIMBER, 'haft', lift=1.15).limb((-11.7, 7.0, -4.2), (-12.0, 2.9, -4.2), 2.7, 3.1, TIMBER, 'club', lift=1.25)
-    f.rod((-11.8, 5.6, -4.2), (-11.8, 6.9, -4.2), 3.2, IRON, 'club1', lift=1.1)
-    f.ball((-10.8, 11.6, -4.0), (2.5, 2.2, 2.3), ORC, 'fistR').ball((11.3, 9.8, -.6), (2.5, 2.5, 2.4), ORC, 'fistL')
-    # head, sunk between the shoulders: helm, shadow, jaw, two tusks
-    f.ball((0, 27.2, -1.6), (4.0, 4.0, 3.8), ORC, 'head').box((0, 25.6, -4.6), (2.9, 1.5, 1.2), ORC, 'jaw', r=.9)
-    f.ball((0, 30.4, -1.2), (4.7, 4.0, 4.6), IRON, 'helm').rod((0, 28.7, -1.4), (0, 30.2, -1.4), 4.9, IRON, 'brim', lift=1.12)
-    f.limb((-2.7, 27.8, -4.9), (2.7, 27.8, -4.9), 1.3, 1.3, ODARK, 'shadow')
-    f.limb((-2.6, 25.4, -5.6), (-2.9, 27.4, -5.9), .75, .4, TUSK, 'tusk').limb((2.6, 25.4, -5.6), (2.9, 27.4, -5.9), .75, .4, TUSK, 'tusk')
-    f.grip('main_hand', (-10.8, 11.6, -4)).grip('off_hand', (11.3, 9.8, -.6)).grip('back', (0, 22, 7)).grip('head', (0, 34, -1))
-    return f
-
-
 def potion(liquid=(150, 34, 34)):
     """A round flask, corked. The liquid says which kind; the glass, the cork and the string are the same on all of them."""
     f = Fig(near=-5)
@@ -86,17 +56,3 @@ def scroll(seal=WAXR):
     f.rod((-1.6, 3.8, 0), (1.2, 3.8, 0), 4.15, seal, 'ribbon', flat=True).ball((-.2, 3.6, -4.0), (2.0, 2.0, 1.0), seal, 'seal', lift=1.2, flat=True)
     f.box((-.6, 2.6, -3.7), (7.6, .45, .5), INK, 'edge', r=.2)                                 # the loose edge of the sheet
     return f
-
-
-if __name__ == "__main__":
-    import sys
-    from PIL import Image
-    out = Image.new("RGB", (4 * 40 * 9, 44 * 9 + 24 * 9), (120, 96, 72)); i = 0
-    for K in (0, SLIM):
-        for fn in (sasha, orc):
-            im = Image.fromarray(fn().draw(40, 44, K=K)).resize((40 * 9, 44 * 9), 0); out.paste(im, (i * 40 * 9, 0), im); i += 1
-    i = 0
-    for K in (0, SLIM):
-        for fn in (potion, scroll):
-            im = Image.fromarray(fn().draw(32, 24, K=K)).resize((32 * 9, 24 * 9), 0); out.paste(im, (i * 40 * 9, 44 * 9), im); i += 1
-    out.save(sys.argv[1])

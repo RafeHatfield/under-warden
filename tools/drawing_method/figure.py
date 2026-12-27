@@ -19,7 +19,7 @@ norm = lambda q: np.linalg.norm(q, axis=-1)
 
 
 class Fig:
-    def __init__(s, near=0., lip=LIP): s.parts, s.grips, s.dots, s.near, s.lip = [], {}, [], near, lip       # near: how close the nearest foot is
+    def __init__(s, near=0., lip=LIP): s.parts, s.grips, s.dots, s.stamps, s.near, s.lip = [], {}, [], [], near, lip       # near: how close the nearest foot is
     # Every part: a color, a name (seams are drawn where two names meet), and lift (lighter or darker than its color).
     # `make` gets `at`, which moves a point to its place in the picture, and returns the distance to the part's surface.
     def _add(s, make, col, grp, lift=1.0, flat=False): s.parts.append((make, V(*col), grp, lift, flat)); return s
@@ -77,6 +77,11 @@ class Fig:
     def grip(s, name, p): s.grips[name] = V(*p); return s                                      # where a hand, a hip or a back is
     def dot(s, p, col): s.dots.append((V(*p), V(*col))); return s                              # one pixel, set by hand
 
+    def stamp(s, p, rows, key, on=None):
+        """A small picture set by hand, its middle at p: a face, where every pixel counts. key: letter -> color, '.' is left as it is.
+        on: only over the parts whose names are in it, so that a shield in front stays in front."""
+        s.stamps.append((V(*p), rows, key, on)); return s
+
     def draw(s, W=48, H=56, K=SLIM, foot=2):
         """RGBA, W x H. The nearest foot stands `foot` px above the bottom, x = 0 is the middle."""
         n = SS; drop = K * s.near; kz = LID if K else 0.
@@ -122,6 +127,11 @@ class Fig:
         for p, c in s.dots:
             x, y = (int(np.floor(q)) for q in spot(p))
             if F(y, x): out[y, x, :3] = c
+        for p, rows, key, on in s.stamps:
+            x0, y0 = (int(round(q)) for q in spot(p)); x0 -= len(rows[0]) // 2; y0 -= len(rows) // 2
+            for j, row in enumerate(rows):
+                for i, ch in enumerate(row):
+                    if ch != '.' and 0 <= y0 + j < H and 0 <= x0 + i < W and (on is None or pid[y0 + j, x0 + i] < 0 or s.parts[pid[y0 + j, x0 + i]][2] in on): out[y0 + j, x0 + i] = (*np.clip(key[ch], 0, 255), 255)
         s.at = {k: tuple(round(float(q), 1) for q in spot(p)) for k, p in s.grips.items()}
         return out
 
