@@ -7,7 +7,7 @@ A wand's head looks like what it does, and matches the sign on the scroll of the
 from figure import *
 from items import mix, GLASS, PAPER, STRING, ROPE, CLOTH, _tag
 
-STEEL, IRON, WOOD, WOOD_D, HIDE, HIDE_D, CORD, BONE, BRASS, TIN = (150, 176, 210), (100, 116, 146), (128, 100, 76), (88, 68, 58), (120, 92, 74), (80, 62, 56), (70, 54, 52), (206, 198, 170), (232, 178, 74), (150, 158, 164)
+STEEL, IRON, WOOD, WOOD_D, HIDE, HIDE_D, CORD, BONE, BRASS, TIN = (150, 176, 210), (100, 116, 146), (128, 100, 76), (88, 68, 58), (120, 92, 74), (80, 62, 56), (70, 54, 52), (206, 198, 170), (232, 178, 74), (138, 156, 178)
 C45 = 2 ** -.5
 
 
@@ -109,10 +109,12 @@ def chain_mail():
     f = _vest((118, 134, 160), True).box((0, 8.0, .4), (7.4, .9, 4.3), HIDE_D, 'belt'); a, b = (152, 170, 198), (92, 106, 132)
     R = ['a..ba..ba..ba..ba..ba', '..ba..ba..ba..ba..ba.']; f.stamp((.4, 9.0, -.6), [R[k // 1 % 2] for k in range(20)], {'a': a, 'b': b}, on=('body', 'sleeve-1', 'sleeve1')); return f
 def leather_helmet():
-    f = Fig(near=-4, lip=1.3).ball((0, 7.8, 0), (6.9, 7.4, 6.2), HIDE, 'cap').rod((0, 5.2, 0), (0, 7.4, 0), 7.4, HIDE_D, 'brim', lift=1.25).ball((0, 3.4, -2.2), (5.2, 2.6, 4.2), (32, 26, 28), 'dark')
-    for s in (-1, 1): f.limb((s * 6.0, 5.6, -1.4), (s * 5.4, 1.2, -1.8), 2.0, 1.5, HIDE, f'ear{s}').limb((s * 5.2, 1.4, -2.6), (s * 3.0, .6, -3.6), .6, .5, STRING, f'tie{s}')
-    f.limb((0, 15.0, -1.6), (0, 8.6, -6.4), 1.1, 1.1, HIDE_D, 'ridge', lift=1.15)
-    return f.ball((-6.4, 6.4, -4.2), (1.1, 1.1, .8), IRON, 'rivetL', lift=1.4).ball((6.4, 6.4, -4.2), (1.1, 1.1, .8), IRON, 'rivetR', lift=1.3)
+    """a riveted cap with a face opening, a nose guard and two cheek flaps"""
+    f = Fig(near=-4, lip=1.3).ball((0, 9.6, 0), (7.4, 7.8, 6.4), HIDE, 'cap').rod((0, 7.6, 0), (0, 9.6, 0), 7.9, IRON, 'brim', lift=1.1)
+    f.limb((0, 7.0, -3.4), (0, 2.6, -3.4), 3.8, 3.4, (30, 25, 28), 'dark').limb((0, 9.4, -7.4), (0, 4.0, -7.6), 1.1, .8, IRON, 'nose', lift=1.2)
+    for s in (-1, 1): f.limb((s * 5.8, 7.4, -3.4), (s * 4.8, 1.6, -4.2), 2.3, 1.5, HIDE, f'cheek{s}', lift=1.1).limb((s * 4.6, 1.4, -5), (s * 3.2, .2, -5.4), .7, .6, STRING, f'tie{s}')
+    f.limb((0, 17.2, -1.4), (0, 11.4, -6.0), 1.2, 1.2, HIDE_D, 'ridge', lift=1.4)
+    return f
 def leather_boots():
     f = Fig(near=-5, lip=1.3)
     for x, d, g in ((4.6, 3.0, 'L'), (-4.2, -1.0, 'R')):
@@ -183,11 +185,11 @@ def hollowmark():
     for s in (-1, 1): f.limb(f.p(19, s * 1.2, -.6), f.p(22.4, s * 3.6, -.6), 1.05, .9, BRASS, f'arm{s}').limb(f.p(22.4, s * 3.6, -.6), f.p(26.4, s * 2.0, -.6), .9, .45, BRASS, f'arm{s}')
     f.knob(23.0, 2.3, (255, 226, 160), 'light', lift=1.1); return f.dot(f.p(23.4, -.6, 0), (255, 252, 232)).dot(f.p(12.4, -.8, -1.6), (255, 236, 176)).dot(f.p(13.4, -.8, -1.6), (255, 236, 176))
 def sunder():
-    """a bent tin clasp from the workshop shelf"""
-    f = Fig(near=-3); q = [(-6.4, 3.0), (-5.8, 8.8), (-1.8, 10.8), (2.6, 9.0), (3.4, 5.0), (7.4, 3.4)]
-    for i, (a, b) in enumerate(zip(q, q[1:])): f.limb((*a, 0), (*b, 0), 1.5, 1.4, TIN, 'clasp')
-    f.limb((-6.6, 3.4, -1), (2.4, 4.8, -1.4), .75, .6, mix(TIN, .35), 'pin').ball((-6.4, 3.0, -1), (2.1, 2.0, 1.8), mix(TIN, .3, 0), 'hinge', lift=1.1)
-    return f.dot((-3.4, 10.6, 0), (232, 238, 240)).dot((-2.4, 11.0, 0), (232, 238, 240))
+    """Sasha's Sunder: a tin cloak clasp. Two round plates that sit at the collar bones, a chain between them, and the right plate bent"""
+    k = V(*TIN); f = Fig(near=0).ball((-8, 7.6, 0), (3, 3, 1.5), TIN, 'under').ball((7.4, 7, 0), (3, 2.6, 1.5), TIN, 'under')
+    return f.stamp((0, 7.4, 0), ["..LLLLL..................", ".LGGGGGm..........LLLLL..", "LGGdddGGm........LGGGGGm.", "LGdGLGdGmCC.....CCGdddGm.",
+        "LGdLWGdGmcCC...CCcdLWdm..", "LGdGGGdGm..CC.CC.GdGGmLL.", "LGGdddGGm..cCCCc.GGmmLGGm", ".mGGGGGm....cCc..mmmLGGGm", "..mmmmm.............LGGm.", "....................mmm.."],
+        {'W': k * 1.65, 'L': k * 1.35, 'G': k * 1.08, 'm': k * .55, 'd': k * .66, 'C': k * 1.3, 'c': k * .7})
 def unknown_wand():
     f = Gear(24, z=3.0).bar(0, 21, 1.1, 1.5, (98, 94, 108), 'stick').cord(1.6, 6.2, 1.35).bar(17.6, 23.0, 2.7, 2.4, (96, 100, 124), 'wrap', lift=1.1)
     for t in (18.4, 21.6): f.across(t, -2.4, 2.4, .6, STRING, f'tie{t}', d=-2.6)

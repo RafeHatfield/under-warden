@@ -523,7 +523,7 @@ the twenty-three signs stand. The slant and the unidentified pair below wait on 
 
 ### Weapons, armor, wands, rings and the key
 
-Drawn on 2026-12-27. Rafe hasn't seen them yet.
+Drawn on 2026-12-27. Shown to Rafe the same day. He hasn't ruled on them yet.
 
 ![In a room, with the unidentified scroll beside Identify](drawing-method/items-gear-in-room.png)
 
@@ -539,8 +539,34 @@ Drawn on 2026-12-27. Rafe hasn't seen them yet.
 - **Armor stands as if someone were in it.** The shield is the one the skeletons carry.
 - **Hollowmark is brass and the warmest thing in the set.** The game's own text for her says "pale wood", and the story and the art bible say brass. The key is pale iron, because the game tints it.
 
-**Not done:** the effects, anything in the engine, dead bodies (the game turns the living picture on its side).
+### Effects
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`) , `items.py` (potions and scrolls) and `gear.py` (weapons, armor, wands, rings, the key).
+Drawn on 2026-12-27. Rafe hasn't seen them yet. They replace the 26 old pictures, and add one, because each end of a portal now has its own.
+
+![In two rooms](drawing-method/effects-in-rooms.png)
+
+![Close up](drawing-method/effects-close-up.png)
+
+*The rooms show several moments at once. In the game a spell is over in a fraction of a second.*
+
+| Effect | Pictures | What the game does with them today |
+|---|---|---|
+| Fire on the ground | 2 | Swaps between the two each turn. Starts at 90% and fades as it burns out. Drawn under people |
+| Poison gas | 2 | The same, from 85% |
+| Portal | 2 (was 1, tinted) | Stands still at 90%, under people |
+| Fireball | 8, one a direction | One flies to its target. Then all eight spread two squares outward and fade |
+| Dragon fart | 8, one a direction | Every square in the cone at once, facing away from the caster, then a fade |
+| Lightning | 4, and a strike | One square after another along its path. The strike starts 30% bigger, then shrinks and fades |
+
+- **What lies on the ground is a wide low oval.** What is in the air stands or drifts, and never leans. Fire has near tongues in front of far ones.
+- **Told apart without color.** The way out of a portal has rings rising from it. It had beams at first, and orange beams read as a fire.
+- **Gas is a low bank that joins its neighbor, with loose rags above.** Heaped up, it read as a bush. Its pixels are see-through, so the floor tiling shows.
+- **They are not lit by the lamp,** as today, so their colors are used as they are.
+- **Two of them need small code changes:** a second portal picture, and lightning that picks its picture by the way it runs instead of going round the four.
+- **They stay as drawn.** The art generator breaks up thin and see-through things, as it did with webs and water.
+
+**Not done:** anything in the engine, dead bodies (the game turns the living picture on its side).
+
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key) and `effects.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)
