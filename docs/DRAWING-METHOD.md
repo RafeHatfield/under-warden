@@ -16,14 +16,15 @@ was tried and turned down, so that nobody has to work it out again.
 | **A lone wall square** | A round column. |
 | **Objects** | Slim oblique: the front square on, the top and right side slanting back at 45 degrees, half as long as the true depth. |
 | **Round things** | An oval top on an upright body. No side. |
-| **People and monsters** | Facing us, no top or side. Not part of this method yet. |
+| **People and monsters** | Facing us, at the furniture's slant. Round parts never lean. Section 12. |
 
 Sizes are in **art pixels**. A square of the map is 32 by 32 art pixels and shows at twice that on the phone. Rows count
 down from the top of a square and columns count from its left, both from 0. North is up. "Back" is the north end of a
 thing and "front" is the end nearest to us.
 
 **Contents:** 1 Why it works · 2 The floor · 3 Walls · 4 Columns · 5 Objects · 6 Special cases · 7 Light and shadow ·
-8 One asset, start to finish · 9 Everything we tried and turned down · 10 The tools · 11 Still open
+8 One asset, start to finish · 9 Everything we tried and turned down · 10 The tools · 11 Still open ·
+12 People, monsters and small items
 
 ---
 
@@ -425,10 +426,49 @@ generator's settings and every runner-up. To put it on the phone: [PHONE-GAME-BU
 
 - **Barricades.** The weakest things in the room, whatever the angle. They need a new design, not a new projection.
 - **Wood color.** Too clean and too orange beside the stone.
-- **The hero.** Flat, bright and outlined in black, so now the most pasted-on thing in the room.
+- **The hero and the monsters** in the game are still the old ones. Their new drawings are templates: section 12.
 - **The fire.** Still drawn straight down, so it looks like a badge. It needs a bowl or a ring of stones.
 - **Generated art.** No drawing from the art generator has been tried with this method. It can't be told an angle, so
   it has to be given a template drawn by `oblique.py` to paint over.
 - **The props already in the game** (marker stone, barricades) were made at the old, deeper slant.
 - **The old template tool**, `tools/tier2_props/projection_mesh.py`, still defaults to the old slant. Use its `SLIM`
   setting for anything new.
+
+## 12. People, monsters and small items
+
+Rafe picked the slant on 2026-12-27, from two ways shown side by side: *"B, same slant"*. The other way was straight on, like a
+wall's front. The slant is his ruling. The rest of this section is how it is drawn, and he hasn't ruled on it yet.
+
+![Sasha and the monsters in two rooms](drawing-method/figures-in-rooms.png)
+
+![The same thirteen, close up](drawing-method/figures-close-up.png)
+
+*The rooms are put together from game pictures, with the approved light worked out for each pixel. They were not taken in the engine.*
+
+A figure is a stack of parts, like an object, but most of them are round. Each part has a place: *x* to the right, *z* up, *d* back.
+
+1. **Place.** A part *d* deep sits 0.354 × *d* to the right and as far up. So the far foot is up and to the right of the near one.
+2. **Round parts never lean.** Heads, limbs, bellies and flasks stay upright and show a little of their top, as a barrel shows its lid.
+   Only flat parts slant: a chest plate, a buckle, a shield, the cut end of a scroll. (Slanting everything was tried. Everyone looked
+   as if they were falling over.)
+3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36, a troll 44, a brute 50 with his tree trunk.
+   Heads may reach into the square above. At most about 40 wide, so that two neighbors overlap only at the elbows.
+4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round.
+5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots.
+6. **One shape each.** Fill the figure in black: it must still be told apart. Antlers, a hood, a shield, spears, arms to the floor.
+7. **One color is Sasha's alone,** the faded red of his coat. No monster wears red.
+8. **Colors are chosen as they should look under the lamp, then divided by the lamp** (`seen()` in `cast.py`). The lamp is orange: a plain green
+   comes out tan and vanishes into the floor. Sasha is always at the lamp. A monster is judged one and a half squares away.
+9. **In the dark, the top carries it.** Two things make a monster readable past the lamp, and neither touches the lighting: its lightest color goes
+   on its head and shoulders, and the top edge of that part is lit (x1.5), the same lit edge that walls and objects have.
+10. **No faces on monsters:** a helm's shadow, a hood, or nothing. Two of anything reads as eyes, so a slime holds one bone and a spider wears one bar.
+11. **Edges and tones.** Five tones for each color. The left and foot edges are a darker shade of the thing itself, never black. A nearer part shades the one behind it.
+12. **Feet.** The nearest foot stands on the objects' floor line, with the objects' soft shade, but only under what touches the floor.
+13. **Hands, hips, back and head are named points,** so that gear can be laid on later.
+
+**Still weak:** the slimes are plain, the cave spider is small and grey, and the brute and the soldier are alike in the dark. The troll's face is muddled.
+**Not done:** items beyond one potion and one scroll, anything in the engine, dead bodies (the game turns the living picture on its side).
+
+The tools are `figure.py` (draws), `cast.py` (Sasha, the orc soldier, a potion, a scroll) and `monsters.py` (the other eleven).
+
+![Sasha's three coats](drawing-method/tried-sasha-coats.png)

@@ -1,4 +1,4 @@
-"""People, creatures and small items, as code. A proposal of 2026-12-27, not ruled yet: see figures/README.md.
+"""People, creatures and small items, as code. The rules are docs/DRAWING-METHOD.md, section 12.
 
 A figure is a stack of PARTS in the room's own space, in art pixels:
     x  to the right of the middle      z  up from the floor      d  back from us (minus is nearer)
@@ -13,12 +13,13 @@ import numpy as np
 SLIM, LID = 0.354, 0.4                                      # the slant, and how much of a round top shows
 SS = 4                                                      # samples per pixel, each way
 TONES = np.array([.46, .64, .82, 1.0, 1.2])                 # five tones a material, no more
+LIP = 1.5                                                   # the lit edge along the top of the head and shoulders, as walls and objects have one
 V = lambda *a: np.array(a, float)
 norm = lambda q: np.linalg.norm(q, axis=-1)
 
 
 class Fig:
-    def __init__(s, near=0.): s.parts, s.grips, s.dots, s.near = [], {}, [], near              # near: how close the nearest foot is
+    def __init__(s, near=0., lip=LIP): s.parts, s.grips, s.dots, s.near, s.lip = [], {}, [], near, lip       # near: how close the nearest foot is
     # Every part: a color, a name (seams are drawn where two names meet), and lift (lighter or darker than its color).
     # `make` gets `at`, which moves a point to its place in the picture, and returns the distance to the part's surface.
     def _add(s, make, col, grp, lift=1.0, flat=False): s.parts.append((make, V(*col), grp, lift, flat)); return s
@@ -42,6 +43,14 @@ class Fig:
     def ball(s, c, r, col, grp, **k):
         r = V(*r)
         def make(at): C = at(c); return lambda p: (norm((p - C) / r) - 1) * r.min()
+        return s._add(make, col, grp, **k)
+    def blob(s, balls, melt, col, grp, **k):
+        """Several balls run together into one soft skin. balls: (center, radii). melt: how many px they reach for each other."""
+        def make(at):
+            B = [(at(c), V(*r)) for c, r in balls]
+            def f(p):
+                e = np.stack([(norm((p - C) / r) - 1) * r.min() for C, r in B]); return -melt * np.log(np.exp(-np.clip(e, -40, 40) / melt).sum(0))
+            return f
         return s._add(make, col, grp, **k)
     def box(s, c, h, col, grp, r=.6, tilt=0., lean=0., **k):
         """A plate or a strap, half sizes h. tilt turns it in the picture (degrees, clockwise), lean tips its top away from us."""
@@ -99,13 +108,15 @@ class Fig:
         F = lambda y, x: 0 <= y < H and 0 <= x < W and pid[y, x] >= 0
         for y, x in np.argwhere(pid >= 0):                                                     # no burrs: a pixel hanging on by one side goes, if its part has others
             if sum(bool(F(*p)) for p in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))) <= 1 and (pid == pid[y, x]).sum() > 6: pid[y, x] = -1
-        out = np.zeros((H, W, 4), np.uint8)
+        out = np.zeros((H, W, 4), np.uint8); top = np.where((pid >= 0).any(1))[0][0]
         for y, x in np.argwhere(pid >= 0):
             i = pid[y, x]; t = tn[y, x]
             for yy, xx, k in ((y - 1, x, .70), (y, x - 1, .78), (y, x + 1, .78), (y + 1, x, .86)):         # a nearer part shades the one behind it
                 if F(yy, xx) and s.parts[pid[yy, xx]][2] != s.parts[i][2] and dep[yy, xx] < dep[y, x] - .5: t *= k; break
             if not F(y + 1, x) or not F(y, x - 1): t *= .74                                                # the left and foot edge, as on objects. No black line
-            t = TONES[np.argmin(np.abs(TONES - t))]; c = s.parts[i][1] * t
+            t = TONES[np.argmin(np.abs(TONES - t))]
+            if not F(y - 1, x) and y < top + .42 * (H - foot - top) and s.parts[i][1] @ V(.3, .59, .11) > 24: t = min(max(t, 1.) * s.lip, max(1., 200 / (s.parts[i][1] @ V(.3, .59, .11))))     # the lip; bone and cloth are bright enough already
+            c = s.parts[i][1] * t
             out[y, x, :3] = np.clip(c * (V(.96, .98, 1.08) if t < .7 else V(1.03, 1.0, .95) if t > 1.1 else 1.), 0, 255); out[y, x, 3] = 255
         out = _tidy(out); spot = lambda p: (p[0] + K * p[2] + W / 2, H - foot + drop - p[1] - K * p[2])
         for p, c in s.dots:
