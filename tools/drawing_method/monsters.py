@@ -144,7 +144,7 @@ def _shaman(f):
     for x,l in ((-3.4,7.4),(0,6.2),(3.4,7.4)): f.limb((x,13.4,-4.4),(x*1.1,l,-5.2),.75,.75,c('rope'),'cord'+str(x)).ball((x*1.1,l,-5.2),(1.2,1.2,1.0),c('bone'),'charm'+str(x))
 
 
-def orc_shaman():
+def orc_shaman_beard():
     """an orc first: bare green arms, grey beard bound with the oath rope, an antlered hide pulled over his brow"""
     f=Fig(near=-5); _staff(f); _shaman(f)
     f.limb((-8.4,21.4,1),(-10.6,17.2,-1),3.1,2.7,c('orc'),'armR').limb((-10.6,17,-1),(-11.2,18.6,-4),2.4,2.2,c('orc'),'armR').ball((-11.3,18.8,-5.2),(2.6,2.4,2.2),c('orc'),'fistR',lift=1.1)
@@ -153,6 +153,20 @@ def orc_shaman():
     f.ball((0,25,-3.4),(5.4,5.6,4.4),c('orc'),'head').ball((0,29.8,-2),(6.0,3.6,4.8),c('fur'),'pelt').limb((-5.4,28.4,-2),(-6.2,23.6,-1),1.5,1.0,c('fur'),'pelt').limb((5.2,28.4,-2),(6.2,23.6,-1),1.5,1.0,c('fur'),'pelt')
     for sx in (-1,1): f.limb((sx*3.2,32.4,-1.4),(sx*7.2,35,-1),1.15,1.05,c('bone'),'horn').limb((sx*7.2,35,-1),(sx*7.8,40,-1),1.05,.6,c('bone'),'horn').limb((sx*5.8,34.4,-1),(sx*5.0,38.6,-1),.95,.5,c('bone'),'horn')
     g=V(*c('grey')); f.stamp((0,23.4,-3.4),FACE_BEARD,key('orc',H=g*1.25,h=g*.9,R=V(*c('rope')),r=V(*c('rope'))*.7))
+    return f
+
+
+def orc_shaman(braids=False):
+    """Rafe's mix: the bare jaw of the second one under the antlers of the first. No beard, and no braids either: beside the pelt they crowd his jaw"""
+    f=Fig(near=-5); _staff(f); _shaman(f)
+    f.limb((-8.4,21.4,1),(-10.6,17.2,-1),3.1,2.7,c('orc'),'armR').limb((-10.6,17,-1),(-11.2,18.6,-4),2.4,2.2,c('orc'),'armR').ball((-11.3,18.8,-5.2),(2.6,2.4,2.2),c('orc'),'fistR',lift=1.1)
+    f.limb((8.4,21.4,1.8),(11.2,15.8,1.2),3.1,2.7,c('orc'),'armL').limb((11.2,15.6,1.2),(10.4,10.6,-1),2.5,2.2,c('rope'),'wrapL',lift=.92).ball((10.2,8.8,-1.4),(2.6,2.6,2.4),c('orc'),'fistL',lift=1.1)
+    f.limb((-6.4,23,1.8),(6.6,23,2.2),4.4,4.4,c('fur_d'),'mantle').ball((-8.2,21.6,1.6),(3.6,3.6,3.8),c('fur_d'),'mantle').ball((8.6,21.6,2.2),(3.6,3.6,3.8),c('fur_d'),'mantle')
+    f.ball((0,25.6,-3.4),(5.4,6.0,4.4),c('orc'),'head').ball((0,31.2,-2),(6.2,3.4,4.8),c('fur'),'pelt').limb((-5.6,30.0,-2),(-6.4,25.6,-1),1.5,1.0,c('fur'),'pelt').limb((5.4,30.0,-2),(6.4,25.6,-1),1.5,1.0,c('fur'),'pelt')
+    if braids:
+        for sx in (-1,1): f.limb((sx*6.2,25.8,-3.6),(sx*6.3,20.6,-4.6),1.2,1.0,c('grey'),'braid'+str(sx)).ball((sx*6.3,19.8,-5),(1.3,1.2,1.1),c('rope'),'tie'+str(sx))
+    for sx in (-1,1): f.limb((sx*3.2,33.8,-1.4),(sx*7.2,36.4,-1),1.15,1.05,c('bone'),'horn').limb((sx*7.2,36.4,-1),(sx*7.8,41.4,-1),1.05,.6,c('bone'),'horn').limb((sx*5.8,35.8,-1),(sx*5.0,40.0,-1),.95,.5,c('bone'),'horn')
+    f.stamp((0,24.0,-3.4),FACE_ORC[4:],key('orc'))
     return f
 
 
@@ -389,5 +403,7 @@ def necromancer():
 
 ALL = [('orc', orc, 1), ('orc_brute', orc_brute, 2), ('orc_shaman', orc_shaman, 2), ('skeleton', skeleton, 2), ('cave_spider', cave_spider, 2), ('fire_beetle', fire_beetle, 2), ('slime', slime, 2),
        ('orc_skirmisher', orc_skirmisher, 3), ('web_spider', web_spider, 3), ('large_slime', large_slime, 3), ('troll', troll, 4), ('necromancer', necromancer, 5)]
-# Second versions, for Rafe to choose between
-OTHERS = {'orc': orc_capped, 'orc_shaman': orc_shaman_braids, 'troll': troll_regrown}
+# A second look for the same monster, picked by Rafe. An ordinary orc is one or the other at random, looks only
+ALTERNATES = {'orc': orc_capped}
+# Not used: what the picks were made from
+TRIED = {'orc_shaman_beard': orc_shaman_beard, 'orc_shaman_braids': orc_shaman_braids, 'troll_regrown': troll_regrown}

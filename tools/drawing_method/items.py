@@ -1,6 +1,6 @@
 """Potions and scrolls: known, and not known yet.
 
-Not known: the glass is smoked, so no color shows. The scroll is rolled up and sealed. Both carry the same paper tag with a question mark.
+Not known: the glass is smoked, so no color shows. The bottle has a paper tag with a question mark. The scroll is rolled up under a wax seal, and its tag is blank, because the question mark is Identify's sign.
 
 Potions. The SHAPE says what to do with it, before the name does:
   you DRINK it   clear glass, a neck and a cork. Each has an outline of its own
@@ -130,11 +130,13 @@ def unknown_handled():
     for s in (-1, 1): f.limb((s * 2.4, 13.2, 0), (s * 6.4, 13.8, 0), 1.1, 1.1, GLASS, f'h{s}').limb((s * 6.4, 13.8, 0), (s * 7.6, 10.6, 0), 1.1, 1.0, GLASS, f'h{s}').limb((s * 7.6, 10.6, 0), (s * 5.2, 7.8, 0), 1.0, .9, GLASS, f'h{s}')
     return _smoked(_shine(f, SMOKE, -3.2, 7.8, -4.2, 2), 10.6)
 def unknown_scroll():
-    """rolled up, tied and tagged"""
-    f = Fig(near=-3.5); P = mix(PAPER, .3, 0)
-    f.rod((-9, 4.0, 0), (8, 4.0, 0), 4.0, P, 'roll', flat=True).rod((-9.8, 4.0, 0), (-8.6, 4.0, 0), 4.4, P, 'endL', lift=1.12, flat=True).rod((7.2, 4.0, 0), (8.6, 4.0, 0), 4.4, P, 'endR', lift=1.12, flat=True)
-    f.rod((-5.6, 4.0, 0), (-2.8, 4.0, 0), 4.4, WAX, 'band', flat=True).ball((-4.2, 4.0, -4.2), (2.1, 2.1, 1.0), WAX, 'seal', lift=1.3, flat=True)
-    return _tag(f, (3.2, 3.4, -4.4))
+    """a long thin roll on the slant line, its near end toward us: the spiral is what says scroll. A cord, a wax seal, and a tag left blank, because a question mark is Identify's sign"""
+    P = V(*mix(PAPER, .12, 0)); f = Fig(near=0); q = lambda t, s=0., d=0.: (-8.6 + (t + s) * .707, 5.0 + (t - s) * .707, d)
+    f.limb(q(0), q(23), 3.7, 3.7, P, 'roll').limb(q(23.4), q(24.2), 4.3, 4.3, P, 'far', lift=.9).limb(q(1.0, 3.3, -1.6), q(22, 3.3, -1.6), .55, .55, P * .62, 'edge')
+    for t in (11.4, 13.4): f.limb(q(t, -3.6, -2.6), q(t, 3.6, -2.6), .75, .75, WAX, f'cord{t}')
+    f.ball(q(12.4, .4, -4), (2.5, 2.5, 1.2), (70, 66, 82), 'seal', lift=1.3)
+    f.stamp(q(0), ["..LLLLL..", ".LppppppL", "LpdddddpL", "LpdpppdpL", "LpdpddppL", "LpdpppppL", "Lppddddpm", ".mppppPm.", "..mmmmm.."], {'L': P * 1.25, 'p': P * 1.02, 'P': P, 'd': P * .42, 'm': P * .66})
+    T = V(*TAG); return f.limb(q(13.4, 3.4, -3), q(13.4, 6.2, -3), .5, .5, STRING, 'thread').stamp(q(13.8, 8.4, -4), ["..T..", ".TxT.", "TTTTt", "TTTTt", "TTTTt", "ttttt"], {'T': T, 't': T * .74, 'x': T * .4})
 UNKNOWN = dict(round=unknown, tall=unknown_tall, handled=unknown_handled)
 
 DRINK = dict(healing=healing, protection=protection, speed=speed, regeneration=regeneration, invisibility=invisibility, heroism=heroism, antidote=antidote)

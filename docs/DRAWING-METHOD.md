@@ -443,7 +443,12 @@ wall's front. The slant is his ruling. Later that day he looked at Sasha and the
 > model as homage but make sure we are different. Orc shaman doesn't work, the staff is great but not sure about the rest. Skeleton is close
 > but needs work. Skirmisher good but face is weird. Necromancer is excellent. Troll needs a rework. Slimes are good. Spiders close."*
 
-So Sasha in the red coat, the brute, the necromancer and the slimes stand. The orc, shaman, troll, skeleton, skirmisher and both spiders were redrawn as below, and wait on him.
+So Sasha in the red coat, the brute, the necromancer and the slimes stand. The orc, shaman, troll, skeleton, skirmisher and both spiders were redrawn as below. Of those he picked:
+
+> *"1 for all 3 but orc 2 is cool as well, perhaps we keep it for an alternate model or something? Actually for the shaman… I think it's a mix. The white thing on the
+> bottom of 1's head detracts from the look, let's get 2's face with 1's antler headdress"*, and then *"Love the idea of random orc model."*
+
+So ordinary orcs come in two looks (`orc` and `ALTERNATES['orc']`), and the shaman is the mix.
 
 ![Sasha and the monsters in two rooms](drawing-method/figures-in-rooms.png)
 
@@ -468,8 +473,7 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
 9. **In the dark, the top carries it.** Two things make a monster readable past the lamp, and neither touches the lighting: its lightest color goes
    on its head and shoulders, and the top edge of that part is lit (x1.5), the same lit edge that walls and objects have.
 10. **Faces are set by hand, pixel by pixel** (`stamp()` in `figure.py`), because at 12 px wide a rounded shape can't hold one. A brow that slopes in, two dark
-    pits, a wide jaw, two tusks. Orcs and the troll have one. The brute has his helm's shadow and the necromancer his hood. ⚠ The art bible (1.1) says
-    creatures have no readable faces. Rafe's "wow model as homage" pulls the other way, and he hasn't been asked to change that rule yet.
+    pits, a wide jaw, two tusks. Orcs and the troll have one. The brute has his helm's shadow and the necromancer his hood. Rafe picked these faces on 2026-12-27, and the art bible (1.1) now says so.
     On a slime, two of anything reads as eyes, so it holds one bone.
 11. **Edges and tones.** Five tones for each color. The left and foot edges are a darker shade of the thing itself, never black. A nearer part shades the one behind it.
 12. **Feet.** The nearest foot stands on the objects' floor line, with the objects' soft shade, but only under what touches the floor.
@@ -477,10 +481,12 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
     No Blizzard character, armor, face or symbol is followed, and none of their pictures goes into a drawing or a generator. Ours have traits of their own:
     - **Orcs wear the oath rope,** pale and knotted, round the waist, the forearms or a beard. The Unshriven are bound to the line they hold.
       Nothing else on an orc is there for looks (art bible 7.3).
-    - **The troll heals over whatever is stuck in him.** Four hundred years of orc steel still stands in his back. In the second version, an arm that was cut off has grown back, pale and too big.
+    - **The troll heals over whatever is stuck in him.** Four hundred years of orc steel still stands in his back. (A second version, with an arm grown back pale and too big, was not picked.)
 14. **Hands, hips, back and head are named points,** so that gear can be laid on later.
 
 ![Orc, shaman and troll: before, and two ways to choose from](drawing-method/tried-orc-shaman-troll.png)
+
+![The shaman: 1, 2, and the mix he asked for. Orcs 1 and 2 in the room](drawing-method/tried-shaman-mix.png)
 
 ![Skeleton, skirmisher and spiders: before and now](drawing-method/tried-skeleton-spiders.png)
 
@@ -509,14 +515,32 @@ the twenty-three signs stand. The slant and the unidentified pair below wait on 
 - **A known scroll lies open with one big sign.** The sheet slants to the right as it goes back, 0.38 px for each px up, and both rolls show their right end.
   The furniture's full slant (1 for 1) was tried and smears the signs. The sign itself stays upright on the slanted sheet, or it stops being readable at phone size.
   The ink says what kind of help it is: blue for you and your gear, green to know, purple to move, red for what it does to others.
-- **Not worked out yet = a paper tag with a question mark.** The bottle is smoked glass, so no color shows. The scroll is rolled up and sealed.
-  Today the game shows three black bottles and one blank sheet. Each kind of potion always gets the same one of the three (`AppearancePool.cs`), so one
-  picture for all would take that hint away. That is a choice for Rafe, so three tagged bottles are drawn as well.
+- **Not worked out yet = a paper tag.** Every unidentified potion is the one smoked glass bottle, so no color shows (Rafe: *"One look."*). Its tag has a question mark.
+  The unidentified scroll is a long thin roll with a spiral end toward us, a cord and a wax seal. Its tag is blank, because the question mark is Identify's sign.
+  Today the game shows three black bottles and one blank sheet, and each kind of potion always gets the same one of the three (`AppearancePool.cs`).
 - **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
 - Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet.
 
-**Not done:** wands, rings, weapons, armor, the key and the effects, anything in the engine, dead bodies (the game turns the living picture on its side).
+### Weapons, armor, wands, rings and the key
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, and the second versions in `OTHERS`) and `items.py` (potions and scrolls once known).
+Drawn on 2026-12-27. Rafe hasn't seen them yet.
+
+![In a room, with the unidentified scroll beside Identify](drawing-method/items-gear-in-room.png)
+
+![Weapons and armor](drawing-method/items-weapons-armor.png)
+
+![Wands, rings and the key](drawing-method/items-wands-rings.png)
+
+- **A long thing lies on the furniture's slant line:** grip at the lower left, business end at the upper right, light on its upper left side.
+  At 45 degrees its edges are clean steps, one px across for one px up.
+- **Lying things get their soft shade all along,** not only under their lowest rows.
+- **Better versions differ in outline, not only in color.** The keen dagger is a needle, the quickfang a tooth, the vicious shortsword has barbs.
+- **A wand's head looks like what it does,** and shares its idea with the scroll of the same name where it can: a snail's shell for slow, a pale face for fear, the same face gagged for silence.
+- **Armor stands as if someone were in it.** The shield is the one the skeletons carry.
+- **Hollowmark is brass and the warmest thing in the set.** The game's own text for her says "pale wood", and the story and the art bible say brass. The key is pale iron, because the game tints it.
+
+**Not done:** the effects, anything in the engine, dead bodies (the game turns the living picture on its side).
+
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`) , `items.py` (potions and scrolls) and `gear.py` (weapons, armor, wands, rings, the key).
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)
