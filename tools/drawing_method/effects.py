@@ -2,7 +2,7 @@
 
 What lies on the ground is a flat oval, wide and low, as a barrel's lid is. What is in the air stands or drifts, and never leans.
 Each kind has an outline of its own, so that it is told apart without its color:
-  fire          pointed tongues, near ones in front of far ones     gas            a low bank, open above, hugging the floor
+  fire          pointed tongues, near ones in front of far ones     gas            thin curls adrift, with holes, no base
   way in        an oval that winds down into the dark               way out        an oval with rings of light coming up out of it
   fireball      a round head and a ragged tail                      dragon fart    a front of fat round billows, wisps behind
   lightning     a thin forked line                                  its strike     a star with a hollow middle
@@ -13,7 +13,7 @@ N, SS = 32, 4
 _v = (np.arange(N * SS) + .5) / SS; X, Y = np.meshgrid(_v, _v)                              # x to the right, y down, in art px
 OCT = dict(E=0, SE=45, S=90, SW=135, W=180, NW=225, N=270, NE=315)                          # the order the game asks for them in
 FIRE = ((176, 58, 30), (232, 112, 38), (250, 184, 72), (255, 240, 186))
-GAS = ((72, 104, 44), (112, 150, 58), (158, 190, 84), (206, 222, 140))
+GAS = ((58, 104, 50), (92, 152, 66), (140, 196, 92), (198, 230, 148))
 FART = ((92, 82, 28), (142, 130, 40), (188, 176, 66), (226, 218, 124))
 COLD = ((20, 48, 74), (38, 116, 150), (92, 200, 220), (214, 248, 250))
 WARM = ((86, 44, 20), (196, 100, 34), (246, 172, 74), (255, 238, 184))
@@ -53,12 +53,25 @@ def fire(frame=0):
     if frame: back = ((8, 22, 14, 3.6, -2.2, .8), (17, 21, 11, 3.8, 2.2, .1), (25, 22, 13, 3.6, -1.8, 1.)); front = ((6.6, 27, 13, 3.4, 2.0, 1.4), (13.0, 28.4, 16, 4.8, -2.6, .9), (21.4, 28, 20, 5.0, 2.6, .3))
     L = lambda ts: np.max([tongue(*t) for t in ts], 0); a = down(L(back), (0, .34, .66), FIRE[:3]); a = over(a, down(L(front), (0, .2, .44, .66), FIRE))
     a = dots(a, ((10, 5), (20, 8), (27, 12)) if not frame else ((20, 4), (9, 9), (27, 8)), FIRE[2]); return dots(a, ((3, 29), (10, 30), (17, 30), (24, 30), (29, 28), (28, 24), (4, 25)), FIRE[0])
+def _wisp(cx, cy, r, tail, w, spin=1, start=0., turns=1.15):
+    """one drifting curl: it winds out of its middle, then trails off to the points in tail. Thin at both ends"""
+    a = np.linspace(0, 1, 26); th = start + spin * 2 * np.pi * turns * a; rr = r * (.22 + .78 * a)
+    p = np.stack([cx + rr * np.cos(th), cy + .74 * rr * np.sin(th)], -1); q = np.array([p[-1], *tail], float)
+    for _ in range(3): q = np.concatenate([q[:1], *[np.stack([.75 * m + .25 * n, .25 * m + .75 * n]) for m, n in zip(q, q[1:])], q[-1:]])   # corners cut off, three times
+    p = np.concatenate([p, q[1:]]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); L /= L[-1]
+    d = np.full(X.shape, -9.)
+    for (x, y), t in zip(p, L): k = w * (.42 + .58 * np.sin(np.pi * min(1, .12 + t * .95)) ** .8); d = np.maximum(d, 1 - np.hypot(X - x, (Y - y) * 1.12) / k)
+    return d
+def _drift(ph):
+    """slow uneven thinning, so that a wisp breaks and has holes"""
+    return .5 * np.sin(.62 * X + .35 * Y + ph) * np.sin(.41 * Y - .27 * X + 1.7 * ph) + .3 * np.sin(1.15 * X - .8 * Y + 2.3 * ph)
 def gas(frame=0):
-    """a low bank that reaches both edges, so that neighbors join, and two loose rags above it. Never a heap: a heap of green reads as a bush.
-    See-through: the floor shows in the gaps and through the puffs"""
-    s = 3 if frame else 0; f = cloud(((-1, 25 - s * .3, 5.0), (7 + s, 24, 5.6), (15, 26 - s * .4, 5.0), (23 - s, 23.6, 5.8), (32, 25 + s * .2, 5.2), (3 + s, 14.6, 3.6), (8.4 + s, 13.2, 3.2), (13 + s, 14.6, 2.2), (20 - s, 10.6, 2.6), (25 - s, 8.8, 3.6), (29.6 - s, 10.4, 2.6)), 1.5) + .15
-    a = down(f, (0, .3, .68), GAS[:3], (125, 135, 140)); lit = down(np.where((np.roll(f, SS, 0) < .02) & (f > 0), 1., -1.), (0,), (GAS[3],), (165,), .4)
-    return over(a, np.where(a[..., 3:] > 0, lit, 0).astype(np.uint8))
+    """drifting wisps: uneven curls with holes in them, broken at the edges, nothing flat under them. A bank or a heap of green reads as a hedge.
+    See-through: the floor shows between the curls and through them, so it never needs more than about half the square"""
+    if not frame: W = ((10.6, 10.0, 7.0, ((22, 14), (27, 8), (31.5, 9.5)), 2.05, 1, 2.2), (20.6, 21.4, 7.4, ((12, 29), (6, 25), (.6, 27)), 2.2, -1, 1.0), (4.6, 20.0, 2.6, ((9, 17.6), (12, 19)), 1.3, 1, 3.), (27.4, 3.4, 2.4, ((22, 5),), 1.2, -1, .4))
+    else: W = ((13.4, 9.6, 7.2, ((24, 14.4), (28.4, 10), (31.5, 13)), 2.05, 1, 2.8), (18.0, 22.4, 7.2, ((9, 28.6), (4.6, 24), (.6, 24.6)), 2.2, -1, .4), (4.8, 17.4, 2.8, ((9.6, 15), (12.6, 16.6)), 1.3, 1, 3.7), (28.0, 27.6, 2.4, ((23.6, 30.4),), 1.2, 1, 1.1))
+    f = np.max([_wisp(*w) for w in W], 0) + .34 * _drift(.9 * frame)
+    return down(f, (-.55, 0, .26, .56), (GAS[1], *GAS[1:]), (42, 90, 130, 165), .45)
 def _oval(ry=5.6, rx=14.0, cy=23.4): dx, dy = (X - 16) / rx, (Y - cy) / ry; return np.hypot(dx, dy), np.arctan2(dy, dx)
 def portal_in():
     """it winds down into the dark"""

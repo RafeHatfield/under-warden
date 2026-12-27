@@ -560,13 +560,20 @@ Drawn on 2026-12-27. Rafe hasn't seen them yet. They replace the 26 old pictures
 
 - **What lies on the ground is a wide low oval.** What is in the air stands or drifts, and never leans. Fire has near tongues in front of far ones.
 - **Told apart without color.** The way out of a portal has rings rising from it. It had beams at first, and orange beams read as a fire.
-- **Gas is a low bank that joins its neighbor, with loose rags above.** Heaped up, it read as a bush. Its pixels are see-through, so the floor tiling shows.
+- **Gas is thin curls adrift,** with holes in them, soft broken edges and nothing flat under them. Heaped up it read as a bush, and as a low bank it read as a hedge.
+  About half of each square is left clear and the rest is see-through, so the floor tiling shows. The dragon fart is the opposite: one fat lump, solid and yellow.
 - **They are not lit by the lamp,** as today, so their colors are used as they are.
 - **Two of them need small code changes:** a second portal picture, and lightning that picks its picture by the way it runs instead of going round the four.
-- **They stay as drawn.** The art generator breaks up thin and see-through things, as it did with webs and water.
+- **They stay as drawn,** without the art generator. It breaks up thin and see-through things, as it did with webs and water.
+
+### The art generator, a test on six
+
+Ready since 2026-12-27, **not run**: it waits for Rafe's yes to 54 credits. `generate_figures.py` sends a scroll, the healing potion, the longsword, the wand of fear,
+Sasha and the orc at strengths 150, 225 and 300, three seeds each. It runs once, stops at 54 calls or at the first call that goes wrong, and its
+`--selftest` proves that on a pretend server. Faces, eyes and the wand's head are kept in `figures/templates/*_keep.png`, to be laid back on.
 
 **Not done:** anything in the engine, dead bodies (the game turns the living picture on its side).
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key) and `effects.py`.
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py` and `generate_figures.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)

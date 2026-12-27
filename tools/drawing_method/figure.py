@@ -123,16 +123,17 @@ class Fig:
             if not F(y - 1, x) and y < top + .42 * (H - foot - top) and s.parts[i][1] @ V(.3, .59, .11) > 24: t = min(max(t, 1.) * s.lip, max(1., 200 / (s.parts[i][1] @ V(.3, .59, .11))))     # the lip; bone and cloth are bright enough already
             c = s.parts[i][1] * t
             out[y, x, :3] = np.clip(c * (V(.96, .98, 1.08) if t < .7 else V(1.03, 1.0, .95) if t > 1.1 else 1.), 0, 255); out[y, x, 3] = 255
+        s.by_hand = np.zeros((H, W), bool)                                                     # which pixels were set by hand: faces, eyes, a wand's head
         out = _tidy(out); spot = lambda p: (p[0] + K * p[2] + W / 2, H - foot + drop - p[1] - K * p[2])
         for p, c in s.dots:
             x, y = (int(np.floor(q)) for q in spot(p))
-            if F(y, x): out[y, x, :3] = c
+            if F(y, x): out[y, x, :3] = c; s.by_hand[y, x] = True
         for p, rows, key, on in s.stamps:
             x0, y0 = (int(round(q)) for q in spot(p)); x0 -= len(rows[0]) // 2; y0 -= len(rows) // 2
             for j, row in enumerate(rows):
                 for i, ch in enumerate(row):
                     if ch != '.' and 0 <= y0 + j < H and 0 <= x0 + i < W and (on is None or pid[y0 + j, x0 + i] < 0 or s.parts[pid[y0 + j, x0 + i]][2] in on):
-                        out[y0 + j, x0 + i] = 0 if key[ch] is None else (*np.clip(key[ch], 0, 255), 255)
+                        out[y0 + j, x0 + i] = 0 if key[ch] is None else (*np.clip(key[ch], 0, 255), 255); s.by_hand[y0 + j, x0 + i] = True
         s.at = {k: tuple(round(float(q), 1) for q in spot(p)) for k, p in s.grips.items()}
         return out
 

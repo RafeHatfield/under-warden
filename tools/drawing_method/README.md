@@ -14,6 +14,7 @@ script that runs the engine under `xvfb-run`.
 | `oblique.py` | The slim oblique geometry. `Obj.part` for flat fronts with a depth, `Obj.round` for round things |
 | `objects.py` | The fifteen stand-ins. Copy `table()` or `chair()` to start a new object |
 | `land.py` | Writes the stand-ins as tiles 9940 to 9958. The output is the same every run |
+| `generate_figures.py` | The art generator's test on six figures and items. Sends nothing without `--go`, which needs Rafe's word and runs once |
 | `column.py` | Writes the round column that lone wall squares become |
 | `pictures.py` | Draws the diagrams in the document |
 | `bind_pass.py` | Ties Rafe's one-build pass on the worn path check to the build that goes to the phone, once. See [PHONE-WALK-BUILD.md](../../docs/PHONE-WALK-BUILD.md) |
