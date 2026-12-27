@@ -1,0 +1,37 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: Image 1 is the only frame whose repair props sit where the fiction says they should, and none of them break the projection. The orange A-frame trestle at the mouth of the north corridor (about x 510–565, y 390–450) stands inside the doorway, between the two wall ends, and it is the same pixel scale as the wall-face trim next to it, so it reads as something someone put there to block the gap. The row of three X-braced barricades along the south edge of the room (x 185–305, y 650–705) closes the opening into the lower hall, with dark lashing marks at each crossing. That tells you "held line, rope and timber" without needing a word of text. The wall-face strip along the top of the room (y 425–455) carries small irregular details (a notch at x ~300, a bracket at x ~455) rather than one repeated tile. All the same, I would not ship it; see FLIP 1.
+
+WORST: 2
+WORST_WHY: The A-frame trestle (x 580–690, y 405–465) has been moved off the doorway and sits on top of the east wall segment's face, with two small sawhorse stubs on either side. It overlaps the wall rather than standing on any floor, so it reads as a sprite dropped at the wrong coordinates. The frame also has extruded wall sides that nothing else in the frame uses: a dark slanted parallelogram on the right of the wall stub at x 375–405, y 650–710, and similar sheared slivers at x 505–535, y 395–450 and x 690–725, y 395–450. Everywhere else is flat top-down, so these few oblique faces look like a 3D-extrusion pass that went wrong. The X-barricades at x 185–305 now run straight into that extruded block, and the three timbers jam against its edge.
+
+FLAGGED: 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Redraw the long black hairline cracks as pixel-art cracks that follow and break at the stone joints. Right now they are single-pixel smooth curves that cut straight across tiles and joints: one from about (440,515) down-left to (300,620), and the arcs at (570–750, 640–720). They read as vector lines laid over the art.
+- Stop the light falling off in tile-sized steps. In the pool at x 400–560, y 460–600 you can count bright square blocks. Use a falloff that changes within each tile (dither or per-pixel), and put the centre of the pool on the figure at (410,490), not on the floor to its right.
+- Replace the Perlin-like mottled wall-top fill (x 440–500, y 250–420 and the left strip at x 120–180) with an authored top surface: coursed stone or rubble with readable edges. It currently looks like a noise texture tinted brown-green.
+- Replace the big flat Voronoi-faceted polygons in the unlit area (upper left, x 0–440, y 0–390), and the dark trapezoid on the east wall top (x 570–690, y 120–380), with real wall or rock fill. As they stand they read as a generator's placeholder.
+- Redraw the barrel at (340,675) seen from above, as a lid ring with a band. It is currently drawn side-on as a cylinder, which breaks the top-down camera, and it sits across the wall edge instead of on the floor.
+- Redraw the fire at (598,545) as an object: a ring of stones or a brazier with flame that casts the frame's light. It is currently a red disc with a symmetric yellow cross, at a cleaner pixel scale than the floor, and reads as a status icon.
+- Shade the beige plinth at (265–295, 540–640) for its position relative to the light, with a dark side away from the figure and a contact shadow. Add a cast shadow under the figure. Both currently float on the floor without a shadow.
+- Calm the random light and dark square speckle inside the floor slabs, for example at (600–700, 470–520) and (440–560, 600–680), so value changes follow whole stones. As it is, the floor reads as random noise over the slabs.
+
+FLIP 2:
+- Move the A-frame trestle off the east wall face (x 580–690, y 405–465) and stand it on floor inside the corridor mouth at x 505–565. Delete the two sawhorse stubs that hang over the wall.
+- Remove the oblique extruded wall faces at x 375–405, y 650–710, at x 505–535, y 395–450, and at x 690–725, y 395–450. Every wall should use the same flat top-plus-face treatment.
+- Shorten the X-barricade run, or move it, so the end timber does not jam into the wall stub at x 310.
+- Apply every item in FLIP 1 except the barrel item: the vector cracks, the stepped light, the noise wall tops, the Voronoi void, the fire icon, the missing shadows and the floor speckle are all present here too.
+
+FLIP 3:
+- Redraw the timber bundle at (380–500, 590–640) on the pixel grid, axis-aligned or as a properly drawn diagonal. It is currently a rotated sprite with smooth gradient shading and soft diagonal edges at a finer resolution than the floor, the most saturated thing in the frame, and it sits right in the middle.
+- Redraw the crate at (190–305, 475–515) with a lit top, a shaded side, plank seams and a contact shadow. It is currently a flat orange rectangle with two dark stripes and reads as a placeholder block.
+- Either finish or remove the faint ring marking on the floor at (570–620, 470–510) behind the fire. Half-visible, it reads as a leftover layer.
+- Put back a repair at the north doorway or the south opening (x 185–310, y 650–700). Once those were taken out, nothing in the frame says the line is held. The room now reads as generic dungeon storage.
+- Apply every item in FLIP 1 except the barrel item.
+
+I could not judge a few things at this size: whether the figure sprite's crisper pixel scale is intended, and whether the floor ring in image 3 is a deliberate marking.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

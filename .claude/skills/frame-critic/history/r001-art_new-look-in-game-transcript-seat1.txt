@@ -1,0 +1,48 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: The props in 3 are the only ones that look built for this place rather than set down in it. The lashed A-frame trestle across the doorway gap (around x 510–565, y 390–450) has its legs crossed and bound. The three cross-braced stakes at the bottom left (x 185–310, y 650–705) are a darker wood with darker undersides, and the barrel next to them (x 322–365, y 650–705) has a dark rim and hoops. They read as improvised field repairs, not as boxes. 3 is also the only frame where the wall structure is finished on both sides. The right-hand corridor gets a proper wall return: a vertical edge at about x 690 and a top cap at about y 105–130. In 1 and 2 that area is open, undefined dark. The brazier glow at x 600, y 545 falls off radially and smoothly into the floor, so it doesn't stop on a tile boundary.
+
+WORST: 2
+
+WORST_WHY: The pillar (x 265–297, y 548–620) and the plank (x 393–490, y 592–630) are flat orange extruded shapes. Each has one lit face and one shade face, with no grain, wear, rope or texture. They are placeholder geometry sitting in a pixel-textured room. The chest and shelf at the far right (x 640–750, y 460–505) come from a different, cleaner, more generic pixel set, at a different detail density than the floor under them. There is also a warm glow on the floor around x 520–620, y 470–560 with nothing producing it. The figure is meant to be the only light, but this patch is detached from the figure and has no emitter. The light also stops at hard edges: a straight horizontal cut at about y 640 and a vertical seam at about x 470, so the light reads as rectangles stepped per tile, not as falloff.
+
+FLAGGED: 1, 2, 3
+
+- **2:** The untextured orange placeholder boxes described above, and the glow with no source.
+- **1:** The crate (x 190–305, y 475–515) and the roped log (x 378–500, y 592–642) are flat, smooth-gradient, vector-style shapes, the same placeholder treatment as 2. The lit floor also ends on a hard horizontal edge at y ≈ 640.
+- **3:** Three faults:
+  - Long single-pixel black "crack" lines ignore the geometry. One runs from about x 520, y 230 straight across the corridor and wall top. Another curves from x 570, y 720 to the right edge across both lit floor and dark void. They behave like an overlay laid on top, not like damage to stone.
+  - The stake row at the bottom left straddles the wall line at y ≈ 685, half on the floor and half on the wall top.
+  - The floor carries the same treatment as the other two (see the shared problems in FLIP 3).
+
+SHIP: NONE
+
+FLIP 3:
+- Remove the full-screen crack overlay. Draw cracks per tile, ending at joints and edges, and never across wall tops or the void.
+- Replace the wall-top fill with an authored stone-cap tile. The current fill (the mottled brown noise on the upper-left wall mass, x 120–500, y 380–455) reads as a noise filter.
+- Remove the large faint faceted polygon shapes in the unlit void, visible in the top left at x 0–400, y 0–380. That is a Voronoi or cell texture showing through, so the void should be flat black or a single tone.
+- Rebuild the floor so the value variation follows the brick courses. Right now random grey rectangles float over the brick pattern without lining up with it (for example x 620–750, y 580–650).
+- Remove the repeated glyph stamps on the wall face strip (the "Ⅎ"-shaped mark at x ≈ 298, y 430 and x ≈ 455, y 430). They read as one stamped decal.
+- Move the stake row up one tile so it sits wholly on the floor and no longer crosses the wall edge at y ≈ 685.
+- Redraw the left pillar (x 262–297, y 538–640) with grain, chipped edges and a lashing that carries the same detail as the trestle. Today it is a flat pale box with a band.
+- Remove the pale square under the figure (x 385–445, y 465–515) and let the figure's light fall off radially like the brazier's.
+- Shade the bright yellow hotspot east of the figure (x 450–560, y 470–600) down. It runs brighter than the brazier it presumably comes from and flattens the tile texture inside it.
+
+FLIP 1:
+- Replace the crate, the roped log and the pillar with drawn pixel sprites at the same pixel density as the figure, with grain, edge wear, rope texture, and a contact shadow on the floor.
+- Redraw the brazier (x 582–618, y 525–565). It currently reads as a flat red-and-yellow starburst icon, not an object: give it a bowl, coals and a rim.
+- Replace the stepped, per-tile light with continuous falloff. Remove the hard horizontal cut at y ≈ 640 and the bright rectangle x 185–495, y 455–640.
+- Remove the pale square under the figure.
+- Define the right-hand corridor's walls (x 565–750, y 70–455) so they don't dissolve into undefined dark.
+- Apply all of the shared changes from FLIP 3: the crack overlay, the wall-top noise, the void polygons, the misaligned floor rectangles and the wall-face glyph stamps.
+
+FLIP 2:
+- Replace the orange extruded pillar and plank with textured sprites drawn at the frame's pixel scale.
+- Restyle the chest, shelf and barrel at the right (x 585–750, y 460–630) to match the floor's texture density and palette, or replace them. They are currently a cleaner, more saturated asset set than everything around them.
+- Remove the warm glow at x 520–620, y 470–560, or place a visible emitter at its centre.
+- Remove the hard light edges at y ≈ 640 and x ≈ 470, and the pale square under the figure.
+- Define the right-hand corridor's walls, as in FLIP 1.
+- Apply all of the shared changes from FLIP 3: the crack overlay, the wall-top noise, the void polygons, the misaligned floor rectangles and the wall-face glyph stamps.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

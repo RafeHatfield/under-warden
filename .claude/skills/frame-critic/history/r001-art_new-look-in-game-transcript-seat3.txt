@@ -1,0 +1,44 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: In 3 the props are what the fiction says these soldiers would make, and they are drawn as built objects. The three X-shaped stakes along the south edge of the room (x≈185–310, y≈650–705) are separate crossed timbers with dark lashing where they cross, and each one is turned slightly differently, so they read as a row put up by hand rather than one sprite copied three times. The A-frame brace jammed into the north doorway (x≈505–565, y≈390–450) is two timbers propped into the gap. It reads as a repair, not as furniture. The stone pillar (x≈262–297, y≈538–640) has a rope band near its base, and the drum beside the stakes (x≈322–365, y≈650–705) has dark bands around it, so these pieces belong to the same practical-repair story. 3 is also the only frame where the wall tops have a drawn edge. There is a lit rim down the east wall's inner face (x≈688–695, y≈110–420) and down the doorway jamb (x≈490–500, y≈60–440), so the wall mass reads as a solid block with an edge rather than a texture fill.
+
+WORST: 2
+
+WORST_WHY: Two props in 2 are untextured flat orange shapes. The pillar (x≈265–297, y≈548–622) is a block of saturated orange with one lighter face and no stone, no wear and no lashing. The plank (x≈392–492, y≈590–632) is the same orange with a light top edge and nothing else. They look like stand-in blocks left in before the art was finished. On the east side, the chest (x≈640–688, y≈462–505) is a standard RPG treasure chest with a lid and a clasp, and the shelf next to it (x≈705–750, y≈462–505) is a generic furniture sprite. Both are drawn in a cleaner, more cartoon style than the floor they sit on. They contradict "nothing arranged for anyone's benefit" and look like a free asset pack. The barrel (x≈585–612, y≈592–630) has the same problem.
+
+FLAGGED: 2
+
+SHIP: NONE
+
+FLIP 1:
+- The pale square of light around the figure ends in a straight horizontal line at y≈640 from x≈185 to x≈500, and there is a lone bright tile at x≈365–380, y≈515–545. Replace this tile-by-tile light with a smooth falloff centred on the figure.
+- The brightest, most orange area is around the red disc at x≈600, y≈545, not around the figure, who stands in a cooler, paler patch. Either make the figure's light the brightest point in the frame, or remove the red disc's glow, because the brief says the figure carries the only light.
+- The red disc itself (a red ring with a black star on it, x≈580–620, y≈525–565) reads as a map marker or trap icon, not an object. Either redraw it as a brazier or grate with a rim, coals and a shadow, or remove it.
+- The crate at x≈188–305, y≈475–515 is one flat orange with straight-line slats. Add plank-to-plank colour changes, a dark gap between boards, worn corners and a contact shadow on the floor south of it.
+- The bound log at x≈378–500, y≈592–642 is brighter and more saturated than the floor lit right next to it. Bring its colours into the floor's lighting and give it a contact shadow.
+- The black crack lines run across the floor without regard to the tile joints. Examples are the long curve from the pillar base (x≈240, y≈580) to x≈445, y≈515, and the arc at x≈570–750, y≈650–720. Either remove them or redraw the cracks so they follow and break at the stone joints.
+- The dark void in the upper left (x≈0–440, y≈0–390) and the east wall mass (x≈570–750, y≈90–390) show large flat-shaded polygon facets with straight edges, which looks like a Voronoi pattern. Replace them with a drawn, unlit rock or wall-top surface.
+- The wall tops (x≈440–500, y≈70–450, and x≈120–500, y≈390–425) are a blotchy brown noise texture. Replace the noise with hand-placed stone or packed fill that has a defined edge where it meets the wall face.
+- The wall-face strip (y≈425–455) repeats the same small mark (an "Π"-like glyph at x≈300 and again at x≈455) on a regular interval. Vary or remove these repeated marks.
+
+FLIP 2:
+- Replace the flat orange pillar (x≈265–297, y≈548–622) with a textured stone post: joints, chipped edges, a lashing or driven pin, and a floor shadow.
+- Replace the flat orange plank (x≈392–492, y≈590–632) with a drawn timber: grain, split ends, dark rope bindings, and colours that match the floor's lighting.
+- Remove the treasure chest (x≈640–688, y≈462–505) and the shelf (x≈705–750, y≈462–505), or replace them with salvage-and-repair props drawn to the same texture density as the floor, such as a stack of hide-wrapped timber or a spool of rope.
+- Bring the barrel (x≈585–612, y≈592–630) to the floor's level of detail and lighting. Right now it is a clean, high-contrast cartoon sprite.
+- The figure's lit area is a stepped, square-edged block with a hard edge at y≈640 and a lone bright tile at x≈365–380, y≈515–545. Replace it with a smooth radial falloff.
+- Fix the same crack lines as in FLIP 1: remove the long black curves that ignore the tile joints, or redraw them so they follow and break at the stone joints.
+- Fix the same void and wall-top problems as in FLIP 1: replace the flat polygon facets (x≈0–440, y≈0–390; x≈570–750, y≈90–390) and the brown noise on the wall tops with drawn surfaces that have defined edges.
+- Fix the same wall-face repeat as in FLIP 1: vary or remove the repeated glyph in the wall-face strip at y≈425–455.
+
+FLIP 3:
+- The hottest light sits between the figure and the red disc (x≈460–560, y≈470–570), and the figure (x≈390–430, y≈465–510) is dimmer than the floor to its east. Re-centre the light on the figure so that it is the brightest point.
+- Redraw or remove the red disc (x≈580–620, y≈525–565) as in FLIP 1. It reads as an icon, not an object.
+- The floor south of the stakes (y≈705–760, x≈185–420) has a visibly hard light edge. Feather it so it matches the smooth falloff on the east side.
+- Fix the same crack lines as in FLIP 1. The long black curves still cross the lit floor from the pillar base (x≈240, y≈590) to x≈445, y≈515, and in an arc at x≈570–750, y≈650–720.
+- Fix the same void problem as in FLIP 1: the flat-shaded polygon facets in the upper-left void (x≈0–440, y≈0–390) and inside the east wall mass (x≈570–690, y≈90–380) are unchanged. Replace them with drawn surfaces.
+- The north wall top (x≈175–490, y≈390–425) and the west wall (x≈120–180, y≈390–700) are still brown noise. Give them the same drawn edge treatment as the east wall's lit rim.
+- The wall-face strip at y≈425–455 still repeats the "Π" glyph (x≈300, x≈455). Vary or remove it.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
