@@ -129,6 +129,12 @@ public partial class Main : Node
     // a lamp that does not move. Held here so _Process can keep it on the player and so
     // ReviewRigPanel can turn its knobs. Null outside a review build.
     private ReviewLighting? _reviewLighting;
+
+    /// <summary>
+    /// The normal game's floor, walls and light (assets/look/first_theme.json). Null in review builds and in every scene that is
+    /// booted from the command line with a look of its own: those bring their own theme and rig.
+    /// </summary>
+    private GameLook? _look;
     // The occlusion decision, made once by the overlay planner and consumed by the floor family
     // that bakes it. Null means no overlay manifest — the floor then paints no boundary, which
     // is the same thing that happened before when there was no sprite to draw.
@@ -239,6 +245,9 @@ public partial class Main : Node
             TileThemeLoader.OverrideConfigPath(themeConfigPath!);
         else if (ReviewBuildMarker.TryLoad(out var bootMarker))
             TileThemeLoader.OverrideConfigPath(bootMarker!.ThemeConfigPath);
+        else if (!ReadArtSceneFlag() && (!ReadArtSceneCaptureFlag(out _) || ReadStringArg("--floor") != null)
+                 && (_look = GameLook.TryLoad()) != null)
+            TileThemeLoader.OverrideConfigPath(_look.ThemeConfigPath);
         _tileThemeConfig = TileThemeLoader.LoadWithFallback();
         if (_tileThemeConfig.Themes.Count == 0)
             GD.PrintErr("[Main] TileThemeConfig loaded with no themes — dungeon tiles will not render. Check config/tile_themes.yaml.");
@@ -273,6 +282,8 @@ public partial class Main : Node
                     LaunchCorridorScene(corridorJson!);
                 else if (ReadReviewSceneFlag(out var reviewJson))
                     LaunchReviewScene(reviewJson!);
+                else if (ReadStringArg("--floor") is { } floorDepth)
+                    LaunchGameFloor(int.Parse(floorDepth));
                 else
                     LaunchArtAcceptanceScene();
             }
@@ -344,9 +355,10 @@ public partial class Main : Node
         // Cheap: one Vector2 assignment, no texture work.
         if (_reviewLighting != null && _state != null)
         {
-            _reviewLighting.Follow(_state.Player.X, _state.Player.Y);
+            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark.
+            _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
-            LogFrameTime(delta);
+            if (_rigPanel != null) LogFrameTime(delta);
         }
 
         // --art-scene-capture: wait for the camera-snap sequence above to fully settle
@@ -596,7 +608,7 @@ public partial class Main : Node
     /// "iso" preserves the legacy isometric path — can be reactivated via game_settings.yaml.
     /// Unknown values fall back to TopDownRenderer with a warning.
     /// </summary>
-    private static IMapRenderer CreateRenderer(string mode)
+    private IMapRenderer CreateRenderer(string mode)
     {
         var (tileSize, scale) = ReadTileParams();
         return mode.ToLowerInvariant() switch
@@ -626,10 +638,10 @@ public partial class Main : Node
     /// The value IS reported at startup either way, so no capture can circulate without naming
     /// the grid it was drawn on — which is the actual failure this closes.
     /// </summary>
-    private static (int tileSize, float scale) ReadTileParams()
+    private (int tileSize, float scale) ReadTileParams()
     {
-        int tileSize = TopDownRenderer.DefaultTileSize;
-        float scale = TopDownRenderer.DefaultScale;
+        int tileSize = _look?.TileSize ?? TopDownRenderer.DefaultTileSize;
+        float scale = _look?.TileScale ?? TopDownRenderer.DefaultScale;
 
         // The review-build marker supplies the grid where there is no command line to read —
         // an iOS app receives none. Without this a device build would draw at the default 24
@@ -978,6 +990,18 @@ public partial class Main : Node
         // Props is empty in scenario mode (IsDungeonMode=false) — no regression there.
         _tileLayer = DungeonRenderer.Render(state.Map, tileMapLayer, _renderer, _tileThemeConfig,
             props: state.Props, features: state.Features, lockedDoors: state.LockedDoors);
+        if (_look != null)
+        {
+            // What nobody has seen is black. The engine's own gray would be the brightest thing around a lamplit room.
+            RenderingServer.SetDefaultClearColor(new Color("0b0a09"));
+            _reviewLighting = _look.Dress(_tileLayer, state, GetNode<Node2D>("GameView"), _renderer, _baseSeed + _currentDepth);
+            // Spell effects and burning ground are signals to the player, not things in the room: the dark leaves them alone.
+            if (vfxLayerNode.Material == null)
+            {
+                vfxLayerNode.Material = GameLook.Unlit;
+                vfxLayerNode.ChildEnteredTree += n => { if (n is CanvasItem ci) ci.UseParentMaterial = true; };
+            }
+        }
 
         // Entity sprites — store reference so OnTurnCompleted can call UpdateVisibility
         _entitySprites = new EntitySpriteManager(entityLayer, _spriteMapping!, _renderer);
@@ -1260,6 +1284,7 @@ public partial class Main : Node
         PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer);
         if (_tileLayer != null)
             DungeonRenderer.UpdateVisibility(_tileLayer, _state.Map);
+        RefreshLockedChestTints();
         _entitySprites?.UpdateVisibility(_state);
         _entitySprites?.UpdateStatusTints(_state);
         _itemSprites?.UpdateVisibility(_state);
@@ -1404,6 +1429,7 @@ public partial class Main : Node
             Color    = new Color(1f, 1f, 0.7f, 0.3f),
             Position = tileOrigin,
             ZIndex   = _renderer.GetTileSortOrder(gridX, gridY) + 1,
+            Material = GameLook.Unlit,
         };
         _gameView.GetNode<Node2D>("EntityLayer").AddChild(rect);
 
@@ -1458,9 +1484,21 @@ public partial class Main : Node
         DespawnPortalSprite(entranceEntityId);
     }
 
+    /// <summary>Draw a door again after the map changed it. False when the theme has no doors of the new kind.</summary>
+    private bool RedrawDoor(int x, int y)
+    {
+        if (!DungeonRenderer.DrawDoor(_tileLayer!, _state!.Map, _tileMapLayer!, _renderer, _tileThemeConfig!, x, y,
+                                      _state.LockedDoors.TryGetValue((x, y), out int lockColor)
+                                      && _state.Map.GetTileKind(x, y) == Logic.ECS.TileKind.LockedDoor ? lockColor : null))
+            return false;
+        _look?.DoorChanged(_state.Map, x, y);
+        return true;
+    }
+
     private void SwapDoorSprite(int x, int y)
     {
         if (_tileLayer == null || _tileThemeConfig == null || _state == null) return;
+        if (RedrawDoor(x, y)) return;
         if (!_tileLayer.DoorOverlaySprites.TryGetValue((x, y), out var sprite)) return;
 
         var theme = _state.Map.GetTileTheme(x, y);
@@ -1486,12 +1524,8 @@ public partial class Main : Node
         int tileId = looted ? _tileThemeConfig.GetChestEmpty(themeName) : _tileThemeConfig.GetChestOpen(themeName);
         if (tileId == 0) return;
         var path = _tileThemeConfig.GetTexturePath(tileId);
-        var tex = ResourceLoader.Load<Texture2D>(path);
-        if (tex != null)
-        {
-            sprite.Texture = tex;
+        if (DungeonRenderer.SetPicture(sprite, path))
             sprite.Modulate = Colors.White; // clear any lock tint
-        }
     }
 
     /// <summary>
@@ -1505,6 +1539,8 @@ public partial class Main : Node
     private void HandleDoorUnlocked(int x, int y)
     {
         if (_tileLayer == null || _tileThemeConfig == null || _state == null) return;
+
+        if (RedrawDoor(x, y)) return;   // takes the key icon and the tint away with the old picture
 
         // Remove key icon overlay for the door.
         if (_tileLayer.LockKeyOverlaySprites.Remove((x, y), out var keyIcon))
@@ -1548,6 +1584,9 @@ public partial class Main : Node
     {
         if (_tileLayer == null || _tileThemeConfig == null || _state == null || _tileMapLayer == null)
             return;
+
+        _look?.WallBecameDoor(x, y);
+        if (RedrawDoor(x, y)) return;
 
         var map = _state.Map;
         var theme = map.GetTileTheme(x, y);
@@ -1650,7 +1689,7 @@ public partial class Main : Node
             if (!_state.Map.IsVisible(feature.X, feature.Y)) continue;
 
             if (_tileLayer.FeatureOverlaySprites.TryGetValue((feature.X, feature.Y), out var sprite))
-                sprite.Modulate = DungeonRenderer.GetLockColor(lockable.LockColorId);
+                sprite.Modulate = _tileLayer.LockTint(lockable.LockColorId);
         }
 
         // Re-tint locked doors (door overlay sprites).
@@ -1659,7 +1698,7 @@ public partial class Main : Node
             if (!_state.Map.IsVisible(x, y)) continue;
 
             if (_tileLayer.DoorOverlaySprites.TryGetValue((x, y), out var doorSprite))
-                doorSprite.Modulate = DungeonRenderer.GetLockColor(colorId);
+                doorSprite.Modulate = _tileLayer.LockTint(colorId);
         }
     }
 
@@ -2643,6 +2682,63 @@ public partial class Main : Node
         if (f == null)
             throw new System.IO.FileNotFoundException($"Tier 0: cannot read '{path}'.");
         return f.GetAsText();
+    }
+
+    /// <summary>
+    /// --art-scene-capture --capture-out &lt;png&gt; --floor &lt;depth&gt; [--seed n] [--stand x,y] [--reveal 1] [--monsters 1]: a picture of a floor
+    /// that the game itself would build from that seed, in the game's own look. --stand puts the hero elsewhere on it, and
+    /// --reveal shows the whole floor as if it had been explored and stood in sight.
+    /// --stand may name several squares, x,y;x,y: the hero has been to each, and stands on the last. --use x,y opens the door or chest
+    /// there, or finds a hidden door in that wall. What stands where goes to the log, so that the next picture can be aimed.
+    /// </summary>
+    private void LaunchGameFloor(int depth)
+    {
+        GetNode<CanvasLayer>("MenuLayer").Visible = false;
+        if (int.TryParse(ReadStringArg("--seed"), out int seed)) _baseSeed = seed;
+        _currentDepth = depth;
+        _state = _floorBuilder!.Build(depth, new SeededRandom(_baseSeed + depth * 1_000_003), null,
+                                       explorationMode: ReadStringArg("--monsters") != "1");
+        var map = _state.Map;
+        static (int X, int Y) Square(string s) { var p = s.Split(','); return (int.Parse(p[0]), int.Parse(p[1])); }
+        foreach (var at in ReadStringArg("--stand")?.Split(';') ?? System.Array.Empty<string>())
+        {
+            var (x, y) = Square(at);
+            if (!map.IsWalkable(x, y)) throw new System.InvalidOperationException($"--stand {x},{y} is not floor.");
+            (_state.Player.X, _state.Player.Y) = (x, y);
+            map.ClearAllVisible();
+            _state.RecomputeFov();
+        }
+        if (ReadStringArg("--reveal") == "1") map.RevealAll();
+        for (int i = 0; i < _state.Props.Count; i++)
+        {
+            var p = _state.Props[i];
+            GD.Print($"[Floor] prop {p.PropId} {p.X},{p.Y} {p.FootprintW}x{p.FootprintH}{(p.OnWallTop ? " hung" : "")}");
+        }
+        foreach (var f in _state.Features) GD.Print($"[Floor] feature {f.Name} {f.X},{f.Y}{(f.Get<TrapPayloadComponent>() != null ? " trapped" : "")}");
+        foreach (var m in _state.Monsters) GD.Print($"[Floor] monster {m.Name} {m.X},{m.Y}");
+        foreach (var it in _state.FloorItems) GD.Print($"[Floor] item {it.Name} {it.X},{it.Y}");
+        for (int y = 0; y < map.Height; y++)
+            GD.Print("[Floor] " + string.Concat(Enumerable.Range(0, map.Width).Select(x =>
+                x == _state.Player.X && y == _state.Player.Y ? '@' : map.IsPropCell(x, y) ? 'o' : map.GetTileKind(x, y) switch
+                {
+                    Logic.ECS.TileKind.Wall => '#', Logic.ECS.TileKind.StairDown => '>', Logic.ECS.TileKind.Door => '+',
+                    Logic.ECS.TileKind.DoorOpen => '/', Logic.ECS.TileKind.LockedDoor => 'L', Logic.ECS.TileKind.SecretDoor => 'S', _ => '.',
+                })));
+        SetupPresentation(_state);
+        if (ReadStringArg("--use") is { } use)
+        {
+            // Through the same handlers as a turn's events, so that a picture shows what the player will see.
+            var (x, y) = Square(use);
+            switch (map.GetTileKind(x, y))
+            {
+                case Logic.ECS.TileKind.Door:       map.OpenDoor(x, y); SwapDoorSprite(x, y); break;
+                case Logic.ECS.TileKind.LockedDoor: map.SetTile(x, y, Logic.ECS.TileKind.DoorOpen); HandleDoorUnlocked(x, y); break;
+                case Logic.ECS.TileKind.Wall:
+                case Logic.ECS.TileKind.SecretDoor: map.SetTile(x, y, Logic.ECS.TileKind.Door); HandleSecretDoorFound(x, y); break;
+                default:                            HandleChestUnlocked(x, y); SwapChestSprite(x, y, looted: false); break;
+            }
+            _state.RecomputeFov();
+        }
     }
 
     private void LaunchCorridorScene(string jsonPath, ReviewBuildMarker? marker = null)

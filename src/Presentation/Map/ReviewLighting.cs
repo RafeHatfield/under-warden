@@ -128,6 +128,7 @@ public sealed class ReviewLighting
 
         _ambient = new CanvasModulate { Name = "ReviewAmbient", Color = ScaledAmbient() };
         gameView.AddChild(_ambient);
+        _nodes.Add(_ambient);
 
         _light = new PointLight2D
         {
@@ -142,8 +143,20 @@ public sealed class ReviewLighting
             ShadowItemCullMask = GroundLightMask,
         };
         gameView.AddChild(_light);
+        _nodes.Add(_light);
         _lights.Add(_light);
         Follow(playerTileX, playerTileY);
+    }
+
+    /// <summary>Everything this rig put under the game view, so that the next floor can start clean.</summary>
+    private readonly List<Node> _nodes = new();
+
+    /// <summary>Take the whole rig away again: lamp, ambient, fires and shadow shapes. The game does it between floors.</summary>
+    public void Detach()
+    {
+        foreach (var n in _nodes) n.SafeFree();
+        _nodes.Clear(); _lights.Clear(); _fireLights.Clear(); _wallShadows.Clear(); _doorShadows.Clear();
+        _light = null; _ambient = null; _root = null;
     }
 
     // ═══════════════════════════════════════════════════════════════════════════════════════
@@ -207,7 +220,9 @@ public sealed class ReviewLighting
     /// One LightOccluder2D per solid cell, culled so only the edges facing AWAY from a lamp
     /// cast. `mode` is "cw", "ccw" or "all" (the r29 failure, kept as the control).
     /// </summary>
-    public void AddOccluders(GameMap map, Node2D gameView, string mode = "cw")
+    /// <param name="edgesOnly">Give a shape only to wall squares that touch floor. Light never gets past those, so the picture is
+    /// the same, and a whole dungeon floor needs hundreds of shapes instead of thousands.</param>
+    public void AddOccluders(GameMap map, Node2D gameView, string mode = "cw", bool edgesOnly = false)
     {
         if (_light == null) return;
         _occluderMode = mode;
@@ -226,21 +241,62 @@ public sealed class ReviewLighting
 
         var root = new Node2D { Name = "ReviewOccluders" };
         gameView.AddChild(root);
+        _nodes.Add(root);
+        _root = root;
         int n = 0;
         for (int y = 0; y < map.Height; y++)
         {
             for (int x = 0; x < map.Width; x++)
             {
                 if (!map.IsWallTile(x, y)) continue;
-                root.AddChild(new LightOccluder2D
+                if (edgesOnly && !TouchesFloor(map, x, y)) continue;
+                var shape = new LightOccluder2D
                 {
                     Occluder = Tier1BoundaryWall.IsColumn(map, x, y) ? ColumnFoot(mode) : poly,
                     Position = new Vector2(x * _tileW, y * _tileH),
-                });
+                };
+                root.AddChild(shape);
+                _wallShadows[(x, y)] = shape;
                 n++;
             }
         }
         _occluderCount = n;
+    }
+
+    public static bool TouchesFloor(GameMap map, int x, int y)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (map.InBounds(x + dx, y + dy) && !map.IsWallTile(x + dx, y + dy)) return true;
+        return false;
+    }
+
+    private Node2D? _root;
+    private readonly Dictionary<(int X, int Y), LightOccluder2D> _wallShadows = new();
+    private readonly Dictionary<(int X, int Y), LightOccluder2D> _doorShadows = new();
+
+    /// <summary>A shut door stops the light: across the lower half of its square, or as a post up the middle of it in a wall that
+    /// runs up the screen. <paramref name="shut"/> false takes the shape away again. A wall square that turned out to be a door
+    /// loses its wall shape here.</summary>
+    public void SetDoor(int x, int y, bool shut, bool upScreen)
+    {
+        if (_wallShadows.Remove((x, y), out var wall)) wall.SafeFree();
+        if (_doorShadows.Remove((x, y), out var old)) old.SafeFree();
+        if (!shut || _root == null) return;
+        var r = upScreen ? new Rect2(11, 0, 9, 32) : new Rect2(0, 18, 32, 13);
+        float kx = _tileW / 32f, ky = _tileH / 32f;
+        var shape = new LightOccluder2D
+        {
+            Position = new Vector2(x * _tileW, y * _tileH),
+            Occluder = new OccluderPolygon2D
+            {
+                CullMode = ParseCull(_occluderMode),
+                Polygon = new[] { new Vector2(r.Position.X * kx, r.Position.Y * ky), new Vector2(r.End.X * kx, r.Position.Y * ky),
+                                  new Vector2(r.End.X * kx, r.End.Y * ky), new Vector2(r.Position.X * kx, r.End.Y * ky) },
+            },
+        };
+        _root.AddChild(shape);
+        _doorShadows[(x, y)] = shape;
     }
 
     /// <summary>The shadow shape of a lone wall square drawn as a column: its round foot, not the whole tile.</summary>
@@ -268,16 +324,17 @@ public sealed class ReviewLighting
     /// sprite: the sprite is what the shadow must not be shaped by.
     /// </summary>
     public void AddPropOccluders(IReadOnlyList<PlacedProp> props, TileLayer layer, Node2D gameView,
-                                 string mode = "cw")
+                                 string mode = "cw", bool solidOnly = false)
     {
         if (_light == null) return;
         var root = new Node2D { Name = "ReviewPropOccluders" };
         gameView.AddChild(root);
+        _nodes.Add(root);
         int n = 0;
         for (int i = 0; i < props.Count; i++)
         {
             var p = props[i];
-            if (p.OnWallTop) continue;
+            if (p.OnWallTop || p.Footprint == "flat") continue;
             // AN EMITTER GETS NO OCCLUDER. A light inside its own closed occluder polygon casts
             // shadow in every direction — measured: the fire's footprint occluder took the whole
             // room's floor from 62.90 to ~52. Its sprite still sits on the prop mask below.
@@ -292,7 +349,9 @@ public sealed class ReviewLighting
             for (int c = -1; c < p.FootprintW * p.FootprintH; c++)
                 if (layer.PropSprites.TryGetValue((i, c), out var cs) && cs.Sprite is CanvasItem ci)
                     ci.LightMask = PropLightMask;
-            if (emitter) continue;
+            // Low things that you walk over (rubble, a candle) are too small to throw a wall's shadow. The game says so; the
+            // review rooms gave them one, and there it read as a tall thing's.
+            if (emitter || (solidOnly && !p.BlocksMovement)) continue;
 
             float cellW = _tileW, cellH = _tileH;
             float scaleX = cellW / sp.Texture.GetWidth();     // sprite pixels -> screen pixels
@@ -314,30 +373,7 @@ public sealed class ReviewLighting
             }
             else
             {
-                // the base extent, from the sprite's own bottom rows (alpha), full footprint width
-                var img = sp.Texture.GetImage();
-                int th = img.GetHeight(), tw = img.GetWidth();
-                int x0 = tw, x1 = -1, yb = -1;
-                for (int y = th - 1; y >= th - Mathf.Max(2, th / 5); y--)
-                {
-                    for (int x = 0; x < tw; x++)
-                    {
-                        if (img.GetPixel(x, y).A <= 0.01f) continue;
-                        if (yb < 0) yb = y;
-                        x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x);
-                    }
-                }
-                if (x1 < 0) { x0 = 0; x1 = tw - 1; yb = th - 1; }
-                // the right-hand cells of a wide footprint extend the base
-                float left = x0 * scaleX;
-                float right = (p.FootprintW - 1) * cellW + (x1 + 1) * scaleX;
-                float bottom = (p.FootprintH - 1) * cellH + (yb + 1) * scaleY;
-                float run = PropBaseRun(cellH);               // plan depth 0.35 cell; k = ½ per §3.2
-                pts = new[]
-                {
-                    new Vector2(left, bottom), new Vector2(right, bottom),
-                    new Vector2(right + run, bottom - run), new Vector2(left + run, bottom - run),
-                };
+                pts = BoxFoot(sp.Texture, scaleX, scaleY, cellW, cellH, p.FootprintW, p.FootprintH);
             }
             // #212: an against-wall prop's sprites were shifted north to the wall's foot; its
             // footprint — and so its shadow — goes with it.
@@ -350,6 +386,64 @@ public sealed class ReviewLighting
             n++;
         }
         _propOccluderCount = n;
+    }
+
+    private readonly Dictionary<Texture2D, (int X0, int X1, int Bottom)> _feet = new();
+
+    /// <summary>The slanted base of a box, read off its picture's own bottom rows, across the full width of its squares.</summary>
+    private Vector2[] BoxFoot(Texture2D tex, float scaleX, float scaleY, float cellW, float cellH, int w, int h)
+    {
+        if (!_feet.TryGetValue(tex, out var foot))
+        {
+            var img = tex.GetImage();
+            int th = img.GetHeight(), tw = img.GetWidth();
+            int x0 = tw, x1 = -1, yb = -1;
+            for (int y = th - 1; y >= th - Mathf.Max(2, th / 5); y--)
+            {
+                for (int x = 0; x < tw; x++)
+                {
+                    if (img.GetPixel(x, y).A <= 0.01f) continue;
+                    if (yb < 0) yb = y;
+                    x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x);
+                }
+            }
+            if (x1 < 0) { x0 = 0; x1 = tw - 1; yb = th - 1; }
+            _feet[tex] = foot = (x0, x1, yb);
+        }
+        // the right-hand cells of a wide footprint extend the base
+        float left = foot.X0 * scaleX;
+        float right = (w - 1) * cellW + (foot.X1 + 1) * scaleX;
+        float bottom = (h - 1) * cellH + (foot.Bottom + 1) * scaleY;
+        float run = PropBaseRun(cellH);               // plan depth 0.35 cell; k = ½ per §3.2
+        return new[]
+        {
+            new Vector2(left, bottom), new Vector2(right, bottom),
+            new Vector2(right + run, bottom - run), new Vector2(left + run, bottom - run),
+        };
+    }
+
+    /// <summary>Chests and signs stand on the floor like any object, but the game keeps them apart from its props.</summary>
+    public void AddFeatureOccluders(TileLayer layer, Node2D gameView, string mode)
+    {
+        if (_light == null) return;
+        var root = new Node2D { Name = "ReviewFeatureOccluders" };
+        gameView.AddChild(root);
+        _nodes.Add(root);
+        foreach (var ((x, y), sp) in layer.FeatureOverlaySprites)
+        {
+            if (sp.Texture == null) continue;
+            sp.LightMask = PropLightMask;
+            root.AddChild(new LightOccluder2D
+            {
+                Occluder = new OccluderPolygon2D
+                {
+                    CullMode = ParseCull(mode),
+                    Polygon = BoxFoot(sp.Texture, _tileW / (float)sp.Texture.GetWidth(), _tileH / (float)sp.Texture.GetHeight(),
+                                      _tileW, _tileH, 1, 1),
+                },
+                Position = new Vector2(x * _tileW, y * _tileH),
+            });
+        }
     }
 
     /// <summary>
@@ -382,6 +476,7 @@ public sealed class ReviewLighting
             int ti = System.Array.IndexOf(FireTints, p.Light.Color.ToLowerInvariant());
             l.SetMeta("tint_index", ti < 0 ? 0 : ti);
             gameView.AddChild(l);
+            _nodes.Add(l);
             _lights.Add(l);
             _fireLights.Add(l);
             n++;

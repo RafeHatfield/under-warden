@@ -41,6 +41,14 @@ public sealed class TileThemeConfig
     /// </summary>
     public Dictionary<string, TileThemeData> Themes { get; set; } = new();
 
+    /// <summary>Ids below this come from an older sheet, for the few things that have no new drawing yet. 0: none do.</summary>
+    public int OldBelow { get; set; }
+    public string OldRoot { get; set; } = "";
+    public string OldPattern { get; set; } = "";
+
+    /// <summary>How strongly loose bones are drawn on the floor.</summary>
+    public float BonesStrength { get; set; } = 0.7f;
+
     // -------------------------------------------------------------------------
     // Path resolution
     // -------------------------------------------------------------------------
@@ -50,7 +58,9 @@ public sealed class TileThemeConfig
     /// e.g. 1091 → "res://.../oryx_16bit_fantasy_world_1091.png"
     /// </summary>
     public string GetTexturePath(int tileId)
-        => $"{TileRoot}/{TilePattern.Replace("{id}", tileId.ToString())}";
+        => tileId < OldBelow
+            ? $"{OldRoot}/{OldPattern.Replace("{id}", tileId.ToString())}"
+            : $"{TileRoot}/{TilePattern.Replace("{id}", tileId.ToString())}";
 
     // -------------------------------------------------------------------------
     // Theme-aware tile selection — deterministic by position
@@ -275,6 +285,21 @@ public sealed class TileThemeConfig
     public string? GetDoorBarricadedOpen(string theme) => GetDoorVariant(theme, d => d.DoorBarricadedOpen);
     public string? GetDoorPortal(string theme)         => GetDoorVariant(theme, d => d.DoorPortal);
 
+    /// <summary>
+    /// The two halves of a door in a wall that runs up the screen, top first. Null when the theme has no such picture.
+    /// </summary>
+    public (string Top, string Bottom)? GetSideDoor(string theme, Logic.ECS.TileKind kind)
+    {
+        if (ResolveTheme(theme) is not { } data) return null;
+        var ids = kind switch
+        {
+            Logic.ECS.TileKind.DoorOpen   => data.SideDoorOpen,
+            Logic.ECS.TileKind.LockedDoor => data.SideDoorLocked,
+            _                             => data.SideDoor,
+        };
+        return ids.Count == 2 ? (GetTexturePath(ids[0]), GetTexturePath(ids[1])) : null;
+    }
+
     private string? GetDoorVariant(string theme, Func<TileThemeData, int> selector)
     {
         var data = ResolveTheme(theme);
@@ -471,6 +496,11 @@ public sealed class TileThemeData
     public int DoorPortal         { get; set; }  // 214 door with magic portal
 
     public List<int> Bones             { get; set; } = new();
+
+    // A door in a wall that runs up the screen: [top half, bottom half]. Empty: the theme has none, and the other door is turned.
+    public List<int> SideDoor          { get; set; } = new();
+    public List<int> SideDoorOpen      { get; set; } = new();
+    public List<int> SideDoorLocked    { get; set; } = new();
 
     // Chest variants (0 = not configured for this theme)
     public int ChestClosed  { get; set; }

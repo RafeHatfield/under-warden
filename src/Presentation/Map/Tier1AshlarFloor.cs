@@ -538,11 +538,64 @@ public static class Tier1AshlarFloor
     /// </summary>
     private static int WearScalar(Config c, byte[,]? traffic, int wx, int wy)
     {
+        ref int known = ref Memo(c, wx, wy).Wear[Pixel(wx, wy)];
+        if (known == Unknown) known = WearScalarAt(c, traffic, wx, wy);
+        return known;
+    }
+
+    // One pixel's route distance and wear are asked for up to six times while its square is painted, so the square in hand is
+    // remembered, for each thread its own.
+    private sealed class PixelMemo
+    {
+        public Config? For; public int Tx = int.MinValue, Ty; public bool Far;
+        public IReadOnlyList<Logic.ECS.RoutePolyline.Line>? Lines;
+        public readonly int[] Wear = new int[T * T];
+        public readonly bool[] HasNear = new bool[T * T];
+        public readonly (double Dist, double Weight, double Tx, double Ty)[] Near = new (double, double, double, double)[T * T];
+    }
+    private const int Unknown = int.MinValue;
+    [System.ThreadStatic] private static PixelMemo? _memo;
+
+    private static int Pixel(int wx, int wy) => (wy - FloorDiv(wy, T) * T) * T + (wx - FloorDiv(wx, T) * T);
+
+    private static PixelMemo Memo(Config c, int wx, int wy)
+    {
+        var m = _memo ??= new PixelMemo();
+        int tx = FloorDiv(wx, T), ty = FloorDiv(wy, T);
+        if (m.Tx != tx || m.Ty != ty || m.For != c || !ReferenceEquals(m.Lines, c.Lines)) Forget(m, c, tx, ty);
+        return m;
+    }
+
+    private static void Forget(PixelMemo m, Config? c, int tx, int ty)
+    {
+        m.For = c; m.Tx = tx; m.Ty = ty; m.Lines = c?.Lines;
+        // Squares well away from every route need no pixel by pixel answer: nothing here reaches further than a tile or two.
+        m.Far = c != null && c.Lines.Count > 0
+                && System.Math.Max(c.GritOuter, c.PolishShoulder * 1.05 + c.LaneFray) < 3.0
+                && Logic.ECS.RoutePolyline.Nearest(c.Lines, tx + 0.5, ty + 0.5).Dist > 4.0;
+        System.Array.Fill(m.Wear, Unknown);
+        System.Array.Clear(m.HasNear);
+    }
+
+    private static (double Dist, double Weight, double Tx, double Ty) NearestRoute(Config c, int wx, int wy)
+    {
+        var m = Memo(c, wx, wy);
+        if (m.Far) return (1e9, 0, 1, 0);
+        int i = Pixel(wx, wy);
+        if (!m.HasNear[i])
+        {
+            m.Near[i] = Logic.ECS.RoutePolyline.Nearest(c.Lines, (wx + 0.5) / T, (wy + 0.5) / T);
+            m.HasNear[i] = true;
+        }
+        return m.Near[i];
+    }
+
+    private static int WearScalarAt(Config c, byte[,]? traffic, int wx, int wy)
+    {
         int noise = WearAt(c, wx, wy);
         if (c.Lines.Count > 0)
         {
-            double v = Logic.ECS.RoutePolyline.Strength(
-                c.Lines, (wx + 0.5) / (double)T, (wy + 0.5) / (double)T) * 255.0;
+            double v = Logic.ECS.RoutePolyline.Strength(NearestRoute(c, wx, wy)) * 255.0;
             return ((int)System.Math.Round(v) * 3 + noise) / 4;
         }
         if (traffic == null) return noise;
@@ -663,7 +716,7 @@ public static class Tier1AshlarFloor
     private static double LanePolish(Config c, int wx, int wy)
     {
         if (c.Lines.Count == 0) return 0.0;
-        var nr = Logic.ECS.RoutePolyline.Nearest(c.Lines, (wx + 0.5) / T, (wy + 0.5) / T);
+        var nr = NearestRoute(c, wx, wy);
         double fray = ((Mix(wx / c.ShelterBlock, wy / c.ShelterBlock, c.LaneFraySalt + c.Seed)
                         % 1000) / 1000.0 - 0.5) * 2.0 * c.LaneFray;
         double d = nr.Dist + fray;
@@ -689,7 +742,7 @@ public static class Tier1AshlarFloor
     private static int PixelAxis(Config c, byte[,]? traffic, int wx, int wy, int tx, int ty)
     {
         if (c.Lines.Count > 0)
-            return Logic.ECS.RoutePolyline.Axis(c.Lines, (wx + 0.5) / T, (wy + 0.5) / T);
+            return Logic.ECS.RoutePolyline.Axis(NearestRoute(c, wx, wy));
         return TravelAxis(traffic, tx, ty);
     }
 
@@ -829,7 +882,9 @@ public static class Tier1AshlarFloor
     /// </summary>
     public static string Apply(TileLayer tileLayer, GameMap map, string manifestResPath,
                                System.Func<int, int, bool> isChannel,
-                               OcclusionBake? bake)
+                               OcclusionBake? bake,
+                               System.Func<int, int, bool>? only = null,
+                               TrafficField.Result? worn = null)
     {
         var cfg = Load(manifestResPath, out string status);
         if (cfg == null) return $"[Tier1] ashlar floor: NOT APPLIED — {status}";
@@ -863,9 +918,13 @@ public static class Tier1AshlarFloor
         if (grainImg == null)
             return $"[Tier1] ashlar floor: NOT APPLIED — grain bank unreadable: {cfg.GrainPath}";
 
-        var atlasCache = new Dictionary<int, Image>();
-        var paintFail = SelfCheck(cfg, grainImg, atlasCache);
-        if (paintFail != null) return $"[Tier1] ashlar floor: REFUSED — {paintFail}";
+        var atlasCache = new Dictionary<int, Pixels>();
+        if (_checked != manifestResPath)     // once a launch: neither the code nor the pictures change after that
+        {
+            var paintFail = SelfCheck(cfg, grainImg, atlasCache);
+            if (paintFail != null) return $"[Tier1] ashlar floor: REFUSED — {paintFail}";
+            _checked = manifestResPath;
+        }
 
         // THE OCCLUSION CROSS-CHECK. The paint check cannot cover this one: it compares composer
         // against engine on a field with no map in it, and occlusion is decided by WALL
@@ -895,7 +954,9 @@ public static class Tier1AshlarFloor
         // WHERE PEOPLE ACTUALLY WALK — derived from the level graph, once, before anything is
         // laid. The review scenes carry no Room records, so the map-only derivation is used: the
         // spine is the level's own longest walk and every leaf hanging off it is a branch.
-        var tf = TrafficField.ComputeFromMap(map);
+        // `only` repaints some squares of a floor that is already laid, when a hidden door is found. `worn` is then the field that floor
+        // was painted from, so that a repainted square matches the ones around it.
+        var tf = worn ?? TrafficField.ComputeFromMap(map);
         var traffic = tf.Field;
 
         // THE FIELD, IN THE LOG, so it can be audited rather than trusted. Counts alone cannot
@@ -904,6 +965,8 @@ public static class Tier1AshlarFloor
         // for unwalked through '#' for the busiest.
         var ramp = " .:-=+*#%@";
         var sb = new System.Text.StringBuilder();
+        if (!Tier1BoundaryWall.Quiet)
+        {
         sb.Append("[Tier1] traffic field (space=unwalked .. @=busiest)\n");
         for (int y = 0; y < map.Height; y++)
         {
@@ -914,12 +977,15 @@ public static class Tier1AshlarFloor
                     : '#');
             sb.Append('\n');
         }
+        }
         // THE ROUTES, AS LINES. Keying only — nothing is drawn along them (§8.1: worn, never
         // built). The age layer that already shipped simply re-keys to distance from the line and
         // to its tangent, and therefore concentrates along it.
         cfg.Lines = tf.Lines;
         linesForAxis = tf.Lines;
 
+        if (!Tier1BoundaryWall.Quiet)
+        {
         // THE AXIS MAP, LOGGED. Round 21's finding was a number nobody had measured — the derived
         // travel axis agreed between neighbouring tiles only 34% of the time — and it surfaced
         // only because the axis could be drawn. It is logged every boot now so the next reader
@@ -970,6 +1036,7 @@ public static class Tier1AshlarFloor
                   + " adjacent on-route pairs agree ("
                   + (adjacent > 0 ? (100.0 * coherent / adjacent).ToString("F0") : "0")
                   + "%) - round 21 measured 34% on the per-tile field\n");
+        }
 
         var crackCache = new Dictionary<(int, int), List<(int X, int Y)>>();
         int laid = 0, channel = 0, missing = 0, polished = 0, mouths = 0, occCells = 0;
@@ -981,6 +1048,7 @@ public static class Tier1AshlarFloor
         // counted and reported on the same line as everything else.
         var polishShader = ResourceLoader.Load<Shader>(PolishShaderPath);
 
+        var squares = new List<Square>();
         foreach (var (pos, node) in tileLayer.TileSprites)
         {
             // ⚠ A PROP'S CELL IS STILL FLOOR — #128's conflation, in a second painter.
@@ -996,6 +1064,7 @@ public static class Tier1AshlarFloor
             // rather than plausible), so the fix is to paint the cell, never to change the
             // placeholder. Floor-ness is `IsFloor`; walkability is somebody else's question.
             if (!IsFloorCell(map, pos.X, pos.Y)) continue;
+            if (only != null && !only(pos.X, pos.Y)) continue;
             if (node is not Sprite2D sprite) continue;
 
             int n = EdgeFamily(pos.X, pos.Y, cfg.HorizSalt, cfg.Seed, cfg.Families);
@@ -1017,11 +1086,29 @@ public static class Tier1AshlarFloor
             (int SideMask, int Layers)? occHere = null;
             if (bake != null && bake.Value.Cells.TryGetValue((pos.X, pos.Y), out var oc))
             { occHere = oc; occCells++; }
-            var outImg = PaintCell(cfg, atlas, grainImg, pos.X, pos.Y, fw, fe, traffic,
-                                   isChannel, crackCache, mouthHere, out bool anyWorn,
-                                   out var polishImg, occHere,
-                                   bake?.AlphaBySide, Tier1BoundaryWall.ContactFade(map, pos.X, pos.Y));
+            squares.Add(new Square(sprite, pos, atlas, fw, fe, mouthHere, occHere, Tier1BoundaryWall.ContactFade(map, pos.X, pos.Y)));
+        }
 
+        // Every square's paint is a pure function of the map and the pictures, so the squares are painted side by side. A dungeon floor
+        // has over a thousand of them.
+        var paint = new (Image Out, Image Polish, bool Worn)[squares.Count];
+        var alphas = bake?.AlphaBySide;
+        System.Threading.Tasks.Parallel.For(0, squares.Count,
+            () => new Dictionary<(int, int), List<(int X, int Y)>>(),
+            (i, _, cracks) =>
+            {
+                var q = squares[i];
+                var o = PaintCell(cfg, q.Atlas, grainImg, q.Pos.X, q.Pos.Y, q.Fw, q.Fe, traffic, isChannel, cracks, q.Mouth,
+                                  out bool worn, out var shine, q.Occlusion, alphas, q.Fade);
+                paint[i] = (o, shine, worn);
+                return cracks;
+            },
+            _ => { });
+
+        for (int i = 0; i < squares.Count; i++)
+        {
+            var (sprite, pos) = (squares[i].Sprite, squares[i].Pos);
+            var (outImg, polishImg, anyWorn) = paint[i];
             if (NoWallBeside(map, pos.X, pos.Y))
             { openCells++; openHash += CellHash(pos.X, pos.Y, outImg, polishImg); }
 
@@ -1053,11 +1140,11 @@ public static class Tier1AshlarFloor
 
         // The floor that runs on UNDER a wall cell, where a wall's cut back corner or a round column
         // lets it show. Same world-keyed bond, same painter; no laid tile is touched.
-        Behind.Clear();
-        BehindMaterial.Clear();
+        if (only == null) { Behind.Clear(); BehindMaterial.Clear(); }
         for (int y = 0; y < map.Height; y++)
             for (int x = 0; x < map.Width - 1; x++)
             {
+                if (only != null && !only(x, y)) continue;
                 if (!Tier1BoundaryWall.ShowsFloorBehind(map, x, y)) continue;
                 int fw = EdgeFamily(x, y, cfg.VertSalt, cfg.Seed, cfg.Families);
                 int fe = EdgeFamily(x + 1, y, cfg.VertSalt, cfg.Seed, cfg.Families);
@@ -1112,6 +1199,10 @@ public static class Tier1AshlarFloor
     public static readonly Dictionary<(int, int), Image> Behind = new();
     public static readonly Dictionary<(int, int), ShaderMaterial> BehindMaterial = new();
 
+    /// <summary>A floor square that waits for its paint.</summary>
+    private readonly record struct Square(Sprite2D Sprite, (int X, int Y) Pos, Pixels Atlas, int Fw, int Fe, bool Mouth,
+                                          (int SideMask, int Layers)? Occlusion, System.Func<int, int, int, double>? Fade);
+
     private static bool NoWallBeside(GameMap map, int x, int y)
         => !map.IsWallTile(x, y - 1) && !map.IsWallTile(x + 1, y) && !map.IsWallTile(x, y + 1) && !map.IsWallTile(x - 1, y);
 
@@ -1128,7 +1219,7 @@ public static class Tier1AshlarFloor
         return h;
     }
 
-    private static Image PaintCell(Config cfg, Image atlas, Image grainImg, int tx, int ty,
+    private static Image PaintCell(Config cfg, Pixels atlas, Pixels grainImg, int tx, int ty,
                                    int fw, int fe, byte[,]? traffic, System.Func<int, int, bool>? isChannel,
                                    Dictionary<(int, int), List<(int X, int Y)>> crackCache,
                                    bool isMouth, out bool anyWorn, out Image polish,
@@ -1141,6 +1232,8 @@ public static class Tier1AshlarFloor
             drops[c] = DropChoice(cfg, tx, ty * Courses + c);
         int splitI = RowSplit(cfg, ty);
         int cellIndex = splitI * 9 + drops[0] * 3 + drops[1];
+
+        if (_memo != null) Forget(_memo, null, int.MinValue, 0);     // the same square may be painted again from other traffic
 
         // Per-class parameters computed ONCE, then a single pass over the pixels. The
         // first version looped the whole tile once per class: seven passes and about 7k
@@ -1379,7 +1472,7 @@ public static class Tier1AshlarFloor
                 if (clsArr[py, px] == 0) continue;
                 int wx = tx * T + px, wy = ty * T + py;
                 double ld = cfg.Lines.Count == 0 ? 1e9
-                    : Logic.ECS.RoutePolyline.Nearest(cfg.Lines, (wx + 0.5) / T, (wy + 0.5) / T).Dist;
+                    : NearestRoute(cfg, wx, wy).Dist;
 
                 // DISHING ALONG THE LINE — deepest on the centre-line, gone by the shoulder. The
                 // threshold hollows below are untouched and compose on top of this. Genuinely
@@ -1583,8 +1676,9 @@ public static class Tier1AshlarFloor
         // separate single-channel mask that only the shader's light() pass ever reads — never
         // into the colour below. Faces only: a joint is dark because it is ENCLOSED and a crack
         // is a hole, and neither takes a shine.
-        var outImg = Image.CreateEmpty(T, T, false, Image.Format.Rgb8);
-        var polishImg = Image.CreateEmpty(T, T, false, Image.Format.L8);
+        var outRgb = new byte[T * T * 3];
+        var outShine = new byte[T * T];
+        static byte Byte(double v) => (byte)System.Math.Clamp((float)v * 255.0, 0.0, 255.0);     // as Image.SetPixel stores it
         for (int py = 0; py < T; py++)
         {
             for (int px = 0; px < T; px++)
@@ -1680,12 +1774,13 @@ public static class Tier1AshlarFloor
                     refl *= System.Math.Clamp(1.0 - occEnclosure[py, px],
                                               cfg.OcclusionPolishFloor, 1.0);
 
-                outImg.SetPixel(px, py, new Color(
-                    (float)(L * t[0] / 255.0), (float)(L * t[1] / 255.0),
-                    (float)(L * t[2] / 255.0)));
-                polishImg.SetPixel(px, py, new Color((float)refl, (float)refl, (float)refl));
+                int o = py * T + px;
+                for (int k = 0; k < 3; k++) outRgb[o * 3 + k] = Byte(L * t[k] / 255.0);
+                outShine[o] = Byte(refl);
             }
         }
+        var outImg = Image.CreateFromData(T, T, false, Image.Format.Rgb8, outRgb);
+        var polishImg = Image.CreateFromData(T, T, false, Image.Format.L8, outShine);
 
         // THE CRACK NETWORK, drawn last so it crosses stones and joints alike. Authored pixels
         // on the family's own ladder — not an overlay, no alpha, no feather, no taper. The
@@ -1747,8 +1842,8 @@ public static class Tier1AshlarFloor
     /// stone, and joints beside trodden stone — and this refuses to lay anything if a single one
     /// of them disagrees.
     /// </summary>
-    private static string? SelfCheck(Config cfg, Image grainImg,
-                                     Dictionary<int, Image> atlasCache)
+    private static string? SelfCheck(Config cfg, Pixels grainImg,
+                                     Dictionary<int, Pixels> atlasCache)
     {
         if (cfg.PaintCheck.Count == 0) return null;
         var checkCracks = new Dictionary<(int, int), List<(int X, int Y)>>();
@@ -1795,10 +1890,35 @@ public static class Tier1AshlarFloor
         return null;
     }
 
-    private static Image? LoadImage(string resPath)
+    /// <summary>A picture's bytes. Image.GetPixel is a call into the engine, and a floor asks millions of times.</summary>
+    private sealed class Pixels
     {
-        var tex = GD.Load<Texture2D>(resPath);
-        return tex?.GetImage();
+        private readonly byte[] _rgba;
+        private readonly int _width;
+
+        public Pixels(Image img)
+        {
+            var copy = (Image)img.Duplicate();
+            copy.Convert(Image.Format.Rgba8);
+            (_rgba, _width) = (copy.GetData(), copy.GetWidth());
+        }
+
+        public Color GetPixel(int x, int y)
+        {
+            int i = (y * _width + x) * 4;
+            return new Color(_rgba[i] / 255f, _rgba[i + 1] / 255f, _rgba[i + 2] / 255f, _rgba[i + 3] / 255f);
+        }
+    }
+
+    private static readonly Dictionary<string, Pixels> _loaded = new();
+    private static string? _checked;
+
+    /// <summary>The bond and grain pictures, kept once read: every floor of a run is painted from the same few hundred.</summary>
+    private static Pixels? LoadImage(string resPath)
+    {
+        if (_loaded.TryGetValue(resPath, out var known)) return known;
+        var img = GD.Load<Texture2D>(resPath)?.GetImage();
+        return img == null ? null : _loaded[resPath] = new Pixels(img);
     }
 
     private static Config? Load(string manifestResPath, out string status)

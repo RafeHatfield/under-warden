@@ -168,16 +168,36 @@ public sealed class ReviewBuildMarker
 
         try
         {
-            using var f = Godot.FileAccess.Open(Path, Godot.FileAccess.ModeFlags.Read);
-            if (f == null) return false;
+            _cached = Read(Path);
+        }
+        catch (System.Exception ex)
+        {
+            // A malformed marker must not silently boot the normal game: a reviewer would then be
+            // looking at the menu and wondering where the corridor went.
+            GD.PrintErr($"[Tier0] REVIEW_BUILD.json present but unreadable — {ex.Message}");
+            return false;
+        }
+
+        marker = _cached;
+        return marker != null;
+    }
+
+    /// <summary>
+    /// Read a file with a marker's keys. A review build's marker is one; the normal game's look
+    /// (<see cref="GameLook"/>) is the other, and has no scene. Throws when a light value is missing.
+    /// </summary>
+    public static ReviewBuildMarker? Read(string path)
+    {
+            using var f = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
+            if (f == null) return null;
 
             using var doc = JsonDocument.Parse(f.GetAsText());
             var root = doc.RootElement;
             var light = root.GetProperty("light");
 
-            _cached = new ReviewBuildMarker
+            return new ReviewBuildMarker
             {
-                ScenePath       = root.GetProperty("scene").GetString() ?? "",
+                ScenePath       = root.TryGetProperty("scene", out var sc0) ? sc0.GetString() ?? "" : "",
                 ThemeConfigPath = root.GetProperty("themeConfig").GetString() ?? "",
                 // EVERY RIG VALUE IS REQUIRED. No key here has a fallback.
                 //
@@ -238,16 +258,5 @@ public sealed class ReviewBuildMarker
                 TileScale = root.TryGetProperty("tileScale", out var sc)
                             ? (float)sc.GetDouble() : (float?)null,
             };
-        }
-        catch (System.Exception ex)
-        {
-            // A malformed marker must not silently boot the normal game: a reviewer would then be
-            // looking at the menu and wondering where the corridor went.
-            GD.PrintErr($"[Tier0] REVIEW_BUILD.json present but unreadable — {ex.Message}");
-            return false;
-        }
-
-        marker = _cached;
-        return marker != null;
     }
 }

@@ -146,6 +146,7 @@ public sealed class FloatingHpBarManager
         var bg = new ColorRect
         {
             Color = BgColor,
+            Material = Map.GameLook.Unlit,
             Size  = new Vector2(BarWidth, BarHeight),
             // Position is relative to root — (0,0) puts the bg flush with root.
             Position = Vector2.Zero,
@@ -154,6 +155,7 @@ public sealed class FloatingHpBarManager
         var fill = new ColorRect
         {
             Color = FillColor,
+            Material = Map.GameLook.Unlit,
             // Width is set by UpdateFill; height is fixed.
             Size  = new Vector2(BarWidth, BarHeight),
             Position = Vector2.Zero,

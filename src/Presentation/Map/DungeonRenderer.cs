@@ -24,6 +24,22 @@ public sealed class TileLayer
     /// </summary>
     public HashSet<(int X, int Y)> DarkTileKeys { get; } = new();
 
+    /// <summary>True for the new drawings, which stand in lamplight. False for the old ones, which were drawn at full brightness.</summary>
+    public bool Lamplit { get; init; }
+
+    /// <summary>Tint of a square that was seen before and isn't in sight now. In the new look the dark does most of this by itself.</summary>
+    public Color Remembered => Lamplit ? new Color(0.7f, 0.7f, 0.8f) : new Color(0.4f, 0.4f, 0.5f);
+
+    /// <summary>
+    /// The new drawings keep their wood under a lock's color, and the key on them carries it in full. The old, simpler ones were
+    /// dipped in it.
+    /// </summary>
+    public Color LockTint(int colorId)
+        => Lamplit ? Colors.White.Lerp(DungeonRenderer.GetLockColor(colorId), 0.35f) : DungeonRenderer.GetLockColor(colorId);
+
+    /// <summary>How strongly loose bones are drawn, from the theme.</summary>
+    public float BonesStrength { get; init; } = 0.7f;
+
     /// <summary>
     /// Door overlay sprites keyed by grid position (X, Y).
     /// Tracked separately from TileSprites so UpdateVisibility can apply FOV without
@@ -105,7 +121,7 @@ public sealed class DungeonRenderer
 
         // Use provided renderer, or fall back to TopDownRenderer as the active default.
         renderer ??= new TopDownRenderer();
-        var tileLayer = new TileLayer();
+        var tileLayer = new TileLayer { BonesStrength = themeConfig.BonesStrength, Lamplit = themeConfig.OldBelow > 0 };
 
         // Pre-compute floor tile types for the entire map.
         // FloorComposer runs the multi-pass pipeline: edge darkening + noise variation.
@@ -264,6 +280,14 @@ public sealed class DungeonRenderer
 
                 if (overlayPath == null) continue;
 
+                if (map.IsDoorTile(gx, gy) && themeConfig.GetSideDoor(themeName, kind) != null)
+                {
+                    int? doorLock = kind == TileKind.LockedDoor && lockedDoors != null
+                                    && lockedDoors.TryGetValue((gx, gy), out int lockId) ? lockId : null;
+                    DrawDoor(tileLayer, map, parent, renderer, themeConfig, gx, gy, doorLock);
+                    continue;
+                }
+
                 var overlayTexture = ResourceLoader.Load<Texture2D>(overlayPath);
                 if (overlayTexture == null)
                 {
@@ -351,6 +375,7 @@ public sealed class DungeonRenderer
             for (int gx = 0; gx < map.Width; gx++)
             {
                 if (!map.IsWalkable(gx, gy)) continue;
+                if (map.GetTileKind(gx, gy) is not (TileKind.Floor or TileKind.Corridor)) continue; // not on stairs or in doorways
                 var boneTheme = map.GetTileTheme(gx, gy);
                 if (boneTheme == TileTheme.Dirt) continue; // Corridors don't get bones
                 // Skip bones on Dark (wall-adjacent) tiles — shadows belong to the walls,
@@ -373,7 +398,7 @@ public sealed class DungeonRenderer
                     // Bones are floor decoration — stay in tile band, above plain floor tile
                     ZIndex = renderer.GetTileSortOrder(gx, gy) + 1,
                     TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                    Modulate = new Color(1f, 1f, 1f, 0.7f), // slightly transparent — subtle
+                    Modulate = new Color(1f, 1f, 1f, themeConfig.BonesStrength),
                 };
                 parent.AddChild(overlay);
                 // Store under offset key (gx, gy + Height) — no collision with base tiles at (gx, gy).
@@ -401,6 +426,7 @@ public sealed class DungeonRenderer
                 if (prop.TileId == 0 && prop.TileLayout == null) continue; // no tile assigned — skip
 
                 bool isOverlay = !prop.BlocksMovement;
+                bool isFlat = prop.Footprint == "flat";   // a mat or a grate lies in the floor: full strength, nothing to see through
 
                 if (prop.TileLayout != null && (prop.FootprintW > 1 || prop.FootprintH > 1))
                 {
@@ -416,7 +442,7 @@ public sealed class DungeonRenderer
                         int gy = prop.Y + dy;
 
                         var sprite = CreatePropSprite(themeConfig, renderer, gx, gy, tileId, isOverlay,
-                                                      onWallTop: prop.OnWallTop);
+                                                      onWallTop: prop.OnWallTop, isFlat: isFlat);
                         if (sprite == null) continue;
 
                         parent.AddChild(sprite);
@@ -427,7 +453,7 @@ public sealed class DungeonRenderer
                 {
                     // 1x1 prop: single sprite at prop anchor. Pass FlipH for flippable props (e.g. chairs).
                     var sprite = CreatePropSprite(themeConfig, renderer, prop.X, prop.Y, prop.TileId,
-                                              isOverlay, prop.FlipH, prop.OnWallTop);
+                                              isOverlay, prop.FlipH, prop.OnWallTop, isFlat);
                     if (sprite != null)
                     {
                         parent.AddChild(sprite);
@@ -488,12 +514,8 @@ public sealed class DungeonRenderer
                     if (!tileLayer.PropSprites.TryGetValue((propIdx, cellIdx), out var c)
                         && !tileLayer.PropSprites.TryGetValue((propIdx, 0), out c)) continue;
                     if (c.Sprite is not Sprite2D sp || sp.Texture == null) continue;
-                    var img = sp.Texture.GetImage();
-                    int th = img.GetHeight(), tw = img.GetWidth(), last = -1;
-                    for (int y = th - 1; y >= 0 && last < 0; y--)
-                        for (int x = 0; x < tw; x++)
-                            if (img.GetPixel(x, y).A > 0.01f) { last = y; break; }
-                    if (last >= 0) margin = Mathf.Min(margin, (th - 1 - last) * (tileH / (float)th));
+                    int empty = EmptyRowsBelow(sp.Texture);
+                    if (empty >= 0) margin = Mathf.Min(margin, empty * (tileH / (float)sp.Texture.GetHeight()));
                 }
                 if (margin == float.MaxValue) margin = 0f;
                 float shift = tileH - margin - ReviewLighting.PropBaseRun(tileH);
@@ -539,7 +561,7 @@ public sealed class DungeonRenderer
                 // Apply lock color tint for locked chests (LockableComponent present and IsLocked).
                 var lockable = feature.Get<LockableComponent>();
                 bool isLocked = lockable != null && lockable.IsLocked;
-                var chestTint = isLocked ? GetLockColor(lockable!.LockColorId) : Colors.White;
+                var chestTint = isLocked ? tileLayer.LockTint(lockable!.LockColorId) : Colors.White;
 
                 var sprite = new Sprite2D
                 {
@@ -552,6 +574,9 @@ public sealed class DungeonRenderer
                     TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
                     Modulate = chestTint,
                 };
+                // A mural still comes from the old, smaller sheet: grown to fill its square.
+                if (tex.GetWidth() < renderer.TileWidth) sprite.Scale = Vector2.One * (renderer.TileWidth / (float)tex.GetWidth());
+                AddSideAndShade(sprite, texPath);
                 parent.AddChild(sprite);
                 tileLayer.FeatureOverlaySprites[(feature.X, feature.Y)] = sprite;
 
@@ -559,29 +584,11 @@ public sealed class DungeonRenderer
                 // Scale 0.4 makes the 24px key icon appear as ~9px — recognisable but not dominant.
                 if (isLocked)
                 {
-                    var keyIconPath = themeConfig.GetTexturePath(5039);
-                    var keyIconTex = GD.Load<Texture2D>(keyIconPath);
-                    if (keyIconTex != null)
+                    if (KeyIcon(themeConfig, renderer, feature.X, feature.Y, featureZIndex + 1,
+                                tileLayer.Lamplit ? lockable!.LockColorId : null) is { } keyIcon)
                     {
-                        // Position: top-right quadrant of the 24px tile.
-                        // Offset (13, 1) puts the scaled icon in the top-right without clipping.
-                        var keyIconPos = screenPos + new Vector2(13f, 1f);
-                        var keyIcon = new Sprite2D
-                        {
-                            Texture = keyIconTex,
-                            Position = keyIconPos,
-                            Centered = false,
-                            Scale = new Vector2(0.4f, 0.4f),
-                            ZIndex = featureZIndex + 1,
-                            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                            Modulate = Colors.White,
-                        };
                         parent.AddChild(keyIcon);
                         tileLayer.LockKeyOverlaySprites[(feature.X, feature.Y)] = keyIcon;
-                    }
-                    else
-                    {
-                        GD.PrintErr($"[DungeonRenderer] Missing key icon texture: {keyIconPath} — locked chest will have no key overlay.");
                     }
                 }
             }
@@ -640,7 +647,7 @@ public sealed class DungeonRenderer
     /// </summary>
     private static Sprite2D? CreatePropSprite(
         TileThemeConfig themeConfig, IMapRenderer renderer,
-        int gx, int gy, int tileId, bool isOverlay, bool flipH = false, bool onWallTop = false)
+        int gx, int gy, int tileId, bool isOverlay, bool flipH = false, bool onWallTop = false, bool isFlat = false)
     {
         var texturePath = themeConfig.GetTexturePath(tileId);
         var texture = GD.Load<Texture2D>(texturePath);
@@ -674,30 +681,155 @@ public sealed class DungeonRenderer
             // overlay family reaches +4 (channel 1, occlusion 2, event 3, grit 4). Five is one
             // above the highest of those, and it stays below the entity layer, which is odd-
             // numbered by GetEntitySortOrder and therefore always in front.
-            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 5 : 2),
+            //
+            // A thing that you walk over is +1, like bones: whatever stands on the same square, an item too, is drawn over it.
+            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 5 : isOverlay ? 1 : 2),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-            // Non-blocking overlays (puddles, grates) are 0.7 alpha like bones — subtle atmosphere
-            Modulate = isOverlay && !onWallTop ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
+            // Non-blocking overlays (puddles, moss) are 0.7 alpha — subtle atmosphere
+            Modulate = isOverlay && !onWallTop && !isFlat ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
             LightMask = onWallTop ? ReviewLighting.PropLightMask : 1,
             FlipH = flipH,
         };
-        // Optional sibling files: `<tile>_side.png` is a prop's right side, which answers where the lamp
-        // stands; `<tile>_contact.png` (48x48, 8 px margin) is the soft shade where it meets the floor.
+        AddSideAndShade(propSprite, texturePath);
+        return propSprite;
+    }
+
+    /// <summary>
+    /// Optional sibling files: `&lt;tile&gt;_side.png` is a prop's right side, which answers where the lamp stands;
+    /// `&lt;tile&gt;_contact.png` (48x48, 8 px margin) is the soft shade where it meets the floor.
+    /// </summary>
+    private static void AddSideAndShade(Sprite2D host, string texturePath)
+    {
         var stem = texturePath[..^4];
         if (ResourceLoader.Exists(stem + "_side.png"))
-            propSprite.AddChild(new Sprite2D
+            host.AddChild(new Sprite2D
             {
                 Texture = GD.Load<Texture2D>(stem + "_side.png"), Centered = false, LightMask = ReviewLighting.PropLightMask,
                 Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://src/Presentation/assets/shaders/wall_side.gdshader") },
                 TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             });
         if (ResourceLoader.Exists(stem + "_contact.png"))
-            propSprite.AddChild(new Sprite2D
+            host.AddChild(new Sprite2D
             {
                 Texture = GD.Load<Texture2D>(stem + "_contact.png"), Centered = false,
                 Position = new Vector2(-8, -8), ZIndex = -1, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             });
-        return propSprite;
+    }
+
+    /// <summary>Give a standing thing another picture (a chest that opens), with that picture's own side and shade.</summary>
+    public static bool SetPicture(Sprite2D host, string? texturePath)
+    {
+        var tex = texturePath == null ? null : ResourceLoader.Load<Texture2D>(texturePath);
+        if (tex == null) return false;
+        foreach (var child in host.GetChildren()) child.SafeFree();
+        host.Texture = tex;
+        AddSideAndShade(host, texturePath!);
+        return true;
+    }
+
+    /// <summary>
+    /// Draw a door from the theme's two kinds: one for a wall that runs across the screen, one for a wall that runs up it, which is two
+    /// squares tall and leans its top half on the wall behind. The map says whether it is shut, open or locked, so this also serves a
+    /// door that has just been opened, unlocked or found: whatever was drawn there before goes. Returns false when the theme has no such
+    /// doors.
+    /// </summary>
+    public static bool DrawDoor(TileLayer layer, GameMap map, Node parent, IMapRenderer renderer, TileThemeConfig themeConfig,
+                                int x, int y, int? lockColor)
+    {
+        var kind = map.GetTileKind(x, y);
+        string theme = ThemeToConfigName(map.GetTileTheme(x, y));
+        if (themeConfig.GetSideDoor(theme, kind) is not { } side) return false;
+
+        if (layer.DoorOverlaySprites.Remove((x, y), out var old)) old.SafeFree();
+        if (layer.LockKeyOverlaySprites.Remove((x, y), out var oldKey)) oldKey.SafeFree();
+
+        int z = renderer.GetTileSortOrder(x, y);
+        // Who stands in an open doorway is drawn over the door that is folded back; nobody stands in a shut one.
+        int own = kind == TileKind.DoorOpen ? z + 1 : z + 2;
+        var door = new Node2D();
+        void Piece(string? path, int gy, int zIndex)
+        {
+            var tex = path == null ? null : GD.Load<Texture2D>(path);
+            if (tex == null) { GD.PrintErr($"[DungeonRenderer] Missing door texture: {path}"); return; }
+            var s = new Sprite2D
+            {
+                Texture = tex, Position = renderer.GridToScreen(x, gy), Centered = false, ZIndex = zIndex,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest, LightMask = ReviewLighting.PropLightMask,
+            };
+            AddSideAndShade(s, path!);
+            door.AddChild(s);
+        }
+        if (RunsUpScreen(map, x, y))
+        {
+            Piece(side.Top, y - 1, renderer.GetTileSortOrder(x, y - 1) + 5);   // on the wall behind, like a thing hung there
+            Piece(side.Bottom, y, own);
+        }
+        else
+        {
+            Piece(kind switch
+            {
+                TileKind.DoorOpen   => themeConfig.GetDoorOpen(theme),
+                TileKind.LockedDoor => themeConfig.GetDoorLocked(theme),
+                _                   => themeConfig.GetDoor(theme),
+            }, y, own);
+        }
+        parent.AddChild(door);
+        layer.DoorOverlaySprites[(x, y)] = door;
+
+        if (lockColor is int color)
+        {
+            door.Modulate = layer.LockTint(color);
+            if (KeyIcon(themeConfig, renderer, x, y, z + 3, layer.Lamplit ? color : null) is { } icon)
+            {
+                if (layer.Lamplit) icon.Position += new Vector2(-14, 15) * (renderer.TileWidth / 32f);     // on the planks: the new door is low
+                parent.AddChild(icon);
+                layer.LockKeyOverlaySprites[(x, y)] = icon;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>True for a door in a wall that runs up the screen: wall above and below it, and you walk through it sideways.</summary>
+    public static bool RunsUpScreen(GameMap map, int x, int y)
+        => (!map.InBounds(x, y - 1) || map.IsWallTile(x, y - 1)) && (!map.InBounds(x, y + 1) || map.IsWallTile(x, y + 1));
+
+    /// <summary>The small key in the top right corner of a locked chest or door. The offsets are for a 24 px square.</summary>
+    private static Sprite2D? KeyIcon(TileThemeConfig themeConfig, IMapRenderer renderer, int x, int y, int zIndex, int? color)
+    {
+        var path = themeConfig.GetTexturePath(5039);
+        var tex = GD.Load<Texture2D>(path);
+        if (tex == null)
+        {
+            GD.PrintErr($"[DungeonRenderer] Missing key icon texture: {path}");
+            return null;
+        }
+        float k = renderer.TileWidth / 24f;
+        var icon = new Sprite2D
+        {
+            Texture = tex, Position = renderer.GridToScreen(x, y) + new Vector2(13f, 1f) * k, Centered = false,
+            Scale = new Vector2(0.4f, 0.4f) * k, ZIndex = zIndex, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+        };
+        if (color is int c)
+        {
+            var bright = GetLockColor(c) * 1.8f;       // the picture is a gray key
+            icon.SelfModulate = bright with { A = 1f };
+            icon.Material = GameLook.Unlit;      // which key it wants must be readable in the dark
+        }
+        return icon;
+    }
+
+    private static readonly Dictionary<string, int> _emptyRowsBelow = new();
+
+    /// <summary>Empty rows under a picture's lowest pixel. Remembered: reading a picture back is slow, and floors repeat them.</summary>
+    private static int EmptyRowsBelow(Texture2D tex)
+    {
+        if (_emptyRowsBelow.TryGetValue(tex.ResourcePath, out int rows)) return rows;
+        var img = tex.GetImage();
+        int th = img.GetHeight(), tw = img.GetWidth(), last = -1;
+        for (int y = th - 1; y >= 0 && last < 0; y--)
+            for (int x = 0; x < tw; x++)
+                if (img.GetPixel(x, y).A > 0.01f) { last = y; break; }
+        return _emptyRowsBelow[tex.ResourcePath] = last < 0 ? -1 : th - 1 - last;
     }
 
     /// <summary>
@@ -712,8 +844,8 @@ public sealed class DungeonRenderer
     /// Dark floor tiles (wall-adjacent) stay slightly dimmed even when visible —
     /// the shadow modulate is applied via programmatic color rather than a separate asset.
     ///
-    /// Bones overlays (offset key y >= map.Height) preserve their 0.7 alpha at all
-    /// visible/explored states so they remain subtle rather than fully opaque.
+    /// Bones overlays (offset key y >= map.Height) keep the theme's own strength at all
+    /// visible/explored states.
     /// </summary>
     public static void UpdateVisibility(TileLayer layer, GameMap map)
     {
@@ -729,7 +861,7 @@ public sealed class DungeonRenderer
             {
                 sprite.Visible = true;
                 if (isBoneOverlay)
-                    sprite.Modulate = new Color(1f, 1f, 1f, 0.7f);        // bones: restore subtle alpha
+                    sprite.Modulate = new Color(1f, 1f, 1f, layer.BonesStrength);
                 else if (layer.DarkTileKeys.Contains((x, y)))
                     sprite.Modulate = DarkFloorModulate;                   // wall-shadow darkening
                 else
@@ -738,10 +870,10 @@ public sealed class DungeonRenderer
             else if (map.IsExplored(realX, realY))
             {
                 sprite.Visible = true;
-                // Bones overlays keep their 0.7 alpha in explored state too
+                // Bones overlays keep their own alpha in explored state too
                 sprite.Modulate = isBoneOverlay
-                    ? new Color(0.4f, 0.4f, 0.5f, 0.7f)
-                    : new Color(0.4f, 0.4f, 0.5f);
+                    ? layer.Remembered with { A = layer.BonesStrength }
+                    : layer.Remembered;
             }
             else
             {
@@ -761,7 +893,7 @@ public sealed class DungeonRenderer
             else if (map.IsExplored(x, y))
             {
                 sprite.Visible = true;
-                sprite.Modulate = new Color(0.4f, 0.4f, 0.5f);
+                sprite.Modulate = layer.Remembered;
             }
             else
             {
@@ -789,8 +921,8 @@ public sealed class DungeonRenderer
                 sprite.Visible = true;
                 // Preserve alpha for overlays; solid props get the same explored tint as tiles
                 sprite.Modulate = isPropOverlay
-                    ? new Color(0.4f, 0.4f, 0.5f, 0.7f)
-                    : new Color(0.4f, 0.4f, 0.5f);
+                    ? layer.Remembered with { A = 0.7f }
+                    : layer.Remembered;
             }
             else
             {
@@ -814,7 +946,7 @@ public sealed class DungeonRenderer
             else if (map.IsExplored(x, y))
             {
                 sprite.Visible = true;
-                sprite.Modulate = new Color(0.4f, 0.4f, 0.5f);
+                sprite.Modulate = layer.Remembered;
             }
             else
             {
@@ -834,7 +966,7 @@ public sealed class DungeonRenderer
             else if (map.IsExplored(x, y))
             {
                 sprite.Visible = true;
-                sprite.Modulate = new Color(0.4f, 0.4f, 0.5f);
+                sprite.Modulate = layer.Remembered;
             }
             else
             {

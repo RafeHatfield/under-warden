@@ -1,0 +1,37 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: The props in 2 work together, and they are the only part of any of the three frames that tells the fiction. The A-frame barricade is wedged into the mouth of the north corridor, at about (535, 420). It sits square in the gap, with its feet on the floor line and its apex against the wall face, so it reads as something driven in to close a hole. The three X-frame chevaux-de-frise along the south edge, at about (185–305, 650–705), sit at the same interval on the same wall line, and the barrel next to them at about (340, 675) is at the same scale. Of the three frames, this is the only one where the wall's lit side faces are kept consistent. There is a thin face down the right of the column at x≈495, and a darker face down the inner edge of the right-hand corridor wall at x≈690. That gives the corridor a real depth. In 1 and 3 that corridor wall is flat or broken. Placement, scale and the wall faces are the well-made parts. That is all I can credit.
+
+WORST: 3
+
+WORST_WHY: There are dark, skewed parallelogram slabs where wall faces should be. One is on the left of the north doorway at about (505–535, 395–450), one on the right at about (695–720, 395–440), and one beside the south wall stub at about (375–405, 650–710). They lean at an angle nothing else on the grid shares, and they look like a wall-face mesh rendered with the wrong projection. The orange A-frame trestle at about (580–690, 405–465) is not in the doorway. It sits across the top of the right-hand wall block, half on the wall top and half on the floor, with its legs splayed over the wall's edge line. The X-frames on the south edge overlap the wall's top line, so they read as sitting on the wall rather than in front of it.
+
+FLAGGED: 3, 1
+
+SHIP: NONE
+
+FLIP 2:
+- The wall tops in all three frames, top-left mass and right-hand block, are filled with large flat Voronoi-style polygons, about 80–200 px cells with hard straight seams, under a mottled noise texture. They read as a procedural cell fill. Replace them with authored masonry or packed rubble at tile scale, or with a single deliberate flat value that has an edge treatment only.
+- Thin black crack curves run uninterrupted across the floor, up over wall tops and through the dark: from (240, 580) up toward (440, 515), the arc from (570, 720) to (750, 650), and lines crossing the top wall at around x≈360, y 0–60. They ignore tile edges, wall edges and the lighting. Clip cracks to the surface they belong to, break them at joints, and let the light falloff darken them.
+- The floor flagstones are random rectangles with a uniform diagonal scratch texture on every stone, the same hatch at the same angle and density. Vary the wear per stone, concentrate it along the traffic line between the doorways, and remove the global scratch overlay.
+- There is a green-grey blotch on the floor at about (370–460, 590–645) with no edge and no cause. It reads as a texture-blend error. Remove it, or give it a source, such as a damp patch under a drip at the wall line.
+- The light falls off in stepped, blocky sub-tile squares around (400–560, 470–600), where individual bright squares are visible. Smooth the falloff, or step it per whole tile on purpose. Don't let it step at a random sub-tile grain.
+- The brightest region is east of the figure, toward the brazier at (600, 545), and it runs hot and near-white. The figure at (405, 490) is meant to be the only light. Either make the brazier unlit or cold, or pull the light centre back onto the figure and take the peak value down so the stone keeps its texture.
+- The figure is a teal-and-orange chibi with a big head and a cheerful face, drawn in clean pixel art at a different resolution and line weight from the environment. It is the most "free asset" thing in the frame and argues against the dry, cold tone. Redraw it at the environment's pixel density, with a muted palette and grounded proportions.
+- The repair materials named in the fiction are absent: the rope, pins and hide are not shown anywhere. Lash the A-frame with visible rope at the apex, and pin the X-frames to the floor with driven stakes, so the props read as repairs and not as stock barricade sprites.
+
+FLIP 1:
+- Apply every item in FLIP 2 that covers the shared environment: the Voronoi wall fill, the cracks crossing walls, the uniform scratch overlay, the blocky light steps, the off-figure hot spot and the figure.
+- The crate at about (190–305, 475–515) and the rope-bound timber at about (380–500, 590–640) are rendered smooth and flat-shaded, with clean gradients and no texture, in a saturated orange. They look like they come from a different pipeline from the gritty walls. Re-render them at the environment's texture density and palette, and darken the orange toward weathered, salvaged wood.
+- The bound timber lies loose in the middle of the room, doing nothing. Either use it in a repair, such as bracing the post at (265–295, 540–640) or shoring a wall, or remove it.
+- The square wall stub on the south edge at about (310–375, 645–710) is a lone block with no side face, unlike its neighbours. Give it the same face treatment as the surrounding wall line, or fold it into the wall.
+- The north doorway at x≈505–565 is an open gap with flat, faceless jambs. Give the jambs the same lit-side faces as in 2, and put something in the opening: a repair, a threshold or wear.
+
+FLIP 3:
+- Delete the three skewed parallelogram slabs at (505–535, 395–450), (695–720, 395–440) and (375–405, 650–710), and rebuild those wall faces as straight, grid-aligned faces, as in 2.
+- Move the A-frame trestle off the top of the right-hand wall at (580–690, 405–465) and into the north doorway's floor tiles, centred in the gap with its feet on the floor line.
+- Pull the south X-frames forward so their feet sit on floor tiles, not across the wall's top edge at y≈650.
+- Apply every item in FLIP 2 that covers the shared environment: the Voronoi wall fill, the cracks crossing walls, the uniform scratch overlay, the blocky light steps, the off-figure hot spot, the figure and the missing rope and pins.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

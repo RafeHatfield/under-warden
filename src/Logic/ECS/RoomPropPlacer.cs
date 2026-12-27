@@ -297,6 +297,12 @@ public static class RoomPropPlacer
         // now marked, so EntrancesConnected will correctly detect blocked passages.
         ValidateConnectivity(map, result, entranceTiles);
 
+        // A thing that hangs on a wall is placed by the floor below it, so that nothing is stood in front of it. From here on
+        // it belongs to the wall square it hangs on.
+        for (int i = 0; i < result.Count; i++)
+            if (IsHung(registry.Get(result[i].PropId)))
+                result[i] = result[i] with { Y = result[i].Y - 1, OnWallTop = true };
+
         return result;
     }
 
@@ -398,12 +404,12 @@ public static class RoomPropPlacer
         // any footprints marked yet, we pass the grid copy for collision tracking.
         // We use a candidate-safe overload that doesn't touch GameMap footprints.
         // Grand Shrine passes radialAnchorOverride="altar" to force radial symmetry around the altar.
-        ApplySymmetryCandidate(room, map, placed, entrances, margins, grid, requiredCount, effectiveMaxProps, radialAnchorOverride);
+        ApplySymmetryCandidate(room, map, placed, entrances, margins, grid, requiredCount, effectiveMaxProps, registry, radialAnchorOverride);
 
         // Jitter: Neglected/Abandoned optional props shift 1 tile (40% chance each).
         // Applied after symmetry so mirrored props can also jitter.
         if (maintenance == RoomMaintenanceState.Neglected || maintenance == RoomMaintenanceState.Abandoned)
-            ApplyJitter(room, map, placed, entrances, margins, grid, requiredCount, rng);
+            ApplyJitter(room, map, placed, entrances, margins, grid, requiredCount, registry, rng);
 
         // Scatter overlays for Abandoned/Ruined rooms (rubble, cobweb, bones).
         // These ignore the effectiveMaxProps cap — scatter is additive atmospheric dressing.
@@ -431,6 +437,7 @@ public static class RoomPropPlacer
         HashSet<(int, int)> margins,
         Dictionary<(int, int), CellClass> grid,
         int requiredCount,
+        PropRegistry registry,
         SeededRandom rng)
     {
         (int dx, int dy)[] cardinals = [(-1, 0), (1, 0), (0, -1), (0, 1)];
@@ -449,6 +456,8 @@ public static class RoomPropPlacer
 
             if (!CanPlaceFootprint(room, map, nx, ny, prop.FootprintW, prop.FootprintH, entrances, margins, grid))
                 continue;
+            if (SettleOnWall(registry.Get(prop.PropId), map, prop with { X = nx, Y = ny }) is not { } moved)
+                continue;
 
             // Move the prop: free old grid cells, place at new position
             for (int fx = prop.X; fx < prop.X + prop.FootprintW; fx++)
@@ -456,7 +465,7 @@ public static class RoomPropPlacer
                     if (grid.TryGetValue((fx, fy), out _))
                         grid[(fx, fy)] = CellClass.Open;
 
-            placed[i] = prop with { X = nx, Y = ny };
+            placed[i] = moved;
             UpdateGrid(grid, placed[i], room);
         }
     }
@@ -512,14 +521,18 @@ public static class RoomPropPlacer
             }
             if (def == null || scatterId == null) break;
 
+            // A cobweb has only the top corners to hang in. When they are taken, this one is left out.
+            var open = def.WallSide == PropWallSide.Any ? candidates
+                : candidates.Where(c => FitsWall(def, map, c.X, c.Y) && !placed.Any(p => Covers(p, c.X, c.Y))).ToList();
             if (candidates.Count == 0) break;
-            int idx = rng.Next(candidates.Count);
-            var (cx, cy) = candidates[idx];
-            candidates.RemoveAt(idx); // don't place two scatters on same tile
+            if (open.Count == 0) continue;
+            var (cx, cy) = open[rng.Next(open.Count)];
+            candidates.Remove((cx, cy)); // don't place two scatters on same tile
 
             int tileId = def.TileIds.Count > 0 ? def.TileIds[rng.Next(def.TileIds.Count)] : 0;
             // BlocksMovement=false — scatter overlays never block movement
-            placed.Add(new PlacedProp(scatterId, cx, cy, 1, 1, BlocksMovement: false, TileId: tileId));
+            var scatter = new PlacedProp(scatterId, cx, cy, 1, 1, BlocksMovement: false, TileId: tileId, Footprint: def.Shape);
+            placed.Add(SettleOnWall(def, map, scatter) ?? scatter);
         }
     }
 
@@ -555,13 +568,14 @@ public static class RoomPropPlacer
         Dictionary<(int, int), CellClass> grid,
         int requiredCount,
         int maxProps,
+        PropRegistry registry,
         string? radialAnchorOverride = null)
     {
         // If an explicit radial anchor is provided (e.g., Grand Shrine), force radial symmetry
         // regardless of what ArchetypeSymmetry says about this room's archetype.
         if (radialAnchorOverride != null)
         {
-            ApplyRadialCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps, radialAnchorOverride);
+            ApplyRadialCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps, registry, radialAnchorOverride);
             return;
         }
 
@@ -569,9 +583,9 @@ public static class RoomPropPlacer
             return;
 
         if (symmetry == SymmetryType.Bilateral)
-            ApplyBilateralCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps);
+            ApplyBilateralCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps, registry);
         else if (symmetry == SymmetryType.Radial)
-            ApplyRadialCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps);
+            ApplyRadialCandidate(room, map, placed, entrances, margins, grid, requiredCount, maxProps, registry);
     }
 
     private static void ApplyBilateralCandidate(
@@ -580,7 +594,8 @@ public static class RoomPropPlacer
         HashSet<(int, int)> entrances,
         HashSet<(int, int)> margins,
         Dictionary<(int, int), CellClass> grid,
-        int requiredCount, int maxProps)
+        int requiredCount, int maxProps,
+        PropRegistry registry)
     {
         bool horizontal = room.Width >= room.Height;
         int axisX = room.X + room.Width / 2;
@@ -602,7 +617,8 @@ public static class RoomPropPlacer
             if (!CanPlaceFootprint(room, map, mx, my, prop.FootprintW, prop.FootprintH, entrances, margins, grid))
                 continue;
 
-            var mirror = prop with { X = mx, Y = my };
+            if (SettleOnWall(registry.Get(prop.PropId), map, prop with { X = mx, Y = my }) is not { } mirror)
+                continue;
             placed.Add(mirror);
             UpdateGrid(grid, mirror, room);
         }
@@ -615,6 +631,7 @@ public static class RoomPropPlacer
         HashSet<(int, int)> margins,
         Dictionary<(int, int), CellClass> grid,
         int requiredCount, int maxProps,
+        PropRegistry registry,
         string anchorPropId = "fountain")
     {
         var anchor = placed.Take(requiredCount).FirstOrDefault(p => p.PropId == anchorPropId);
@@ -649,7 +666,8 @@ public static class RoomPropPlacer
                 if (!CanPlaceFootprint(room, map, tx, ty, prop.FootprintW, prop.FootprintH, entrances, margins, grid))
                     continue;
 
-                var counterpart = prop with { X = tx, Y = ty };
+                if (SettleOnWall(registry.Get(prop.PropId), map, prop with { X = tx, Y = ty }) is not { } counterpart)
+                    continue;
                 placed.Add(counterpart);
                 UpdateGrid(grid, counterpart, room);
             }
@@ -941,6 +959,7 @@ public static class RoomPropPlacer
             }
         }
 
+        candidates = KeepWallSide(def, map, candidates, occupiedAnchors);
         if (candidates.Count == 0) return false;
 
         // Pick a random candidate
@@ -978,8 +997,60 @@ public static class RoomPropPlacer
             tileId,
             OverlayTileId: def.OverlayTileId,
             TileLayout: tileLayout,
-            FlipH: flipH);
+            FlipH: flipH,
+            Footprint: def.Shape);
+        placed = SettleOnWall(def, map, placed) ?? placed;
         return true;
+    }
+
+    // -------------------------------------------------------------------------
+    // Which wall a prop uses (PropWallSide)
+    // -------------------------------------------------------------------------
+
+    /// <summary>A plain wall. Not a secret door: what stands or hangs there would block or hide it once it is found.</summary>
+    private static bool PlainWall(GameMap map, int x, int y) => map.InBounds(x, y) && map.GetTileKind(x, y) == TileKind.Wall;
+
+    private static bool IsHung(PropDefinition? def) => def?.WallSide is PropWallSide.Hung or PropWallSide.HungCorner;
+
+    private static bool Covers(PlacedProp p, int x, int y)
+        => x >= p.X && x < p.X + p.FootprintW && y >= p.Y && y < p.Y + p.FootprintH;
+
+    /// <summary>Does every square along the prop's back have a wall behind it?</summary>
+    private static bool BackToWall(PropDefinition def, GameMap map, int x, int y)
+    {
+        for (int fx = x; fx < x + def.FootprintW; fx++)
+            if (!PlainWall(map, fx, y - 1)) return false;
+        return true;
+    }
+
+    private static bool FitsWall(PropDefinition def, GameMap map, int x, int y) => def.WallSide switch
+    {
+        PropWallSide.Any        => true,
+        PropWallSide.Hung       => PlainWall(map, x, y - 1),
+        PropWallSide.HungCorner => PlainWall(map, x, y - 1) && (PlainWall(map, x - 1, y) || PlainWall(map, x + 1, y)),
+        _                       => BackToWall(def, map, x, y) || PlainWall(map, x - 1, y) || PlainWall(map, x + def.FootprintW, y),
+    };
+
+    /// <summary>
+    /// Leave only the squares whose wall suits the prop. Furniture takes a wall behind it when there is one to be had, and
+    /// a side wall when there isn't. Nothing hangs above a square that is already taken.
+    /// </summary>
+    private static List<(int X, int Y)> KeepWallSide(
+        PropDefinition def, GameMap map, List<(int X, int Y)> candidates, HashSet<(int, int)> taken)
+    {
+        if (def.WallSide == PropWallSide.Any) return candidates;
+        var fits = candidates.Where(c => FitsWall(def, map, c.X, c.Y) && !(IsHung(def) && taken.Contains(c))).ToList();
+        if (def.WallSide != PropWallSide.Back) return fits;
+        var behind = fits.Where(c => BackToWall(def, map, c.X, c.Y)).ToList();
+        return behind.Count > 0 ? behind : fits;
+    }
+
+    /// <summary>The prop at its new square, turned to suit the wall there; null when it can't be there.</summary>
+    private static PlacedProp? SettleOnWall(PropDefinition? def, GameMap map, PlacedProp prop)
+    {
+        if (def == null || def.WallSide == PropWallSide.Any) return prop;
+        if (!FitsWall(def, map, prop.X, prop.Y)) return null;
+        return def.WallSide == PropWallSide.HungCorner ? prop with { FlipH = !PlainWall(map, prop.X - 1, prop.Y) } : prop;
     }
 
     // -------------------------------------------------------------------------

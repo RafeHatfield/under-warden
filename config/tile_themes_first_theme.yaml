@@ -1,0 +1,67 @@
+# The first theme's pictures (floors 1 to 6; deeper floors borrow them until they have a theme of their own).
+#
+# Drawn by docs/DRAWING-METHOD.md, 32 px, in the folder below. Objects are in config/props.yaml. Which light, floor and wall families go
+# with it is in src/Presentation/assets/look/first_theme.json. The old look, config/tile_themes.yaml, is kept as it was.
+#
+# FLOOR AND WALLS: the ids here are magenta placeholders. Tier1AshlarFloor and Tier1BoundaryWall repaint every one of them, so magenta on
+# screen means that a square was missed.
+tile_root: "res://src/Presentation/assets/tier1_ashlar"
+tile_pattern: "tier1_ashlar_{id}.png"
+# Ids below this are the old 24 px sheet: the key, the murals (their new style waits on #26) and the stairs up, which no floor uses.
+old_below: 9000
+old_root: "res://src/Presentation/assets/sprites_16bf/world_24x24"
+old_pattern: "oryx_16bit_fantasy_world_{id}.png"
+# Bones lie on the floor at full strength. The old ones were drawn at 70%.
+bones_strength: 1.0
+
+themes:
+  sandstone:
+    floor_primary: [9999]
+    floor_accent: [9999]
+    floor_dark: [9999]
+    floor_interior: [9999]
+    floor_worn: [9999]
+    wall_autotile:
+      0: 9010
+      1: 9011
+      2: 9012
+      3: 9013
+      4: 9014
+      5: 9015
+      6: 9016
+      7: 9017
+      8: 9018
+      9: 9019
+      10: 9020
+      11: 9021
+      12: 9022
+      13: 9023
+      14: 9024
+      15: 9025
+    wall_diagonal:
+      corner_outer_nw: 9030
+      corner_outer_ne: 9031
+      corner_outer_sw: 9032
+      corner_outer_se: 9033
+      interior_fill: 9034
+    stair_down: [10742]
+    stair_up: [180]
+    # A door in a wall that runs across the screen, and the same door in a wall that runs up it: that one is two squares tall,
+    # [top, bottom], and its top half lies on the wall behind it.
+    door: 10763
+    door_open: 10764
+    door_locked: 10765
+    side_door: [10766, 10767]
+    side_door_open: [10768, 10769]
+    side_door_locked: [10770, 10771]
+    bones: [10744, 10745, 10746]
+    chest_closed: 9970
+    chest_open: 9937
+    chest_empty: 9938
+    chest_trapped: 9939        # the empty chest with spikes, tools/drawing_method/trapped_chest.py
+    sign: 9936
+    mural_gold_landscape: 5075
+    mural_gold_warm: 5071
+    mural_wood_cool: 5070
+
+default_theme: sandstone

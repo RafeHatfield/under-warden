@@ -24,6 +24,7 @@ public sealed record RoomDto(int X, int Y, int Width, int Height, RoomShape Shap
     bool IsDeadEnd, bool IsGrandShrine, bool IsVault, RoomMaintenanceState MaintenanceState);
 
 public sealed record PlacedPropDto(string PropId, int X, int Y, int FootprintW, int FootprintH,
-    bool BlocksMovement, int TileId, int? OverlayTileId, int[]? TileLayout, bool FlipH);
+    bool BlocksMovement, int TileId, int? OverlayTileId, int[]? TileLayout, bool FlipH,
+    bool OnWallTop = false, string Footprint = "box");
 
 public sealed record LockedDoorDto(int X, int Y, int LockColorId);

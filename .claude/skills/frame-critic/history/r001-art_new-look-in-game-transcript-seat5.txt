@@ -1,0 +1,48 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: 1 is the only frame where the props look like they belong to the fiction. Along the lower-left wall there are three X-shaped barricades lashed at the crossing, and there's an A-frame trestle jammed into the top doorway. They're the same timber colour, they cast a small shadow, and they sit at the same scale. Together they read as a line being held with salvaged wood. The pillar left of centre has a rope band near its base, which ties it to the same repair language. 1 also doesn't have the stray wall stub that sits in the lower floor of 2 and 3.
+
+WORST: 2
+WORST_WHY: The pillar left of centre and the long slab below the figure are flat orange blocks with no texture, grain, rope or pins. They're one hue with a lighter top face and look like untextured placeholder geometry. To the right, the chest, the shelf and the barrel are drawn in a different style, with dark outlines, red-brown wood and internal detail. So there are two art standards in one room. The light around the figure is also clipped to a hard rectangle with straight edges (roughly x260–490, y460–640) instead of falling off smoothly. Finally, a lone wall cap about one tile wide stands in the middle of the lower floor (x310–375, y645–710) and isn't connected to anything.
+
+FLAGGED: 1, 2, 3
+- All three: thin, smooth, black curved lines run across floor tiles, wall caps and the dark areas, ignoring tile and wall edges. You can see them from (440,515) sweeping to the lower left, and on the lower-right floor near (570–750, 650–720). They look like a vector layer laid over the map, not cracks in stone.
+- All three: the wall tops (the L-shaped run at upper left, and the strips either side of the top corridor) are a blotchy brown noise texture with no stone, course or edge structure. It looks like a clouds filter.
+- All three: the unlit areas break into large, flat polygon shapes, clearest at upper left and in the right column. They look like a Voronoi pattern, not darkness.
+- 1 and 3: the brightest part of the light pool sits east of the figure, between it and the glowing brazier at about (600,545). That contradicts the premise that the figure carries the only light.
+- 2: the placeholder blocks and the rectangular light clip described above.
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the black crack-line layer. Where you want cracks, draw them per tile so they follow joints and end at tile edges, one or two pixels wide, with no anti-aliased curves.
+- Replace the noise fill on the wall tops with drawn stone: courses, a lit front edge and a darker back edge, so the top surface reads as a solid cap and not a texture.
+- Replace the faceted polygons in the unlit areas with flat near-black or a very low-contrast tile pattern that fades toward black.
+- Put the light falloff on the figure. Either make the brazier unlit (cold ash, no glow, no warm pool), or remove it.
+- The floor has random rectangular brightness patches (around x400–520, y490–580) that read as noise, not wear. Limit tile value variation to a narrow, deliberate range.
+- The trestle in the top doorway overlaps the wall face line. Seat it fully inside the door tile, or draw it wedged against the jambs with lashing.
+- The small identical glyphs on the wall face (at about x300 and x460, y430) are stamped copies. Vary them, or make them clearly pins or brackets.
+- Replace the bright cyan-and-orange chibi figure with a palette and proportions that match the cold, straight tone. As drawn, it reads as a cheerful adventure sprite.
+
+FLIP 2:
+- Replace the flat orange pillar and slab with textured props: wood grain, end-grain caps, rope lashing and driven pins, drawn to the same standard as the chest and barrel. Or redraw the chest, shelf and barrel down to one shared standard. Pick one style for all props.
+- Replace the hard rectangular light clip with a radial falloff centred on the figure.
+- Remove the isolated wall stub in the lower floor (x310–375, y645–710), or connect it to the lower wall run.
+- Remove the black crack-line layer and draw any cracks per tile, following the joints.
+- Replace the noise fill on the wall tops with drawn stone courses and a lit edge.
+- Replace the faceted polygons in the unlit areas with flat dark or low-contrast fading tiles.
+- Calm the random floor-tile brightness patches.
+- Recolour or redraw the figure to suit the cold, straight tone.
+
+FLIP 3:
+- The bundled log below the figure (x380–500, y590–640) is mostly one flat orange with a lighter top edge. Give it bark or grain, end-grain circles, and rope with its own value and shadow.
+- The crate at upper left (x190–300, y475–515) looks like an extruded box. Add plank seams, nail heads and a contact shadow, and stop it overlapping the wall face line.
+- Make the brazier unlit, or remove it, and recentre the light falloff on the figure.
+- Remove the isolated wall stub in the lower floor (x310–375, y645–710), or connect it to a wall run.
+- Remove the black crack-line layer and draw any cracks per tile, following the joints.
+- Replace the noise fill on the wall tops with drawn stone courses and a lit edge.
+- Replace the faceted polygons in the unlit areas with flat dark or low-contrast fading tiles.
+- Calm the random floor-tile brightness patches, especially the bright block right of the figure around (480–560, 470–520).
+- Recolour or redraw the figure to suit the cold, straight tone.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

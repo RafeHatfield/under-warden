@@ -163,6 +163,19 @@ public static class TileThemeLoader
                     case "tile_pattern":
                         config.TilePattern = value;
                         break;
+                    case "old_root":
+                        config.OldRoot = value;
+                        break;
+                    case "old_pattern":
+                        config.OldPattern = value;
+                        break;
+                    case "old_below":
+                        config.OldBelow = ParseScalarInt(value);
+                        break;
+                    case "bones_strength":
+                        if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float bones))
+                            config.BonesStrength = bones;
+                        break;
                     case "default_theme":
                         config.DefaultTheme = value;
                         break;
@@ -315,6 +328,9 @@ public static class TileThemeLoader
                     case "stair_down":      currentThemeData.StairDown      = ids; break;
                     case "stair_up":        currentThemeData.StairUp        = ids; break;
                     case "bones":           currentThemeData.Bones          = ids; break;
+                    case "side_door":        currentThemeData.SideDoor       = ids; break;
+                    case "side_door_open":   currentThemeData.SideDoorOpen   = ids; break;
+                    case "side_door_locked": currentThemeData.SideDoorLocked = ids; break;
                     default:
                         GD.PrintErr($"[TileThemeLoader] Unknown role key '{key}' in theme '{currentThemeName}'.");
                         break;

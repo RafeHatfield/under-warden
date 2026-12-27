@@ -1104,6 +1104,7 @@ public static class EntityPlacer
             // Only interior floor tiles of room A
             var kindA = map.GetTileKind(ax, ay);
             if (kindA != TileKind.Floor && kindA != TileKind.Corridor) continue;
+            if (map.IsPropCell(ax, ay)) continue;   // furniture would stand in the doorway
 
             foreach (var (wdx, wdy) in cardinals)
             {
@@ -1121,7 +1122,7 @@ public static class EntityPlacer
 
                     var kindN = map.GetTileKind(nx, ny);
                     if (kindN != TileKind.Floor && kindN != TileKind.Corridor) continue;
-                    if (roomB.Contains(nx, ny))
+                    if (roomB.Contains(nx, ny) && !map.IsPropCell(nx, ny))
                         return (wx, wy);
                 }
             }
