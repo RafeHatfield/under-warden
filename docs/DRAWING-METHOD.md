@@ -489,7 +489,9 @@ back. The skeleton's ribs need a dark row between every two light ones. A spider
 
 ### Potions and scrolls
 
-Drawn on 2026-12-27. Rafe hasn't ruled on them yet. How *unknown* ones look stays as it is in the game: one of three dark bottles, one rolled scroll.
+Drawn on 2026-12-27. Rafe the same day: *"I love them, great art direction! Tar is the weakest but as long as it is distinct perhaps it doesn't matter
+too much"*, *"I love the scroll icons but yes let's see what they look like slanted"*, and of sunburst, *"as a throwable let's keep it"*. So the fifteen potions and
+the twenty-three signs stand. The slant and the unidentified pair below wait on him.
 
 ![In a room](drawing-method/items-in-room.png)
 
@@ -497,11 +499,19 @@ Drawn on 2026-12-27. Rafe hasn't ruled on them yet. How *unknown* ones look stay
 
 ![Scrolls](drawing-method/items-scrolls.png)
 
+![Not identified yet](drawing-method/items-unidentified.png)
+
+![Flat, as first drawn, and slanted](drawing-method/tried-scrolls-flat.png)
+
 - **Every kind has an outline of its own,** not only a color. Before this, healing, heroism and fire shared one red bottle.
 - **A potion you only drink is a corked glass bottle.** One that can also be thrown looks like what it does: a wilted neck for weakness, a blindfold
   for blindness, a ball tied up in rope for paralysis, a lit rag for fire.
-- **A known scroll lies open with one big sign.** It is flat on the floor, so it is seen straight from above, as the floor is, with no slant.
+- **A known scroll lies open with one big sign.** The sheet slants to the right as it goes back, 0.38 px for each px up, and both rolls show their right end.
+  The furniture's full slant (1 for 1) was tried and smears the signs. The sign itself stays upright on the slanted sheet, or it stops being readable at phone size.
   The ink says what kind of help it is: blue for you and your gear, green to know, purple to move, red for what it does to others.
+- **Not worked out yet = a paper tag with a question mark.** The bottle is smoked glass, so no color shows. The scroll is rolled up and sealed.
+  Today the game shows three black bottles and one blank sheet. Each kind of potion always gets the same one of the three (`AppearancePool.cs`), so one
+  picture for all would take that hint away. That is a choice for Rafe, so three tagged bottles are drawn as well.
 - **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
 - Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet.
 

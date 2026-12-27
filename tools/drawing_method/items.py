@@ -1,4 +1,6 @@
-"""Potions and scrolls once the player knows them. The unknown ones stay as the game has them: one of three dark bottles, one rolled scroll.
+"""Potions and scrolls: known, and not known yet.
+
+Not known: the glass is smoked, so no color shows. The scroll is rolled up and sealed. Both carry the same paper tag with a question mark.
 
 Potions. The SHAPE says what to do with it, before the name does:
   you DRINK it   clear glass, a neck and a cork. Each has an outline of its own
@@ -107,11 +109,39 @@ def fire():
     f.stamp((.8, 17.2, 0), ["....o...", "...oo...", "..ooyo..", "..oyyoo.", ".ooyWyo.", ".oyWWyo.", ".ooWWyo.", "..oyyo.."], {'o': (226, 98, 36), 'y': (250, 178, 60), 'W': (255, 236, 160)})
     return f.box((0, 4.8, 0), (6.6, .9, 5.9), ROPE, 'cord', r=.5)
 
+SMOKE, WAX, TAG = (58, 64, 92), (92, 92, 108), (206, 200, 178)
+def _tag(f, p):
+    """the same paper tag on everything you haven't worked out yet"""
+    T = V(*TAG); return f.stamp(p, ["..s....", ".sTTTT.", "sTT..Tt", "sT.TT.t", "sTTT.Tt", "sTT.TTt", "sTTTTTt", "sTT.TTt", ".ttttt."], {'s': T * .62, 'T': T, 't': T * .78}).stamp(p, ["...", "...", ".kk.", "k..k", "..k.", ".k..", "....", ".k..", "..."], {'k': (52, 44, 54)})
+def _smoked(f, z):
+    """smoked glass that hides the color, and wax over the cork"""
+    f.limb((0, z - .6, 0), (0, z + 2.6, 0), 2.6, 2.1, SMOKE, 'neck', lift=1.15).rod((0, z + 2.4, 0), (0, z + 3.6, 0), 3.0, GLASS, 'lip', lift=1.05).rod((0, z + 3.4, 0), (0, z + 5.8, 0), 2.3, WAX, 'wax', lift=1.1).limb((-1.4, z + 3.6, -2.4), (-1.6, z + 1.0, -2.8), .8, .9, WAX, 'wax')
+    f.rod((0, z + .4, 0), (0, z + 1.3, 0), 2.9, STRING, 'string')
+    return _tag(f, (4.6, z - 4.6, -4.6))
+def unknown():
+    """the one for every kind, if there is to be one"""
+    f = Fig(near=-5); f.ball((0, 6.0, 0), (6.6, 6.0, 5.6), SMOKE, 'body')
+    return _smoked(_shine(f, SMOKE, -3.4, 8.8, -4.4, 3), 11.6)
+def unknown_tall():
+    f = Fig(near=-4); f.limb((0, 4.0, 0), (0, 9.4, 0), 4.6, 4.4, SMOKE, 'body').rod((0, .2, 0), (0, 4, 0), 4.6, SMOKE, 'body')
+    return _smoked(_shine(f, SMOKE, -2.6, 10.0, -3.6, 5), 13.4)
+def unknown_handled():
+    f = Fig(near=-5); f.ball((0, 5.4, 0), (6.0, 5.4, 5.2), SMOKE, 'body')
+    for s in (-1, 1): f.limb((s * 2.4, 13.2, 0), (s * 6.4, 13.8, 0), 1.1, 1.1, GLASS, f'h{s}').limb((s * 6.4, 13.8, 0), (s * 7.6, 10.6, 0), 1.1, 1.0, GLASS, f'h{s}').limb((s * 7.6, 10.6, 0), (s * 5.2, 7.8, 0), 1.0, .9, GLASS, f'h{s}')
+    return _smoked(_shine(f, SMOKE, -3.2, 7.8, -4.2, 2), 10.6)
+def unknown_scroll():
+    """rolled up, tied and tagged"""
+    f = Fig(near=-3.5); P = mix(PAPER, .3, 0)
+    f.rod((-9, 4.0, 0), (8, 4.0, 0), 4.0, P, 'roll', flat=True).rod((-9.8, 4.0, 0), (-8.6, 4.0, 0), 4.4, P, 'endL', lift=1.12, flat=True).rod((7.2, 4.0, 0), (8.6, 4.0, 0), 4.4, P, 'endR', lift=1.12, flat=True)
+    f.rod((-5.6, 4.0, 0), (-2.8, 4.0, 0), 4.4, WAX, 'band', flat=True).ball((-4.2, 4.0, -4.2), (2.1, 2.1, 1.0), WAX, 'seal', lift=1.3, flat=True)
+    return _tag(f, (3.2, 3.4, -4.4))
+UNKNOWN = dict(round=unknown, tall=unknown_tall, handled=unknown_handled)
+
 DRINK = dict(healing=healing, protection=protection, speed=speed, regeneration=regeneration, invisibility=invisibility, heroism=heroism, antidote=antidote)
 THROW = dict(weakness=weakness, slowness=slowness, blindness=blindness, paralysis=paralysis, tar=tar, root=root, sunburst=sunburst, fire=fire)
 
 
-# ---- scrolls: a flat sheet on the floor is seen from above, as the floor is, so an open one has no slant at all
+# ---- scrolls: open on the floor, leaning to the right as they go back, like the furniture. `flat_scroll` is the first way they were drawn
 YOU, KNOW, MOVE, THEM = (44, 78, 146), (52, 108, 62), (112, 58, 140), (146, 50, 34)
 SIGNS = {
  'shield': (YOU, "########### #++++#++++# #++++#++++# #++++#++++# ########### #++++#++++# .#+++#+++#. .##++#++##. ..##+#+##.. ...#####... .....#....."),
@@ -138,7 +168,7 @@ SIGNS = {
  'raise_dead': (THEM, "....#.#.... ..#.#.#.#.. ..#.#.#.#.. ..#.#.#.#.. #.#######.. ##.######.. .########.. ..######... ...####.... ##.####.### ###########"),
  'dragon_fart': (THEM, ".#...#...#. ..#...#...# .#...#...#. ........... ....###.... ..#######.. .#########. ##..###..## ##..###..## ########### .#########."),
 }
-def open_scroll(kind):
+def flat_scroll(kind):
     """RGBA, 24 x 26: the sheet, curled at the top and the bottom, and its sign"""
     ink, rows = SIGNS[kind]; rows = rows.split(); P = V(*PAPER) * .88; W = 19; H = 21; a = np.zeros((26, 24, 4), np.uint8); x0, y0 = 2, 3
     def px(y, x, c): a[y0 + y, x0 + x] = (*np.clip(c, 0, 255), 255)
@@ -151,4 +181,27 @@ def open_scroll(kind):
     for y, r in enumerate(rows):
         for x, ch in enumerate(r):
             if ch != '.': px(oy + y, ox + x, V(*ink) if ch == '#' else V(*ink) * .45 + P * .55)
+    return a
+
+
+LEAN = .38                                                                  # px to the right for each px up. The furniture's own slant is 1, and it smears the signs
+def open_scroll(kind, lean=LEAN, W=17, H=13, sign_leans=False):
+    """RGBA, 32 x 28 (wider if it leans more): the sheet lies back over its far roll. Both rolls show their right end, as furniture shows its right side"""
+    ink, rows = SIGNS[kind]; rows = rows.split(); P = V(*PAPER) * .88; K = V(*ink); h, w = len(rows), len(rows[0])
+    off = lambda up: int(round(lean * up)); full = W + 3 + off(H + 3); C = max(32, full + 2); a = np.zeros((28, C, 4), np.uint8); x0 = (C - full) // 2
+    def px(up, x, c): a[25 - up, x0 + x] = (*np.clip(c, 0, 255), 255)
+    def roll(up, s):
+        for k, t in enumerate((.6, .9, 1.12, 1.3)):
+            for x in range(W + 1): px(up + k, s + x, P * t * (.8 if x == 0 else 1))
+        for k, (n, t) in enumerate(((1, .6), (2, .9), (2, 1.05), (1, 1.25))):
+            for e in range(n): px(up + k, s + W + 1 + e, K * t)
+    roll(H + 2, off(H + 3)); oy = (H - h) // 2 + 3; mid = off(oy + h // 2)
+    for up in range(3, H + 3):
+        s = off(up)
+        for x in range(1, W + 1): px(up, s + x, P * (1.12 if x > 1 else .86) * (.72 if up >= H + 1 else 1) * (.74 if x == W else 1))
+        r = h - 1 - (up - oy)
+        if 0 <= r < h:
+            for x, ch in enumerate(rows[r]):
+                if ch != '.': px(up, (s if sign_leans else mid) + (W - w) // 2 + 1 + x, K if ch == '#' else K * .45 + P * .55)
+    roll(0, 0)
     return a
