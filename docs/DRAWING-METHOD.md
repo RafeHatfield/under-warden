@@ -487,8 +487,26 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
 What the redraw taught: the first orc's head sat *between* two square shoulders, so he had no neck and no jaw. Now it hangs in front of a sloping
 back. The skeleton's ribs need a dark row between every two light ones. A spider's legs need air around each one, with the far pairs darker.
 
-**Not done:** items beyond one potion and one scroll, anything in the engine, dead bodies (the game turns the living picture on its side).
+### Potions and scrolls
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll) and `monsters.py` (all twelve monsters, and the second versions in `OTHERS`).
+Drawn on 2026-12-27. Rafe hasn't ruled on them yet. How *unknown* ones look stays as it is in the game: one of three dark bottles, one rolled scroll.
+
+![In a room](drawing-method/items-in-room.png)
+
+![Potions](drawing-method/items-potions.png)
+
+![Scrolls](drawing-method/items-scrolls.png)
+
+- **Every kind has an outline of its own,** not only a color. Before this, healing, heroism and fire shared one red bottle.
+- **A potion you only drink is a corked glass bottle.** One that can also be thrown looks like what it does: a wilted neck for weakness, a blindfold
+  for blindness, a ball tied up in rope for paralysis, a lit rag for fire.
+- **A known scroll lies open with one big sign.** It is flat on the floor, so it is seen straight from above, as the floor is, with no slant.
+  The ink says what kind of help it is: blue for you and your gear, green to know, purple to move, red for what it does to others.
+- **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
+- Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet.
+
+**Not done:** wands, rings, weapons, armor, the key and the effects, anything in the engine, dead bodies (the game turns the living picture on its side).
+
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, and the second versions in `OTHERS`) and `items.py` (potions and scrolls once known).
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)

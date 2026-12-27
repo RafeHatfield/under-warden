@@ -9,7 +9,7 @@ def seen(tiles, **cols):
 
 
 # Small items also show in the bag, where there is no lamp, so they are only a little cooler than they should look.
-GLASS, CORK, PAPER, INK, WAXR, STRING = (132, 158, 168), (118, 94, 66), (176, 172, 152), (104, 92, 76), (126, 44, 38), (138, 120, 86)
+GLASS, CORK, PAPER, INK, WAXR, STRING = (136, 172, 198), (118, 94, 66), (176, 172, 152), (104, 92, 76), (126, 44, 38), (138, 120, 86)
 
 COATS = {'red': (132, 54, 46), 'dark': (58, 50, 56), 'shirt': (122, 80, 52)}
 
