@@ -26,6 +26,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "src", "Presentation", "as
 RES = "res://src/Presentation/assets/cast"
 # name -> the picture that came back, "<round>/<file>" under figures/. Picked by eye at phone size, in a room (docs/DRAWING-METHOD.md, 12)
 PICKED = dict(
+    sasha="again/sasha_s190_1346", fire_beetle="again/fire_beetle_s210_1340",
     orc="monsters/orc_s225_1341", orc_capped="monsters/orc_capped_s225_1337", orc_shaman="monsters/orc_shaman_s225_1337",
     orc_skirmisher="monsters/orc_skirmisher_s190_1337", orc_brute="monsters/orc_brute_s225_1338", troll="monsters/troll_s190_1338",
     necromancer="monsters/necromancer_s225_1337", web_spider="monsters/web_spider_s150_1339", large_slime="monsters/large_slime_s225_1339",

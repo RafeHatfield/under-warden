@@ -580,20 +580,23 @@ Drawn on 2026-12-27, and part of the same verdict. They replace the 26 old pictu
 Rafe on 2026-12-28, going to bed: *"run whatever tests & generations you need overnight, don't wait for my ok."* So the picks below are the drawing session's, made by eye,
 up close and in a room at phone size. **The drawing wins a tie.** He hasn't looked at them yet.
 
-The six-drawing test (54 pictures, `generate_figures.py`) said: people gain muscle, hide and cloth. A sword, a wand, a potion and a scroll come back no better, because at
+The six-drawing test (54 pictures, `generate_figures.py`) said: people gain muscle, hide and cloth. A sword, a wand, a potion and a scroll came back no better, because at
 32 px a small thing is already as clear as it can be. Then the rounds (`generate_round.py`):
 
 | Round | Pictures | Used |
 |---|---|---|
 | `monsters` | 120 | Both orcs, brute, shaman, skirmisher, troll, necromancer, web spider, both slimes |
-| `gear`, `potions`, `again` | 60, 60, 40 | Not in yet |
+| `gear` | 60 | None. Armor and weapons gain nothing |
+| `potions` | 60 | Tar (now a pot with a rim), slowness and root |
+| `again` | 40 | Sasha and the fire beetle, which had tied in the first round |
 
 ![Left the drawing, right what the game now shows](drawing-method/figures-drawn-and-finished.png)
 
 - **Strength 225 for the shape, 190 for more texture, 150 only by luck.** At 225 nearly every picture keeps the drawing's outline, at 150 fewer than half do. The web spider is the one lucky 150.
 - **It always changes the face.** The hand-set faces, eyes and horns are laid back on afterwards (`figures/<round>/templates/<name>_keep.png`), so an orc still looks like Rafe's orc.
 - **It is told what the lamp shows.** The picture goes in as it looks under the lamp, and the lamp is divided out again (`finished()` in `into_game.py`).
-- **Ties, kept as drawn:** Sasha, the skeleton, the cave spider and the fire beetle. All items so far.
+- **Ties, kept as drawn:** the skeleton, the cave spider, all weapons, armor and wands, and twelve of the bottles. Sasha was the closest call: his drawing had already been called *"great"*, and the finished one
+  only has deeper folds and a stronger face. Take his line out of `PICKED` in `into_game.py` to have the drawing back.
 
 ### In the game
 
