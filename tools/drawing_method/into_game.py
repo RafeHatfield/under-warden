@@ -71,8 +71,8 @@ ON_BACK = {"cave_spider", "web_spider", "fire_beetle"}
 
 
 def lying(name, f):
-    """Dead, on the floor, its head to the right, and always lit from above. Who had a face has a body drawn for it (fallen.py). A skeleton's parts
-    are turned on their side, a creature lies on its back with its legs in the air, and a slime runs out into a puddle."""
+    """Dead, on the floor, its head to the right, and always lit from above. Orcs, the troll, the necromancer and the skeleton have a body drawn for them
+    (fallen.py). A creature lies on its back with its legs in the air, and a slime runs out into a puddle."""
     if name in fallen.ALL: return settled(fallen.ALL[name]().draw(SIDE + 16, SIDE + 16, foot=16))
     if name in PUDDLE:
         (x, z, w, h), = (PUDDLE[name],); col = f.parts[0][1]; p = Fig(near=-h)

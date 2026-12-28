@@ -605,7 +605,7 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 
 ![The same rooms with the old art and the new](drawing-method/old-art-and-new.png)
 
-*Put together from the files the game loads, by the game's rules for place, shade and light. Not taken in the engine.*
+*Put together from the files the game loads, by the game's rules for place, shade and light. The rooms further down are the game itself.*
 
 - **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
 - **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
@@ -613,14 +613,19 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 - **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
   For the same reason things hung on a wall are drawn behind the head of whoever stands below them, and a health bar sits just above what is drawn, so a troll's is higher than a spider's.
 - **The dead lie down.** The game used to turn the living picture on its side. Turning the figure's parts instead looked no better on anyone with a face: a standing orc on his side, eyes open.
-  So orcs, the troll and the necromancer have a body drawn for it (`fallen.py`): slumped, half as high as in life, limbs where they fell, the head back with the eyes shut, what they held beside
-  them, and no lit edge along the top. A skeleton falls as it stood, a spider lies on its back, and a slime runs out and leaves its bones. All lose a fifth of their color, and the game dims them.
+  So orcs, the troll, the necromancer and the skeleton have a body drawn for it (`fallen.py`): slumped, half as high as in life, limbs where they fell, the head back with the eyes shut, what they held flat beside
+  them, and no lit edge along the top. A weapon must be clear of the hand: Rafe read the first dead skeleton as still holding his sword up. A spider lies on its back, and a slime runs out and
+  leaves its bones. All lose a fifth of their color, and the game dims them.
 - **Only the troll hides things.** He covers most of the square straight behind him: up to 92% of a ring, 80% of a small slime, 62% of a chest. A brute or an orc covers about a third of an item there, and
-  nobody hides anything beside them. Measured on the pictures.
+  nobody hides anything beside them. Measured on the pictures. He is only in the way while he stands: he moves, and dead he hides nothing behind him.
+- **What the game itself showed,** and pictures put together could not: a figure walking up the screen lost its legs under the floor it was leaving, things on the floor were drawn over whoever stood on
+  them, a portal shone through rooms not found yet, and fire and gas showed on solid rock. All four are fixed. Neighboring flames now differ, so a burning room is not one flame repeated.
 
 ![The dead](drawing-method/the-dead.png)
 
-![The dead beside the living, at phone size](drawing-method/the-dead-in-rooms.png)
+![The dead beside the living, in the game](drawing-method/the-dead-in-rooms.png)
+
+![The monsters, in the game](drawing-method/monsters-in-the-game.png)
 
 - **In the bag** a picture is cut to what is drawn, put in the middle, and only made whole times bigger (`ItemIcon.cs`), because 32 px stretched over 58 px makes uneven pixels.
 - **An unknown ring shows the tagged ring** on the floor, in the bag and in the gear screen.

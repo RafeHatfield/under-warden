@@ -65,12 +65,15 @@ public sealed class GroundHazardOverlay
 
         foreach (var (pos, hazard) in state.GroundHazards.Hazards)
         {
+            // A blast or a cloud is laid over a whole patch of the map, solid rock and rooms not found yet too. Neither shows a flame.
+            if (!state.Map.IsExplored(pos.X, pos.Y) || state.Map.IsWallTile(pos.X, pos.Y)) continue;
+
             float intensity = hazard.RemainingTurns / (float)hazard.MaxDuration;
             bool isFire     = hazard.Type == HazardType.Fire;
             string[] frames = isFire ? FireFrames : GasFrames;
             float baseAlpha = isFire ? FireAlpha : PoisonGasAlpha;
 
-            string texPath = frames[_turnCounter % frames.Length];
+            string texPath = frames[(_turnCounter + pos.X + pos.Y) % frames.Length];
 
             if (!_tileSprites.TryGetValue(pos, out var sprite))
             {
@@ -81,6 +84,7 @@ public sealed class GroundHazardOverlay
                     ZAsRelative = false,
                     Centered    = true,
                     TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                    FlipH = ((pos.X * 7 + pos.Y * 13) / 3 & 1) == 1,      // so that a burning room is not one flame repeated
                 };
                 _layer.AddChild(sprite);
                 _tileSprites[pos] = sprite;

@@ -372,9 +372,9 @@ public sealed class TurnAnimator
         if (sprite == null) return;
         _tweenHasSteps = true;
 
-        // Update ZIndex immediately to the destination tile so the entity renders above
-        // tiles/entities at the target depth for the full duration of the move animation.
-        sprite.ZIndex = _renderer.GetEntitySortOrder(move.ToX, move.ToY);
+        // In front of the square it leaves and of the one it goes to, for the whole step. Going up, the square it leaves is the nearer
+        // one: with the far square's depth from the start, the floor it still stands on would cover its legs. UpdatePositions settles it.
+        sprite.ZIndex = Mathf.Max(sprite.ZIndex, _renderer.GetEntitySortOrder(move.ToX, move.ToY));
 
         var targetPos = _renderer.GridToScreenCenter(move.ToX, move.ToY);
         tween.TweenProperty(sprite, "position", targetPos, MoveDur)

@@ -150,6 +150,7 @@ public sealed class ItemSpriteManager
 
         ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
+        _parent.MoveChild(sprite, 0);      // same depth as whoever stands on it, so the first in line is behind: a dropped ring lies under the troll
         _sprites[item.Id] = sprite;
     }
 

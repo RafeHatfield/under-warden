@@ -1289,6 +1289,7 @@ public partial class Main : Node
         _itemSprites?.UpdateVisibility(_state);
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
+        UpdatePortalVisibility(_state);
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -1463,8 +1464,19 @@ public partial class Main : Node
         // this grid position regardless of renderer mode (iso uses gridX+gridY, top-down uses gridY).
         // +1 places portals above tiles but below entities (entities use GetEntitySortOrder = tile+1).
         sprite.ZIndex = _renderer.GetTileSortOrder(gridX, gridY) + 1;
-        _gameView.GetNode<Node2D>("EntityLayer").AddChild(sprite);
+        sprite.Visible = _state?.Map.IsExplored(gridX, gridY) ?? true;
+        var layer = _gameView.GetNode<Node2D>("EntityLayer");
+        layer.AddChild(sprite);
+        layer.MoveChild(sprite, 0);             // as items: under whoever stands on it
         _portalSprites[entityId] = sprite;
+    }
+
+    /// <summary>A floor has portals of its own. They shine, so they must not show before the hero has found the square.</summary>
+    private void UpdatePortalVisibility(GameState state)
+    {
+        foreach (var portal in state.Portals)
+            if (_portalSprites.TryGetValue(portal.Id, out var sprite))
+                sprite.Visible = state.Map.IsExplored(portal.X, portal.Y);
     }
 
     private void DespawnPortalSprite(int entityId)
@@ -2045,6 +2057,7 @@ public partial class Main : Node
         _itemSprites?.UpdateVisibility(_state);
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
+        UpdatePortalVisibility(_state);
         // Update floating HP bars after visibility is resolved for this turn.
         if (_entitySprites != null)
             _floatingHpBars?.Refresh(_state, _entitySprites);

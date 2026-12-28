@@ -1,13 +1,13 @@
-"""The dead who had a face: orcs, the troll and the necromancer, slumped on the floor. Numbers only; figure.py draws them.
+"""The dead who stood on two legs: orcs, the troll, the necromancer and the skeleton, slumped on the floor. Numbers only; figure.py draws them.
 
-The others fall by themselves (`lying()` in into_game.py): a skeleton is bones either way, a spider lies on its back and a slime runs out.
+The others fall by themselves (`lying()` in into_game.py): a spider lies on its back and a slime runs out.
 Turning an orc on its side as well gave a standing orc turned on its side, with his eyes open.
 
 What makes a body read as dead at phone size:
   - it is low. No more than about half as high as it was, and its lowest parts all touch the floor
   - its limbs lie where they fell: one arm flung toward us, one under or behind him, the legs apart and not a pair
   - the head lies back with the jaw up. Eyes shut: one dark line, and no white of an eye or lit brow
-  - what he held lies beside him, out of his hand
+  - what he held lies flat beside him, clear of his hand. A blade in line with a hand reads as one still held up
   - no lit edge along the top (lip=1). The living have one, and the game dims these besides
 The head is to the right, the body runs along the floor, and the depths are the furniture's.
 """
@@ -17,8 +17,8 @@ from monsters import c
 
 class Low(Fig):
     """The same figure drawn together along the floor, so that a body fills about one square and a quarter and not two"""
-    def __init__(s, *a, pull=.82, **k): super().__init__(*a, **k); s.pull = pull
-    def _at(s, p): return (p[0] * s.pull, p[1], p[2])
+    def __init__(s, *a, pull=.82, **k): super().__init__(*a, **k); s.pull, s.shift = pull, 0
+    def _at(s, p): return (p[0] * s.pull, p[1], p[2] + s.shift)
     def limb(s, a, b, *r, **k): return super().limb(s._at(a), s._at(b), *r, **k)
     def rod(s, a, b, *r, **k): return super().rod(s._at(a), s._at(b), *r, **k)
     def ball(s, p, *r, **k): return super().ball(s._at(p), *r, **k)
@@ -104,7 +104,7 @@ def orc_skirmisher():
     f = Low(near=-18, lip=1, pull=.78)
     for k, d in enumerate((8, 11)): f.limb((-8 + 3*k, 1.2, d), (20 + 3*k, 1.2, d + 4), .75, .75, c('timber'), f'shaft{k}').limb((20 + 3*k, 1.2, d + 4), (24.6 + 3*k, 1.2, d + 4.6), 1.4, .3, c('steel'), f'tip{k}')
     _man(f, 'orc', 'hide', 'orc_d', 'hide_l', .72); f.limb((-3, 7.4, -2), (7, 7.8, 1), .9, .9, c('strap'), 'strap').box((-3.2, 3.6, 0), (1.0, 3.4, 4), c('strap'), 'belt')
-    _arm_near(f, 'orc', .78); f.limb((-12, 1.2, -13.4), (-18.6, 1.0, -15.4), 1.2, .4, c('steel'), 'knife', lift=1.1).limb((-11.6, 1.2, -13.2), (-9.4, 1.2, -12.6), .8, .8, c('strap'), 'grip', lift=1.4)
+    _arm_near(f, 'orc', .78); f.limb((10, 1.0, -14.4), (17.4, .9, -15), 1.2, .4, c('steel'), 'knife', lift=1.1).limb((9.2, 1.0, -14.4), (6.4, 1.0, -14.2), .8, .8, c('strap'), 'grip', lift=1.4)
     f.ball((15.2, 3.8, -.6), (3.0, 3.5, 3.7), c('rag'), 'wrap').limb((16.4, 2.6, -2), (20.6, 1.2, -5), 1.2, .5, c('rag'), 'wrap')
     _head(f, (12.4, 3.8, -1.4), 'orc', (3.8, 3.5, 3.4), HEAD_LEAN); return f
 
@@ -167,4 +167,35 @@ def necromancer():
     return f
 
 
-ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer)}
+SKULL_DOWN = ["..LLLL...",
+              ".LGGGGGg.",
+              "LGGGGGGgg",
+              "GGxxGGggm",
+              "GGxxGgggm",
+              "gxGGgggmm",
+              "TtTgmmmm.",
+              ".T.t....."]
+
+
+def skeleton(back=6):
+    """What held him up has gone out of him: the ribs on their back, the skull rolled off, the arms and legs apart where they dropped.
+    The sword lies flat on the floor in front of him, nearer us than any hand and clear of both, and the shield flat behind his head."""
+    f = Low(near=-15, lip=1, pull=.92); b, d = c('bone'), c('bone_d'); B = V(*b); k = V(*c('dark'))*1.5
+    f.rod((20, .2, 13), (20, 1.5, 13), 6.0, c('timber'), 'shield').rod((20, 1.4, 13), (20, 1.9, 13), 4.6, c('hide_l'), 'board').ball((20, 2.2, 13), (2, 1.2, 1.8), c('iron'), 'boss', lift=1.1)
+    f.shift = back
+    f.limb((-5, 1.8, 1), (5, 3.0, 1), 1.1, 1.1, d, 'spine').ball((-6.4, 2.8, .6), (2.4, 2.8, 4.2), b, 'hip')
+    for i, (x, h) in enumerate(((-1.6, 5.0), (1.2, 6.4), (4.0, 7.0), (6.8, 6.0))):                                      # four ribs, open to the front, with dark between them
+        f.limb((x, 1.6, -5), (x - .7, h, -3.6), .7, .75, b, f'rib{i}').limb((x - .7, h, -3.6), (x - .3, h + 1.2, .6), .75, .75, b, f'rib{i}').limb((x - .3, h + 1.2, .6), (x + .6, h - 1.4, 5), .75, .6, d, f'rib{i}')
+    f.ball((2.6, 2.6, 1), (5.4, 2.8, 3.4), V(*c('dark'))*1.5, 'hollow')
+    f.limb((-8.6, 2.2, 3), (-15.4, 3.4, 7), 1.15, 1.0, b, 'thighF').ball((-15.8, 3.2, 7.2), (1.6, 1.5, 1.4), b, 'thighF').limb((-17.4, 1.4, 5.6), (-24, 1.2, 2.6), 1.05, .95, b, 'shinF')
+    f.limb((-8.4, 1.8, -2.4), (-15.6, 1.6, -4.4), 1.15, 1.05, b, 'thighN').ball((-16, 1.6, -4.6), (1.6, 1.5, 1.4), b, 'thighN').limb((-18.6, 1.3, -4.6), (-24.4, 1.2, -8.8), 1.05, .95, b, 'shinN').limb((-25, 1.2, -9.2), (-27.4, 1.4, -8.4), 1.3, .9, b, 'shinN')
+    f.limb((8.6, 1.6, -6), (4.0, 1.4, -10.4), 1.05, .95, b, 'armN').limb((2.2, 1.2, -10.6), (-4.4, 1.1, -10.0), .95, .85, b, 'foreN')
+    for q in (0, 1, 2): f.limb((-6, 1.0, -10.8 + q*1.5), (-8.2, .9, -11.4 + q*2.1), .55, .45, b, f'fin{q}')
+    f.ball((15.4, 4.2, -4.4), (4.4, 4.0, 3.8), b, 'skull', lift=1.05).stamp((15.0, 4.0, -4.4), SKULL_DOWN, {'L': B*1.12, 'G': B, 'g': B*.86, 'm': B*.7, 'T': B*1.05, 't': B*.8, 'x': V(*c('dark'))*1.6})
+    f.shift = 0
+    f.limb((-12, .9, -11.6), (10.4, .9, -14.4), .95, 1.0, c('steel'), 'sword').limb((-12, .9, -11.6), (-16, .9, -11.1), .9, .3, c('steel'), 'sword').limb((11, 1.0, -15.4), (12.4, 1.0, -9.6), 1.0, 1.0, c('rust'), 'guard', lift=1.2).limb((12.6, .9, -14.4), (18, .9, -15), .95, .95, c('strap'), 'hilt', lift=1.5)
+    for x in (-8, 3): f.dot((x, 1.2, -13), V(*c('rust')))
+    return f
+
+
+ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton)}
