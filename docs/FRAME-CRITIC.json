@@ -195,10 +195,10 @@
       "Declared here per item, recorded into the verdict, re-checked at the gate. The gate",
       "refuses a `met` with no measurement behind it."
     ],
-    "item": "The drawing method (2026-12-25, PR #227): walls keep front and top and gain a 6 px side on the right, both open ends cut at the steep floor angle; a lone wall square is a round column. The frame's objects are October's and are not part of this item.",
-    "claim": "every wall with open floor to its right shows a side in its own brick, the dark wedge at wall ends is gone, the lone square is a round column, and the floor art is exactly what it was.",
-    "measured": "FLOOR: the engine's fingerprint of the painted floor equals main's own code in two rooms (tier1_props_review 77 cells a33f376c8f04889c, tier1_combined_review 71 cells d465659e0e25782a; tools/drawing_method/check_floor.sh). SIDE: 6 of 32 px, cut in equal 3-row steps, on thick walls, thin walls and stubs (three test rooms). WEDGE: absent at the wall end right of the fire and at the lone square, both present in October's frame. COLUMN: the lone square at the barricade draws tier1_wall_column with its own contact shadow. Fast suite 2566 passed, 0 failed.",
-    "instrument": "tools/drawing_method/check_floor.sh and FLOOR.txt, tests/Content/FloorArtUnchangedTests.cs, tools/drawing_method/capture.sh, pictures in docs/drawing-method/; builder's measurements, none a gate",
+    "item": "The new light and the new cast in one phone build (2026-12-28, PR #232 and PR #231). In this frame only the hero is new: the light changes apply to the normal game, and the test room keeps its ratified rig, so the seats judge the cast and that nothing else moved, not the light.",
+    "claim": "the hero, monsters, items and effects of floors 1 to 6 are the game's own art; worn paths lose their green and most of their shine, candles, embers and glowing mushrooms give light, rock fades out where it meets the unexplored, seven dark props read against the wall, and a wall mark no longer repeats within four squares; the floor art is exactly what it was.",
+    "measured": "FLOOR: FLOOR UNCHANGED (tools/drawing_method/check_floor.sh, two rooms). CAST: 250 pictures, 0 differ from the drawings (tools/drawing_method/into_game.py --check). LIGHT: with the changes switched off, five real rooms match main 1c95c78b with 0 pixels of difference; with them on, 29 rooms on floors 1 to 6 were looked at with the new cast, 14 of them on floor 6. Fast suite 2580 passed, 0 failed, 1 skipped.",
+    "instrument": "tools/drawing_method/check_floor.sh, tools/drawing_method/into_game.py --check, --art-scene-capture with --look-changes off and on, tests/Content/FloorArtUnchangedTests.cs; builder's measurements, none a gate",
     "met": true
   },
   "subject": [
