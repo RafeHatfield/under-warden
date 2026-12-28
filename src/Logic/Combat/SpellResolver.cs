@@ -192,7 +192,7 @@ public static class SpellResolver
         Entity? target = null;
         if (targetEntityId.HasValue)
         {
-            target = state.Monsters.FirstOrDefault(m => m.Id == targetEntityId.Value && m.Require<Fighter>().IsAlive);
+            target = state.Monsters.FirstOrDefault(m => m.Id == targetEntityId.Value && m.Get<Fighter>()?.IsAlive == true);
         }
         else
         {
@@ -1196,7 +1196,7 @@ public static class SpellResolver
         if (!targetEntityId.HasValue) return null;
 
         var target = state.Monsters.FirstOrDefault(m =>
-            m.Id == targetEntityId.Value && m.Require<Fighter>().IsAlive);
+            m.Id == targetEntityId.Value && m.Get<Fighter>()?.IsAlive == true);
         if (target == null) return null;
 
         // Validate range

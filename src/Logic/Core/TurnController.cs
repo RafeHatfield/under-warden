@@ -819,7 +819,7 @@ public static class TurnController
         var found = new List<(int X, int Y)>();
         var occupied = new HashSet<(int, int)>(
             state.Monsters
-                .Where(m => m.Require<Fighter>().IsAlive)
+                .Where(m => m.Get<Fighter>()?.IsAlive == true)      // the dead are still in this list, and have no Fighter
                 .Select(m => (m.X, m.Y)));
         occupied.Add((state.Player.X, state.Player.Y));
 
@@ -1901,8 +1901,7 @@ public static class TurnController
             foreach (var monster in state.AliveMonsters.ToList())
             {
                 if (monster.X != hazard.X || monster.Y != hazard.Y) continue;
-                var mf = monster.Require<Fighter>();
-                if (!mf.IsAlive) continue;
+                if (monster.Get<Fighter>() is not { IsAlive: true } mf) continue;     // it may have died earlier this turn
 
                 mf.TakeDamage(dmg);
                 events.Add(new DotDamageEvent
@@ -1937,7 +1936,7 @@ public static class TurnController
 
         foreach (var monster in monsters)
         {
-            if (!monster.Require<Fighter>().IsAlive) continue;
+            if (monster.Get<Fighter>()?.IsAlive != true) continue;   // another monster may have killed it: a corpse has no Fighter
             if (!state.PlayerFighter.IsAlive) break; // player died mid-turn — stop processing
 
             // Process start-of-turn effects: DOT/HOT ticks, skip-turn determination.
