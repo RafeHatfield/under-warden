@@ -426,10 +426,8 @@ generator's settings and every runner-up. To put it on the phone: [PHONE-GAME-BU
 
 - **Barricades.** The weakest things in the room, whatever the angle. They need a new design, not a new projection.
 - **Wood color.** Too clean and too orange beside the stone.
-- **The hero and the monsters** in the game are still the old ones. Their new drawings are templates: section 12.
+- **Monsters and items from below floor 6** borrow pictures from the floors above: section 12.
 - **The fire.** Still drawn straight down, so it looks like a badge. It needs a bowl or a ring of stones.
-- **Generated art.** No drawing from the art generator has been tried with this method. It can't be told an angle, so
-  it has to be given a template drawn by `oblique.py` to paint over.
 - **The props already in the game** (marker stone, barricades) were made at the old, deeper slant.
 - **The old template tool**, `tools/tier2_props/projection_mesh.py`, still defaults to the old slant. Use its `SLIM`
   setting for anything new.
@@ -499,7 +497,7 @@ Drawn on 2026-12-27. Rafe the same day: *"I love them, great art direction! Tar 
 too much"*, *"I love the scroll icons but yes let's see what they look like slanted"*, and of sunburst, *"as a throwable let's keep it"*. So the fifteen potions and
 the kinds stand. Later that day, on everything drawn: *"These are wonderful, we are very aligned. The unidentified scroll is the only one I don't like. Also should we
 also put the symbol on the scroll at same angle as the scroll?"* So the signs were drawn again, tilted. On 2026-12-28 he kept the tilt,
-chose the strange writing for the unidentified scroll, and had eight signs redrawn that had lost their charm. He hasn't seen the eight yet.
+chose the strange writing for the unidentified scroll, and had eight signs redrawn that had lost their charm.
 
 ![In a room](drawing-method/items-in-room.png)
 
@@ -529,13 +527,13 @@ chose the strange writing for the unidentified scroll, and had eight signs redra
 - **Not worked out yet.** Every unidentified potion is the one smoked glass bottle, so no color shows (Rafe: *"One look."*). Its tag has a question mark.
   The scroll is covered in writing nobody can read, and once it is worked out the writing becomes the sign. Its ends are grey, since the ink would give the kind away.
   Tried and dropped: a dark seal over the sheet, a sealed letter, a tied roll that looked like a parcel, and a long roll with a spiral end and a tag, which he didn't like. A roll with a ribbon and bow read as a sweet.
-  Today the game shows three black bottles and one blank sheet, and each kind of potion always gets the same one of the three (`AppearancePool.cs`).
+  (The old set showed three black bottles and a blank sheet.)
 - **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
-- Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet.
+- Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet, and show a blank sheet.
 
 ### Weapons, armor, wands, rings and the key
 
-Drawn on 2026-12-27. Shown to Rafe the same day. He hasn't ruled on them yet.
+Drawn on 2026-12-27, and part of his *"These are wonderful, we are very aligned."*
 
 ![In a room, with an unidentified scroll that has since been dropped](drawing-method/items-gear-in-room.png)
 
@@ -553,7 +551,7 @@ Drawn on 2026-12-27. Shown to Rafe the same day. He hasn't ruled on them yet.
 
 ### Effects
 
-Drawn on 2026-12-27. Rafe hasn't seen them yet. They replace the 26 old pictures, and add one, because each end of a portal now has its own.
+Drawn on 2026-12-27, and part of the same verdict. They replace the 26 old pictures, and add one, because each end of a portal now has its own.
 
 ![In two rooms](drawing-method/effects-in-rooms.png)
 
@@ -561,31 +559,64 @@ Drawn on 2026-12-27. Rafe hasn't seen them yet. They replace the 26 old pictures
 
 *The rooms show several moments at once. In the game a spell is over in a fraction of a second.*
 
-| Effect | Pictures | What the game does with them today |
+| Effect | Pictures | What the game does with them |
 |---|---|---|
 | Fire on the ground | 2 | Swaps between the two each turn. Starts at 90% and fades as it burns out. Drawn under people |
 | Poison gas | 2 | The same, from 85% |
 | Portal | 2 (was 1, tinted) | Stands still at 90%, under people |
 | Fireball | 8, one a direction | One flies to its target. Then all eight spread two squares outward and fade |
 | Dragon fart | 8, one a direction | Every square in the cone at once, facing away from the caster, then a fade |
-| Lightning | 4, and a strike | One square after another along its path. The strike starts 30% bigger, then shrinks and fades |
+| Lightning | 4, and a strike | One square after another along its path, each picture chosen by the way the path crosses that square. The strike starts 30% bigger, then shrinks and fades |
 
 - **What lies on the ground is a wide low oval.** What is in the air stands or drifts, and never leans. Fire has near tongues in front of far ones.
 - **Told apart without color.** The way out of a portal has rings rising from it. It had beams at first, and orange beams read as a fire.
 - **Gas is thin curls adrift,** with holes in them, soft broken edges and nothing flat under them. Heaped up it read as a bush, and as a low bank it read as a hedge.
   About half of each square is left clear and the rest is see-through, so the floor tiling shows. The dragon fart is the opposite: one fat lump, solid and yellow.
 - **They are not lit by the lamp,** as today, so their colors are used as they are.
-- **Two of them need small code changes:** a second portal picture, and lightning that picks its picture by the way it runs instead of going round the four.
 - **They stay as drawn,** without the art generator. It breaks up thin and see-through things, as it did with webs and water.
 
-### The art generator, a test on six
+### The art generator
 
-Ready since 2026-12-27, **not run**: it waits for Rafe's yes to 54 credits. `generate_figures.py` sends a scroll, the healing potion, the longsword, the wand of fear,
-Sasha and the orc at strengths 150, 225 and 300, three seeds each. It runs once, stops at 54 calls or at the first call that goes wrong, and its
-`--selftest` proves that on a pretend server. Faces, eyes and the wand's head are kept in `figures/templates/*_keep.png`, to be laid back on.
+Rafe on 2026-12-28, going to bed: *"run whatever tests & generations you need overnight, don't wait for my ok."* So the picks below are the drawing session's, made by eye,
+up close and in a room at phone size. **The drawing wins a tie.** He hasn't looked at them yet.
 
-**Not done:** anything in the engine, dead bodies (the game turns the living picture on its side).
+The six-drawing test (54 pictures, `generate_figures.py`) said: people gain muscle, hide and cloth. A sword, a wand, a potion and a scroll come back no better, because at
+32 px a small thing is already as clear as it can be. Then the rounds (`generate_round.py`):
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py` and `generate_figures.py`.
+| Round | Pictures | Used |
+|---|---|---|
+| `monsters` | 120 | Both orcs, brute, shaman, skirmisher, troll, necromancer, web spider, both slimes |
+| `gear`, `potions`, `again` | 60, 60, 40 | Not in yet |
+
+![Left the drawing, right what the game now shows](drawing-method/figures-drawn-and-finished.png)
+
+- **Strength 225 for the shape, 190 for more texture, 150 only by luck.** At 225 nearly every picture keeps the drawing's outline, at 150 fewer than half do. The web spider is the one lucky 150.
+- **It always changes the face.** The hand-set faces, eyes and horns are laid back on afterwards (`figures/<round>/templates/<name>_keep.png`), so an orc still looks like Rafe's orc.
+- **It is told what the lamp shows.** The picture goes in as it looks under the lamp, and the lamp is divided out again (`finished()` in `into_game.py`).
+- **Ties, kept as drawn:** Sasha, the skeleton, the cave spider and the fire beetle. All items so far.
+
+### In the game
+
+`python3 tools/drawing_method/into_game.py` writes every picture to `src/Presentation/assets/cast/`, and `--check` says whether they still match the drawings.
+`config/tilesets/under_warden.yaml` says who gets which. The bought sets are still there: put `16bit_fantasy` in `config/game_settings.yaml` to see them.
+
+![The same rooms with the old art and the new](drawing-method/old-art-and-new.png)
+
+*Put together from the files the game loads, by the game's rules for place, shade and light. Not taken in the engine.*
+
+- **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
+- **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
+- **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
+- **The dead lie down.** Before, the living picture was turned on its side, and its light turned with it. Now the figure's parts are turned (`lying()`), so the light still comes from
+  above. A spider lies on its back. A slime runs out and leaves its bones. The game dims them.
+
+![The dead](drawing-method/the-dead.png)
+
+- **In the bag** a picture is cut to what is drawn, put in the middle, and only made whole times bigger (`ItemIcon.cs`), because 32 px stretched over 58 px makes uneven pixels.
+- **An unknown ring shows the tagged ring** on the floor, in the bag and in the gear screen.
+- **Stand-ins.** Monsters and items that are met only below floor 6 borrow the nearest picture here. They are marked STAND-INS in the tileset file. Four things that never had a picture, both bows and
+  both special arrows, show as a tied bundle.
+
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py` and `into_game.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)
