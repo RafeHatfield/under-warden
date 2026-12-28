@@ -29,7 +29,8 @@ PICKED = dict(
     orc="monsters/orc_s225_1341", orc_capped="monsters/orc_capped_s225_1337", orc_shaman="monsters/orc_shaman_s225_1337",
     orc_skirmisher="monsters/orc_skirmisher_s190_1337", orc_brute="monsters/orc_brute_s225_1338", troll="monsters/troll_s190_1338",
     necromancer="monsters/necromancer_s225_1337", web_spider="monsters/web_spider_s150_1339", large_slime="monsters/large_slime_s225_1339",
-    slime="monsters/slime_s190_1338")
+    slime="monsters/slime_s190_1338",
+    potion_tar="potions/tar_s150_1338", potion_slowness="potions/slowness_s150_1337", potion_root="potions/root_s190_1338")
 SIDE = 64
 rgba = lambda p: np.asarray(Image.open(p).convert("RGBA"))
 
@@ -41,8 +42,9 @@ def finished(name, raw):
     H, W = a.shape[:2]; q = a.reshape(H // 2, 2, W // 2, 2, 4).transpose(0, 2, 1, 3, 4).reshape(H // 2, W // 2, 4, 4); on = q[..., 3] > 127
     mean = (q[..., :3] * on[..., None]).sum(2) / np.maximum(on.sum(2), 1)[..., None]          # of the four pixels, the one nearest their mean: colors stay crisp
     k = (np.abs(q[..., :3] - mean[:, :, None]).sum(-1) + 1e6 * ~on).argmin(-1); o = np.take_along_axis(q, k[..., None, None], 2)[:, :, 0]
-    o[..., 3] = 255 * (on.sum(2) >= 2); o[..., :3] = np.clip(o[..., :3] / (200. / np.array(cast.seen(0 if name == "sasha" else 1.5, c=(200, 200, 200))["c"])), 0, 255)
-    keep = rgba(os.path.join(base, "templates", name + "_keep.png")); m = keep[..., 3] > 0; o[m] = keep[m]; o[o[..., 3] == 0] = 0
+    o[..., 3] = 255 * (on.sum(2) >= 2)
+    if name in FIGURES: o[..., :3] = np.clip(o[..., :3] * np.array(cast.seen(0 if name == "sasha" else 1.5, c=(200, 200, 200))["c"]) / 200, 0, 255)
+    keep = rgba(os.path.join(base, "templates", name.removeprefix("potion_") + "_keep.png")); m = keep[..., 3] > 0; o[m] = keep[m]; o[o[..., 3] == 0] = 0
     return o.round().astype(np.uint8)
 
 
@@ -114,7 +116,9 @@ def made():
     for n, f in FIGURES.items():
         fig = f(); out[f"figures/{n}_1"] = finished_figure(n) if n in PICKED else fig.draw(SIDE, SIDE); out[f"figures/{n}_1_contact"] = shade(out[f"figures/{n}_1"])
         if n != "sasha": out[f"figures/{n}_dead"] = a = lying(n, f()); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
-    for n, (a, flat) in item_pictures().items(): out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)
+    for n, (a, flat) in item_pictures().items():
+        if n in PICKED: a = finished(n, PICKED[n])
+        out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)
     for n, f in effects.ALL.items(): out["effects/" + n] = f()
     a = bundle().draw(32, 32); out["items/bundle"], out["items/bundle_contact"] = a, shade(a); out["items/key_mark"] = key_mark()
     return out
