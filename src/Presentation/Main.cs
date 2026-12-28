@@ -246,7 +246,7 @@ public partial class Main : Node
         else if (ReviewBuildMarker.TryLoad(out var bootMarker))
             TileThemeLoader.OverrideConfigPath(bootMarker!.ThemeConfigPath);
         else if (!ReadArtSceneFlag() && (!ReadArtSceneCaptureFlag(out _) || ReadStringArg("--floor") != null)
-                 && (_look = GameLook.TryLoad()) != null)
+                 && (_look = GameLook.TryLoad(ReadStringArg("--look-changes"))) != null)
             TileThemeLoader.OverrideConfigPath(_look.ThemeConfigPath);
         _tileThemeConfig = TileThemeLoader.LoadWithFallback();
         if (_tileThemeConfig.Themes.Count == 0)

@@ -30,11 +30,12 @@ public sealed class GameLook
     }
 
     /// <summary>The look, or null with a line in the log: then the game draws config/tile_themes.yaml as it always did.</summary>
-    public static GameLook? TryLoad()
+    /// <param name="changes">Which of the look's changes to draw, for pictures (<see cref="LookChanges"/>). Null: what the file says.</param>
+    public static GameLook? TryLoad(string? changes = null)
     {
         try
         {
-            if (ReviewBuildMarker.Read(Path) is { } set) return new GameLook(set);
+            if (ReviewBuildMarker.Read(Path, changes) is { } set) return new GameLook(set);
             GD.PrintErr($"[Look] {Path} is missing: drawing the old look.");
         }
         catch (System.Exception ex)
@@ -96,7 +97,7 @@ public sealed class GameLook
         _lighting.FireFlicker = _set.FireFlicker ?? true;
 
         Report($"[Look] dressed {state.Map.Width}x{state.Map.Height}: floor {floor} ms, walls {walls - floor} ms, all {clock.ElapsedMilliseconds} ms, "
-               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows");
+               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows, changes: {_set.Changes.Names}");
         return _lighting;
     }
 
