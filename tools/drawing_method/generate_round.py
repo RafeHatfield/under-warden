@@ -81,7 +81,10 @@ ROUNDS = dict(
     monsters=({**MONSTERS, "sasha": g.WORDS["sasha"], "orc": g.WORDS["orc"]},
               _cross(MONSTERS, (150, 190, 225), (1337, 1338, 1339)) + _cross(("sasha", "orc"), (190, 225), (1340, 1341, 1342))),
     gear=(GEAR, _cross(GEAR, (150, 190, 225), (1337, 1338))),
-    potions=(POTIONS, _cross(POTIONS, (150, 190), (1337, 1338))))
+    potions=(POTIONS, _cross(POTIONS, (150, 190), (1337, 1338))),
+    # Second try for the four where the first gave a tie. Sasha gets the most, because he is always on the screen
+    again=({n: {**MONSTERS, "sasha": g.WORDS["sasha"]}[n] for n in ("sasha", "skeleton", "cave_spider", "fire_beetle")},
+           _cross(("sasha",), (190, 210), range(1343, 1351)) + _cross(("skeleton", "cave_spider", "fire_beetle"), (180, 210), range(1340, 1344))))
 
 
 def use(name):
