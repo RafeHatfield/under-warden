@@ -151,7 +151,7 @@ public sealed class GameLook
     private string LayFloor(OcclusionBake bake, System.Func<int, int, bool>? only = null)
         => Tier1AshlarFloor.Apply(_layer!, _paint!, _set.AshlarFloor!,
                                   (x, y) => _plan.TryGetValue((x, y), out var inc) && inc.Channel != ChannelKind.None,
-                                  bake, only, _worn);
+                                  bake, only, _worn, _set.Changes.WornPath);
 
     private string LayWalls(System.Func<int, int, bool>? only = null)
         => Tier1BoundaryWall.Apply(_layer!, _paint!, _set.BoundaryWall!, _set.VoidChoice ?? 0,

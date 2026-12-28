@@ -24,5 +24,9 @@
   "fireFlicker": true,
   "changesOn": true,
   "changes": {
+    "wornPath": {
+      "_why": "#184. Worn stones are painted up to 12% toward green and come out nearly half as bright again under the lamp. A review room has one such path; a game floor has them in half its rooms, where they read as a yellow green patch. Hue and shine are what is kept of each.",
+      "shine": 0.4, "hue": 0.2
+    }
   }
 }
