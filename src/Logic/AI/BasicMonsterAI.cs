@@ -265,7 +265,7 @@ public static class BasicMonsterAI
 
             foreach (var other in state.AliveMonsters)
             {
-                if (other.Id == monster.Id) continue;
+                if (other.Id == monster.Id || other.Get<Fighter>() == null) continue;    // not a corpse from this same turn
                 int d = monster.ChebyshevDistanceTo(other.X, other.Y);
                 if (d < nearestDist)
                 {
@@ -301,7 +301,7 @@ public static class BasicMonsterAI
         // Consider hostile monsters
         foreach (var other in state.AliveMonsters)
         {
-            if (other.Id == monster.Id) continue;
+            if (other.Id == monster.Id || other.Get<Fighter>() == null) continue;
             string otherFaction = other.Get<AiComponent>()?.Faction ?? "neutral";
             if (!FactionRegistry.AreHostile(myFaction, otherFaction)) continue;
 
