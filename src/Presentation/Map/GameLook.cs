@@ -92,12 +92,13 @@ public sealed class GameLook
         _lighting.AddFeatureOccluders(layer, gameView, cast);
         foreach (var (x, y) in layer.DoorOverlaySprites.Keys) DoorChanged(state.Map, x, y);
         _lighting.AddPropLights(state.Props, gameView);
+        int glows = _lighting.AddGlows(state.Props, layer, gameView, _set.Changes.Glows);
         _lighting.ShadowSoftness = _set.ShadowSoftness ?? 12f;
         _lighting.ShadowDarkness = _set.ShadowDarkness ?? 0.8f;
         _lighting.FireFlicker = _set.FireFlicker ?? true;
 
         Report($"[Look] dressed {state.Map.Width}x{state.Map.Height}: floor {floor} ms, walls {walls - floor} ms, all {clock.ElapsedMilliseconds} ms, "
-               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows, changes: {_set.Changes.Names}");
+               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows, changes: {_set.Changes.Names} ({glows} glows)");
         return _lighting;
     }
 

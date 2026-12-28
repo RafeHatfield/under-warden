@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Globalization;
 using System.Text.Json;
 using Godot;
 
@@ -19,6 +18,14 @@ public sealed class LookChanges
     /// <summary>Worn paths: how much of their shine and of their change of hue is kept. 1 and 1 is the approved floor.</summary>
     public (float Shine, float Hue)? WornPath { get; private init; }
 
+    /// <summary>Things whose pictures already show a flame, embers or a glow, and the small steady light each one gives.</summary>
+    /// <param name="Own">How much of its own color it keeps whatever the lamp does, 0 to 1.</param>
+    /// <param name="OwnFrom">Only the pixels at least this much redder than blue keep it (0 to 1). 0: the greener ones do.</param>
+    /// <param name="Y">Where the light sits, in art pixels from the top of the square.</param>
+    public sealed record Glow(Color Color, float Energy, float RadiusTiles, float Y, float Own, float OwnFrom);
+
+    public IReadOnlyDictionary<int, Glow> Glows { get; private init; } = new Dictionary<int, Glow>();
+
     /// <summary>Everything read so far, for the log.</summary>
     public string Names { get; private init; } = "none";
 
@@ -37,9 +44,16 @@ public sealed class LookChanges
         }
         static float F(JsonElement e, string key) => (float)e.GetProperty(key).GetDouble();
 
+        var glows = new Dictionary<int, Glow>();
+        if (Get("glows") is { } gl)
+            foreach (var g in gl.GetProperty("things").EnumerateArray())
+                glows[g.GetProperty("tile").GetInt32()] = new Glow(new Color(g.GetProperty("color").GetString()!), F(g, "energy"),
+                    F(g, "radiusTiles"), F(g, "y"), F(g, "own"), F(g, "ownFrom"));
+
         return new LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
+            Glows = glows,
             Names = names.Count == 0 ? "none" : string.Join(",", names),
         };
     }

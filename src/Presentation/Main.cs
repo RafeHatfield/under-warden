@@ -358,6 +358,7 @@ public partial class Main : Node
             // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark.
             _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
+            _reviewLighting.SeeGlows(_state.Map);
             if (_rigPanel != null) LogFrameTime(delta);
         }
 
