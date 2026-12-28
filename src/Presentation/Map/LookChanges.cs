@@ -18,6 +18,9 @@ public sealed class LookChanges
     /// <summary>Worn paths: how much of their shine and of their change of hue is kept. 1 and 1 is the approved floor.</summary>
     public (float Shine, float Hue)? WornPath { get; private init; }
 
+    /// <summary>How far, in art pixels, the outer rock fades into the dark before it ends. 0: it ends in a straight line.</summary>
+    public int RockFade { get; private init; }
+
     /// <summary>Things whose pictures already show a flame, embers or a glow, and the small steady light each one gives.</summary>
     /// <param name="Own">How much of its own color it keeps whatever the lamp does, 0 to 1.</param>
     /// <param name="OwnFrom">Only the pixels at least this much redder than blue keep it (0 to 1). 0: the greener ones do.</param>
@@ -53,6 +56,7 @@ public sealed class LookChanges
         return new LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
+            RockFade = Get("rockFade") is { } rf ? (int)F(rf, "pixels") : 0,
             Glows = glows,
             Names = names.Count == 0 ? "none" : string.Join(",", names),
         };

@@ -28,6 +28,10 @@
       "_why": "#184. Worn stones are painted up to 12% toward green and come out nearly half as bright again under the lamp. A review room has one such path; a game floor has them in half its rooms, where they read as a yellow green patch. Hue and shine are what is kept of each.",
       "shine": 0.4, "hue": 0.2
     },
+    "rockFade": {
+      "_why": "Lit rock round a room stopped in a straight line against the dark. Its last pixels now fade out.",
+      "pixels": 22
+    },
     "glows": {
       "_why": "Candles, the candelabra and the brazier are drawn with flames or embers, and the big mushroom's text says that it glows, but none of them gave light, and the lamp turned the mushroom olive. Each now gives a small steady one, without shadows, while its square is in sight. y is the flame's row in its 32 px square; own is how much of the flame's color shows whatever the lamp does, and ownFrom picks its pixels (0: the green ones).",
       "things": [

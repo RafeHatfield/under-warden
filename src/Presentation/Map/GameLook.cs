@@ -84,6 +84,7 @@ public sealed class GameLook
         Report(LayFloor(bake));
         long floor = clock.ElapsedMilliseconds;
         Report(LayWalls());
+        FadeRock();
         long walls = clock.ElapsedMilliseconds;
 
         string cast = _set.Occluders ?? "all";
@@ -122,6 +123,60 @@ public sealed class GameLook
         bool Near(int cx, int cy) => System.Math.Abs(cx - x) <= 2 && System.Math.Abs(cy - y) <= 2;
         Report(LayFloor(Occlusion(out _), Near));
         Report(LayWalls(Near));
+        FadeRock(Near);
+    }
+
+    private const string FadeNode = "RockFade";
+    private readonly Dictionary<(int Gone, int Reach), Texture2D> _fades = new();
+
+    /// <summary>
+    /// <see cref="LookChanges.RockFade"/>: only rock beside floor is drawn, so lit rock used to stop dead in a straight line. Here its last
+    /// pixels fade into the dark behind it. A shade laid over the rock, unlit and in the background's own color: no picture changes.
+    /// </summary>
+    private void FadeRock(System.Func<int, int, bool>? only = null)
+    {
+        int reach = _set.Changes.RockFade;
+        if (reach <= 0 || _paint == null || _layer == null) return;
+        foreach (var ((x, y), node) in _layer.TileSprites)
+        {
+            if (!_paint.IsWallTile(x, y) || (only != null && !only(x, y)) || node is not Sprite2D s) continue;
+            if (s.GetNodeOrNull(FadeNode) is { } old) old.SafeFree();
+            int gone = 0;
+            for (int i = 0; i < 9; i++)
+            {
+                int nx = x + i % 3 - 1, ny = y + i / 3 - 1;
+                if (i != 4 && (!_paint.InBounds(nx, ny) || (_paint.IsWallTile(nx, ny) && !ReviewLighting.TouchesFloor(_paint, nx, ny)))) gone |= 1 << i;
+            }
+            if (gone == 0) continue;
+            // A wall that shows its front has only the upper half of its square for roof.
+            int r = !_paint.IsWallTile(x, y + 1) && _paint.InBounds(x, y + 1) ? System.Math.Min(reach, 14) : reach;
+            if (!_fades.TryGetValue((gone, r), out var tex)) _fades[(gone, r)] = tex = FadeTexture(gone, r);
+            s.AddChild(new Sprite2D { Name = FadeNode, Texture = tex, Centered = s.Centered, ZIndex = 1, Material = Unlit,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest });
+        }
+    }
+
+    /// <summary>One square of dark that is full at the squares marked in <paramref name="gone"/> (3 by 3, row by row) and nothing
+    /// <paramref name="reach"/> pixels from them.</summary>
+    private static Texture2D FadeTexture(int gone, int reach)
+    {
+        const int T = 32;
+        var dark = RenderingServer.GetDefaultClearColor();
+        var img = Image.CreateEmpty(T, T, false, Image.Format.Rgba8);
+        for (int py = 0; py < T; py++)
+            for (int px = 0; px < T; px++)
+            {
+                float best = float.MaxValue;
+                for (int i = 0; i < 9; i++)
+                {
+                    if ((gone & (1 << i)) == 0) continue;
+                    float dx = (i % 3) switch { 0 => px + 0.5f, 2 => T - px - 0.5f, _ => 0f };
+                    float dy = (i / 3) switch { 0 => py + 0.5f, 2 => T - py - 0.5f, _ => 0f };
+                    best = System.Math.Min(best, Mathf.Sqrt(dx * dx + dy * dy));
+                }
+                img.SetPixel(px, py, dark with { A = 1f - Mathf.SmoothStep(0f, reach, best) });
+            }
+        return ImageTexture.CreateFromImage(img);
     }
 
     /// <summary>
