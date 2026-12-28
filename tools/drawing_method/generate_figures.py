@@ -90,8 +90,8 @@ def go(limit):
     import base64, hashlib, io, time, requests
     import v2_bitforge as v2
     todo = jobs(); book = os.path.join(RAW, "ledger.jsonl")
-    if os.path.exists(book): sys.exit("This test has been run already: figures/raw/ledger.jsonl is there. It runs once. Nothing sent.")
-    if limit != LIMIT or len(todo) != LIMIT: sys.exit(f"This test is {LIMIT} pictures for {LIMIT} credits. Say --credits {LIMIT}. Nothing sent.")
+    if os.path.exists(book): sys.exit("This has been run already: its ledger.jsonl is there. It runs once. Nothing sent.")
+    if limit != LIMIT or len(todo) != LIMIT: sys.exit(f"This is {LIMIT} pictures for {LIMIT} credits. Say --credits {LIMIT}. Nothing sent.")
     before = v2.pool(v2.balance()); print("credits before:", before, flush=True)
     if before is None or before < limit: sys.exit(f"Can't see {limit} credits on the account. Nothing sent.")
     led, sent, spent = v2.Ledger(RAW), 0, 0.; led.write(dict(verdict="START"))      # from here on a second --go is refused
