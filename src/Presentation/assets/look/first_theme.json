@@ -26,7 +26,7 @@
   "changes": {
     "wornPath": {
       "_why": "#184. Worn stones are painted up to 12% toward green and come out nearly half as bright again under the lamp. A review room has one such path; a game floor has them in half its rooms, where they read as a yellow green patch. Hue and shine are what is kept of each.",
-      "shine": 0.4, "hue": 0.2
+      "shine": 0.4, "hue": 0.0
     },
     "wallMarks": {
       "_why": "#228. The same strap or cramp could sit twice on one stretch of wall and read as a stamp. The second one is left out.",
@@ -43,7 +43,9 @@
         { "tile": 10073, "is": "cage",      "times": 1.25 },
         { "tile": 10077, "is": "throne",    "times": 1.15 },
         { "tile": 10053, "is": "fireplace", "times": 1.25 },
-        { "tile": 9921,  "is": "shelf",     "times": 1.25 }
+        { "tile": 9921,  "is": "shelf",     "times": 1.25 },
+        { "tile": 10064, "is": "tool rack", "times": 1.25 },
+        { "tile": 10074, "is": "iron bars", "times": 1.25 }
       ]
     },
     "rockFade": {
@@ -53,9 +55,9 @@
     "glows": {
       "_why": "Candles, the candelabra and the brazier are drawn with flames or embers, and the big mushroom's text says that it glows, but none of them gave light, and the lamp turned the mushroom olive. Each now gives a small steady one, without shadows, while its square is in sight. y is the flame's row in its 32 px square; own is how much of the flame's color shows whatever the lamp does, and ownFrom picks its pixels (0: the green ones).",
       "things": [
-        { "tile": 9932,  "is": "candle",           "color": "ff9a4c", "energy": 0.45, "radiusTiles": 1.75, "y": 14, "own": 0.9,  "ownFrom": 0.5 },
-        { "tile": 9991,  "is": "candelabra",       "color": "ff9a4c", "energy": 0.7,  "radiusTiles": 2.5,  "y": 3,  "own": 0.9,  "ownFrom": 0.5 },
-        { "tile": 9923,  "is": "brazier, embers",  "color": "ff6a1e", "energy": 0.6,  "radiusTiles": 2.25, "y": 8,  "own": 0.9,  "ownFrom": 0.4 },
+        { "tile": 9932,  "is": "candle",           "color": "ff9a4c", "energy": 0.42, "radiusTiles": 1.75, "y": 14, "own": 0.9,  "ownFrom": 0.5 },
+        { "tile": 9991,  "is": "candelabra",       "color": "ff9a4c", "energy": 0.6,  "radiusTiles": 2.5,  "y": 3,  "own": 0.9,  "ownFrom": 0.5 },
+        { "tile": 9923,  "is": "brazier, embers",  "color": "ff6a1e", "energy": 0.5,  "radiusTiles": 2.25, "y": 8,  "own": 0.9,  "ownFrom": 0.4 },
         { "tile": 10086, "is": "glowing mushroom", "color": "5fd0b8", "energy": 0.45, "radiusTiles": 2.0,  "y": 10, "own": 0.5,  "ownFrom": 0.0 }
       ]
     }
