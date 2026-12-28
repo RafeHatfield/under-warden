@@ -1,0 +1,51 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+
+BEST_WHY: The props in 2 are the only set that tells the repair story through how they're built. The three X-shaped barricades along the bottom-left wall edge (about x 185–305, y 650–705) are crossed timbers with darker lashing at the crossing point. Each one leans a little differently, so they look placed by hand, not stamped. The A-frame sawhorse wedged into the north doorway gap (about x 505–560, y 390–450) works the same way: two splayed legs with a crossbar, sitting in the opening as a blockade. The pillar left of centre has a rope band near its foot. The figure is also the only one drawn at the same density and palette as the environment: a muted dark-red coat and dark hair, readable proportions, no thick cartoon outline. The doorway wall ends have visible side faces (the vertical edge at about x 490, y 70–450, and the right-hand wall returning at about x 690), so the walls read as having thickness, not as flat stencils.
+
+WORST: 1
+
+WORST_WHY: The two orange props on the floor are untextured primitives. The upright block left of centre (about x 265–297, y 548–622) and the long slab below the figure (about x 392–490, y 592–630) are flat orange with one lighter face and one darker face. They have no grain, no joins, no wear and no lashing. They look like grey-box collision volumes someone tinted orange. Next to them, the chest and shelf at the right end of the room (about x 640–750, y 460–505) are detailed pixel sprites, so the frame mixes finished art with blockout geometry in one lit room. The figure is a big-headed chibi with a saturated cyan helmet and a heavy black outline, and it clashes with the muted, noise-textured stone around it. On top of that, 1 has every environment fault listed under FLIP below.
+
+FLAGGED: 1, 2, 3
+
+- 1: The placeholder orange blocks (above) show at a glance.
+- 2: A large flat triangular facet is lit in the dark area between the two right-hand walls (about x 570–690, y 130–420). It shows the low-poly shading under the darkness. The figure also doesn't carry the light: the brightest part of the floor is east of them, around x 440–600, y 470–600, and toward the floor fire. The figure stands at the dim upper-left edge of their own light pool.
+- 3: The floor fire (about x 580–620, y 525–570) is a red-and-black disc with a yellow star in the middle. It reads as an icon or clip-art, not a fire, and it throws a second warm light pool in a place lit only by the figure. Frame 2 uses the same sprite.
+- All three: the light is quantised into hard square cells, which leaves single bright tiles stranded in darker floor. Examples are the pale square at about x 365–380, y 520–545 in 1 and 3, and the bright cells at about x 400–430, y 560–585 in 2. It looks like a lighting bug, not a falloff.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the flat orange upright block and slab with drawn sprites. Give them timber grain, end-grain on the cut faces, at least one rope or pin fixing each, and a contact shadow on the floor.
+- Pull the prop colour down from saturated orange to the brown-grey range of the wall timbers, so the props sit in the world instead of on top of it.
+- Redraw the player figure at the environment's pixel density and palette: no heavy black outline, no saturated cyan, proportions closer to the frame 2 figure.
+- Smooth the light falloff so it no longer steps in tile or sub-tile squares. No single floor tile should be lighter than the tiles between it and the light source.
+- Fill the dark area outside the walls (top-left quadrant, and between the right-hand walls) with a flat or finely dithered dark value, so the large triangular facets of the shading no longer show through.
+- Make the crack lines stop at tile edges and wall bases. They currently run as unbroken thin black curves across floor joints and out past the room into the dark, for example from about (240, 580) to (470, 520), and the arc at about (570, 650–720). Break them into short segments that follow the joints, with a lighter edge on one side.
+- Replace the blotchy camouflage-like noise on the wall tops (the L-shaped run at about x 440–500, y 70–390, and the run along y 390–430) with drawn coursed stone or capping that has deliberate joints. Right now it reads as a noise filter run over a flat fill.
+- Add side faces to the north doorway wall ends, as in 2, so the walls have thickness.
+
+FLIP 2:
+- Centre the light on the figure: brightest at the figure's feet, falling off evenly outward. Or give the figure a visible light in hand that the pool is clearly centred on.
+- Replace the floor fire disc with a properly drawn fire bowl or brazier: rim, coals, flame shapes, and a contact shadow. Or remove it, since the figure is supposed to carry the only light.
+- Remove the lit triangular facet between the right-hand walls (about x 570–690, y 130–420). Clamp the area outside the walls to a flat dark value.
+- Smooth the light falloff so it no longer steps in tile or sub-tile squares. No single floor tile should be lighter than the tiles between it and the light source.
+- Give the pillar left of centre (about x 262–298, y 538–640) a surface: chisel marks, edge wear, and a value change between its top and its sides. It is currently a flat beige box with a rope band.
+- Make the crack lines stop at tile edges and wall bases, and stop them running out into the dark (the arc at about x 560–750, y 640–720). Break them into short segments that follow the joints.
+- Replace the camouflage-like noise on the wall tops with drawn capping stones.
+
+FLIP 3:
+- Redraw the player figure at the environment's pixel density and palette: no heavy black outline, no saturated cyan, proportions closer to the frame 2 figure.
+- Replace the floor fire disc with a properly drawn fire bowl or brazier, or remove it and its second light pool.
+- Take the saturation down on the crate (about x 190–300, y 475–515) and the lashed log bundle (about x 380–500, y 590–640). Add grain and end-grain to the logs, and make the rope lashing a visibly different material from the wood.
+- Remove the single wall stub sitting on its own in the floor below the room (about x 310–375, y 645–710), or connect it to a wall run so it reads as intentional.
+- Smooth the light falloff so it no longer steps in tile or sub-tile squares. No single floor tile should be lighter than the tiles between it and the light source.
+- Clamp the area outside the walls to a flat dark value so the triangular shading facets don't show (top-left quadrant, and between the right-hand walls).
+- Make the crack lines stop at tile edges and wall bases, and stop them running out into the dark. Break them into short segments that follow the joints.
+- Replace the camouflage-like noise on the wall tops with drawn capping stones.
+- Add side faces to the north doorway wall ends so the walls have thickness.
+
+I couldn't enlarge the frames (the command to crop and zoom them wasn't approved). Everything above comes from the frames at their actual size, and the pixel coordinates are estimates.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

@@ -1,0 +1,45 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: The props and the figure in 2 sit in the room properly. The sawhorse (A-frame) fills the doorway gap between the two wall blocks (about x505–565, y390–450) and sits on the threshold, so it reads as a barrier someone built across an opening. The barrel at the bottom-left wall stub (about x320–365, y650–705) has a rounded body, bands and a darker top. It is the only prop in the deck with real volume, and it lines up with the three X-braces beside it to make a believable barricade line. The figure (about x390–425, y445–515) is a muted red-coated person drawn at roughly the same pixel density as the floor stones, so it doesn't jump in scale or finish like the sprite in 1 and 3.
+
+WORST: 3
+
+WORST_WHY: Two of the props in 3 look like placeholders. The crate/pallet at the top-left of the room (about x190–305, y475–515) and the roped log bundle below the figure (about x380–500, y590–640) are flat, saturated orange shapes with almost no texture. They also stay the same bright orange in shadow as in the lamplight, so they look pasted on top of the lit floor rather than lit by it. There is also a faint large circle on the floor right of the figure (about x570–620, y465–510) that reads as a leftover. The figure is the same small chibi sprite as in 1: teal hair, goggles, a big head and bright cartoon colours. It is cheerful and adventurous, the opposite of the dry, cold tone, and it is cleaner and more saturated than everything around it. With the barricades removed, nothing in the room shows the patched-up repairs the fiction describes.
+
+FLAGGED: 1, 2, 3
+(The shared environment has faults you can see at a glance:
+- Thin black crack lines run across many tiles, through wall caps and on into the dark. For example, one runs from about x445,y515 down-left past the pillar, and another curves across the bottom-right (about x570–750, y640–720). They ignore stone joints and tile edges, so they read as lines drawn over the art, not damage to the stone.
+- The pillar (about x262–295, y540–640) is a flat beige rectangle with no texture or edge shading.
+- The wall tops (the ochre mottle at about x440–500, y100–420, and the large dark facets top-left) look like a noise or clouds filter over big polygons, not drawn masonry.
+- The scribbled hatch marks on the floor stones repeat the same few shapes from stone to stone, so they read as stamped.
+Beyond the shared faults, 1 adds the chibi sprite and the sawhorse balanced on the wall cap; 3 adds the chibi sprite and the placeholder props.)
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the chibi sprite with a figure drawn at the floor's pixel density in a muted palette, with no bright teal or pure white highlights.
+- Move the sawhorse (about x580–690, y405–465) off the wall cap and stand it on the floor across an actual opening, with its feet on the floor and its shadow on the floor.
+- Make the orange props (the sawhorse and the three X-braces at x185–310, y650–705) take the light falloff. In the shadowed bottom-left they should fall to the same dim value as the floor beside them, not stay full orange.
+- Give the bare dark stub beside the X-braces (about x310–375, y645–710) a repair prop or real masonry so the barricade line doesn't end in an empty box.
+- Plus the shared fixes listed under FLIP 2.
+
+FLIP 2:
+- Delete the long crack lines that cross tile boundaries. Put any cracks inside single stones, following or breaking at the joints, and fade them out at stone edges instead of running into the dark.
+- Give the pillar a top-face texture, a lit edge on the side facing the figure, a dark edge on the other side and a cast shadow on the floor.
+- Repaint the wall tops: replace the ochre noise mottle (x440–500, y100–420; x570–690, y100–400) with readable coursed or rubble masonry, and replace the large faceted dark shapes top-left with plain dark rock or a consistent pattern, not big polygons.
+- Swap the repeated scribble hatching on the floor stones for 3–4 hand-varied wear patterns, and vary joint depth along each run.
+- Smooth the brightest lit floor tiles (about x450–560, y470–600). Right now each tile jumps to near-yellow on its own, which reads as blotchy per-tile lighting. Use a continuous falloff, or dither between steps.
+- Add visible repair materials to the barricade (rope lashings, driven pins, hide patches on the sawhorse and X-braces) so the frame shows the orcs' make-do repairs, not clean orange carpentry.
+
+FLIP 3:
+- Replace the crate/pallet (x190–305, y475–515) and the roped log (x380–500, y590–640) with textured, shaded sprites: wood grain, frayed rope, darker undersides and shadows on the floor.
+- Make both props take the light falloff, so the log's far end and the crate's left side darken with distance from the figure.
+- Remove the faint stray circle on the floor (about x570–620, y465–510), or make it a clearly drawn floor feature.
+- Replace the chibi sprite as in FLIP 1.
+- Put a repaired barricade back along the bottom-left wall line and fill the empty stub (about x310–375, y645–710).
+- Plus the shared fixes listed under FLIP 2.
+
+I couldn't zoom in: the command to crop and enlarge the frames was refused, so I judged all three at their native 750×911 size. All coordinates are approximate.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

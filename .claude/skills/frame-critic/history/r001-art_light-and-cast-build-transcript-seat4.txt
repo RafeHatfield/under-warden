@@ -1,0 +1,45 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+BEST_WHY: The figure in 2 is the only one that fits the place. It is a small, muted, dark-haired figure in a dull red coat, standing at about x400 y470. Its colours sit inside the room's palette, and its outline is no heavier than the outlines on the props. The props along the bottom-left wall go together as one piece of work: three crossed-stake barricades and a banded barrel at about x320–370 y650–705. All four share one dark outline, one top-down angle and one shading direction, so they read as salvaged objects set on the floor rather than pasted over it. The bright patch of floor next to the light (x420–560 y470–600) keeps visible tile joints even at its brightest, so the stone doesn't blow out to a flat colour.
+
+WORST: 1
+WORST_WHY: 1 shows the camera angle breaking in two places. At the bottom wall stub (x310–405 y645–710) there is a black box with a slanted side face, drawn in three-quarter perspective inside a straight-down view. The same kind of slanted dark face sticks out of the right-hand wall at x695–725 y395–450. Above those, the barricade in the top-right doorway (x575–690 y405–465) is a flat, unshaded orange "A" with planks across it. It sits on top of the wall cap instead of in the opening, at a brighter orange than anything else in the room. The figure is a big-headed cartoon with teal hair and a saturated orange body (x385–430 y465–510). It is the most saturated thing on screen and looks like a sprite from another game. Those three faults together make it look assembled, not made.
+
+FLAGGED: 1, 2, 3
+
+Problems all three share, each visible at a glance:
+- Thin, smooth, vector-weight crack lines are drawn over everything. They ignore the tile grid and cross both floor and wall caps, for example the long arc at x570–750 y650–720 and the diagonal at x300–440 y520–620. They look like a layer drawn over the finished art, not cracks in the stone.
+- Large angular polygons fill the unlit areas (top-left quadrant, and inside the right wall cap at x570–690 y100–380). They look like an algorithm output, not rock.
+- The wall caps (for example x440–500 y200–420) are covered in fine blotchy noise with no sense of stone. It reads as a filter.
+- The light fades as a smooth, non-pixel gradient over pixel art, so the low-resolution tiles get a soft high-resolution glow on top.
+
+SHIP: NONE
+
+FLIP 1:
+- Delete the slanted side faces on the bottom wall stub (x360–405 y645–710) and the right wall (x695–725 y395–450). Draw them straight down like every other wall.
+- Redraw the doorway barricade so it fits inside the opening (x505–565), not on the wall cap. Give it the same dark outline and two-tone shading as the stakes. Pull its orange down to the value of the stakes.
+- Replace the teal-haired cartoon figure with one whose head, body and outline proportions match the props, using desaturated colours from the room's palette.
+- Redraw the crack lines as pixel-wide breaks that follow or stop at the tile joints. They should never cross from floor to wall cap. Use a colour one step darker than the stone, not a near-black stroke.
+- Replace the angular polygons in the dark areas with the same stone or rock texture as the lit areas, only darker. Darkness should hide the rock, not turn it into a different texture.
+- Replace the noise on the wall caps with drawn stone or packed rubble texture, with a deliberate edge highlight where the cap meets the room.
+- Step the light falloff into 3–4 bands that snap to the pixel grid instead of a smooth gradient.
+
+FLIP 2:
+- Redraw the crack lines as pixel-wide breaks that follow or stop at the tile joints and never cross from floor to wall cap. Use a colour one step darker than the stone.
+- Replace the angular polygons in the dark areas (top-left, and inside the right wall cap at x570–690 y100–380) with darkened rock texture.
+- Replace the noise on the wall caps with drawn stone texture, plus a defined lip where the cap meets the floor.
+- Step the light falloff into banded, grid-snapped levels. The bloom around x450–560 y470–560 is currently a soft overlay.
+- Shade the doorway A-frame (x505–565 y395–450) to match the stakes: outline, one dark side, no flat orange. Add rope or pin details where it joins, so it reads as a repair.
+- Add two or three small signs of repair work (lashing on the stakes, a pinned hide over the wall gap at x175 y430–700). The space currently shows no signs of four hundred years of upkeep.
+
+FLIP 3:
+- Replace the teal-haired cartoon figure with one whose proportions and palette match the room.
+- Redraw the crate at x190–300 y475–515 with a shaded top and side, outline weight matching the other props, and colour pulled down from bright orange to weathered timber.
+- Redraw the log-and-rope bundle at x380–500 y590–645 at a scale that fits within one or two tiles, shaded and darkened to match the crate. Right now it is a bright orange shape that ignores the grid.
+- Fill the gap in the bottom wall stub (x310–375 y645–710) with something built: stakes, a shored timber or a hide screen. At present it is an empty dark block.
+- Redraw the crack lines as pixel-wide breaks that follow or stop at the tile joints and never cross from floor to wall cap.
+- Replace the angular polygons in the dark areas with darkened rock texture.
+- Replace the noise on the wall caps with drawn stone texture, with a defined edge.
+- Step the light falloff into banded, grid-snapped levels.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

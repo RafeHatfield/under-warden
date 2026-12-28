@@ -1,0 +1,43 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: The props are the only set in the deck that looks like it belongs to the fiction and was drawn to one standard. The three X-frame timber barricades along the lower-left wall (around x 185–310, y 650–705) have lashing at the crossings and a darker end-grain face on each leg. The A-frame trestle jammed into the doorway gap (x 505–565, y 395–450) reads as a field repair: timber wedged into an opening, not furniture. The stone post at x 260–295, y 540–640 has a rope band near its foot that catches light on its top edge. The figure is a plain person in a dull red coat at roughly the same pixel density as the floor tiles. It is the only figure here that doesn't break the cold, straight tone.
+
+WORST: 2
+WORST_WHY: Two props are flat, untextured orange shapes that look like placeholders. The upright block at x 265–298, y 548–620 and the long bench at x 392–490, y 592–632 are a single orange with one darker side face each: no grain, no edge wear, no lashing. Next to the textured floor they look like grey-box geometry someone forgot to replace. The treasure chest and bookshelf at the right (x 640–750, y 460–505) are stock adventure-game loot, laid out for the player's benefit, which the fiction rules out. The figure is a big-headed chibi with saturated cyan hair (x 388–432, y 462–512), so the one character on screen sets a cute tone. The light pool around the figure breaks into tile-sized bright squares (x 370–450, y 470–545), so the lighting looks per-tile rather than falling off from a source.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+These defects are in the shared environment, so they appear in all three frames:
+- Hairline black crack lines run unbroken across tile boundaries, wall faces and the unlit void. Examples: the curve from x 230,y 580 up to x 470,y 515; the long arc at x 570–750, y 640–720 that leaves the floor and continues over the dark area. They sit on top of everything at one width and one value, so they read as a vector overlay, not damage to the stone.
+- The wall tops (x 440–500, y 180–420; x 120–180, y 390–700) are a blotchy brown-black noise mottle with no block structure. It reads as a filter, not masonry.
+- The dark unlit areas (top-left quadrant, x 0–440, y 0–390) are tiled with big faceted grey polygons, which look like a generated Voronoi fill.
+
+FLIP 1:
+- Move the light centre onto the figure. The hottest floor area is at about x 470–560, y 480–560, right of the figure at x 405, y 480, so the light doesn't appear to come from what they carry.
+- Remove the global crack overlay. Draw cracks per tile: each crack ends at a joint, its width varies along its length, and it has a lit lip on one side. No crack crosses into the void or up a wall face.
+- Repaint the wall-top texture as rows of capping stones with joints at varying depth and a single lit edge. Remove the noise mottle.
+- Replace the faceted polygon fill in the void with flat near-black, or with a wall-top cap that steps down in value. No visible shards.
+- Mute the floor glyph disc (x 580–620, y 525–570): cut its saturation by about half, or make it a dull, scorched, worn-in mark. At the moment it's the most saturated object on screen and pulls the eye away from the figure.
+- Make the lit pool fall off smoothly. Remove the per-tile brightness steps visible at x 400–500, y 520–600.
+
+FLIP 3:
+- Replace the chibi figure with one in body proportion, at the same pixel density as the props and in a muted palette. The cyan hair and oversized head at x 388–432, y 462–512 set the wrong tone for the whole frame.
+- Remove the global crack overlay and draw per-tile cracks, the same fix as for 1.
+- Repaint the wall tops as structured capping stone instead of noise mottle.
+- Replace the faceted polygon fill in the void with flat dark or stepped wall cap.
+- Remove the tile-quantised bright squares around the figure (x 370–450, y 470–545) and use a smooth falloff.
+- Mute the floor glyph disc at x 580–620, y 525–570, the same fix as for 1.
+- Bring the crate at top-left (x 188–305, y 475–515) and the lashed log bundle (x 380–500, y 592–640) into the floor's value range. Both are a hot, saturated orange that reads brighter than the lit floor under them. Add one cast-shadow pixel row on the side away from the light.
+
+FLIP 2:
+- Replace the flat orange upright block (x 265–298, y 548–620) and the flat orange bench (x 392–490, y 592–632) with finished, textured props: grain, worn edges, rope lashing or driven pins, a cast shadow.
+- Remove the treasure chest and bookshelf (x 640–750, y 460–505). Use soldier-made salvage instead, such as a lashed barricade, a hide-covered crate or a propped timber.
+- Replace the chibi figure with one in body proportion, at matching pixel density and in a muted palette.
+- Remove the global crack overlay and draw per-tile cracks.
+- Repaint the wall tops as structured capping stone instead of noise mottle.
+- Replace the faceted polygon fill in the void with flat dark or stepped wall cap.
+- Remove the tile-quantised bright squares around the figure and use a smooth falloff.
+Warning: this sign-in ends between 2026-12-29 and 2027-01-01 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
