@@ -32,10 +32,6 @@
       "_why": "#228. The same strap or cramp could sit twice on one stretch of wall and read as a stamp. The second one is left out.",
       "squaresApart": 4
     },
-    "lampGlide": {
-      "_why": "The lamp jumped a whole square at each step, and every shadow in the room with it. Now it moves there in the time the camera takes.",
-      "seconds": 0.12
-    },
     "lift": {
       "_why": "These are drawn darker than the rest and stand on a dark wall, so at the lamp's edge they were a dark patch. times is how much more light the picture takes; the picture itself is unchanged.",
       "things": [

@@ -21,9 +21,6 @@ public sealed class LookChanges
     /// <summary>The same mark is not drawn twice on one wall within this many squares. 0: it may be.</summary>
     public int MarkSpacing { get; private init; }
 
-    /// <summary>Seconds the lamp takes to follow the hero one step. 0: it is there at once.</summary>
-    public float LampGlide { get; private init; }
-
     /// <summary>Dark things that sink into a dark wall: how many times more light their pictures take, by picture.</summary>
     public IReadOnlyDictionary<int, float> Lift { get; private init; } = new Dictionary<int, float>();
 
@@ -70,7 +67,6 @@ public sealed class LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
             MarkSpacing = Get("wallMarks") is { } wm ? (int)F(wm, "squaresApart") : 0,
-            LampGlide = Get("lampGlide") is { } lg ? F(lg, "seconds") : 0f,
             Lift = lift,
             RockFade = Get("rockFade") is { } rf ? (int)F(rf, "pixels") : 0,
             Glows = glows,

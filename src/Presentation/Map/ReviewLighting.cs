@@ -156,7 +156,7 @@ public sealed class ReviewLighting
     {
         foreach (var n in _nodes) n.SafeFree();
         _nodes.Clear(); _lights.Clear(); _fireLights.Clear(); _glows.Clear(); _wallShadows.Clear(); _doorShadows.Clear();
-        _light = null; _ambient = null; _root = null; _lampTo = null; _glideLeft = 0f;
+        _light = null; _ambient = null; _root = null;
     }
 
     // ═══════════════════════════════════════════════════════════════════════════════════════
@@ -701,7 +701,6 @@ public sealed class ReviewLighting
     /// <summary>Per frame. A minimal, low-frequency intensity variance — two slow sines, ±8%.</summary>
     public void Tick(double delta)
     {
-        Glide((float)delta);
         if (!_fireFlicker || _fireLights.Count == 0) return;
         _flickerT += (float)delta;
         float k = 1f + 0.05f * Mathf.Sin(_flickerT * 2f * Mathf.Pi * 1.3f)
@@ -720,28 +719,8 @@ public sealed class ReviewLighting
         _lampTileX = tileX;
         _lampTileY = tileY;
         if (_light == null) return;
-        var to = new Vector2(tileX * _tileW + _tileW / 2f, tileY * _tileH + _tileH / 2f);
-        if (to == _lampTo) return;
-        // A step glides. A new floor, a teleport or the first frame doesn't.
-        bool step = GlideSeconds > 0f && _lampTo is { } was && was.DistanceTo(to) < 1.6f * Mathf.Max(_tileW, _tileH);
-        _lampTo = to;
-        _lampFrom = _light.Position;
-        _glideLeft = step ? GlideSeconds : 0f;
-        if (!step) _light.Position = to;
-    }
-
-    /// <summary><see cref="LookChanges.LampGlide"/>. The camera takes 0.12 s for a step, so the same here keeps light and floor together.</summary>
-    public float GlideSeconds { get; set; }
-    private Vector2? _lampTo;
-    private Vector2 _lampFrom;
-    private float _glideLeft;
-
-    private void Glide(float delta)
-    {
-        if (_glideLeft <= 0f || _light == null || _lampTo is not { } to) return;
-        _glideLeft = Mathf.Max(0f, _glideLeft - delta);
-        float t = 1f - _glideLeft / GlideSeconds;
-        _light.Position = _lampFrom.Lerp(to, 1f - (1f - t) * (1f - t));
+        _light.Position = new Vector2(tileX * _tileW + _tileW / 2f,
+                                      tileY * _tileH + _tileH / 2f);
     }
 
     // --- the §6.2.1 knobs ---------------------------------------------------------------
