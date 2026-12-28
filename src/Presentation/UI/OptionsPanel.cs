@@ -23,6 +23,7 @@ public sealed partial class OptionsPanel : Control
     // Ordered list of (id, display name) pairs. Small and fixed — no need to scan disk.
     private static readonly (string Id, string DisplayName)[] KnownTilesets =
     [
+        ("under_warden",     "Under Warden"),
         ("ultimate_fantasy", "Ultimate Fantasy"),
         ("16bit_fantasy",    "16-Bit Fantasy"),
     ];

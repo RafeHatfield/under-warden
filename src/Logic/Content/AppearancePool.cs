@@ -13,7 +13,7 @@ namespace UnderWarden.Logic.Content;
 ///   Potions:  one of 15 texture/feel descriptors + one of 3 black bottle sprites (36/37/38), cycling
 ///   Scrolls:  one of 18 NetHack-style rune labels; sprite always "rune_scroll" ("45")
 ///   Wands:    one of 10 material/feel descriptors; sprite always "unknown_wand" ("50")
-///   Rings:    one of 16 material names + sprite cycling through 76–80
+///   Rings:    one of 16 material names; sprite always "unknown_ring", a ring with a tag on it
 ///
 /// Thread safety: read-only after construction.
 /// TODO: wire to save/load system when that lands.
@@ -45,7 +45,7 @@ public sealed class AppearancePool
         "Cold Iron", "Humming", "Vibrating", "Warm Copper", "Heavy Lead",
     ];
 
-    // Material names for rings (text is the primary differentiator; sprites cycle 76-80).
+    // Material names for rings (text is the only differentiator; the picture is the same for all).
     private static readonly string[] RingMaterials =
     [
         "Wooden", "Iron", "Copper", "Bronze", "Silver", "Gold", "Platinum", "Jade",
@@ -55,13 +55,11 @@ public sealed class AppearancePool
     // Mystery potion bottle tileset keys — must match items section in every tileset YAML.
     private static readonly string[] PotionMysterySprites = ["unknown_potion_a", "unknown_potion_b", "unknown_potion_c"];
 
-    // Ring sprite keys (file numbers 76-80, cycling for 16 ring types).
-    private static readonly string[] RingSprites = ["76", "77", "78", "79", "80"];
-
     // Shared mystery sprites for categories that use a single sprite.
     // Must match items section keys in every tileset YAML.
     public const string ScrollMysterySprite = "rune_scroll";
     public const string WandMysterySprite   = "unknown_wand";
+    public const string RingMysterySprite   = "unknown_ring";
 
     // ── Per-type assignments (populated at construction) ─────────────────────
 
@@ -129,7 +127,7 @@ public sealed class AppearancePool
         AssignDescriptors(wandIds,    WandDescriptors,    seed ^ 0x3579,  fallbackPrefix: "Unknown Wand");
         AssignDescriptors(ringIds,    RingMaterials,      seed ^ 0x4680,  fallbackPrefix: "Unknown Ring");
 
-        // Assign mystery sprites — potion types cycle through 36/37/38, rings cycle 76-80.
+        // Assign mystery sprites — potion types cycle through three keys, rings share one.
         AssignPotionSprites(potionIds);
         AssignRingSprites(ringIds);
         // Scrolls and wands share one mystery sprite each (set inline in GetMysterySprite).
@@ -233,10 +231,7 @@ public sealed class AppearancePool
 
     private void AssignRingSprites(List<string> ringIds)
     {
-        // Cycle through the 5 ring material sprites deterministically.
-        // 16 ring types → 5 sprites → each sprite covers ~3 types.
-        for (int i = 0; i < ringIds.Count; i++)
-            _mysterySprites[ringIds[i]] = RingSprites[i % RingSprites.Length];
+        foreach (var id in ringIds) _mysterySprites[id] = RingMysterySprite;
     }
 
     /// <summary>

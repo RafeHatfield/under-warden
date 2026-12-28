@@ -193,11 +193,12 @@ public static class TilesetLoader
     {
 #if DEBUG
         foreach (var (typeId, spriteValue) in config.Entities)
-        {
-            var path = ResolveFrame1Path(config, spriteValue);
-            if (!ResourceLoader.Exists(path))
-                GD.PrintErr($"[TilesetLoader] Missing entity sprite for '{typeId}': {path}");
-        }
+            foreach (var look in UnderWarden.Logic.Content.MonsterLooks.All(spriteValue))
+            {
+                var path = ResolveFrame1Path(config, look);
+                if (!ResourceLoader.Exists(path))
+                    GD.PrintErr($"[TilesetLoader] Missing entity sprite for '{typeId}': {path}");
+            }
         foreach (var (typeId, spriteValue) in config.Items)
         {
             string path;

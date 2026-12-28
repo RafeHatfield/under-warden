@@ -63,6 +63,7 @@ public sealed class TilesetConfig
     /// Monster type ID → sprite value. Interpretation depends on FrameStride:
     ///   path-based:  value is a subfolder/base path component (e.g. "heroes/goblin")
     ///   index-based: value is a creature key string (e.g. "137")
+    /// Several looks for one kind stand with a bar between them ("orc|orc_capped").
     /// </summary>
     public Dictionary<string, string> Entities { get; set; } = new();
 

@@ -95,7 +95,7 @@ public sealed partial class QuickSlotBar : Control
 
     // ── Internal nodes ────────────────────────────────────────────────────────
     private Control?       _weaponSlot;
-    private TextureRect?   _weaponIcon;
+    private ItemIcon?      _weaponIcon;
     private Label?         _weaponNameLabel;
     private GridContainer? _itemGrid;
 
@@ -443,10 +443,9 @@ public sealed partial class QuickSlotBar : Control
             var texture = GD.Load<Texture2D>(spritePath);
             if (texture != null)
             {
-                return new TextureRect
+                return new ItemIcon
                 {
                     Texture     = texture,
-                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
                     AnchorLeft  = 0f, AnchorTop    = 0f,
                     AnchorRight = 1f, AnchorBottom = 1f,
                     OffsetLeft  = 4f, OffsetTop    = 4f,
@@ -600,9 +599,8 @@ public sealed partial class QuickSlotBar : Control
         };
         panel.AddThemeStyleboxOverride("panel", style);
 
-        _weaponIcon = new TextureRect
+        _weaponIcon = new ItemIcon
         {
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             AnchorLeft  = 0.1f, AnchorTop    = 0.05f,
             AnchorRight = 0.9f, AnchorBottom = 0.65f,
             MouseFilter = MouseFilterEnum.Ignore,

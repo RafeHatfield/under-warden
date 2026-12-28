@@ -1,4 +1,5 @@
 using UnderWarden.Logic.Combat;
+using UnderWarden.Logic.Content;
 using UnderWarden.Logic.Core;
 using UnderWarden.Logic.ECS;
 using Godot;
@@ -626,7 +627,7 @@ public sealed partial class EquipmentPanel : Control
         // Item name tooltip-style label at bottom.
         var nameLabel = new Label
         {
-            Text                = TruncateName(item.Name, 8),
+            Text                = TruncateName(ItemDisplay.GetDisplayName(item, _currentState?.IdentificationRegistry, _currentState?.AppearancePool), 8),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment   = VerticalAlignment.Bottom,
             MouseFilter         = MouseFilterEnum.Ignore,
@@ -780,9 +781,8 @@ public sealed partial class EquipmentPanel : Control
 
     private Control BuildItemIcon(Entity item, int size)
     {
-        // Primary: ItemTag.TypeId (set by ItemFactory for all YAML-created items)
-        var tag = item.Get<ItemTag>();
-        var spriteKey = tag?.TypeId ?? item.Name.ToLowerInvariant().Replace(' ', '_');
+        // As in the bag: a ring you haven't worked out shows the tagged ring, not what it is.
+        var spriteKey = ItemDisplay.GetSpriteKey(item, _currentState?.IdentificationRegistry, _currentState?.AppearancePool);
         var spritePath = SpriteMappingInstance?.GetItemSpritePath(spriteKey);
 
         if (spritePath != null)
@@ -790,10 +790,9 @@ public sealed partial class EquipmentPanel : Control
             var texture = GD.Load<Texture2D>(spritePath);
             if (texture != null)
             {
-                return new TextureRect
+                return new ItemIcon
                 {
                     Texture             = texture,
-                    StretchMode         = TextureRect.StretchModeEnum.KeepAspectCentered,
                     CustomMinimumSize   = new Vector2(size, size),
                     SizeFlagsHorizontal = SizeFlags.ShrinkCenter,
                 };

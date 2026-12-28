@@ -1,0 +1,206 @@
+# The game's own art, drawn for the lamplit floors by docs/DRAWING-METHOD.md, section 12.
+#
+# The pictures are made by tools/drawing_method/into_game.py and live in src/Presentation/assets/cast/. A figure is 64 x 64 with its feet at
+# the foot of the picture, so it may stand taller than its 32 px square. An item is 32 x 32. A picture with a file <name>_contact.png beside
+# it gets that shade on the floor, and a monster with <name>_dead.png lies like that when it is dead.
+id: under_warden
+name: "Under Warden"
+sprite_size: 48          # scale = 48 / sprite_size, so 48 means one pixel of the picture is one pixel of the floor
+entity_y_offset: -16     # a 64 px picture on the middle of a 32 px square: 16 up, and its foot is the square's foot
+frame_count: 1
+frame_stride: 0          # pictures go by name: {sprites_root}/{name}_1.png
+sprites_root: "res://src/Presentation/assets/cast/figures"
+items_root: "res://src/Presentation/assets/cast/items"
+player_sprite: "sasha"
+
+# A bar between names means more than one look. Which one a monster has follows from its id (MonsterLooks.cs), and changes nothing else.
+entities:
+  # People and creatures on floors 1 to 6
+  orc: "orc|orc_capped"
+  orc_grunt: "orc|orc_capped"
+  orc_brute: "orc_brute"
+  orc_skirmisher: "orc_skirmisher"
+  orc_shaman: "orc_shaman"
+  troll: "troll"
+  skeleton: "skeleton"
+  necromancer: "necromancer"
+  cave_spider: "cave_spider"
+  web_spider: "web_spider"
+  fire_beetle: "fire_beetle"
+  slime: "slime"
+  large_slime: "large_slime"
+
+  # STAND-INS. Met only deeper, or not placed at all: these have no picture of their own yet and borrow the nearest one.
+  orc_scout: "orc|orc_capped"
+  orc_veteran: "orc|orc_capped"
+  orc_chieftain: "orc_brute"
+  troll_ancient: "troll"
+  greater_slime: "large_slime"
+  giant_spider: "web_spider"
+  spider: "cave_spider"
+  zombie: "skeleton"
+  plague_zombie: "skeleton"
+  mummy: "skeleton"
+  plague_necromancer: "necromancer"
+  lich: "necromancer"
+  wraith: "necromancer"
+  cultist: "necromancer"
+  cultist_blademaster: "necromancer"
+  thief: "orc_skirmisher"
+  rat: "cave_spider"
+  giant_rat: "cave_spider"
+  bat: "cave_spider"
+  minotaur: "orc_brute"
+  demon: "troll"
+  golem: "troll"
+  ogre: "orc_brute"
+
+items:
+  # Potions
+  healing_potion: "potion_healing"
+  healing_potion_cd: "potion_healing"
+  potion_of_protection: "potion_protection"
+  potion_of_speed: "potion_speed"
+  potion_of_regeneration: "potion_regeneration"
+  potion_of_invisibility: "potion_invisibility"
+  potion_of_heroism: "potion_heroism"
+  potion_of_weakness: "potion_weakness"
+  potion_of_slowness: "potion_slowness"
+  potion_of_blindness: "potion_blindness"
+  potion_of_paralysis: "potion_paralysis"
+  antidote_potion: "potion_antidote"
+  tar_potion: "potion_tar"
+  root_potion: "potion_root"
+  sunburst_potion: "potion_sunburst"
+  fire_potion: "potion_fire"
+
+  # What you have not worked out yet: one picture for each category. The three bottle keys are from when there were three
+  unknown_potion_a: "potion_unknown"
+  unknown_potion_b: "potion_unknown"
+  unknown_potion_c: "potion_unknown"
+  rune_scroll: "scroll_unknown"
+  unknown_wand: "wand_unknown"
+  unknown_ring: "ring_unknown"
+
+  # Runs saved before unknown rings had a picture remember these numbers instead
+  76: "ring_unknown"
+  77: "ring_unknown"
+  78: "ring_unknown"
+  79: "ring_unknown"
+  80: "ring_unknown"
+
+  # Scrolls, each with its sign
+  scroll_of_shield: "scroll_shield"
+  scroll_of_haste: "scroll_haste"
+  scroll_of_invisibility: "scroll_invisibility"
+  scroll_of_enchant_armor: "scroll_enchant_armor"
+  scroll_of_enchant_weapon: "scroll_enchant_weapon"
+  scroll_of_identify: "scroll_identify"
+  scroll_of_light: "scroll_light"
+  scroll_of_magic_mapping: "scroll_magic_mapping"
+  scroll_of_detect_monsters: "scroll_detect_monsters"
+  scroll_of_teleport: "scroll_teleport"
+  scroll_of_blink: "scroll_blink"
+  scroll_of_lightning: "scroll_lightning"
+  scroll_of_earthquake: "scroll_earthquake"
+  scroll_of_confusion: "scroll_confusion"
+  scroll_of_slow: "scroll_slow"
+  scroll_of_glue: "scroll_glue"
+  scroll_of_rage: "scroll_rage"
+  scroll_of_yo_mama: "scroll_yo_mama"
+  scroll_of_disarm: "scroll_disarm"
+  scroll_of_fear: "scroll_fear"
+  scroll_of_silence: "scroll_silence"
+  scroll_of_raise_dead: "scroll_raise_dead"
+  scroll_of_dragon_fart: "scroll_dragon_fart"
+
+  # Weapons
+  dagger: "dagger"
+  club: "club"
+  shortsword: "shortsword"
+  longsword: "longsword"
+  mace: "mace"
+  rapier: "rapier"
+  spear: "spear"
+  battleaxe: "battleaxe"
+  greatsword: "greatsword"
+  fine_longsword: "fine_longsword"
+  keen_dagger: "keen_dagger"
+  quickfang_dagger: "quickfang_dagger"
+  vicious_shortsword: "vicious_shortsword"
+
+  # Armor
+  leather_armor: "leather_armor"
+  studded_leather: "studded_leather"
+  chain_mail: "chain_mail"
+  leather_helmet: "leather_helmet"
+  leather_boots: "leather_boots"
+  shield: "shield"
+
+  # Wands. wand_of_portals is Hollowmark, and wand_of_spell_break is Sasha's sunder, a bent cloak clasp
+  wand_of_lightning: "wand_lightning"
+  wand_of_fireball: "wand_fireball"
+  wand_of_slow: "wand_slow"
+  wand_of_glue: "wand_glue"
+  wand_of_rage: "wand_rage"
+  wand_of_yo_mama: "wand_yo_mama"
+  wand_of_confusion: "wand_confusion"
+  wand_of_invisibility: "wand_invisibility"
+  wand_of_haste: "wand_haste"
+  wand_of_fear: "wand_fear"
+  wand_of_silence: "wand_silence"
+  wand_of_teleportation: "wand_teleportation"
+  wand_of_portals: "hollowmark"
+  wand_of_spell_break: "sunder"
+
+  # Rings
+  ring_of_protection: "ring_protection"
+  ring_of_regeneration: "ring_regeneration"
+  ring_of_strength: "ring_strength"
+  ring_of_dexterity: "ring_dexterity"
+  ring_of_clarity: "ring_clarity"
+  ring_of_searching: "ring_searching"
+
+  # A key for a locked door or chest. It is pale, and the game tints it in the color of its lock
+  key: "key"
+
+  # STAND-INS. Found only deeper, or not placed at all. A scroll without a sign of its own is blank
+  masterwork_longsword: "fine_longsword"
+  scale_mail: "chain_mail"
+  wand_of_raise_dead: "wand_unknown"
+  wand_of_dragon_farts: "wand_unknown"
+  scroll_of_plague: "scroll_blank"
+  scroll_of_aggravation: "scroll_blank"
+  scroll_of_fireball: "scroll_blank"
+  ring_of_constitution: "ring_strength"
+  ring_of_might: "ring_strength"
+  ring_of_speed: "ring_dexterity"
+  ring_of_hummingbird: "ring_dexterity"
+  ring_of_free_action: "ring_clarity"
+  ring_of_invisibility: "ring_clarity"
+  ring_of_wizardry: "ring_clarity"
+  ring_of_resistance: "ring_protection"
+  ring_of_teleportation: "ring_searching"
+  ring_of_luck: "ring_searching"
+
+  # Older names that no item in config/entities.yaml has now
+  mana_potion: "potion_protection"
+  poison_potion: "potion_antidote"
+  confusion_potion: "potion_weakness"
+  speed_potion: "potion_speed"
+  poisoned_dagger: "dagger"
+  short_sword: "shortsword"
+  long_sword: "longsword"
+  battle_axe: "battleaxe"
+  crossbow: "bundle"
+  staff: "spear"
+  quarterstaff: "spear"
+  studded_leather_armor: "studded_leather"
+  plate_mail: "chain_mail"
+  cloth_robe: "leather_armor"
+  scroll_of_magic_map: "scroll_magic_mapping"
+  scroll_of_fire: "scroll_blank"
+  scroll_of_enchant: "scroll_enchant_weapon"
+  scroll_of_curse: "scroll_blank"
+
+  # No picture, here or in the old set: shortbow, longbow, fire_arrow, net_arrow. They show as a tied bundle.

@@ -197,6 +197,9 @@ public sealed class EntitySpriteManager
             Offset = new Vector2(0, offsetY),
             ZIndex = _renderer.GetEntitySortOrder(entity.X, entity.Y),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            // As for furniture: lit by every lamp, shadowed by none. A figure's head is drawn over the square behind it, and if that is
+            // a wall, the wall's own shadow would black the head out.
+            LightMask = ReviewLighting.PropLightMask,
         };
 
         // ── §183: THE HERO RECEIVES LESS OF THE LAMP'S TOP END ───────────────────────────────
@@ -229,6 +232,7 @@ public sealed class EntitySpriteManager
                 GD.PrintErr($"[EntitySpriteManager] hero light shader missing: {HeroShaderPath}");
         }
 
+        ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
         _sprites[entity.Id] = sprite;
         _positions[entity.Id] = (entity.X, entity.Y);
@@ -263,7 +267,7 @@ public sealed class EntitySpriteManager
         {
             if (_spriteMapping != null)
             {
-                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId);
+                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId, monster.Id);
                 if (spriteBase != null) return spriteBase;
 
                 // TypeId exists but isn't in the tileset YAML — missing mapping, not a code bug.

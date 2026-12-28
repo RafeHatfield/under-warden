@@ -68,6 +68,12 @@ bar's seriousness is substantially this one refusal: helmets, hoods, shadowed co
 skulls; nothing smiles, nothing emotes. Yarl adopts it as law: **world creatures do not have
 readable faces.** Hidden, shadowed, or structural. The one face in this game belongs to Sasha,
 because the warmth is his to carry — and even his is spent sparingly at sprite scale.
+
+> **AMENDED (Rafe, 2026-12-27): orcs and trolls have readable faces.** He asked for a World of Warcraft homage that is still
+> ours, and picked the versions with faces showing (`docs/DRAWING-METHOD.md` §12). They show one thing, a set jaw, and it never
+> changes: still nothing smiles and nothing emotes. Everyone else keeps the law above. The brute has his helm's shadow, the
+> necromancer his hood.
+
 (Portraits, if the game ever wants them, are the sanctioned place for faces at dialogue range —
 see §16.)
 
