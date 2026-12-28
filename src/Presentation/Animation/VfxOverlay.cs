@@ -137,21 +137,22 @@ public sealed class VfxOverlay
     }
 
     /// <summary>
-    /// Animate cycling sprites sequentially along a path (e.g. lightning bolt).
-    /// Each tile in the path gets sprite cycleSprites[i % cycleSprites.Length].
+    /// Animate a line of sprites sequentially along a path (e.g. lightning bolt).
+    /// lineSprites holds one picture for each way a path can cross a tile: [E-W, NW-SE, N-S, NE-SW]. Each tile gets the one that
+    /// leads on to the next tile, so the pieces join.
     /// If impactSprite is non-null, the final tile shows it at 1.3x scale for 0.2s.
     /// Uses the Sprite2D pool.
     /// </summary>
-    public void AppendPathEffect(Tween tween, IReadOnlyList<(int X, int Y)> tiles,
-        string[] cycleSprites, string? impactSprite, float perTileSecs)
+    public void AppendPathEffect(Tween tween, (int X, int Y)? from, IReadOnlyList<(int X, int Y)> tiles,
+        string[] lineSprites, string? impactSprite, float perTileSecs)
     {
-        if (tiles.Count == 0 || cycleSprites.Length == 0) return;
+        if (tiles.Count == 0 || lineSprites.Length == 0) return;
 
         for (int i = 0; i < tiles.Count; i++)
         {
             var (x, y) = tiles[i];
             bool isLast = i == tiles.Count - 1;
-            string path = (isLast && impactSprite != null) ? impactSprite : cycleSprites[i % cycleSprites.Length];
+            string path = (isLast && impactSprite != null) ? impactSprite : lineSprites[LineIndex(from, tiles, i) % lineSprites.Length];
 
             var sprite = BorrowSprite(x, y);
             LoadTextureOrFallback(sprite, path);
@@ -443,6 +444,15 @@ public sealed class VfxOverlay
         double angle = Math.Atan2(screenDy, screenDx); // -π to π
         int octant = (int)Math.Round(angle / (Math.PI / 4));
         return ((octant % 8) + 8) % 8;
+    }
+
+    /// <summary>Which way a path crosses its i-th tile: 0 E-W, 1 NW-SE, 2 N-S, 3 NE-SW.</summary>
+    private static int LineIndex((int X, int Y)? from, IReadOnlyList<(int X, int Y)> tiles, int i)
+    {
+        var (a, b) = i + 1 < tiles.Count ? (tiles[i], tiles[i + 1])
+                   : i > 0               ? (tiles[i - 1], tiles[i])
+                   :                       (from ?? tiles[i], tiles[i]);
+        return a == b ? 0 : GetOctant(b.X - a.X, b.Y - a.Y) % 4;
     }
 
     /// <summary>

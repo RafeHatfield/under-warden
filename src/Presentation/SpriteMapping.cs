@@ -1,3 +1,5 @@
+using UnderWarden.Logic.Content;
+
 namespace UnderWarden.Presentation;
 
 /// <summary>
@@ -58,10 +60,22 @@ public sealed class SpriteMapping
     /// Returns null if no mapping exists for this type ID.
     /// In path-based mode: a subfolder/name string (e.g. "heroes/goblin").
     /// In index-based mode: a creature key string (e.g. "137").
+    /// A kind with several looks gives the one that belongs to this entity id (see MonsterLooks).
     /// </summary>
-    public string? GetSpriteBase(string typeId)
+    public string? GetSpriteBase(string typeId, int entityId)
     {
-        return _config.Entities.GetValueOrDefault(typeId);
+        return _config.Entities.TryGetValue(typeId, out var value) ? MonsterLooks.Pick(value, entityId) : null;
+    }
+
+    /// <summary>
+    /// The picture of a monster's remains, {SpritesRoot}/{base}_dead.png, or null when the tileset has none: then the living picture
+    /// is laid on its side.
+    /// </summary>
+    public string? GetRemainsPath(string spriteBase)
+    {
+        if (_config.FrameStride != 0) return null;
+        var path = $"{_config.SpritesRoot}/{spriteBase}_dead.png";
+        return Godot.ResourceLoader.Exists(path) ? path : null;
     }
 
     /// <summary>

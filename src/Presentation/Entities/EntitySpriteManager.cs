@@ -229,6 +229,7 @@ public sealed class EntitySpriteManager
                 GD.PrintErr($"[EntitySpriteManager] hero light shader missing: {HeroShaderPath}");
         }
 
+        ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
         _sprites[entity.Id] = sprite;
         _positions[entity.Id] = (entity.X, entity.Y);
@@ -263,7 +264,7 @@ public sealed class EntitySpriteManager
         {
             if (_spriteMapping != null)
             {
-                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId);
+                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId, monster.Id);
                 if (spriteBase != null) return spriteBase;
 
                 // TypeId exists but isn't in the tileset YAML — missing mapping, not a code bug.

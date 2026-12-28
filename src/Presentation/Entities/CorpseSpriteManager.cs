@@ -11,7 +11,8 @@ namespace UnderWarden.Presentation.Entities;
 /// A corpse is the same entity as the monster that died, transformed in-place: Fighter is
 /// stripped, a CorpseComponent is added, and the entity is added to state.Corpses while staying
 /// in state.Monsters (dual membership). It keeps its SpeciesTag, so its remains render as the
-/// species' own sprite under a "corpse treatment": rotated ~90°, darkened/desaturated, faded.
+/// species' own sprite under a "corpse treatment": the picture of it lying on the floor, darkened, or, in a tileset
+/// that has no such picture, the living one rotated ~90°, darkened/desaturated and faded.
 ///
 /// This manager is deliberately separate from EntitySpriteManager (which renders LIVE monsters
 /// and skips corpses) so the two lifecycles never fight: EntitySpriteManager's status-tint and
@@ -40,6 +41,8 @@ public sealed class CorpseSpriteManager
     // saturation down; alpha 0.75 reads as "not a live threat". Tune on device, then lock.
     private const float CorpseRotationRadians = Mathf.Pi / 2f;      // 90°
     private static readonly Color CorpseModulate = new(0.50f, 0.45f, 0.42f, 0.75f);
+    // A picture that lies down already says "dead", so it is only dimmed. It stays solid: seen through, it would look like a ghost.
+    private static readonly Color RemainsModulate = new(0.62f, 0.58f, 0.57f);
 
     private readonly Node2D _parent;
     private readonly SpriteMapping? _spriteMapping;
@@ -122,7 +125,10 @@ public sealed class CorpseSpriteManager
             return;
         }
 
-        string framePath = _spriteMapping.GetFramePath(InferSpriteBase(corpse), 1); // Frame 1 = idle
+        string spriteBase = InferSpriteBase(corpse);
+        string? remainsPath = _spriteMapping.GetRemainsPath(spriteBase);
+        bool drawnLying = remainsPath != null;
+        string framePath = remainsPath ?? _spriteMapping.GetFramePath(spriteBase, 1); // Frame 1 = idle
         var texture = GD.Load<Texture2D>(framePath);
         if (texture == null)
         {
@@ -141,14 +147,15 @@ public sealed class CorpseSpriteManager
             Centered = true,
             Scale = new Vector2(scale, scale),
             Offset = new Vector2(0, offsetY),
-            Rotation = CorpseRotationRadians,
-            Modulate = CorpseModulate,
+            Rotation = drawnLying ? 0f : CorpseRotationRadians,
+            Modulate = drawnLying ? RemainsModulate : CorpseModulate,
             // One below a co-located live entity (odd sort order) so the living draw on top.
             ZIndex = _renderer.GetEntitySortOrder(corpse.X, corpse.Y) - 1,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             Visible = false, // Hidden until FOV reveals the tile (item convention).
         };
 
+        ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
         _sprites[corpse.Id] = sprite;
     }
@@ -162,7 +169,7 @@ public sealed class CorpseSpriteManager
         var tag = corpse.Get<SpeciesTag>();
         if (tag != null && _spriteMapping != null)
         {
-            var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId);
+            var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId, corpse.Id);
             if (spriteBase != null) return spriteBase;
             GD.PrintErr($"[CorpseSpriteManager] No sprite mapping for species '{tag.TypeId}' — using fallback.");
         }

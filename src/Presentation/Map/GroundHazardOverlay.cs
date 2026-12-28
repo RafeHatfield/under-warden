@@ -7,8 +7,8 @@ namespace UnderWarden.Presentation.Map;
 /// Renders active ground hazards as sprite overlays that cycle through animation frames
 /// each turn, fading out as the hazard ages.
 ///
-/// Fire: orange flame sprites (141→142→143), alpha decays with remaining turns.
-/// Poison gas: green wisp sprites (125→126→127), same decay logic.
+/// Fire: two pictures of low flames, alpha decays with remaining turns.
+/// Poison gas: two pictures of drifting green wisps, same decay logic.
 ///
 /// One Sprite2D per tile, created lazily and reused. ZIndex sits above the dungeon
 /// floor but below entity sprites. Call Refresh() after every turn. Call Clear() on
@@ -17,12 +17,10 @@ namespace UnderWarden.Presentation.Map;
 public sealed class GroundHazardOverlay
 {
     // Animation frame paths — static so textures are cached across floor transitions.
-    // 16bf FX sheet (32×32): flame sprites 07–09 for fire, 22–24 for poison gas.
-    private static string FxPath16(int n) =>
-        $"res://src/Presentation/assets/sprites_16bf/fx_32x32/oryx_16bit_fantasy_fx_{n:D2}.png";
+    private static string FxPath(string name) => $"res://src/Presentation/assets/cast/effects/{name}.png";
 
-    private static readonly string[] FireFrames = { FxPath16(7), FxPath16(8) };
-    private static readonly string[] GasFrames  = { FxPath16(23), FxPath16(24) };
+    private static readonly string[] FireFrames = { FxPath("fire_1"), FxPath("fire_2") };
+    private static readonly string[] GasFrames  = { FxPath("gas_1"), FxPath("gas_2") };
 
     // Texture cache — ResourceLoader.Load is expensive; never call it twice for the same path.
     private static readonly Dictionary<string, Texture2D> _texCache = new();
@@ -82,6 +80,7 @@ public sealed class GroundHazardOverlay
                     ZIndex      = _renderer.GetTileSortOrder(pos.X, pos.Y) + 1,
                     ZAsRelative = false,
                     Centered    = true,
+                    TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
                 };
                 _layer.AddChild(sprite);
                 _tileSprites[pos] = sprite;

@@ -257,14 +257,14 @@ public sealed class TurnAnimator
         {
             float perTile = config.Duration * _speedMultiplier / spell.AffectedTiles.Count;
 
-            if (config.CycleSprites != null)
+            if (config.LineSprites != null)
             {
-                _vfxOverlay!.AppendPathEffect(tween, spell.AffectedTiles,
-                    config.CycleSprites, config.ImpactSprite, perTile);
+                _vfxOverlay!.AppendPathEffect(tween, spell.CasterPos, spell.AffectedTiles,
+                    config.LineSprites, config.ImpactSprite, perTile);
             }
             else
             {
-                // Glyph fallback for path spells without cycle sprites.
+                // Glyph fallback for path spells without line sprites.
                 _vfxOverlay!.AppendPathEffect(tween, spell.AffectedTiles,
                     config.AreaColor, perTile);
             }
@@ -290,7 +290,7 @@ public sealed class TurnAnimator
     {
         /// <summary>Parallel area flash. DirectionalSprites → burst from TargetPos.</summary>
         Area,
-        /// <summary>Sequential path chain. CycleSprites → per-tile sprites.</summary>
+        /// <summary>Sequential path chain. LineSprites → per-tile by the way the path crosses the tile.</summary>
         Path,
         /// <summary>Directional cone from caster. DirectionalSprites → per-tile by direction.</summary>
         Cone,
@@ -300,7 +300,7 @@ public sealed class TurnAnimator
     /// All visual parameters for a single spell effect.
     ///
     /// DirectionalSprites: 8-element octant array [E,SE,S,SW,W,NW,N,NE], or null.
-    /// CycleSprites: sequential sprites for path effects (each tile cycles through them), or null.
+    /// LineSprites: one sprite for each way a path can cross a tile [E-W, NW-SE, N-S, NE-SW], or null.
     /// ImpactSprite: shown on the final path tile at impact scale, or null.
     /// AreaColor: ColorRect flash color used as background tint or glyph fallback color.
     /// GlyphFallback: ASCII character used when sprites are unavailable.
@@ -309,7 +309,7 @@ public sealed class TurnAnimator
     /// </summary>
     private sealed record SpellVfxConfig(
         string[]? DirectionalSprites,
-        string[]? CycleSprites,
+        string[]? LineSprites,
         string? ImpactSprite,
         Color AreaColor,
         string GlyphFallback,
@@ -317,18 +317,17 @@ public sealed class TurnAnimator
         VfxShape Shape);
 
     // Helper: build a res:// path for a single FX sprite.
-    private static string FxPath(int n) =>
-        $"res://src/Presentation/assets/sprites/fx/uf_FX_{n:D2}.png";
+    private static string FxPath(string name) => $"res://src/Presentation/assets/cast/effects/{name}.png";
 
-    // Helper: build an array of res:// paths for FX sprites from a list of numbers.
-    private static string[] FxPaths(params int[] nums) =>
-        Array.ConvertAll(nums, FxPath);
+    // Helper: the eight pictures of an effect that points somewhere, in the octant order VfxOverlay asks for.
+    private static string[] EightWays(string name) =>
+        Array.ConvertAll(new[] { "E", "SE", "S", "SW", "W", "NW", "N", "NE" }, way => FxPath($"{name}_{way}"));
 
     private static SpellVfxConfig? GetSpellVfxConfig(string spellId) => spellId switch
     {
         "fireball" => new SpellVfxConfig(
-            DirectionalSprites: FxPaths(81, 85, 84, 86, 83, 87, 82, 88),
-            CycleSprites: null,
+            DirectionalSprites: EightWays("fireball"),
+            LineSprites: null,
             ImpactSprite: null, // burst reuses the directional sprites
             AreaColor: new Color(1f, 0.5f, 0f),
             GlyphFallback: "*",
@@ -337,16 +336,16 @@ public sealed class TurnAnimator
 
         "lightning" or "lightning_bolt" => new SpellVfxConfig(
             DirectionalSprites: null,
-            CycleSprites: FxPaths(61, 62, 63, 64),
-            ImpactSprite: FxPath(59),
+            LineSprites: new[] { FxPath("lightning_1"), FxPath("lightning_4"), FxPath("lightning_2"), FxPath("lightning_3") },
+            ImpactSprite: FxPath("lightning_strike"),
             AreaColor: new Color(1f, 1f, 0.3f),
             GlyphFallback: "~",
             Duration: 0.15f,
             Shape: VfxShape.Path),
 
         "dragon_fart" => new SpellVfxConfig(
-            DirectionalSprites: FxPaths(122, 126, 125, 127, 124, 128, 123, 129),
-            CycleSprites: null,
+            DirectionalSprites: EightWays("dragon_fart"),
+            LineSprites: null,
             ImpactSprite: null,
             AreaColor: new Color(0.4f, 0.85f, 0.3f),
             GlyphFallback: "%",

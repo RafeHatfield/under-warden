@@ -1008,8 +1008,7 @@ public partial class Main : Node
         _entitySprites.Initialize(state);
 
         // Item sprites — floor items rendered as tinted overlay sprites on entityLayer.
-        // TileThemeConfig is passed so key items can resolve the world_24x24 key sprite
-        // (tile 5039) directly, bypassing the items_16x16 tileset lookup.
+        // TileThemeConfig is passed for tilesets that have no key of their own: they take the world_24x24 one (tile 5039).
         _itemSprites = new ItemSpriteManager(entityLayer, _spriteMapping!, _renderer, _tileThemeConfig);
         _itemSprites.Initialize(state);
 
@@ -1440,24 +1439,22 @@ public partial class Main : Node
         _tapIndicators.Add((rect, now));
     }
 
-    private Texture2D? _portalTexture;
+    private readonly Dictionary<PortalType, Texture2D> _portalTextures = new();
 
     private void SpawnPortalSprite(int entityId, int gridX, int gridY, PortalType type)
     {
         if (_gameView == null) return;
 
-        // Cyan for entrance, orange for exit — visually distinct at a glance
-        var color = type == PortalType.Entrance
-            ? new Color(0f, 0.85f, 1f, 0.9f)
-            : new Color(1f, 0.5f, 0f, 0.9f);
-
-        _portalTexture ??= GD.Load<Texture2D>(
-            "res://src/Presentation/assets/sprites_16bf/fx_32x32/oryx_16bit_fantasy_fx_05.png");
+        // Cold blue and turning inward for the way in, warm and turning outward for the way out
+        if (!_portalTextures.TryGetValue(type, out var texture))
+            _portalTextures[type] = texture = GD.Load<Texture2D>(
+                $"res://src/Presentation/assets/cast/effects/portal_{(type == PortalType.Entrance ? "in" : "out")}.png");
 
         var sprite = new Sprite2D();
-        sprite.Texture = _portalTexture;
+        sprite.Texture = texture;
         sprite.Position = _renderer.GridToScreenCenter(gridX, gridY);
-        sprite.Modulate = color;
+        sprite.Modulate = new Color(1f, 1f, 1f, 0.9f);
+        sprite.Material = GameLook.Unlit;      // it shines by itself, and must be found again in the dark
         sprite.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         // Scale: fx sprites are 32px native. 1.0× matches the 32px iso tile width — large
         // enough to be clearly visible without spilling over adjacent tiles at zoom=4.
