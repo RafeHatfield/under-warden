@@ -152,6 +152,7 @@ public sealed class CorpseSpriteManager
             // One below a co-located live entity (odd sort order) so the living draw on top.
             ZIndex = _renderer.GetEntitySortOrder(corpse.X, corpse.Y) - 1,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            LightMask = ReviewLighting.PropLightMask, // As the living: see EntitySpriteManager.
             Visible = false, // Hidden until FOV reveals the tile (item convention).
         };
 

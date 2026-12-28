@@ -610,6 +610,8 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 - **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
 - **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
 - **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
+- **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
+  For the same reason things hung on a wall are drawn behind the head of whoever stands below them, and a health bar sits just above what is drawn, so a troll's is higher than a spider's.
 - **The dead lie down.** Before, the living picture was turned on its side, and its light turned with it. Now the figure's parts are turned (`lying()`), so the light still comes from
   above. A spider lies on its back. A slime runs out and leaves its bones. The game dims them.
 

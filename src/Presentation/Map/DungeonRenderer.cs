@@ -676,14 +676,15 @@ public sealed class DungeonRenderer
             // wall cell changed 98 device pixels where a floor prop changes about 900. The
             // renderer seated it and the wall drew straight over it.
             //
-            // +5 clears the tallest thing at the cell. The wall's own stack is the base sprite at
-            // GetTileSortOrder, its face child at +1 and its binding child at +1; the floor
-            // overlay family reaches +4 (channel 1, occlusion 2, event 3, grit 4). Five is one
-            // above the highest of those, and it stays below the entity layer, which is odd-
-            // numbered by GetEntitySortOrder and therefore always in front.
+            // +3 clears the tallest thing at the cell. The wall's own stack is the base sprite at
+            // GetTileSortOrder, its face child at +1 and its binding child at +1, and the prop's
+            // shade lies one under the prop. (The floor overlay family reaches +4, but it is laid
+            // on floor only.) It must not be more: whoever stands on the square below sorts at the
+            // same number, comes later in the tree and so is in front, and a tall figure's head
+            // reaches up into this square.
             //
             // A thing that you walk over is +1, like bones: whatever stands on the same square, an item too, is drawn over it.
-            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 5 : isOverlay ? 1 : 2),
+            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 3 : isOverlay ? 1 : 2),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             // Non-blocking overlays (puddles, moss) are 0.7 alpha — subtle atmosphere
             Modulate = isOverlay && !onWallTop && !isFlat ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
@@ -761,7 +762,7 @@ public sealed class DungeonRenderer
         }
         if (RunsUpScreen(map, x, y))
         {
-            Piece(side.Top, y - 1, renderer.GetTileSortOrder(x, y - 1) + 5);   // on the wall behind, like a thing hung there
+            Piece(side.Top, y - 1, renderer.GetTileSortOrder(x, y - 1) + 3);   // on the wall behind, like a thing hung there
             Piece(side.Bottom, y, own);
         }
         else

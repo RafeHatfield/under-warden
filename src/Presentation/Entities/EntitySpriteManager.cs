@@ -197,6 +197,9 @@ public sealed class EntitySpriteManager
             Offset = new Vector2(0, offsetY),
             ZIndex = _renderer.GetEntitySortOrder(entity.X, entity.Y),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            // As for furniture: lit by every lamp, shadowed by none. A figure's head is drawn over the square behind it, and if that is
+            // a wall, the wall's own shadow would black the head out.
+            LightMask = ReviewLighting.PropLightMask,
         };
 
         // ── §183: THE HERO RECEIVES LESS OF THE LAMP'S TOP END ───────────────────────────────

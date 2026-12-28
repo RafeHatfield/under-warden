@@ -12,8 +12,6 @@ public sealed partial class ItemIcon : Control
     /// <summary>What nearly every item fits in, in its own pixels. The slot's size over this is how many times it grows.</summary>
     private const float Roomy = 28f;
 
-    private static readonly System.Collections.Generic.Dictionary<string, Rect2> _drawnParts = new();
-
     private Texture2D? _texture;
 
     public Texture2D? Texture
@@ -25,7 +23,7 @@ public sealed partial class ItemIcon : Control
     public override void _Draw()
     {
         if (_texture == null) return;
-        var part = DrawnPart(_texture);
+        var part = PictureBounds.DrawnPart(_texture);
         if (part.Size.X < 1 || part.Size.Y < 1) return;
 
         float fits = Mathf.Min(Size.X / part.Size.X, Size.Y / part.Size.Y);
@@ -34,13 +32,5 @@ public sealed partial class ItemIcon : Control
 
         var size = part.Size * times;
         DrawTextureRectRegion(_texture, new Rect2(((Size - size) / 2f).Floor(), size), part);
-    }
-
-    /// <summary>The part of a picture that isn't empty. Remembered: reading a picture back is slow.</summary>
-    private static Rect2 DrawnPart(Texture2D texture)
-    {
-        if (_drawnParts.TryGetValue(texture.ResourcePath, out var known)) return known;
-        var used = texture.GetImage()?.GetUsedRect() ?? new Rect2I(Vector2I.Zero, (Vector2I)texture.GetSize());
-        return _drawnParts[texture.ResourcePath] = new Rect2(used.Position, used.Size);
     }
 }
