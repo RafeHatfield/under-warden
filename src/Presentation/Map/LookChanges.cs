@@ -18,6 +18,9 @@ public sealed class LookChanges
     /// <summary>Worn paths: how much of their shine and of their change of hue is kept. 1 and 1 is the approved floor.</summary>
     public (float Shine, float Hue)? WornPath { get; private init; }
 
+    /// <summary>The same mark is not drawn twice on one wall within this many squares. 0: it may be.</summary>
+    public int MarkSpacing { get; private init; }
+
     /// <summary>Seconds the lamp takes to follow the hero one step. 0: it is there at once.</summary>
     public float LampGlide { get; private init; }
 
@@ -66,6 +69,7 @@ public sealed class LookChanges
         return new LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
+            MarkSpacing = Get("wallMarks") is { } wm ? (int)F(wm, "squaresApart") : 0,
             LampGlide = Get("lampGlide") is { } lg ? F(lg, "seconds") : 0f,
             Lift = lift,
             RockFade = Get("rockFade") is { } rf ? (int)F(rf, "pixels") : 0,

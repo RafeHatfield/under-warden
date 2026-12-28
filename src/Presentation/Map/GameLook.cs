@@ -226,7 +226,8 @@ public sealed class GameLook
 
     private string LayWalls(System.Func<int, int, bool>? only = null)
         => Tier1BoundaryWall.Apply(_layer!, _paint!, _set.BoundaryWall!, _set.VoidChoice ?? 0,
-                                   _set.WallBindings, _set.WallCap, _set.VoidRing, only, _worn);
+                                   _set.WallBindings, _set.WallCap, _set.VoidRing, only, _worn,
+                                   _set.Changes.MarkSpacing);
 
     /// <summary>The families report in maps and tables, for review builds. The game logs their first line, and anything they refused.</summary>
     private static void Report(string text)

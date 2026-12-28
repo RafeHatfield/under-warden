@@ -225,6 +225,21 @@ public static partial class Tier1BoundaryWall
     }
 
     /// <summary>Drop any overlay this class put on a cell, so a re-lay never stacks two.</summary>
+    /// <summary>
+    /// #228: the same mark twice within a few squares of one wall reads as a stamp. True when a square at most
+    /// <paramref name="spacing"/> to the west on this wall would draw the same kind (the three pictures of a kind differ only in where they sit), and then this square goes without. It asks the
+    /// rule and not the sprites, so a few squares laid again round a found door come out as they were. 0: never.
+    /// </summary>
+    private static bool MarkRepeats(GameMap map, int x, int y, int spacing, System.Func<int, bool> bound, System.Func<int, string> kind)
+    {
+        for (int bx = x - 1; bx >= System.Math.Max(0, x - spacing); bx--)
+        {
+            if (!map.IsWallTile(bx, y) || map.IsWallTile(bx, y + 1)) return false;      // the wall's front ends here
+            if (bound(bx) && kind(bx) == kind(x)) return true;
+        }
+        return false;
+    }
+
     private static void ClearOverlays(Sprite2D s)
     {
         foreach (var n in new[] { FaceNode, BindNode }.Concat(SideNodes))
@@ -332,7 +347,8 @@ public static partial class Tier1BoundaryWall
     public static string Apply(TileLayer tileLayer, GameMap map, string manifestResPath,
                                int voidChoice, string? bindingManifest = null,
                                string? capManifest = null, int? voidRingOverride = null,
-                               System.Func<int, int, bool>? only = null, TrafficField.Result? worn = null)
+                               System.Func<int, int, bool>? only = null, TrafficField.Result? worn = null,
+                               int markSpacing = 0)
     {
         var cfg = Load(manifestResPath, out string status);
         if (cfg == null) return $"[Tier1] boundary wall: NOT APPLIED — {status}";
@@ -620,23 +636,27 @@ public static partial class Tier1BoundaryWall
                     // traffic and does not fall to zero without it — a sealed room may still have
                     // one old cramp in it, and a rate of exactly zero would be a rule about the
                     // map rather than about the orcs.
-                    double rate = bind.FaceRate;
-                    if (traffic != null)
-                    {
-                        int t = traffic[x, y + 1];              // the ground this reveal faces
-                        double f = System.Math.Clamp(t / 160.0, 0.0, 1.0);
-                        rate *= 0.35 + 1.15 * f;
-                    }
                     // A separate salt from the tile keys, so a cell's binding is independent of
                     // the tile it landed on. Sharing one would correlate the two and put the same
                     // strap on the same tile every time — §8.3.1 arriving one level up.
-                    ulong r = Fnv(90210, plane, x, y);
-                    if ((r % 1000) < (ulong)(rate * 1000))
+                    bool Bound(int bx)
+                    {
+                        double rate = bind!.FaceRate;
+                        if (traffic != null)
+                        {
+                            int t = traffic[bx, y + 1];              // the ground this reveal faces
+                            double f = System.Math.Clamp(t / 160.0, 0.0, 1.0);
+                            rate *= 0.35 + 1.15 * f;
+                        }
+                        return Fnv(90210, plane, bx, y) % 1000 < (ulong)(rate * 1000);
+                    }
+                    if (Bound(x))
                     {
                         var pool = bind.Tiles.Where(t => t.Plane == plane).ToList();
-                        if (pool.Count > 0)
+                        int Pick(int bx) => (int)(Fnv(90211, plane, bx, y) % (ulong)pool.Count);
+                        if (pool.Count > 0 && !MarkRepeats(map, x, y, markSpacing, Bound, bx => pool[Pick(bx)].Kind))
                         {
-                            var pick = pool[(int)(Fnv(90211, plane, x, y) % (ulong)pool.Count)];
+                            var pick = pool[Pick(x)];
                             var btex = GD.Load<Texture2D>(bind.Root + pick.File);
                             if (btex != null)
                             {
