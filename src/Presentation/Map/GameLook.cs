@@ -93,6 +93,7 @@ public sealed class GameLook
         _lighting.AddFeatureOccluders(layer, gameView, cast);
         foreach (var (x, y) in layer.DoorOverlaySprites.Keys) DoorChanged(state.Map, x, y);
         _lighting.AddPropLights(state.Props, gameView);
+        Lift(state.Props, layer);
         int glows = _lighting.AddGlows(state.Props, layer, gameView, _set.Changes.Glows);
         _lighting.ShadowSoftness = _set.ShadowSoftness ?? 12f;
         _lighting.ShadowDarkness = _set.ShadowDarkness ?? 0.8f;
@@ -124,6 +125,19 @@ public sealed class GameLook
         Report(LayFloor(Occlusion(out _), Near));
         Report(LayWalls(Near));
         FadeRock(Near);
+    }
+
+    /// <summary><see cref="LookChanges.Lift"/>: SelfModulate, because fog of war owns Modulate. The side goes along, the shade at the foot doesn't.</summary>
+    private void Lift(IReadOnlyList<PlacedProp> props, TileLayer layer)
+    {
+        if (_set.Changes.Lift.Count == 0) return;
+        foreach (var ((index, _), (node, _, _)) in layer.PropSprites)
+        {
+            if (!_set.Changes.Lift.TryGetValue(props[index].TileId, out float k) || node is not Sprite2D s) continue;
+            s.SelfModulate = new Color(k, k, k);
+            foreach (var child in s.GetChildren())
+                if (child is Sprite2D { Material: ShaderMaterial } side) side.SelfModulate = s.SelfModulate;
+        }
     }
 
     private const string FadeNode = "RockFade";

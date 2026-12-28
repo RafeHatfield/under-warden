@@ -18,6 +18,9 @@ public sealed class LookChanges
     /// <summary>Worn paths: how much of their shine and of their change of hue is kept. 1 and 1 is the approved floor.</summary>
     public (float Shine, float Hue)? WornPath { get; private init; }
 
+    /// <summary>Dark things that sink into a dark wall: how many times more light their pictures take, by picture.</summary>
+    public IReadOnlyDictionary<int, float> Lift { get; private init; } = new Dictionary<int, float>();
+
     /// <summary>How far, in art pixels, the outer rock fades into the dark before it ends. 0: it ends in a straight line.</summary>
     public int RockFade { get; private init; }
 
@@ -53,9 +56,14 @@ public sealed class LookChanges
                 glows[g.GetProperty("tile").GetInt32()] = new Glow(new Color(g.GetProperty("color").GetString()!), F(g, "energy"),
                     F(g, "radiusTiles"), F(g, "y"), F(g, "own"), F(g, "ownFrom"));
 
+        var lift = new Dictionary<int, float>();
+        if (Get("lift") is { } li)
+            foreach (var t in li.GetProperty("things").EnumerateArray()) lift[t.GetProperty("tile").GetInt32()] = F(t, "times");
+
         return new LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
+            Lift = lift,
             RockFade = Get("rockFade") is { } rf ? (int)F(rf, "pixels") : 0,
             Glows = glows,
             Names = names.Count == 0 ? "none" : string.Join(",", names),
