@@ -1,0 +1,49 @@
+Round 04-again: done. 40 of 40 made; 25 kept the drawing's shape. Credits before 3226, after 3186 (40 spent).
+Run by the overnight watcher, 2026-12-27 23:59 PST, from 1e685022.
+
+== --go printed (one 'made, 1 credit' line per picture left out):
+credits before: 3226.0
+ALL 40 MADE. Credits after: 3186.0; the calls reported 40
+
+== --check printed:
+sasha_s190_1343             outline  0.96  drift  0.00  match  0.83  SHAPE HELD
+sasha_s190_1344             outline  0.98  drift  0.00  match  0.84  SHAPE HELD
+sasha_s190_1345             outline  0.98  drift  0.00  match  0.86  SHAPE HELD
+sasha_s190_1346             outline  0.96  drift  0.00  match  0.76  SHAPE HELD
+sasha_s190_1347             outline  0.98  drift  0.00  match  0.88  SHAPE HELD
+sasha_s190_1348             outline  0.99  drift  0.00  match  0.83  SHAPE HELD
+sasha_s190_1349             outline  0.98  drift  0.00  match  0.82  SHAPE HELD
+sasha_s190_1350             outline  0.98  drift  0.00  match  0.84  SHAPE HELD
+sasha_s210_1343             outline  0.98  drift  0.00  match  0.86  SHAPE HELD
+sasha_s210_1344             outline  0.97  drift  0.00  match  0.87  SHAPE HELD
+sasha_s210_1345             outline  0.98  drift  0.00  match  0.89  SHAPE HELD
+sasha_s210_1346             outline  0.97  drift  0.00  match  0.87  SHAPE HELD
+sasha_s210_1347             outline  0.99  drift  0.00  match  0.89  SHAPE HELD
+sasha_s210_1348             outline  1.00  drift  0.00  match  0.85  SHAPE HELD
+sasha_s210_1349             outline  0.99  drift  0.00  match  0.87  SHAPE HELD
+sasha_s210_1350             outline  0.98  drift  0.00  match  0.90  SHAPE HELD
+skeleton_s180_1340          outline  0.86  drift  0.00  match  0.56  shape moved, look at it
+skeleton_s180_1341          outline  0.89  drift  0.00  match  0.59  shape moved, look at it
+skeleton_s180_1342          outline  0.89  drift  0.00  match  0.66  SHAPE HELD
+skeleton_s180_1343          outline  0.91  drift  0.00  match  0.59  shape moved, look at it
+skeleton_s210_1340          outline  0.91  drift  0.00  match  0.70  SHAPE HELD
+skeleton_s210_1341          outline  0.92  drift  0.00  match  0.70  SHAPE HELD
+skeleton_s210_1342          outline  0.94  drift  0.00  match  0.78  SHAPE HELD
+skeleton_s210_1343          outline  0.92  drift  0.00  match  0.74  SHAPE HELD
+cave_spider_s180_1340       outline  0.76  drift  0.00  match  0.31  shape moved, look at it
+cave_spider_s180_1341       outline  0.80  drift  0.00  match  0.29  shape moved, look at it
+cave_spider_s180_1342       outline  0.84  drift  0.00  match  0.33  shape moved, look at it
+cave_spider_s180_1343       outline  0.81  drift  0.00  match  0.28  shape moved, look at it
+cave_spider_s210_1340       outline  0.84  drift  0.00  match  0.42  shape moved, look at it
+cave_spider_s210_1341       outline  0.85  drift  0.00  match  0.46  shape moved, look at it
+cave_spider_s210_1342       outline  0.92  drift  0.00  match  0.52  shape moved, look at it
+cave_spider_s210_1343       outline  0.91  drift  0.00  match  0.54  shape moved, look at it
+fire_beetle_s180_1340       outline  0.96  drift  0.00  match  0.57  shape moved, look at it
+fire_beetle_s180_1341       outline  0.95  drift  0.00  match  0.56  shape moved, look at it
+fire_beetle_s180_1342       outline  0.92  drift  0.00  match  0.54  shape moved, look at it
+fire_beetle_s180_1343       outline  0.93  drift  0.00  match  0.53  shape moved, look at it
+fire_beetle_s210_1340       outline  0.97  drift  0.00  match  0.66  SHAPE HELD
+fire_beetle_s210_1341       outline  0.96  drift  0.00  match  0.68  SHAPE HELD
+fire_beetle_s210_1342       outline  0.96  drift  0.00  match  0.71  SHAPE HELD
+fire_beetle_s210_1343       outline  0.96  drift  0.00  match  0.63  SHAPE HELD
+40 of 40 pictures are here, 25 kept the drawing's shape.
