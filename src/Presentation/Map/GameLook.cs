@@ -71,6 +71,7 @@ public sealed class GameLook
         Tier1BoundaryWall.Active = true;
         Tier1BoundaryWall.Quiet = true;
 
+        _lighting.GlideSeconds = _set.Changes.LampGlide;
         _lighting.Detach();
         _lighting.Attach(gameView, renderer.TileWidth, renderer.TileHeight, state.ControlledEntity.X, state.ControlledEntity.Y);
 

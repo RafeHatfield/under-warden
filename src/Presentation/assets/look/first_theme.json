@@ -28,6 +28,10 @@
       "_why": "#184. Worn stones are painted up to 12% toward green and come out nearly half as bright again under the lamp. A review room has one such path; a game floor has them in half its rooms, where they read as a yellow green patch. Hue and shine are what is kept of each.",
       "shine": 0.4, "hue": 0.2
     },
+    "lampGlide": {
+      "_why": "The lamp jumped a whole square at each step, and every shadow in the room with it. Now it moves there in the time the camera takes.",
+      "seconds": 0.12
+    },
     "lift": {
       "_why": "These are drawn darker than the rest and stand on a dark wall, so at the lamp's edge they were a dark patch. times is how much more light the picture takes; the picture itself is unchanged.",
       "things": [

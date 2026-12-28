@@ -18,6 +18,9 @@ public sealed class LookChanges
     /// <summary>Worn paths: how much of their shine and of their change of hue is kept. 1 and 1 is the approved floor.</summary>
     public (float Shine, float Hue)? WornPath { get; private init; }
 
+    /// <summary>Seconds the lamp takes to follow the hero one step. 0: it is there at once.</summary>
+    public float LampGlide { get; private init; }
+
     /// <summary>Dark things that sink into a dark wall: how many times more light their pictures take, by picture.</summary>
     public IReadOnlyDictionary<int, float> Lift { get; private init; } = new Dictionary<int, float>();
 
@@ -63,6 +66,7 @@ public sealed class LookChanges
         return new LookChanges
         {
             WornPath = Get("wornPath") is { } wp ? (F(wp, "shine"), F(wp, "hue")) : null,
+            LampGlide = Get("lampGlide") is { } lg ? F(lg, "seconds") : 0f,
             Lift = lift,
             RockFade = Get("rockFade") is { } rf ? (int)F(rf, "pixels") : 0,
             Glows = glows,
