@@ -1,0 +1,129 @@
+Round 01-monsters: done. 120 of 120 made; 69 kept the drawing's shape. Credits before 3466, after 3346 (120 spent).
+Run by the overnight watcher, 2026-12-27 23:35 PST, from 21d7bdcc.
+
+== --go printed (one 'made, 1 credit' line per picture left out):
+credits before: 3466.0
+ALL 120 MADE. Credits after: 3346.0; the calls reported 120
+
+== --check printed:
+orc_capped_s150_1337        outline  0.89  drift  0.00  match  0.48  shape moved, look at it
+orc_capped_s150_1338        outline  0.89  drift  1.00  match  0.38  shape moved, look at it
+orc_capped_s150_1339        outline  0.88  drift  0.00  match  0.39  shape moved, look at it
+orc_capped_s190_1337        outline  0.92  drift  0.00  match  0.64  SHAPE HELD
+orc_capped_s190_1338        outline  0.94  drift  0.00  match  0.61  SHAPE HELD
+orc_capped_s190_1339        outline  0.92  drift  0.00  match  0.60  shape moved, look at it
+orc_capped_s225_1337        outline  0.96  drift  0.00  match  0.75  SHAPE HELD
+orc_capped_s225_1338        outline  0.98  drift  0.00  match  0.79  SHAPE HELD
+orc_capped_s225_1339        outline  0.97  drift  0.00  match  0.77  SHAPE HELD
+orc_shaman_s150_1337        outline  0.86  drift  0.00  match  0.45  shape moved, look at it
+orc_shaman_s150_1338        outline  0.87  drift  0.00  match  0.47  shape moved, look at it
+orc_shaman_s150_1339        outline  0.86  drift  0.00  match  0.48  shape moved, look at it
+orc_shaman_s190_1337        outline  0.95  drift  0.00  match  0.69  SHAPE HELD
+orc_shaman_s190_1338        outline  0.92  drift  0.00  match  0.61  SHAPE HELD
+orc_shaman_s190_1339        outline  0.91  drift  0.00  match  0.62  SHAPE HELD
+orc_shaman_s225_1337        outline  0.96  drift  0.00  match  0.76  SHAPE HELD
+orc_shaman_s225_1338        outline  0.93  drift  0.00  match  0.68  SHAPE HELD
+orc_shaman_s225_1339        outline  0.95  drift  0.00  match  0.76  SHAPE HELD
+orc_skirmisher_s150_1337    outline  0.82  drift  0.00  match  0.38  shape moved, look at it
+orc_skirmisher_s150_1338    outline  0.82  drift  0.00  match  0.35  shape moved, look at it
+orc_skirmisher_s150_1339    outline  0.81  drift  0.00  match  0.21  shape moved, look at it
+orc_skirmisher_s190_1337    outline  0.92  drift  0.00  match  0.63  SHAPE HELD
+orc_skirmisher_s190_1338    outline  0.89  drift  0.00  match  0.55  shape moved, look at it
+orc_skirmisher_s190_1339    outline  0.90  drift  0.00  match  0.61  SHAPE HELD
+orc_skirmisher_s225_1337    outline  0.94  drift  0.00  match  0.72  SHAPE HELD
+orc_skirmisher_s225_1338    outline  0.94  drift  0.00  match  0.70  SHAPE HELD
+orc_skirmisher_s225_1339    outline  0.95  drift  0.00  match  0.81  SHAPE HELD
+orc_brute_s150_1337         outline  0.94  drift  0.00  match  0.51  shape moved, look at it
+orc_brute_s150_1338         outline  0.92  drift  0.00  match  0.47  shape moved, look at it
+orc_brute_s150_1339         outline  0.93  drift  0.00  match  0.49  shape moved, look at it
+orc_brute_s190_1337         outline  0.96  drift  0.00  match  0.68  SHAPE HELD
+orc_brute_s190_1338         outline  0.97  drift  0.00  match  0.74  SHAPE HELD
+orc_brute_s190_1339         outline  0.97  drift  0.00  match  0.70  SHAPE HELD
+orc_brute_s225_1337         outline  0.98  drift  0.00  match  0.80  SHAPE HELD
+orc_brute_s225_1338         outline  0.98  drift  0.00  match  0.80  SHAPE HELD
+orc_brute_s225_1339         outline  0.98  drift  0.00  match  0.76  SHAPE HELD
+troll_s150_1337             outline  0.89  drift  0.00  match  0.39  shape moved, look at it
+troll_s150_1338             outline  0.88  drift  0.00  match  0.38  shape moved, look at it
+troll_s150_1339             outline  0.91  drift  0.00  match  0.37  shape moved, look at it
+troll_s190_1337             outline  0.95  drift  0.00  match  0.61  SHAPE HELD
+troll_s190_1338             outline  0.96  drift  0.00  match  0.70  SHAPE HELD
+troll_s190_1339             outline  0.93  drift  0.00  match  0.54  shape moved, look at it
+troll_s225_1337             outline  0.95  drift  0.00  match  0.67  SHAPE HELD
+troll_s225_1338             outline  0.98  drift  0.00  match  0.76  SHAPE HELD
+troll_s225_1339             outline  0.96  drift  0.00  match  0.70  SHAPE HELD
+skeleton_s150_1337          outline  0.89  drift  0.00  match  0.58  shape moved, look at it
+skeleton_s150_1338          outline  0.87  drift  0.00  match  0.59  shape moved, look at it
+skeleton_s150_1339          outline  0.88  drift  0.00  match  0.53  shape moved, look at it
+skeleton_s190_1337          outline  0.91  drift  0.00  match  0.72  SHAPE HELD
+skeleton_s190_1338          outline  0.91  drift  0.00  match  0.68  SHAPE HELD
+skeleton_s190_1339          outline  0.92  drift  0.00  match  0.69  SHAPE HELD
+skeleton_s225_1337          outline  0.90  drift  0.00  match  0.65  SHAPE HELD
+skeleton_s225_1338          outline  0.94  drift  0.00  match  0.76  SHAPE HELD
+skeleton_s225_1339          outline  0.94  drift  0.00  match  0.77  SHAPE HELD
+necromancer_s150_1337       outline  0.94  drift  0.00  match  0.50  shape moved, look at it
+necromancer_s150_1338       outline  0.90  drift  0.00  match  0.43  shape moved, look at it
+necromancer_s150_1339       outline  0.92  drift  0.00  match  0.50  shape moved, look at it
+necromancer_s190_1337       outline  0.97  drift  0.00  match  0.76  SHAPE HELD
+necromancer_s190_1338       outline  0.98  drift  0.00  match  0.75  SHAPE HELD
+necromancer_s190_1339       outline  0.98  drift  0.00  match  0.76  SHAPE HELD
+necromancer_s225_1337       outline  0.98  drift  0.00  match  0.79  SHAPE HELD
+necromancer_s225_1338       outline  0.99  drift  0.00  match  0.85  SHAPE HELD
+necromancer_s225_1339       outline  0.99  drift  0.00  match  0.83  SHAPE HELD
+web_spider_s150_1337        outline  0.85  drift  0.00  match  0.60  shape moved, look at it
+web_spider_s150_1338        outline  0.82  drift  0.00  match  0.55  shape moved, look at it
+web_spider_s150_1339        outline  0.82  drift  0.00  match  0.55  shape moved, look at it
+web_spider_s190_1337        outline  0.93  drift  0.00  match  0.68  SHAPE HELD
+web_spider_s190_1338        outline  0.91  drift  0.00  match  0.66  SHAPE HELD
+web_spider_s190_1339        outline  0.86  drift  0.00  match  0.59  shape moved, look at it
+web_spider_s225_1337        outline  0.92  drift  0.00  match  0.68  SHAPE HELD
+web_spider_s225_1338        outline  0.94  drift  0.00  match  0.72  SHAPE HELD
+web_spider_s225_1339        outline  0.93  drift  0.00  match  0.75  SHAPE HELD
+large_slime_s150_1337       outline  0.96  drift  0.00  match  0.45  shape moved, look at it
+large_slime_s150_1338       outline  0.95  drift  1.00  match  0.30  shape moved, look at it
+large_slime_s150_1339       outline  0.96  drift  0.00  match  0.49  shape moved, look at it
+large_slime_s190_1337       outline  0.99  drift  0.00  match  0.55  shape moved, look at it
+large_slime_s190_1338       outline  0.98  drift  0.00  match  0.61  SHAPE HELD
+large_slime_s190_1339       outline  0.99  drift  0.00  match  0.60  SHAPE HELD
+large_slime_s225_1337       outline  0.99  drift  0.00  match  0.64  SHAPE HELD
+large_slime_s225_1338       outline  0.99  drift  0.00  match  0.75  SHAPE HELD
+large_slime_s225_1339       outline  0.99  drift  0.00  match  0.75  SHAPE HELD
+cave_spider_s150_1337       outline  0.76  drift  0.00  match  0.24  shape moved, look at it
+cave_spider_s150_1338       outline  0.77  drift  0.00  match  0.18  shape moved, look at it
+cave_spider_s150_1339       outline  0.81  drift  0.00  match  0.31  shape moved, look at it
+cave_spider_s190_1337       outline  0.87  drift  0.00  match  0.40  shape moved, look at it
+cave_spider_s190_1338       outline  0.90  drift  0.00  match  0.44  shape moved, look at it
+cave_spider_s190_1339       outline  0.87  drift  0.00  match  0.45  shape moved, look at it
+cave_spider_s225_1337       outline  0.92  drift  0.00  match  0.51  shape moved, look at it
+cave_spider_s225_1338       outline  0.90  drift  0.00  match  0.47  shape moved, look at it
+cave_spider_s225_1339       outline  0.94  drift  0.00  match  0.66  SHAPE HELD
+fire_beetle_s150_1337       outline  0.90  drift  0.00  match  0.48  shape moved, look at it
+fire_beetle_s150_1338       outline  0.91  drift  0.00  match  0.47  shape moved, look at it
+fire_beetle_s150_1339       outline  0.89  drift  0.00  match  0.45  shape moved, look at it
+fire_beetle_s190_1337       outline  0.93  drift  0.00  match  0.57  shape moved, look at it
+fire_beetle_s190_1338       outline  0.94  drift  0.00  match  0.50  shape moved, look at it
+fire_beetle_s190_1339       outline  0.88  drift  0.00  match  0.47  shape moved, look at it
+fire_beetle_s225_1337       outline  0.97  drift  0.00  match  0.66  SHAPE HELD
+fire_beetle_s225_1338       outline  0.96  drift  0.00  match  0.65  SHAPE HELD
+fire_beetle_s225_1339       outline  0.97  drift  0.00  match  0.79  SHAPE HELD
+slime_s150_1337             outline  0.95  drift  0.00  match  0.51  shape moved, look at it
+slime_s150_1338             outline  0.94  drift  0.00  match  0.44  shape moved, look at it
+slime_s150_1339             outline  0.96  drift  1.00  match  0.44  shape moved, look at it
+slime_s190_1337             outline  0.98  drift  0.00  match  0.63  SHAPE HELD
+slime_s190_1338             outline  0.95  drift  0.00  match  0.49  shape moved, look at it
+slime_s190_1339             outline  0.98  drift  0.00  match  0.50  shape moved, look at it
+slime_s225_1337             outline  0.99  drift  0.00  match  0.71  SHAPE HELD
+slime_s225_1338             outline  0.99  drift  0.00  match  0.71  SHAPE HELD
+slime_s225_1339             outline  0.99  drift  0.00  match  0.65  SHAPE HELD
+sasha_s190_1340             outline  0.96  drift  0.00  match  0.80  SHAPE HELD
+sasha_s190_1341             outline  0.98  drift  0.00  match  0.86  SHAPE HELD
+sasha_s190_1342             outline  0.99  drift  0.00  match  0.83  SHAPE HELD
+sasha_s225_1340             outline  0.98  drift  0.00  match  0.89  SHAPE HELD
+sasha_s225_1341             outline  0.99  drift  0.00  match  0.89  SHAPE HELD
+sasha_s225_1342             outline  1.00  drift  0.00  match  0.90  SHAPE HELD
+orc_s190_1340               outline  0.94  drift  0.00  match  0.72  SHAPE HELD
+orc_s190_1341               outline  0.93  drift  0.00  match  0.63  SHAPE HELD
+orc_s190_1342               outline  0.93  drift  0.00  match  0.68  SHAPE HELD
+orc_s225_1340               outline  0.96  drift  0.00  match  0.75  SHAPE HELD
+orc_s225_1341               outline  0.96  drift  0.00  match  0.77  SHAPE HELD
+orc_s225_1342               outline  0.96  drift  0.00  match  0.74  SHAPE HELD
+120 of 120 pictures are here, 69 kept the drawing's shape.
