@@ -224,11 +224,10 @@ public static partial class Tier1BoundaryWall
         return true;
     }
 
-    /// <summary>Drop any overlay this class put on a cell, so a re-lay never stacks two.</summary>
     /// <summary>
     /// #228: the same mark twice within a few squares of one wall reads as a stamp. True when a square at most
-    /// <paramref name="spacing"/> to the west on this wall would draw the same kind (the three pictures of a kind differ only in where they sit), and then this square goes without. It asks the
-    /// rule and not the sprites, so a few squares laid again round a found door come out as they were. 0: never.
+    /// <paramref name="spacing"/> to the west on this wall would draw the same kind (a kind's three pictures differ only in where
+    /// they sit), and then this square goes without. It asks the rule and not the sprites, so a few squares laid again round a found door come out as they were. 0: never.
     /// </summary>
     private static bool MarkRepeats(GameMap map, int x, int y, int spacing, System.Func<int, bool> bound, System.Func<int, string> kind)
     {
@@ -240,6 +239,7 @@ public static partial class Tier1BoundaryWall
         return false;
     }
 
+    /// <summary>Drop any overlay this class put on a cell, so a re-lay never stacks two.</summary>
     private static void ClearOverlays(Sprite2D s)
     {
         foreach (var n in new[] { FaceNode, BindNode }.Concat(SideNodes))
