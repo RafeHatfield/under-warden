@@ -612,16 +612,21 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 - **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
 - **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
   For the same reason things hung on a wall are drawn behind the head of whoever stands below them, and a health bar sits just above what is drawn, so a troll's is higher than a spider's.
-- **The dead lie down.** Before, the living picture was turned on its side, and its light turned with it. Now the figure's parts are turned (`lying()`), so the light still comes from
-  above. A spider lies on its back. A slime runs out and leaves its bones. The game dims them.
+- **The dead lie down.** The game used to turn the living picture on its side. Turning the figure's parts instead looked no better on anyone with a face: a standing orc on his side, eyes open.
+  So orcs, the troll and the necromancer have a body drawn for it (`fallen.py`): slumped, half as high as in life, limbs where they fell, the head back with the eyes shut, what they held beside
+  them, and no lit edge along the top. A skeleton falls as it stood, a spider lies on its back, and a slime runs out and leaves its bones. All lose a fifth of their color, and the game dims them.
+- **Only the troll hides things.** He covers most of the square straight behind him: up to 92% of a ring, 80% of a small slime, 62% of a chest. A brute or an orc covers about a third of an item there, and
+  nobody hides anything beside them. Measured on the pictures.
 
 ![The dead](drawing-method/the-dead.png)
+
+![The dead beside the living, at phone size](drawing-method/the-dead-in-rooms.png)
 
 - **In the bag** a picture is cut to what is drawn, put in the middle, and only made whole times bigger (`ItemIcon.cs`), because 32 px stretched over 58 px makes uneven pixels.
 - **An unknown ring shows the tagged ring** on the floor, in the bag and in the gear screen.
 - **Stand-ins.** Monsters and items that are met only below floor 6 borrow the nearest picture here. They are marked STAND-INS in the tileset file. Four things that never had a picture, both bows and
   both special arrows, show as a tied bundle.
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py` and `into_game.py`.
+The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)

@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
-import cast, effects, figure, gear, items, monsters
+import cast, effects, fallen, gear, items, monsters
 from figure import SLIM, V, Fig, shade
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "src", "Presentation", "assets", "cast"))
@@ -55,6 +55,11 @@ def settled(a, foot=2):
     o = np.zeros((SIDE, SIDE, 4), np.uint8); o[SIDE - foot - h:SIDE - foot, (SIDE - w) // 2:(SIDE - w) // 2 + w] = a; return o
 
 
+def dull(a, by=.2):
+    """a little of the color gone, as from anything that has lain a while"""
+    o = a.astype(float); o[..., :3] += (o[..., :3] @ V(.3, .59, .11))[..., None] * by - o[..., :3] * by; return o.round().astype(np.uint8)
+
+
 def on_canvas(a):
     """onto 64 x 64, middle on middle and foot on foot"""
     h, w = a.shape[:2]; o = np.zeros((SIDE, SIDE, 4), np.uint8); o[SIDE - h:, (SIDE - w) // 2:(SIDE - w) // 2 + w] = a; return o
@@ -66,8 +71,9 @@ ON_BACK = {"cave_spider", "web_spider", "fire_beetle"}
 
 
 def lying(name, f):
-    """The same figure on the floor, its head to the right. Its parts are turned, not its picture, so the light still falls from above.
-    A creature lies on its back with its legs in the air, and a slime runs out into a puddle."""
+    """Dead, on the floor, its head to the right, and always lit from above. Who had a face has a body drawn for it (fallen.py). A skeleton's parts
+    are turned on their side, a creature lies on its back with its legs in the air, and a slime runs out into a puddle."""
+    if name in fallen.ALL: return settled(fallen.ALL[name]().draw(SIDE + 16, SIDE + 16, foot=16))
     if name in PUDDLE:
         (x, z, w, h), = (PUDDLE[name],); col = f.parts[0][1]; p = Fig(near=-h)
         p.blob([((0, z, 0), (w, 2.6, h)), ((w * .62, z, -h * .7), (w * .5, 2, h * .5)), ((-w * .7, z, h * .35), (w * .45, 2, h * .5))], 1.2, col, "puddle").ball((-w * .35, z + 1.6, h * .1), (w * .3, 1.6, h * .3), col, "lump", lift=1.12)
@@ -116,7 +122,7 @@ def made():
     out = {}
     for n, f in FIGURES.items():
         fig = f(); out[f"figures/{n}_1"] = finished_figure(n) if n in PICKED else fig.draw(SIDE, SIDE); out[f"figures/{n}_1_contact"] = shade(out[f"figures/{n}_1"])
-        if n != "sasha": out[f"figures/{n}_dead"] = a = lying(n, f()); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
+        if n != "sasha": out[f"figures/{n}_dead"] = a = dull(lying(n, f())); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
     for n, (a, flat) in item_pictures().items():
         if n in PICKED: a = finished(n, PICKED[n])
         out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)
