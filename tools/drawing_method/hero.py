@@ -23,7 +23,7 @@ CAPES = dict(
     black=dict(out=(58, 58, 74), inn=(162, 167, 180), mud=(48, 44, 52), hem=.4, wide=10.6, worn='both', turn=7),
     pale=dict(out=(226, 214, 186), inn=(140, 128, 110), mud=(164, 146, 120), hem=.4, wide=10.6, worn='both'))       # undyed wool, the shirt's own color
 
-REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0.)
+REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0., blade=None)
 
 
 def sheet(f, z0, z1, w0, w1, dp, x, d, a0, a1, col, grp, thick=.55, below=99., folds=5, deep=.7, sway=0., lift=0., cut=0., **k):
@@ -77,6 +77,9 @@ def sasha(look='clear', near=-2.5, wear=None, **pose):
         f.limb(ch(*sh), e, 2.4, r, g('coat'), 'arm' + n).limb(e, w, 1.9, 1.7, g('coat'), 'arm' + n)
         if look != 'today': f.ball(((w[0] + hnd[0]) / 2, (w[1] + hnd[1]) / 2 + .2, (w[2] + hnd[2]) / 2), (1.9, 1.0, 1.7), g('linen'), 'wrist' + n)
         f.ball(hnd, (1.8, 1.8, 1.6), g('skin'), 'hand' + n, lift=1.1); f.grip('main_hand' if n == 'R' else 'off_hand', hnd)
+    if p['blade']:                                                               # what he holds, from the named point of his main hand. The game will lay the weapon he carries here
+        h = f.grips['main_hand']; u = np.asarray(p['blade'], float); L = np.linalg.norm(u); u /= L; at = lambda k: tuple(h + u * k)
+        f.limb(at(-2.6), at(1.2), 1.0, 1.0, g('strap'), 'hilt').limb(at(1.6), at(2.2), 1.7, 1.7, g('brass'), 'guard', deep=.6).limb(at(2.6), at(L), 1.35, .55, seen(0, c=(206, 214, 224))['c'], 'blade', lift=1.1)
     f.limb(hip(5.8, 12.6, -1.4), hip(8.4 + p['hem'] * .5, 6.0, 2.2), 1.1, .8, g('strap'), 'sheath')
     f.limb(hip(-3.6, 13.4, -3.6), hip(-3.1, 7.4, -3.4), 1.0, .8, g('brass'), 'wand').ball(hip(-3.7, 14.8, -3.6), (1.5, 1.5, 1.4), g('brass'), 'wand', lift=1.2)
     f.limb(ch(0, 21.4, 1), hd(-.2, 24, 1), 1.8, 1.7, g('skin'), 'neck', lift=.86)
@@ -118,3 +121,13 @@ FRAMES = dict(
     idle_2=dict(chest=(0, -1), head=(0, -1), handR=(0, -.6, 0), handL=(0, -.6, 0), tail=-1.),
     walk_1=dict(hip=(0, 1), chest=(0, 1), head=(0, 1), footR=(0, 0, -.6), kneeR=(0, 1.0, -2.6), footL=(-.4, 2.4, 2), kneeL=(-.4, 1.6, 0), handR=(.6, .6, 2.2), handL=(.6, -.4, -2.2), hem=-1., tail=1.8),
     walk_2=dict(chest=(.4, 0), head=(.4, 0), footL=(-.4, .3, -2.2), kneeL=(-.3, .4, -2.6), footR=(.4, 3.2, 2.4), kneeR=(0, 2.0, 0), handR=(-.6, .6, -2.4), handL=(-.4, 1.0, 1.4), hem=1., tail=.4))
+
+# Attack: one motion, no wind-up (his card). He steps in on the good leg and the blade is already coming round; then it is past, and the cape follows. Hit: he takes it low, chin down
+# and knees bent, arms close. Shown to Rafe first: not in the game.
+ACTS = dict(
+    attack_1=dict(hip=(-.6, -1), chest=(-1.4, -1.2), head=(-1.6, -1.4), tilt=-.4, footR=(-1.6, .2, -.6), kneeR=(-1.6, -.4, -2.6), footL=(1.6, 0, 1.4), kneeL=(1.0, -.6, .6),
+                  handR=(-3.6, 6.4, -4.6), handL=(1.2, 1.4, 1.6), hem=.8, tail=1.6, blade=(-9, 7, -3)),
+    attack_2=dict(hip=(-.4, -1.2), chest=(.2, -1.6), head=(-.2, -1.8), footR=(-1.6, .2, -.6), kneeR=(-1.6, -.4, -2.6), footL=(1.6, 0, 1.4), kneeL=(1.0, -.6, .6),
+                  handR=(8.4, 6.0, -6.4), handL=(1.6, 1.0, 2), hem=-.6, tail=-1.2, blade=(10.5, 1, -2)),
+    hit=dict(hip=(.8, -1.6), chest=(1.4, -2.4), head=(1.0, -3.4), tilt=.6, footR=(-.8, 0, 0), kneeR=(-1.0, -.8, -1.6), footL=(1.0, 0, .6), kneeL=(1.2, -.8, -.8),
+             handR=(3.6, 6.4, -4), handL=(-2.4, 3.0, -2.2), hem=.8, tail=-1.6))
