@@ -34,6 +34,10 @@ public sealed class SpriteMapping
     /// </summary>
     public string PlayerSprite => _config.PlayerSprite;
 
+    /// <summary>How many pictures the player has for standing, then for walking. 0 = he stays still.</summary>
+    public int PlayerIdleFrames => _config.PlayerIdleFrames;
+    public int PlayerWalkFrames => _config.PlayerWalkFrames;
+
     /// <summary>Tileset identifier (e.g. "ultimate_fantasy"). Used by UI to reflect current selection.</summary>
     public string TilesetId => _config.Id;
 
