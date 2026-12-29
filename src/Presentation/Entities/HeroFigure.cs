@@ -16,14 +16,16 @@ public sealed partial class HeroFigure : Node
 
     private readonly Sprite2D _host = null!;
     private readonly Texture2D[] _pictures = [];
+    /// <summary>Held only so that the shades stay loaded: a step must not read a file.</summary>
+    private readonly Texture2D?[] _shades = [];
     private readonly HeroGait _gait = null!;
     private Vector2 _at;
 
     public HeroFigure() { }                                    // the engine wants one
 
-    private HeroFigure(Sprite2D host, Texture2D[] pictures, HeroGait gait)
+    private HeroFigure(Sprite2D host, Texture2D[] pictures, Texture2D?[] shades, HeroGait gait)
     {
-        (Name, _host, _pictures, _gait, _at) = ("HeroFigure", host, pictures, gait, host.Position);
+        (Name, _host, _pictures, _shades, _gait, _at) = ("HeroFigure", host, pictures, shades, gait, host.Position);
     }
 
     /// <summary>False while he lunges at someone: that is not a step.</summary>
@@ -38,13 +40,15 @@ public sealed partial class HeroFigure : Node
         var args = OS.GetCmdlineArgs();
         if (args.Contains("--art-scene-capture") && !args.Contains("--moving")) return null;
         var pictures = new Texture2D[idle + walk];
+        var shades = new Texture2D?[idle + walk];
         for (int i = 0; i < pictures.Length; i++)
         {
             var path = sprites.GetFramePath(sprites.PlayerSprite, i + 1);
             if (!ResourceLoader.Exists(path)) { GD.PrintErr($"[HeroFigure] missing picture, he stays still: {path}"); return null; }
             pictures[i] = GD.Load<Texture2D>(path);
+            shades[i] = ContactShade.Of(pictures[i]);
         }
-        var figure = new HeroFigure(host, pictures, new HeroGait(idle, walk));
+        var figure = new HeroFigure(host, pictures, shades, new HeroGait(idle, walk));
         host.AddChild(figure);
         return figure;
     }

@@ -10,20 +10,26 @@ internal static class ContactShade
 {
     private const string NodeName = "ContactShade";
 
+    /// <summary>The shade that belongs to a picture, or null.</summary>
+    public static Texture2D? Of(Texture2D? picture)
+    {
+        var path = picture?.ResourcePath;
+        if (string.IsNullOrEmpty(path) || !path.EndsWith(".png")) return null;
+        var shadePath = path[..^4] + "_contact.png";
+        return ResourceLoader.Exists(shadePath) ? GD.Load<Texture2D>(shadePath) : null;
+    }
+
     /// <summary>Lay the shade of the host's own picture under it. Call again when the picture changes.</summary>
     public static void Attach(Sprite2D host)
     {
         if (host.GetNodeOrNull<Sprite2D>(NodeName) is { } old) old.SafeFree();
 
-        var path = host.Texture?.ResourcePath;
-        if (string.IsNullOrEmpty(path) || !path.EndsWith(".png")) return;
-        var shadePath = path[..^4] + "_contact.png";
-        if (!ResourceLoader.Exists(shadePath)) return;
+        if (Of(host.Texture) is not { } texture) return;
 
         host.AddChild(new Sprite2D
         {
             Name = NodeName,
-            Texture = GD.Load<Texture2D>(shadePath),
+            Texture = texture,
             Centered = true,
             Offset = host.Offset,
             ShowBehindParent = true,
@@ -31,11 +37,9 @@ internal static class ContactShade
         });
     }
 
-    /// <summary>The host shows another picture of the same figure: put that one's shade in the place of the old. Cheap enough for every step.</summary>
+    /// <summary>The host shows another picture of the same figure: put that one's shade in the place of the old.</summary>
     public static void Follow(Sprite2D host)
     {
-        if (host.GetNodeOrNull<Sprite2D>(NodeName) is not { } shade || host.Texture?.ResourcePath is not { } path || !path.EndsWith(".png")) return;
-        var shadePath = path[..^4] + "_contact.png";
-        if (ResourceLoader.Exists(shadePath)) shade.Texture = GD.Load<Texture2D>(shadePath);
+        if (host.GetNodeOrNull<Sprite2D>(NodeName) is { } shade && Of(host.Texture) is { } texture) shade.Texture = texture;
     }
 }
