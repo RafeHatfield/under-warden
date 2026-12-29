@@ -58,7 +58,43 @@ def cape(f, c, p, ch):
     f.ball(ch(2.6, 21.0, -2.8) if side else ch(-2.8, 21.0, -2.6), (1.1, 1.1, .9), cols['pin'], 'pin')
 
 
-def sasha(look='clear', near=-2.5, wear=None, **pose):
+# A hat: felt, its underside, the band, how wide the brim is (sideways, front to back), how far its rim hangs at the sides, how high the crown is, whether one side is pinned up
+# (the grey underside then faces us), and the feather: where it runs, how full it is
+FELT = (50, 46, 58)
+HATS = dict(
+    plain=dict(felt=FELT, under=(40, 36, 44), band=(96, 74, 58), brim=(8.0, 5.4), droop=1.8, high=3.0),
+    cocked=dict(felt=FELT, under=(104, 104, 120), band=(150, 152, 164), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9)),
+    feather=dict(felt=FELT, under=(104, 104, 120), band=(158, 44, 44), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9), plume=(178, 48, 46), curl=((3.0, 32.2, -3.0), (6.4, 34.8, -1.4), (10.0, 34.0, .6)), full=(1.0, 1.6, .8)),
+    plume=dict(felt=FELT, under=(104, 104, 120), band=(255, 210, 90), brim=(9.8, 5.8), droop=1.2, high=3.4, up=(4.2, 3.4), plume=(240, 228, 204), curl=((2.4, 32.4, -3.2), (5.4, 36.2, -2.2), (9.8, 36.4, 0), (13.2, 32.6, 2.2)), full=(1.5, 2.4, 2.4, 1.2)))
+
+
+def hat(f, c, hd, t, p):
+    """A wide felt hat, tipped back a little so that his face stays free. The brim is one sheet, bent by numbers. A side that is pinned up is a plate of its own against the crown"""
+    cols = seen(0, **{k: c[k] for k in ('felt', 'under', 'band', 'plume') if k in c}); C = hd(-.6 - t, 30.2, 1.0); (wx, wd) = c['brim']; stop = .34 * wx if 'up' in c else 99
+    def brim(lo, hi):
+        def make(at):
+            o = at(C)
+            def fn(q):
+                X, Z, D = (q[..., i] - o[i] for i in range(3)); r = np.sqrt((X / wx) ** 2 + (D / wd) ** 2); h = -c['droop'] * (X / wx) ** 2 - .10 * D
+                return np.maximum(np.maximum(np.maximum(Z - h - hi, h + lo - Z) * .7, (r - 1) * wd * .8), np.where(D < 2.5, X - stop, -9.))
+            return fn
+        return make
+    f._add(brim(-.1, .7), cols['felt'], 'brim', lift=1.1)._add(brim(-.8, -.1), seen(0, c=tuple(v * .5 for v in c['felt']))['c'], 'brimunder')
+    top = c['high']; f.rod((C[0], C[1], C[2]), (C[0], C[1] + top, C[2] + .3), (4.2, 3.7), cols['felt'], 'crown', lift=1.05).ball((C[0], C[1] + top, C[2] + .3), (3.7, 1.1, 3.5), cols['felt'], 'crown', lift=1.1)
+    f.rod((C[0], C[1] + .4, C[2]), (C[0], C[1] + 1.6, C[2]), 4.5, cols['band'], 'band')
+    if 'up' in c:
+        (ua, ub), n = c['up'], V(.55, 0, -.835); T = V(.835, 0, .55); M = V(C[0] + 3.6, C[1] + ub - .4, C[2] - 2.6)
+        def make(at):
+            o = at(M)
+            def fn(q): d = q - o; return (np.sqrt((d @ T / ua) ** 2 + (d[..., 1] / ub) ** 2 + ((d @ n - .12 * d[..., 1]) / .7) ** 2) - 1) * .7
+            return fn
+        f._add(make, cols['under'], 'up')
+    if 'plume' in c:
+        sw = -p['tail'] * .5; pts = [hd(x - t + sw * i * .4, z - abs(sw) * i * .1, d) for i, (x, z, d) in enumerate(c['curl'])]
+        for a, b, ra, rb in zip(pts, pts[1:], c['full'], c['full'][1:]): f.limb(a, b, ra, rb, cols['plume'], 'plume', deep=.7, lift=1.05)
+
+
+def sasha(look='clear', near=-2.5, wear=None, on=None, **pose):
     p = {**REST, **pose}; cols = COLORS.get(look, CLEAR); P = seen(0, **cols); g = P.__getitem__; f = Fig(near=near, lip=1.25)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b + (0,) * (3 - len(b))))
     hip = lambda *a: add(a, p['hip']); ch = lambda *a: add(a, p['chest']); hd = lambda *a: add(a, p['head'])
@@ -87,6 +123,7 @@ def sasha(look='clear', near=-2.5, wear=None, **pose):
     if look == 'hat':
         f.ball(hd(-.2 - t, 26.2, 2.6), (4.3, 3.6, 2.4), g('hair'), 'hair').ball(hd(-.6 - t, 29.6, .6), (8.2, 1.15, 5.6), g('linen'), 'brim').ball(hd(-.5 - t, 31.4, 1), (4.2, 2.7, 3.6), g('linen'), 'crown').rod(hd(-.5 - t, 30.0, .9), hd(-.5 - t, 31.0, .9), 4.45, g('coat'), 'band')
     else: f.ball(hd(-.6 - t, 29.4, 1.6), (4.4, 3.0, 3.8), g('hair'), 'hair', lift=1. if look == 'today' else 1.2).ball(hd(-.2 - t, 26.8, 3.0), (4.5, 3.9, 2.6), g('hair'), 'hair')
+    if on: hat(f, HATS[on], hd, t, p)
     if wear: cape(f, CAPES[wear], p, ch)
     if look.startswith('scarf'):                                                 # wound once round the neck, lying on both shoulders, the loose end over the left one
         f.limb(ch(-4.6, 21.6, .6), ch(-1.2, 20.9, -2.6), 1.7, 1.9, g('linen'), 'scarf').limb(ch(-1.2, 20.9, -2.6), ch(2.2, 20.8, -2.6), 1.9, 1.9, g('linen'), 'scarf').limb(ch(2.2, 20.8, -2.6), ch(5.2, 21.8, .8), 1.9, 1.7, g('linen'), 'scarf')
