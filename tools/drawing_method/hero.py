@@ -23,7 +23,7 @@ CAPES = dict(
     black=dict(out=(58, 58, 74), inn=(162, 167, 180), mud=(48, 44, 52), hem=.4, wide=10.6, worn='both', turn=7),
     pale=dict(out=(226, 214, 186), inn=(140, 128, 110), mud=(164, 146, 120), hem=.4, wide=10.6, worn='both'))       # undyed wool, the shirt's own color
 
-REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0., blade=None)
+REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0., blade=None, plume=(0., 0.))
 
 
 def sheet(f, z0, z1, w0, w1, dp, x, d, a0, a1, col, grp, thick=.55, below=99., folds=5, deep=.7, sway=0., lift=0., cut=0., **k):
@@ -64,8 +64,8 @@ FELT = (50, 46, 58)
 HATS = dict(
     plain=dict(felt=FELT, under=(40, 36, 44), band=(96, 74, 58), brim=(8.0, 5.4), droop=1.8, high=3.0),
     cocked=dict(felt=FELT, under=(104, 104, 120), band=(150, 152, 164), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9)),
-    feather=dict(felt=FELT, under=(104, 104, 120), band=(158, 44, 44), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9), plume=(178, 48, 46), curl=((3.0, 32.2, -3.0), (6.4, 34.8, -1.4), (10.0, 34.0, .6)), full=(1.0, 1.6, .8)),
-    plume=dict(felt=FELT, under=(104, 104, 120), band=(255, 210, 90), brim=(9.8, 5.8), droop=1.2, high=3.4, up=(4.2, 3.4), plume=(240, 228, 204), curl=((2.4, 32.4, -3.2), (5.4, 36.2, -2.2), (9.8, 36.4, 0), (13.2, 32.6, 2.2)), full=(1.5, 2.4, 2.4, 1.2)))
+    feather=dict(felt=FELT, under=(104, 104, 120), band=(158, 44, 44), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9), plume=(178, 48, 46), quill=dict(root=(3.0, 32.2, -3.0), turn=(52, -30), long=9.4), full=(.9, 1.6, 1.5, .7)),
+    plume=dict(felt=FELT, under=(104, 104, 120), band=(255, 210, 90), brim=(9.8, 5.8), droop=1.2, high=3.4, up=(4.2, 3.4), plume=(240, 228, 204), quill=dict(root=(2.4, 32.4, -3.2), turn=(66, -66), long=15.5), full=(1.3, 2.2, 2.5, 2.2, 1.0)))
 
 
 def hat(f, c, hd, t, p):
@@ -90,8 +90,17 @@ def hat(f, c, hd, t, p):
             return fn
         f._add(make, cols['under'], 'up')
     if 'plume' in c:
-        sw = -p['tail'] * .5; pts = [hd(x - t + sw * i * .4, z - abs(sw) * i * .1, d) for i, (x, z, d) in enumerate(c['curl'])]
-        for a, b, ra, rb in zip(pts, pts[1:], c['full'], c['full'][1:]): f.limb(a, b, ra, rb, cols['plume'], 'plume', deep=.7, lift=1.05)
+        plume(f, c, tuple(x - y for x, y in zip(hd(-t, 0), (0, 0, 0))), *p['plume'])
+
+
+def plume(f, c, at=(0, 0, 0), bend=0., curl=0.):
+    """One feather, pinned at the foot of the crown and drawn along a line whose heading turns evenly from root to tip. `bend` turns all of it, in degrees and most at the tip:
+    below 0 it hangs or streams out to the right, above 0 it stands up and then lies over the crown. `curl` turns the tip alone, which is what lags when it moves"""
+    q = c['quill']; (h0, h1), L, (x, z, d), n = q['turn'], q['long'], q['root'], 7; w = np.interp(np.linspace(0, 1, n + 1), np.linspace(0, 1, len(c['full'])), c['full']); col = seen(0, plume=c['plume'])['plume']
+    pt = V(x, z, d) + V(*at)
+    for i in range(n):
+        s = (i + .5) / n; h = np.radians(h0 + (h1 - h0) * s + bend * (.55 + .45 * s) + curl * s * s); to = pt + V(np.cos(h), np.sin(h), .22 * np.cos(h)) * L / n
+        f.limb(tuple(pt), tuple(to), w[i], w[i + 1], col, 'plume', deep=.7, lift=1.05); pt = to
 
 
 def sasha(look='clear', near=-2.5, wear=None, on=None, **pose):
