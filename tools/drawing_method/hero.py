@@ -14,10 +14,51 @@ CLEAR = dict(coat=(158, 44, 44), hair=(30, 27, 36), skin=(136, 78, 52), linen=(2
 FADED = {**CLEAR, 'coat': (138, 50, 44), 'trouser': (72, 74, 84)}
 COLORS = dict(today=TODAY, scarf=FADED)            # 'scarf+' is the scarf with the clearer red
 
+# A cape: outside, lining, how far down it hangs (z of its hem), half its width there, and how it is worn: 'both' shoulders, or 'side', thrown over the left one only
+CAPES = dict(
+    grey=dict(out=(162, 167, 180), inn=(96, 100, 116), mud=(116, 112, 116), hem=.4, wide=10.6, worn='both'),        # long and road grey
+    side=dict(out=(162, 167, 180), inn=(96, 100, 116), mud=(116, 112, 116), hem=8., wide=10.6, worn='side'),     # the same cloth, short, over one shoulder
+    # near black outside, the grey inside. 'black' has its front edges turned back by so many degrees, so the grey shows; 'dark' hangs shut and is one dark shape without color
+    dark=dict(out=(58, 58, 74), inn=(162, 167, 180), mud=(48, 44, 52), hem=.4, wide=10.6, worn='both'),
+    black=dict(out=(58, 58, 74), inn=(162, 167, 180), mud=(48, 44, 52), hem=.4, wide=10.6, worn='both', turn=7),
+    pale=dict(out=(226, 214, 186), inn=(140, 128, 110), mud=(164, 146, 120), hem=.4, wide=10.6, worn='both'))       # undyed wool, the shirt's own color
+
 REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0.)
 
 
-def sasha(look='clear', near=-2.5, **pose):
+def sheet(f, z0, z1, w0, w1, dp, x, d, a0, a1, col, grp, thick=.55, below=99., folds=5, deep=.7, sway=0., lift=0., cut=0., **k):
+    """A hanging piece of cloth: part of an oval pipe, from half width w1 at z1 down to w0 at z0, only between the angles a0 and a1 (degrees: 0 is his left side as we see it on
+    the right, 90 is behind him, 180 the other side). Its folds deepen towards the hem, and the hem swings by sway (sideways) and lift (backwards). cut: the hem is that much higher at a1. below: only what hangs lower than this"""
+    A0, A1 = np.radians(a0), np.radians(a1); mid, half = (A0 + A1) / 2, (A1 - A0) / 2
+    def make(at):
+        o = at((x, 0, d))
+        def fn(p):
+            t = np.clip((z1 - (p[..., 1] - o[1])) / (z1 - z0), 0, 1.2); X, D = p[..., 0] - o[0] - sway * t ** 1.6, p[..., 2] - o[2] - lift * t ** 1.6; Z = p[..., 1] - o[1]
+            w = w1 + (w0 - w1) * t ** .42; q = D / dp; a = np.arctan2(q, X); a = np.where(a < mid - np.pi, a + 2 * np.pi, a); r = np.sqrt(X ** 2 + q ** 2)
+            e = np.abs(r - w - deep * t * np.cos(a * folds * 2)) * min(dp, 1) * .75 - thick
+            hem = z0 + cut * (a - A0) / (A1 - A0)
+            return np.maximum(e, np.maximum(np.maximum(hem - Z, Z - min(z1, below)), (np.abs(a - mid) - half) * np.maximum(r, 2) * dp))
+        return fn
+    return f._add(make, col, grp, **k)
+
+
+def cape(f, c, p, ch):
+    """His cape, as TWO layers: what hangs behind him, and what lies on his shoulders. A cloak he finds later takes the same two places"""
+    cols = seen(0, out=c['out'], inn=c['inn'], mud=c['mud'], pin=(255, 210, 90)); sw, x0, y0, side = p['tail'], p['chest'][0], p['chest'][1], c['worn'] == 'side'
+    a0, a1 = (-38, 112) if side else (-38, 206); fly = 1.4 * max(sw, 0); hem = c['hem'] + .5 * abs(sw)
+    kw = dict(x=x0 + (.6 if side else 0), d=2.2, a0=a0, a1=a1, sway=sw * 1.5, lift=fly)
+    sheet(f, hem, 21.5 + y0, c['wide'], 6.4, .62, col=cols['out'], grp='cape', cut=4. if side else 0., **kw)
+    sheet(f, hem, 21.5 + y0, c['wide'], 6.4, .62, col=cols['mud'], grp='cape', thick=.75, below=c['hem'] + 2.6, cut=4. if side else 0., **kw)      # the road is on its hem
+    sheet(f, hem + .8, 21 + y0, c['wide'] - .9, 5.6, .62, col=cols['inn'], grp='lining', cut=4. if side else 0., **{**kw, 'a0': a0 + 6, 'a1': a1 - 6})
+    if 'turn' in c:                                              # its front edges are turned back, so the lining shows as a light line between the coat and the cape
+        for u0, u1 in ((a0 - 2, a0 + c['turn']), (a1 - c['turn'], a1 + 2)): sheet(f, hem, 20.0 + y0, c['wide'] + .5, 7.6, .62, col=cols['inn'], grp='turn', thick=.6, **{**kw, 'a0': u0, 'a1': u1})
+    f.limb(ch(5.0, 21.3, 2.0), ch(6.4, 18.6, 1.2), 2.7, 2.6, cols['out'], 'mantle').limb(ch(1.4, 22.2, 1.6), ch(5.0, 21.3, 2.0), 1.7, 2.5, cols['out'], 'mantle')
+    if not side: f.limb(ch(-5.0, 21.5, 2.0), ch(-6.2, 18.8, 1.2), 2.6, 2.4, cols['out'], 'mantle').limb(ch(-1.4, 22.2, 1.6), ch(-5.0, 21.5, 2.0), 1.7, 2.4, cols['out'], 'mantle')
+    else: f.limb(ch(3.4, 21.4, -1.6), ch(-4.6, 19.6, -2.2), .8, .7, cols['out'], 'cord')
+    f.ball(ch(2.6, 21.0, -2.8) if side else ch(-2.8, 21.0, -2.6), (1.1, 1.1, .9), cols['pin'], 'pin')
+
+
+def sasha(look='clear', near=-2.5, wear=None, **pose):
     p = {**REST, **pose}; cols = COLORS.get(look, CLEAR); P = seen(0, **cols); g = P.__getitem__; f = Fig(near=near, lip=1.25)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b + (0,) * (3 - len(b))))
     hip = lambda *a: add(a, p['hip']); ch = lambda *a: add(a, p['chest']); hd = lambda *a: add(a, p['head'])
@@ -43,6 +84,7 @@ def sasha(look='clear', near=-2.5, **pose):
     if look == 'hat':
         f.ball(hd(-.2 - t, 26.2, 2.6), (4.3, 3.6, 2.4), g('hair'), 'hair').ball(hd(-.6 - t, 29.6, .6), (8.2, 1.15, 5.6), g('linen'), 'brim').ball(hd(-.5 - t, 31.4, 1), (4.2, 2.7, 3.6), g('linen'), 'crown').rod(hd(-.5 - t, 30.0, .9), hd(-.5 - t, 31.0, .9), 4.45, g('coat'), 'band')
     else: f.ball(hd(-.6 - t, 29.4, 1.6), (4.4, 3.0, 3.8), g('hair'), 'hair', lift=1. if look == 'today' else 1.2).ball(hd(-.2 - t, 26.8, 3.0), (4.5, 3.9, 2.6), g('hair'), 'hair')
+    if wear: cape(f, CAPES[wear], p, ch)
     if look.startswith('scarf'):                                                 # wound once round the neck, lying on both shoulders, the loose end over the left one
         f.limb(ch(-4.6, 21.6, .6), ch(-1.2, 20.9, -2.6), 1.7, 1.9, g('linen'), 'scarf').limb(ch(-1.2, 20.9, -2.6), ch(2.2, 20.8, -2.6), 1.9, 1.9, g('linen'), 'scarf').limb(ch(2.2, 20.8, -2.6), ch(5.2, 21.8, .8), 1.9, 1.7, g('linen'), 'scarf')
         f.limb(ch(-2.8, 22.9, .4), ch(2.8, 22.7, .4), 1.5, 1.5, g('linen'), 'scarf2', deep=1.5, lift=.9)

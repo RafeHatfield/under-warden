@@ -1,7 +1,53 @@
 # Making Sasha stand out, and keeping him ready to move
 
-**Status: shown to Rafe, nothing picked.** On 2026-12-29, after playing the light-and-cast build on his phone: *"I'm concerned Sasha doesn't stand out enough. I'm not sure what the
-solution here is. We also had a lot of discussions around animation earlier, I want to make sure we're not losing any of that with our design choices"*. The game still shows the Sasha it had.
+**Status: clearer colors and the animation are settled. The cape waits on Rafe's pick.**
+
+- 2026-12-29, after playing the light-and-cast build on his phone: *"I'm concerned Sasha doesn't stand out enough. I'm not sure what the solution here is. We also had a lot of discussions around animation
+  earlier, I want to make sure we're not losing any of that with our design choices"*
+- The same day, shown the four ways below: *"Animation is good, clearer colours is definitely needed. I don't love the scarf but I like the idea, what about a cape instead? He is based on Vlad Taltos who is well
+  known for capes."*
+
+The drafts still show the Sasha they had. This branch shows him in the first cape below, to try it out: `HERO` in `tools/drawing_method/into_game.py` is the one line to change.
+
+## The capes
+
+![In his own screenshot](drawing-method/sasha-capes/capes-in-your-room.png)
+
+![Up close, as the game lights them](drawing-method/sasha-capes/capes-up-close.png)
+
+![In three rooms of the game](drawing-method/sasha-capes/capes-in-other-rooms.png)
+
+![Walking, recorded from the game's own player](drawing-method/sasha-capes/capes-walking.gif)
+
+All have the clearer colors: cleaner red coat, browner skin, slate legs, more linen. "Edge" and "Light" are measured as further down.
+
+| | Edge, open room | beside monsters | furnished | passage | Light |
+|---|---|---|---|---|---|
+| Today | 27 | 20 | 23 | 38 | 6% |
+| Clearer colors, no cape | 32 | 25 | 27 | 43 | 12% |
+| **1. Black, lined with grey** | 32 | 26 | 27 | 39 | 16% |
+| 2. Long grey | 25 | 21 | 22 | 30 | 21% |
+| 3. Short grey, over one shoulder | 30 | 26 | 27 | 39 | 19% |
+| 4. Long, undyed wool | 23 | 21 | 21 | 27 | 25% |
+
+**The pick to suggest is 1.** A light cape is quick to see in color, but its shaded side is as bright as the floor, so his outline gets weaker than today's. A black one keeps the outline. All in black he is one dark shape without
+color, so its front edges are turned back: the grey lining draws a light line between the coat and the cape. The coat stays the only red thing in the room. Black and grey also fit the man he is based on, and nothing here follows a cover
+or any other picture of him.
+What any long cape costs: he takes about a third more of his square than he did, though he is no taller.
+
+His card says *"No cape flourish"*. The cape hangs, sways by two or three pixels as he walks, and has road dirt on its hem. The line on the card changes when he picks one.
+
+**A cloak he finds later** goes where this one is. The cape is drawn as two layers, what hangs behind him and what lies on his shoulders, and bible 10.3 has one cloak layer. So his own cape is what that layer holds at the start, and a
+found cloak takes its place in its own colors. Nobody wears two. The game has no cloaks to find yet.
+
+## How he moves in the game
+
+`HeroGait.cs` picks the picture, `HeroFigure.cs` shows it and swaps the shade under him. The tileset says how many he has (`player_idle_frames`, `player_walk_frames`); with neither, he stays still as before.
+
+- Standing: one breath in 1.5 s over pictures 1 and 2. Walking: pictures 3 and 4, a foot a square, each walk starting on the other foot.
+- No walking picture shows for less than 0.08 s, so Explore doesn't flicker. A lunge at a monster is not a step. The attack and the hit still need their own pictures (bible 9.1).
+
+# The first round: four ways
 
 ## Why he blends in
 
@@ -29,7 +75,7 @@ as an eye sees it (OKLab, x 100). "Light" is how much of him is lighter than the
 | 3. A fifth bigger | 31 | 26 | 25 | 42 | 12% | Breaks "small" on his identity card: he would be taller than an orc soldier |
 | 4. Pale outline | 31 | 37 | 36 | 24 | 27% | Breaks bible 12.1 (*a pale ring is a ring*) and the card's "no rim light" |
 
-**The pick to suggest is 2.** Nothing on the floor is a pale shape on two shoulders, so it holds without color. It is on his highest part, where nothing in front of him covers it. It also moves. It is weakest in a bright
+**The pick suggested was 2.** Nothing on the floor is a pale shape on two shoulders, so it holds without color. It is on his highest part, where nothing in front of him covers it. It also moves. It is weakest in a bright
 narrow passage, where the floor itself goes pale, and still better than today there. The outline wins the numbers in two rooms, loses the passage, and makes him look cut out.
 Tried and dropped: a pale wide hat. It reads from afar, and as a cowboy.
 
@@ -48,7 +94,7 @@ Nothing blocks it for good. One choice has to be undone, and three things aren't
 
 1. **The finished Sasha is one flat picture (undo this).** The art generator made it from the drawing. It has no parts and no points, and each new frame sent through it would come back a little different, so the
    gear would swim. For anyone who moves, use the drawing from parts. That is only Sasha: the monsters stay still by rule 9.1, so their finished pictures are fine.
-2. **The game shows one picture per figure.** `EntitySpriteManager` loads picture 1 and nothing swaps it. Files are already named by number (`GetFramePath(name, frame)`), so this is an addition. The soft shade needs
+2. **The game showed one picture per figure (built since, see above).** `EntitySpriteManager` loaded picture 1 and nothing swapped it. Files are already named by number (`GetFramePath(name, frame)`), so this is an addition. The soft shade needs
    to swap along.
 3. **The named points stay in the drawing tools.** The game has to be given them, a small file beside the pictures, before gear can be laid on.
 4. **Hollowmark and the sheathed blade are drawn into the body.** They are parts of their own in `hero.py`, so they can become layers without a redraw.

@@ -4,6 +4,7 @@
     python3 tools/drawing_method/into_game.py --check    # changes nothing; fails if a file isn't what the drawings make
 
 figures/<name>_1.png          64 x 64, the feet at the foot of the picture, so one entity_y_offset (-16) stands all of them on their square
+figures/sasha_<n>.png         the hero's moving pictures, from hero.py: 1 and 2 standing, 3 and 4 walking
 figures/<name>_dead.png       64 x 64, the same figure lying on the floor, its middle in the middle
 items/<key>.png               32 x 32, one square
 effects/<name>.png            32 x 32, not lit by the lamp
@@ -19,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
-import cast, effects, fallen, gear, items, monsters
+import cast, effects, fallen, gear, hero, items, monsters
 from figure import SLIM, V, Fig, shade
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "src", "Presentation", "assets", "cast"))
@@ -32,6 +33,8 @@ PICKED = dict(
     necromancer="monsters/necromancer_s225_1337", web_spider="monsters/web_spider_s150_1339", large_slime="monsters/large_slime_s225_1339",
     slime="monsters/slime_s190_1338",
     potion_tar="potions/tar_s150_1338", potion_slowness="potions/slowness_s150_1337", potion_root="potions/root_s190_1338")
+# The hero moves, so he is the drawing from parts and not the picture that came back: that one has no joints to move (docs/SASHA-STANDS-OUT.md)
+HERO = dict(look="clear", wear="black")
 SIDE = 64
 rgba = lambda p: np.asarray(Image.open(p).convert("RGBA"))
 
@@ -123,6 +126,8 @@ def made():
     for n, f in FIGURES.items():
         fig = f(); out[f"figures/{n}_1"] = finished_figure(n) if n in PICKED else fig.draw(SIDE, SIDE); out[f"figures/{n}_1_contact"] = shade(out[f"figures/{n}_1"])
         if n != "sasha": out[f"figures/{n}_dead"] = a = dull(lying(n, f())); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
+    for i, pose in enumerate(hero.FRAMES.values(), 1):
+        out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, **pose).draw(48, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
     for n, (a, flat) in item_pictures().items():
         if n in PICKED: a = finished(n, PICKED[n])
         out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)

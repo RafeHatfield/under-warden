@@ -12,6 +12,8 @@ frame_stride: 0          # pictures go by name: {sprites_root}/{name}_1.png
 sprites_root: "res://src/Presentation/assets/cast/figures"
 items_root: "res://src/Presentation/assets/cast/items"
 player_sprite: "sasha"
+player_idle_frames: 2    # sasha_1 and _2: he breathes. Only he moves
+player_walk_frames: 2    # sasha_3 and _4: one for each foot
 
 # A bar between names means more than one look. Which one a monster has follows from its id (MonsterLooks.cs), and changes nothing else.
 entities:
