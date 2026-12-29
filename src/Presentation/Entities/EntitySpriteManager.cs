@@ -34,6 +34,8 @@ public sealed class EntitySpriteManager
 
     /// <summary>§183's hero light response. See the shader's own header for the ruling.</summary>
     private const string HeroShaderPath = "res://src/Presentation/assets/shaders/hero_light.gdshader";
+    /// <summary>His moving pictures. Null while the tileset gives him one.</summary>
+    private HeroFigure? _hero;
     // Cached grid positions — avoids O(n) monster scan in UpdateVisibility each turn.
     private readonly Dictionary<int, (int X, int Y)> _positions = new();
 
@@ -160,6 +162,13 @@ public sealed class EntitySpriteManager
         return _sprites.GetValueOrDefault(entityId);
     }
 
+    /// <summary>Tell the hero's pictures whether the next move of his sprite is a step (true) or a lunge (false). Nothing for anyone else.</summary>
+    public void SetStepping(int entityId, bool stepping)
+    {
+        if (_hero != null && GodotObject.IsInstanceValid(_hero) && _sprites.TryGetValue(entityId, out var sprite) && _hero.GetParent() == sprite)
+            _hero.Stepping = stepping;
+    }
+
     private void CreateSprite(Entity entity, string spriteBase, bool isHero = false)
     {
         if (_spriteMapping == null)
@@ -234,6 +243,7 @@ public sealed class EntitySpriteManager
 
         ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
+        if (isHero) _hero = HeroFigure.Attach(sprite, _spriteMapping);
         _sprites[entity.Id] = sprite;
         _positions[entity.Id] = (entity.X, entity.Y);
     }

@@ -371,6 +371,7 @@ public sealed class TurnAnimator
         var sprite = _entitySprites.GetSprite(move.ActorId);
         if (sprite == null) return;
         _tweenHasSteps = true;
+        _entitySprites.SetStepping(move.ActorId, true);
 
         // In front of the square it leaves and of the one it goes to, for the whole step. Going up, the square it leaves is the nearer
         // one: with the far square's depth from the start, the floor it still stands on would cover its legs. UpdatePositions settles it.
@@ -388,6 +389,7 @@ public sealed class TurnAnimator
         var targetSprite = _entitySprites.GetSprite(attack.TargetId);
         if (sprite == null) return;
         _tweenHasSteps = true;
+        _entitySprites.SetStepping(attack.ActorId, false);
 
         if (!attack.Hit)
         {

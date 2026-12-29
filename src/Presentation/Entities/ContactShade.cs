@@ -30,4 +30,12 @@ internal static class ContactShade
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
         });
     }
+
+    /// <summary>The host shows another picture of the same figure: put that one's shade in the place of the old. Cheap enough for every step.</summary>
+    public static void Follow(Sprite2D host)
+    {
+        if (host.GetNodeOrNull<Sprite2D>(NodeName) is not { } shade || host.Texture?.ResourcePath is not { } path || !path.EndsWith(".png")) return;
+        var shadePath = path[..^4] + "_contact.png";
+        if (ResourceLoader.Exists(shadePath)) shade.Texture = GD.Load<Texture2D>(shadePath);
+    }
 }
