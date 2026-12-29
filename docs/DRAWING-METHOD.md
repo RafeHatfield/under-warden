@@ -462,10 +462,10 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
    as if they were falling over.)
 3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36 (42 with his topknot), a troll 44 (52 with what is stuck in him), a brute 50 with his tree trunk.
    Heads may reach into the square above. At most about 40 wide, so that two neighbors overlap only at the elbows.
-4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round.
-5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots.
+4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round. Only Sasha has more: two to breathe, two to walk.
+5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots, with a cape behind them.
 6. **One shape each.** Fill the figure in black: it must still be told apart. Antlers, a hood, a shield, spears, arms to the floor.
-7. **One color is Sasha's alone,** the faded red of his coat. No monster wears red.
+7. **One color is Sasha's alone,** the red of his coat. No monster wears red. It was a faded red until he got lost on the floor: Rafe on 2026-12-29, *"clearer colours is definitely needed"*.
 8. **Colors are chosen as they should look under the lamp, then divided by the lamp** (`seen()` in `cast.py`). The lamp is orange: a plain green
    comes out tan and vanishes into the floor. Sasha is always at the lamp. A monster is judged one and a half squares away.
 9. **In the dark, the top carries it.** Two things make a monster readable past the lamp, and neither touches the lighting: its lightest color goes
@@ -595,8 +595,21 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 - **Strength 225 for the shape, 190 for more texture, 150 only by luck.** At 225 nearly every picture keeps the drawing's outline, at 150 fewer than half do. The web spider is the one lucky 150.
 - **It always changes the face.** The hand-set faces, eyes and horns are laid back on afterwards (`figures/<round>/templates/<name>_keep.png`), so an orc still looks like Rafe's orc.
 - **It is told what the lamp shows.** The picture goes in as it looks under the lamp, and the lamp is divided out again (`finished()` in `into_game.py`).
-- **Ties, kept as drawn:** the skeleton, the cave spider, all weapons, armor and wands, and twelve of the bottles. Sasha was the closest call: his drawing had already been called *"great"*, and the finished one
-  only has deeper folds and a stronger face. Take his line out of `PICKED` in `into_game.py` to have the drawing back.
+- **Ties, kept as drawn:** the skeleton, the cave spider, all weapons, armor and wands, and twelve of the bottles. Sasha was the closest call: the finished one
+  only had deeper folds and a stronger face. He is a drawing again since he moves (below).
+
+### Sasha moves, so he is drawn from parts
+
+After playing on his phone Rafe said on 2026-12-29: *"I'm concerned Sasha doesn't stand out enough."* His skin was the lit floor's own orange, and his hair and legs looked like more cracks. So his colors
+are clearer, and of four capes Rafe picked *"Black, grey lining"*. What was tried, measured and dropped is in `SASHA-STANDS-OUT.md`.
+
+![Sasha today, without a cape, and in the four capes](drawing-method/sasha-capes/capes-in-your-room.png)
+
+- **His finished picture is out of the game again.** It was one flat image, and each new frame sent to the generator would come back a little different. `hero.py` draws every frame from one set of joints, so his hands,
+  the wand, his back and his head are known to the pixel in each. The monsters keep their finished pictures, because they stand still (art bible 9.1).
+- **A pose moves joints, a look changes colors, and what he wears is a layer.** `FRAMES` are the poses, `CAPES` the capes, and `HERO` in `into_game.py` says which he has.
+- **A dark cloak needs a light edge.** All black, he was one dark shape without color. With the lining turned back in front there is a light line between coat and cape. A light cloak does the opposite: its shaded side is as bright as the floor
+  and eats his outline.
 
 ### In the game
 
@@ -608,6 +621,7 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 *Put together from the files the game loads, by the game's rules for place, shade and light. The rooms further down are the game itself.*
 
 - **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
+- **Sasha has four pictures,** `sasha_1` and `_2` for breathing, `_3` and `_4` for walking, a foot a square. The tileset says how many (`player_idle_frames`, `player_walk_frames`), `HeroGait.cs` picks one and `HeroFigure.cs` shows it with its shade.
 - **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
 - **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
 - **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
@@ -632,6 +646,6 @@ The six-drawing test (54 pictures, `generate_figures.py`) said: people gain musc
 - **Stand-ins.** Monsters and items that are met only below floor 6 borrow the nearest picture here. They are marked STAND-INS in the tileset file. Four things that never had a picture, both bows and
   both special arrows, show as a tied bundle.
 
-The tools are `figure.py` (draws), `cast.py` (Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
+The tools are `figure.py` (draws), `hero.py` (Sasha, his poses and capes), `cast.py` (the first Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)

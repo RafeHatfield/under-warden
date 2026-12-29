@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 using UnderWarden.Logic.Content;
 
 namespace UnderWarden.Presentation.Entities;
@@ -33,6 +34,9 @@ public sealed partial class HeroFigure : Node
     {
         int idle = sprites.PlayerIdleFrames, walk = sprites.PlayerWalkFrames;
         if (idle < 1 || idle + walk < 2) return null;
+        // A picture taken for a check must come out the same twice, so he holds his breath for it. --moving 1 lets him move.
+        var args = OS.GetCmdlineArgs();
+        if (args.Contains("--art-scene-capture") && !args.Contains("--moving")) return null;
         var pictures = new Texture2D[idle + walk];
         for (int i = 0; i < pictures.Length; i++)
         {
