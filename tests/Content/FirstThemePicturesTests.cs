@@ -50,4 +50,27 @@ public class FirstThemePicturesTests
         Assert.That(files, Has.Count.GreaterThanOrEqualTo(6));
         foreach (var f in files) Assert.That(File.Exists(Path.Combine(Root, f)), Is.True, f);
     }
+
+    /// <summary>The look Rafe approved on 2026-12-27. The tries under "changes" go on top of it, so switching them off always leads back here.</summary>
+    [Test]
+    public void TheApprovedLookIsStillThere()
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "src/Presentation/assets/look/first_theme.json")));
+        var look = doc.RootElement;
+        Assert.That(look.GetProperty("light").GetRawText().Replace(" ", ""), Is.EqualTo(
+            "{\"ambient\":\"1a1a22\",\"ambientLevel\":1.5,\"color\":\"ffb066\",\"energy\":1.6,\"radiusTiles\":6.0,\"falloff\":1.0}"));
+        Assert.That(look.GetProperty("shadowSoftness").GetDouble(), Is.EqualTo(12.0));
+        Assert.That(look.GetProperty("shadowDarkness").GetDouble(), Is.EqualTo(0.8));
+        Assert.That(look.TryGetProperty("changesOn", out _), Is.True);
+    }
+
+    [Test]
+    public void EveryGlowIsOnAThingTheGamePlaces()
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "src/Presentation/assets/look/first_theme.json")));
+        if (!doc.RootElement.GetProperty("changes").TryGetProperty("glows", out var glows)) return;
+        var placed = new ContentLoader().LoadPropsFromFile(Path.Combine(Root, "config", "props.yaml")).All.SelectMany(p => p.Value.TileIds).ToHashSet();
+        foreach (var g in glows.GetProperty("things").EnumerateArray())
+            Assert.That(placed, Does.Contain(g.GetProperty("tile").GetInt32()), g.GetProperty("is").GetString());
+    }
 }

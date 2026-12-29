@@ -884,7 +884,8 @@ public static class Tier1AshlarFloor
                                System.Func<int, int, bool> isChannel,
                                OcclusionBake? bake,
                                System.Func<int, int, bool>? only = null,
-                               TrafficField.Result? worn = null)
+                               TrafficField.Result? worn = null,
+                               (float Shine, float Hue)? wornPath = null)
     {
         var cfg = Load(manifestResPath, out string status);
         if (cfg == null) return $"[Tier1] ashlar floor: NOT APPLIED — {status}";
@@ -949,6 +950,15 @@ public static class Tier1AshlarFloor
                          + $"engine says {got}.";
                 occChecked++;
             }
+        }
+
+        // A try on top of the approved floor (LookChanges.WornPath), after the checks above, which hold for the approved one. A worn
+        // stone keeps its place, joints, grain and value: only its shine under the lamp and its turn toward green are scaled.
+        if (wornPath is { } wp)
+        {
+            cfg.PolishLaneGain *= wp.Shine;
+            for (int i = 0; i < cfg.PolishByAge.Length; i++) cfg.PolishByAge[i] *= wp.Shine;
+            for (int i = 0; i < cfg.ChromaByAge.Length; i++) cfg.ChromaByAge[i] *= wp.Hue;
         }
 
         // WHERE PEOPLE ACTUALLY WALK — derived from the level graph, once, before anything is

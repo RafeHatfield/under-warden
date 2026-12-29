@@ -246,7 +246,7 @@ public partial class Main : Node
         else if (ReviewBuildMarker.TryLoad(out var bootMarker))
             TileThemeLoader.OverrideConfigPath(bootMarker!.ThemeConfigPath);
         else if (!ReadArtSceneFlag() && (!ReadArtSceneCaptureFlag(out _) || ReadStringArg("--floor") != null)
-                 && (_look = GameLook.TryLoad()) != null)
+                 && (_look = GameLook.TryLoad(ReadStringArg("--look-changes"))) != null)
             TileThemeLoader.OverrideConfigPath(_look.ThemeConfigPath);
         _tileThemeConfig = TileThemeLoader.LoadWithFallback();
         if (_tileThemeConfig.Themes.Count == 0)
@@ -358,6 +358,7 @@ public partial class Main : Node
             // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark.
             _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
+            _reviewLighting.SeeGlows(_state.Map);
             if (_rigPanel != null) LogFrameTime(delta);
         }
 
