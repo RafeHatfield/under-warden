@@ -32,6 +32,11 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
 ## Gear — useful and used, never showy (§7, §8 applied to a person)
 - **Armour:** worn leather/cloth, no plate, no ornament. Wear where wear happens: shoulders,
   forearms, the knee. Nothing decorative, nothing new.
+- **Cape:** RULED (Rafe, 2026-12-29). *"What about a cape instead? He is based on Vlad Taltos who is well known for capes."* Of four he picked
+  *"Black, grey lining"*. Long, to the heel, near black outside, its front edges turned back so that the grey shows. It hangs and sways a
+  little as he walks, there is road dirt on its hem, and it has one plain brass pin. It is what the cloak layer holds at the start (art bible
+  10.3): a cloak he finds takes its place, and he never wears two. Pictures and reasons: `SASHA-STANDS-OUT.md`.
+- **Colors:** RULED the same day: *"clearer colours is definitely needed"*. A cleaner red coat, browner skin, slate legs, more linen.
 - **Weapon:** [RAFE TO RULE — see questions] — well-worn grip, no jewel, no glow.
 - **The wand — Hollowmark.** Brass, at his hip, *always present in every frame.* She is a
   character and she is on screen 100% of the time. She is also the natural home of the
@@ -55,7 +60,7 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
   question at 1×, not an emotion channel.)
 
 ## Anti-tells — what he must never look like
-- No hero glow, rim light, or aura. No cape flourish. No oversized weapon. No chosen-one
+- No hero glow, rim light, or aura. No cape *flourish*: he wears one (below), and it hangs. No oversized weapon. No chosen-one
   silhouette. No "adventurer" cheer (Oryx anti-reference, §1.3). No aggression in the
   idle — no ready-stance, no bared weapon at rest.
 - The swashbuckler without the swash: if a frame looks like a poster, it's wrong.
@@ -65,6 +70,7 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
   back (pack), head (hood/hat if any). Equipment layered by silhouette class.
 - **Frame budget (§9.1): idle 2, walk 2, attack 1–2, hit 1 — six to eight. That is the
   set; additions displace.** The idle pair is where the tilt and the weight-shift live.
+- **Drawn so far:** idle 2 and walk 2, on 2026-12-29. Rafe: *"Animation is good"*. Attack and hit are still to draw.
 - Facing: [RAFE TO RULE — 4-direction or fewer; portrait top-down].
 
 ## Sequencing

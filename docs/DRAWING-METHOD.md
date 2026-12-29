@@ -16,14 +16,15 @@ was tried and turned down, so that nobody has to work it out again.
 | **A lone wall square** | A round column. |
 | **Objects** | Slim oblique: the front square on, the top and right side slanting back at 45 degrees, half as long as the true depth. |
 | **Round things** | An oval top on an upright body. No side. |
-| **People and monsters** | Facing us, no top or side. Not part of this method yet. |
+| **People and monsters** | Facing us, at the furniture's slant. Round parts never lean. Section 12. |
 
 Sizes are in **art pixels**. A square of the map is 32 by 32 art pixels and shows at twice that on the phone. Rows count
 down from the top of a square and columns count from its left, both from 0. North is up. "Back" is the north end of a
 thing and "front" is the end nearest to us.
 
 **Contents:** 1 Why it works · 2 The floor · 3 Walls · 4 Columns · 5 Objects · 6 Special cases · 7 Light and shadow ·
-8 One asset, start to finish · 9 Everything we tried and turned down · 10 The tools · 11 Still open
+8 One asset, start to finish · 9 Everything we tried and turned down · 10 The tools · 11 Still open ·
+12 People, monsters and small items
 
 ---
 
@@ -425,10 +426,226 @@ generator's settings and every runner-up. To put it on the phone: [PHONE-GAME-BU
 
 - **Barricades.** The weakest things in the room, whatever the angle. They need a new design, not a new projection.
 - **Wood color.** Too clean and too orange beside the stone.
-- **The hero.** Flat, bright and outlined in black, so now the most pasted-on thing in the room.
+- **Monsters and items from below floor 6** borrow pictures from the floors above: section 12.
 - **The fire.** Still drawn straight down, so it looks like a badge. It needs a bowl or a ring of stones.
-- **Generated art.** No drawing from the art generator has been tried with this method. It can't be told an angle, so
-  it has to be given a template drawn by `oblique.py` to paint over.
 - **The props already in the game** (marker stone, barricades) were made at the old, deeper slant.
 - **The old template tool**, `tools/tier2_props/projection_mesh.py`, still defaults to the old slant. Use its `SLIM`
   setting for anything new.
+
+## 12. People, monsters and small items
+
+Rafe picked the slant on 2026-12-27, from two ways shown side by side: *"B, same slant"*. The other way was straight on, like a
+wall's front. The slant is his ruling. Later that day he looked at Sasha and the twelve monsters:
+
+> *"Sasha is great, [orc] brute is cool. Normal orc is a bit misshapen, maybe too much shoulder or the head is wrong, not sure. Let's use wow
+> model as homage but make sure we are different. Orc shaman doesn't work, the staff is great but not sure about the rest. Skeleton is close
+> but needs work. Skirmisher good but face is weird. Necromancer is excellent. Troll needs a rework. Slimes are good. Spiders close."*
+
+So Sasha in the red coat, the brute, the necromancer and the slimes stand. The orc, shaman, troll, skeleton, skirmisher and both spiders were redrawn as below. Of those he picked:
+
+> *"1 for all 3 but orc 2 is cool as well, perhaps we keep it for an alternate model or something? Actually for the shaman… I think it's a mix. The white thing on the
+> bottom of 1's head detracts from the look, let's get 2's face with 1's antler headdress"*, and then *"Love the idea of random orc model."*
+
+So ordinary orcs come in two looks (`orc` and `ALTERNATES['orc']`), and the shaman is the mix.
+
+![Sasha and the monsters in two rooms](drawing-method/figures-in-rooms.png)
+
+![The same thirteen, close up](drawing-method/figures-close-up.png)
+
+*The rooms are put together from game pictures, with the approved light worked out for each pixel. They were not taken in the engine.*
+
+A figure is a stack of parts, like an object, but most of them are round. Each part has a place: *x* to the right, *z* up, *d* back.
+
+1. **Place.** A part *d* deep sits 0.354 × *d* to the right and as far up. So the far foot is up and to the right of the near one.
+2. **Round parts never lean.** Heads, limbs, bellies and flasks stay upright and show a little of their top, as a barrel shows its lid.
+   Only flat parts slant: a chest plate, a buckle, a shield, the cut end of a scroll. (Slanting everything was tried. Everyone looked
+   as if they were falling over.)
+3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36 (42 with his topknot), a troll 44 (52 with what is stuck in him), a brute 50 with his tree trunk.
+   Heads may reach into the square above. At most about 40 wide, so that two neighbors overlap only at the elbows.
+4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round. Only Sasha has more: two to breathe, two to walk.
+5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots, with a cape behind them.
+6. **One shape each.** Fill the figure in black: it must still be told apart. Antlers, a hood, a shield, spears, arms to the floor.
+7. **One color is Sasha's alone,** the red of his coat. No monster wears red. It was a faded red until he got lost on the floor: Rafe on 2026-12-29, *"clearer colours is definitely needed"*.
+8. **Colors are chosen as they should look under the lamp, then divided by the lamp** (`seen()` in `cast.py`). The lamp is orange: a plain green
+   comes out tan and vanishes into the floor. Sasha is always at the lamp. A monster is judged one and a half squares away.
+9. **In the dark, the top carries it.** Two things make a monster readable past the lamp, and neither touches the lighting: its lightest color goes
+   on its head and shoulders, and the top edge of that part is lit (x1.5), the same lit edge that walls and objects have.
+10. **Faces are set by hand, pixel by pixel** (`stamp()` in `figure.py`), because at 12 px wide a rounded shape can't hold one. A brow that slopes in, two dark
+    pits, a wide jaw, two tusks. Orcs and the troll have one. The brute has his helm's shadow and the necromancer his hood. Rafe picked these faces on 2026-12-27, and the art bible (1.1) now says so.
+    On a slime, two of anything reads as eyes, so it holds one bone.
+11. **Edges and tones.** Five tones for each color. The left and foot edges are a darker shade of the thing itself, never black. A nearer part shades the one behind it.
+12. **Feet.** The nearest foot stands on the objects' floor line, with the objects' soft shade, but only under what touches the floor.
+13. **Homage, never a copy.** From the World of Warcraft look we take only the broad feel: heavy jaw, tusks, big hands, a head carried forward of the chest.
+    No Blizzard character, armor, face or symbol is followed, and none of their pictures goes into a drawing or a generator. Ours have traits of their own:
+    - **Orcs wear the oath rope,** pale and knotted, round the waist, the forearms or a beard. The Unshriven are bound to the line they hold.
+      Nothing else on an orc is there for looks (art bible 7.3).
+    - **The troll heals over whatever is stuck in him.** Four hundred years of orc steel still stands in his back. (A second version, with an arm grown back pale and too big, was not picked.)
+14. **Hands, hips, back and head are named points,** so that gear can be laid on later.
+
+![Orc, shaman and troll: before, and two ways to choose from](drawing-method/tried-orc-shaman-troll.png)
+
+![The shaman: 1, 2, and the mix he asked for. Orcs 1 and 2 in the room](drawing-method/tried-shaman-mix.png)
+
+![Skeleton, skirmisher and spiders: before and now](drawing-method/tried-skeleton-spiders.png)
+
+What the redraw taught: the first orc's head sat *between* two square shoulders, so he had no neck and no jaw. Now it hangs in front of a sloping
+back. The skeleton's ribs need a dark row between every two light ones. A spider's legs need air around each one, with the far pairs darker.
+
+### Potions and scrolls
+
+Drawn on 2026-12-27. Rafe the same day: *"I love them, great art direction! Tar is the weakest but as long as it is distinct perhaps it doesn't matter
+too much"*, *"I love the scroll icons but yes let's see what they look like slanted"*, and of sunburst, *"as a throwable let's keep it"*. So the fifteen potions and
+the kinds stand. Later that day, on everything drawn: *"These are wonderful, we are very aligned. The unidentified scroll is the only one I don't like. Also should we
+also put the symbol on the scroll at same angle as the scroll?"* So the signs were drawn again, tilted. On 2026-12-28 he kept the tilt,
+chose the strange writing for the unidentified scroll, and had eight signs redrawn that had lost their charm.
+
+![In a room](drawing-method/items-in-room.png)
+
+![Potions](drawing-method/items-potions.png)
+
+![Scrolls](drawing-method/items-scrolls.png)
+
+![Every sign, upright as before and tilted with the paper](drawing-method/scroll-signs-tilted.png)
+
+![At phone size](drawing-method/scroll-signs-tilted-in-room.png)
+
+![The eight that were drawn twice](drawing-method/eight-signs-three-ways.png)
+
+![Not identified yet: three ideas, and Rafe picked the first](drawing-method/unidentified-scroll-three-ideas.png)
+
+![Flat, as first drawn, and slanted](drawing-method/tried-scrolls-flat.png)
+
+- **Every kind has an outline of its own,** not only a color. Before this, healing, heroism and fire shared one red bottle.
+- **A potion you only drink is a corked glass bottle.** One that can also be thrown looks like what it does: a wilted neck for weakness, a blindfold
+  for blindness, a ball tied up in rope for paralysis, a lit rag for fire.
+- **A known scroll lies open with one big sign.** The sheet slants to the right as it goes back, 0.38 px for each px up, and both rolls show their right end.
+  The furniture's full slant (1 for 1) was tried and smears the sheet.
+- **The sign leans with its paper.** Set it square in `SIGNS`, as if the sheet lay flat, and each row moves with the sheet: 3 px in all. Leaning the first signs as they were broke them up.
+  Making them bold and filled read well but lost their charm. What works: keep the first idea and its thin outline, make it 2 px wider, and place the pixels by looking at the leaned result.
+  A line that runs with the lean, like the broken sword, is drawn on the leaned sheet and set square from there. Round the corners of a frame. Four squares in a shield turned into a face.
+- **The ink says what kind of help it is:** blue for you and your gear, green to know, purple to move, red for what it does to others.
+- **Not worked out yet.** Every unidentified potion is the one smoked glass bottle, so no color shows (Rafe: *"One look."*). Its tag has a question mark.
+  The scroll is covered in writing nobody can read, and once it is worked out the writing becomes the sign. Its ends are grey, since the ink would give the kind away.
+  Tried and dropped: a dark seal over the sheet, a sealed letter, a tied roll that looked like a parcel, and a long roll with a spiral end and a tag, which he didn't like. A roll with a ribbon and bow read as a sweet.
+  (The old set showed three black bottles and a blank sheet.)
+- **Colors are only a little cooler than they should look,** because the bag shows the same picture without the lamp.
+- Three kinds that appear only deeper down (aggravation, fireball, plague) have no sign yet, and show a blank sheet.
+
+### Weapons, armor, wands, rings and the key
+
+Drawn on 2026-12-27, and part of his *"These are wonderful, we are very aligned."*
+
+![In a room, with an unidentified scroll that has since been dropped](drawing-method/items-gear-in-room.png)
+
+![Weapons and armor](drawing-method/items-weapons-armor.png)
+
+![Wands, rings and the key](drawing-method/items-wands-rings.png)
+
+- **A long thing lies on the furniture's slant line:** grip at the lower left, business end at the upper right, light on its upper left side.
+  At 45 degrees its edges are clean steps, one px across for one px up.
+- **Lying things get their soft shade all along,** not only under their lowest rows.
+- **Better versions differ in outline, not only in color.** The keen dagger is a needle, the quickfang a tooth, the vicious shortsword has barbs.
+- **A wand's head looks like what it does,** and shares its idea with the scroll of the same name where it can: a snail's shell for slow, a pale face for fear, the same face gagged for silence.
+- **Armor stands as if someone were in it.** The shield is the one the skeletons carry.
+- **Hollowmark is brass and the warmest thing in the set.** The game's own text for her says "pale wood", and the story and the art bible say brass. The key is pale iron, because the game tints it.
+
+### Effects
+
+Drawn on 2026-12-27, and part of the same verdict. They replace the 26 old pictures, and add one, because each end of a portal now has its own.
+
+![In two rooms](drawing-method/effects-in-rooms.png)
+
+![Close up](drawing-method/effects-close-up.png)
+
+*The rooms show several moments at once. In the game a spell is over in a fraction of a second.*
+
+| Effect | Pictures | What the game does with them |
+|---|---|---|
+| Fire on the ground | 2 | Swaps between the two each turn. Starts at 90% and fades as it burns out. Drawn under people |
+| Poison gas | 2 | The same, from 85% |
+| Portal | 2 (was 1, tinted) | Stands still at 90%, under people |
+| Fireball | 8, one a direction | One flies to its target. Then all eight spread two squares outward and fade |
+| Dragon fart | 8, one a direction | Every square in the cone at once, facing away from the caster, then a fade |
+| Lightning | 4, and a strike | One square after another along its path, each picture chosen by the way the path crosses that square. The strike starts 30% bigger, then shrinks and fades |
+
+- **What lies on the ground is a wide low oval.** What is in the air stands or drifts, and never leans. Fire has near tongues in front of far ones.
+- **Told apart without color.** The way out of a portal has rings rising from it. It had beams at first, and orange beams read as a fire.
+- **Gas is thin curls adrift,** with holes in them, soft broken edges and nothing flat under them. Heaped up it read as a bush, and as a low bank it read as a hedge.
+  About half of each square is left clear and the rest is see-through, so the floor tiling shows. The dragon fart is the opposite: one fat lump, solid and yellow.
+- **They are not lit by the lamp,** as today, so their colors are used as they are.
+- **They stay as drawn,** without the art generator. It breaks up thin and see-through things, as it did with webs and water.
+
+### The art generator
+
+Rafe on 2026-12-28, going to bed: *"run whatever tests & generations you need overnight, don't wait for my ok."* So the picks below are the drawing session's, made by eye,
+up close and in a room at phone size. **The drawing wins a tie.** He hasn't looked at them yet.
+
+The six-drawing test (54 pictures, `generate_figures.py`) said: people gain muscle, hide and cloth. A sword, a wand, a potion and a scroll came back no better, because at
+32 px a small thing is already as clear as it can be. Then the rounds (`generate_round.py`):
+
+| Round | Pictures | Used |
+|---|---|---|
+| `monsters` | 120 | Both orcs, brute, shaman, skirmisher, troll, necromancer, web spider, both slimes |
+| `gear` | 60 | None. Armor and weapons gain nothing |
+| `potions` | 60 | Tar (now a pot with a rim), slowness and root |
+| `again` | 40 | Sasha and the fire beetle, which had tied in the first round |
+
+![Left the drawing, right what the game now shows](drawing-method/figures-drawn-and-finished.png)
+
+- **Strength 225 for the shape, 190 for more texture, 150 only by luck.** At 225 nearly every picture keeps the drawing's outline, at 150 fewer than half do. The web spider is the one lucky 150.
+- **It always changes the face.** The hand-set faces, eyes and horns are laid back on afterwards (`figures/<round>/templates/<name>_keep.png`), so an orc still looks like Rafe's orc.
+- **It is told what the lamp shows.** The picture goes in as it looks under the lamp, and the lamp is divided out again (`finished()` in `into_game.py`).
+- **Ties, kept as drawn:** the skeleton, the cave spider, all weapons, armor and wands, and twelve of the bottles. Sasha was the closest call: the finished one
+  only had deeper folds and a stronger face. He is a drawing again since he moves (below).
+
+### Sasha moves, so he is drawn from parts
+
+After playing on his phone Rafe said on 2026-12-29: *"I'm concerned Sasha doesn't stand out enough."* His skin was the lit floor's own orange, and his hair and legs looked like more cracks. So his colors
+are clearer, and of four capes Rafe picked *"Black, grey lining"*. What was tried, measured and dropped is in `SASHA-STANDS-OUT.md`.
+
+![Sasha today, without a cape, and in the four capes](drawing-method/sasha-capes/capes-in-your-room.png)
+
+- **His finished picture is out of the game again.** It was one flat image, and each new frame sent to the generator would come back a little different. `hero.py` draws every frame from one set of joints, so his hands,
+  the wand, his back and his head are known to the pixel in each. The monsters keep their finished pictures, because they stand still (art bible 9.1).
+- **A pose moves joints, a look changes colors, and what he wears is a layer.** `FRAMES` are the poses, `CAPES` the capes, and `HERO` in `into_game.py` says which he has.
+- **A dark cloak needs a light edge.** All black, he was one dark shape without color. With the lining turned back in front there is a light line between coat and cape. A light cloak does the opposite: its shaded side is as bright as the floor
+  and eats his outline.
+
+### In the game
+
+`python3 tools/drawing_method/into_game.py` writes every picture to `src/Presentation/assets/cast/`, and `--check` says whether they still match the drawings.
+`config/tilesets/under_warden.yaml` says who gets which. The bought sets are still there: put `16bit_fantasy` in `config/game_settings.yaml` to see them.
+
+![The same rooms with the old art and the new](drawing-method/old-art-and-new.png)
+
+*Put together from the files the game loads, by the game's rules for place, shade and light. The rooms further down are the game itself.*
+
+- **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
+- **Sasha has four pictures,** `sasha_1` and `_2` for breathing, `_3` and `_4` for walking, a foot a square. The tileset says how many (`player_idle_frames`, `player_walk_frames`), `HeroGait.cs` picks one and `HeroFigure.cs` shows it with its shade.
+- **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
+- **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
+- **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
+  For the same reason things hung on a wall are drawn behind the head of whoever stands below them, and a health bar sits just above what is drawn, so a troll's is higher than a spider's.
+- **The dead lie down.** The game used to turn the living picture on its side. Turning the figure's parts instead looked no better on anyone with a face: a standing orc on his side, eyes open.
+  So orcs, the troll, the necromancer and the skeleton have a body drawn for it (`fallen.py`): slumped, half as high as in life, limbs where they fell, the head back with the eyes shut, what they held flat beside
+  them, and no lit edge along the top. A weapon must be clear of the hand: Rafe read the first dead skeleton as still holding his sword up. A spider lies on its back, and a slime runs out and
+  leaves its bones. All lose a fifth of their color, and the game dims them.
+- **Only the troll hides things.** He covers most of the square straight behind him: up to 92% of a ring, 80% of a small slime, 62% of a chest. A brute or an orc covers about a third of an item there, and
+  nobody hides anything beside them. Measured on the pictures. He is only in the way while he stands: he moves, and dead he hides nothing behind him.
+- **What the game itself showed,** and pictures put together could not: a figure walking up the screen lost its legs under the floor it was leaving, things on the floor were drawn over whoever stood on
+  them, a portal shone through rooms not found yet, and fire and gas showed on solid rock. All four are fixed. Neighboring flames now differ, so a burning room is not one flame repeated.
+
+![The dead](drawing-method/the-dead.png)
+
+![The dead beside the living, in the game](drawing-method/the-dead-in-rooms.png)
+
+![The monsters, in the game](drawing-method/monsters-in-the-game.png)
+
+- **In the bag** a picture is cut to what is drawn, put in the middle, and only made whole times bigger (`ItemIcon.cs`), because 32 px stretched over 58 px makes uneven pixels.
+- **An unknown ring shows the tagged ring** on the floor, in the bag and in the gear screen.
+- **Stand-ins.** Monsters and items that are met only below floor 6 borrow the nearest picture here. They are marked STAND-INS in the tileset file. Four things that never had a picture, both bows and
+  both special arrows, show as a tied bundle.
+
+The tools are `figure.py` (draws), `hero.py` (Sasha, his poses and capes), `cast.py` (the first Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
+
+![Sasha's three coats](drawing-method/tried-sasha-coats.png)

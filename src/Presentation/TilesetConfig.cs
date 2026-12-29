@@ -60,9 +60,17 @@ public sealed class TilesetConfig
     public string PlayerSprite { get; set; } = "";
 
     /// <summary>
+    /// How many of the player's pictures are for standing (they come first) and how many for walking (they follow). 0 = he has one picture
+    /// and stays still. Only the player moves: docs/ART-BIBLE-v0.md, 9.1.
+    /// </summary>
+    public int PlayerIdleFrames { get; set; }
+    public int PlayerWalkFrames { get; set; }
+
+    /// <summary>
     /// Monster type ID → sprite value. Interpretation depends on FrameStride:
     ///   path-based:  value is a subfolder/base path component (e.g. "heroes/goblin")
     ///   index-based: value is a creature key string (e.g. "137")
+    /// Several looks for one kind stand with a bar between them ("orc|orc_capped").
     /// </summary>
     public Dictionary<string, string> Entities { get; set; } = new();
 
