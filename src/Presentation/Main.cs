@@ -84,7 +84,6 @@ public partial class Main : Node
     private bool _isDragging;
     private bool _dragStartRecorded; // true only when _UnhandledInput saw the matching DOWN event
     private Vector2 _dragStartScreenPos;
-    private Vector2 _cameraPositionAtDragStart;
 
     // Bot mode (debug builds only) — never instantiated in release builds.
     private UnderWarden.Presentation.Bot.BotPlayerDriver? _botDriver;
@@ -348,6 +347,10 @@ public partial class Main : Node
             _DoInitialCameraSnap();
         }
 
+        else if (_gameView != null && !_pendingCapture && WhereHeIs() is { } focus)
+            PlayerCamera.Follow(_gameView, delta, focus, _currentZoom);
+        if (_state != null && _entitySprites != null) _floatingHpBars?.Follow(_entitySprites, delta);
+
         // THE PLAYER IS THE LAMP (§6.2, and §6.5's whole derivation rests on it: "the face is
         // always one tile nearer the light than its own top"). Driven from _Process rather than
         // from a turn-completion hook because the carried light belongs to the figure, not to a
@@ -355,8 +358,10 @@ public partial class Main : Node
         // Cheap: one Vector2 assignment, no texture work.
         if (_reviewLighting != null && _state != null)
         {
-            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark.
-            _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
+            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark. It goes where his
+            // picture is and not where he already counts as standing, or it would jump ahead of him at every step.
+            if (WhereHeIs() is { } at) _reviewLighting.Follow(at);
+            else _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
             _reviewLighting.SeeGlows(_state.Map);
             if (_rigPanel != null) LogFrameTime(delta);
@@ -375,10 +380,10 @@ public partial class Main : Node
 
         // Animate and clean up tap indicators entirely in _Process — no Tween involved,
         // so no tween holds a reference to the sprite after it's freed.
-        double now = Time.GetTicksMsec() / 1000.0;
         for (int i = _tapIndicators.Count - 1; i >= 0; i--)
         {
-            var (node, spawnTime) = _tapIndicators[i];
+            var (node, age) = _tapIndicators[i];
+            _tapIndicators[i] = (node, age += delta);
 
             // Guard: node may have been freed if the floor transitioned while it was alive.
             if (!GodotObject.IsInstanceValid(node))
@@ -387,7 +392,6 @@ public partial class Main : Node
                 continue;
             }
 
-            double age = now - spawnTime;
             double fadeStart = TapFadeDelay;
             double fadeEnd   = TapFadeDelay + TapFadeDuration;
 
@@ -404,6 +408,11 @@ public partial class Main : Node
             }
         }
     }
+
+    /// <summary>Where the picture of whoever the player moves stands now, in GameView's own space. A lunge doesn't count: he comes back.</summary>
+    private Vector2? WhereHeIs()
+        => _state != null && _entitySprites?.GetSprite(_state.ControlledEntity.Id) is { } sprite && GodotObject.IsInstanceValid(sprite)
+            ? _gameController?.StandOf(_state.ControlledEntity.Id) ?? sprite.Position : null;
 
     /// <summary>
     /// Load the active tileset config and create the SpriteMapping instance.
@@ -1020,7 +1029,8 @@ public partial class Main : Node
         _corpseSprites.Initialize(state);
 
         // HUD
-        _hud = new HUD();
+        _shownHealth.Settle(state);
+        _hud = new HUD { HealthOf = _shownHealth.Of };
         hudNode.AddChild(_hud);
         _hud.SetState(state);
 
@@ -1159,7 +1169,7 @@ public partial class Main : Node
         // Clear old bars before entityLayer children are freed (child-free loop already ran above),
         // then create a fresh manager pointing at the new entityLayer.
         _floatingHpBars?.Clear();
-        _floatingHpBars = new FloatingHpBarManager(entityLayer, _renderer);
+        _floatingHpBars = new FloatingHpBarManager(entityLayer, _renderer) { HealthOf = _shownHealth.Of };
 
         if (_gameController != null)
         {
@@ -1179,6 +1189,10 @@ public partial class Main : Node
         _gameController.GameEnded += OnGameEnded;
         _gameController.FloorTransitionRequested += OnFloorTransitionRequested;
         _gameController.PortalEntranceCancelled += OnPortalEntranceCancelled;
+        _gameController.Beat += OnBeat;
+        _gameController.Faded += id => { if (_state != null) _corpseSprites?.Uncover(id, _state); };
+        _gameController.Settled += OnSettled;
+        _gameController.ExploringChanged += on => _menuButtonBar?.SetAutoExploreActive(on);
 
         // Bot driver — debug builds only. Re-initialize across floor transitions.
         // Release builds: _botDriver is never assigned (BotPlayerDriver is never instantiated).
@@ -1297,85 +1311,20 @@ public partial class Main : Node
     {
         if (_gameController == null || _gameView == null) return;
 
-        // --- Touch (mobile) ---
-        if (@event is InputEventScreenTouch touch)
+        switch (@event)
         {
-            if (touch.Pressed)
-            {
-                _dragStartScreenPos = touch.Position;
-                _cameraPositionAtDragStart = _gameView.Position;
-                _isDragging = false;
-                _dragStartRecorded = true;
-            }
-            else
-            {
-                // Only fire if _UnhandledInput saw the matching DOWN. If a UI button
-                // consumed the DOWN via AcceptEvent(), _dragStartRecorded stays false
-                // and the orphaned UP is silently ignored.
-                bool fingerMoved = (touch.Position - _dragStartScreenPos).Length() > DragThreshold;
-                if (_dragStartRecorded && !_isDragging && !fingerMoved)
-                {
-                    Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
-                    var localPos = _gameView.ToLocal(_dragStartScreenPos);
-                    SpawnTapIndicator(localPos);
-                    _gameController.HandleTap(localPos);
-                }
-                _isDragging = false;
-                _dragStartRecorded = false;
-            }
-            return;
-        }
+            case InputEventScreenTouch touch when touch.Pressed: FingerDown(touch.Index, touch.Position); return;
+            case InputEventScreenTouch touch:                    FingerUp(touch.Index, touch.Position); return;
+            case InputEventScreenDrag drag:                      FingerMoves(drag.Index, drag.Position); return;
 
-        if (@event is InputEventScreenDrag screenDrag)
-        {
-            var delta = screenDrag.Position - _dragStartScreenPos;
-            if (!_isDragging && delta.Length() > DragThreshold)
-            {
-                _isDragging = true;
-                PlayerCamera.CancelTween();
-            }
-            if (_isDragging)
-                _gameView.Position = _cameraPositionAtDragStart + delta;
-            return;
-        }
-
-        // --- Mouse (desktop) ---
-        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
-        {
-            if (mb.Pressed)
-            {
-                _dragStartScreenPos = mb.Position;
-                _cameraPositionAtDragStart = _gameView.Position;
-                _isDragging = false;
-                _dragStartRecorded = true;
-            }
-            else
-            {
-                bool fingerMoved = (mb.Position - _dragStartScreenPos).Length() > DragThreshold;
-                if (_dragStartRecorded && !_isDragging && !fingerMoved)
-                {
-                    Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
-                    var localPos = _gameView.ToLocal(_dragStartScreenPos);
-                    SpawnTapIndicator(localPos);
-                    _gameController.HandleTap(localPos);
-                }
-                _isDragging = false;
-                _dragStartRecorded = false;
-            }
-            return;
-        }
-
-        if (@event is InputEventMouseMotion motion && (motion.ButtonMask & MouseButtonMask.Left) != 0)
-        {
-            var delta = motion.Position - _dragStartScreenPos;
-            if (!_isDragging && delta.Length() > DragThreshold)
-            {
-                _isDragging = true;
-                PlayerCamera.CancelTween();
-            }
-            if (_isDragging)
-                _gameView.Position = _cameraPositionAtDragStart + delta;
-            return;
+            // A real mouse is one more finger. The engine also makes up a mouse for every touch: that one has been here already.
+            case InputEventMouse madeUp when madeUp.Device == InputEvent.DeviceIdEmulation: return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.Left } mb:
+                if (mb.Pressed) FingerDown(MouseFinger, mb.Position); else FingerUp(MouseFinger, mb.Position);
+                return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.WheelUp, Pressed: true }:   ZoomTo(_currentZoom + ZoomStep); return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.WheelDown, Pressed: true }: ZoomTo(_currentZoom - ZoomStep); return;
+            case InputEventMouseMotion motion when (motion.ButtonMask & MouseButtonMask.Left) != 0: FingerMoves(MouseFinger, motion.Position); return;
         }
 
         if (OS.IsDebugBuild() && @event is InputEventKey key && key.Pressed && key.Keycode == Key.F3)
@@ -1414,6 +1363,72 @@ public partial class Main : Node
         }
     }
 
+    // ── fingers on the map ─────────────────────────────────────────────────────────────
+    // One finger taps, rests (a look) or drags the view. Two pinch it nearer or further. A finger that landed on a button never gets here.
+
+    private const int MouseFinger = -1;
+    private readonly Dictionary<int, Vector2> _fingers = new();
+    private float _pinchFrom, _zoomAtPinch;
+
+    private void FingerDown(int finger, Vector2 at)
+    {
+        _fingers[finger] = at;
+        if (_fingers.Count == 1)
+        {
+            (_dragStartScreenPos, _isDragging, _dragStartRecorded) = (at, false, true);
+            _gameController!.FingerDown(at);
+        }
+        else if (_fingers.Count == 2)
+        {
+            // From here on it is a pinch, whatever the first finger was about.
+            _dragStartRecorded = false;
+            _gameController!.FingerWanders();
+            _pinchFrom = Mathf.Max(20, Spread());
+            _zoomAtPinch = _currentZoom;
+        }
+    }
+
+    private void FingerMoves(int finger, Vector2 at)
+    {
+        if (!_fingers.ContainsKey(finger)) return;
+        _fingers[finger] = at;
+        if (_fingers.Count == 2)
+        {
+            _currentZoom = Mathf.Clamp(_zoomAtPinch * Spread() / _pinchFrom, _renderer.MinZoom, _renderer.MaxZoom);
+            PlayerCamera.HoldZoom(_currentZoom);
+            return;
+        }
+        if (!_dragStartRecorded) return;
+        var moved = at - _dragStartScreenPos;
+        if (!_isDragging && moved.Length() > DragThreshold)
+        {
+            _isDragging = true;
+            _gameController!.FingerWanders();
+            PlayerCamera.BeginPan();
+        }
+        if (_isDragging) PlayerCamera.Pan(_gameView!, moved);
+    }
+
+    private void FingerUp(int finger, Vector2 at)
+    {
+        if (!_fingers.Remove(finger)) return;
+        // Settle on a half step, where the pictures' dots are even.
+        if (_fingers.Count == 1) ZoomTo(Mathf.Round(_currentZoom / ZoomStep) * ZoomStep);
+        if (_fingers.Count > 0 || !_dragStartRecorded) return;
+        _dragStartRecorded = false;
+        bool looked = _gameController!.FingerUp();
+        if (_isDragging || looked) { _isDragging = false; return; }
+
+        Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
+        var localPos = _gameView!.ToLocal(_dragStartScreenPos);
+        SpawnTapIndicator(localPos);
+        _gameController.HandleTap(localPos);
+    }
+
+    private float Spread() { var two = _fingers.Values.Take(2).ToArray(); return two[0].DistanceTo(two[1]); }
+
+    private void ZoomTo(float zoom) => _currentZoom = Mathf.Clamp(zoom, _renderer.MinZoom, _renderer.MaxZoom);
+
     private void SpawnTapIndicator(Vector2 localPos)
     {
         if (_gameView == null) return;
@@ -1437,8 +1452,7 @@ public partial class Main : Node
         // No Tween — alpha is lerped in _Process. Avoids a Tween holding a reference
         // to the ColorRect after _Process SafeFree's it (use-after-free on the tween's
         // PropertyTweener when Godot later processes or frees the stopped tween).
-        double now = Time.GetTicksMsec() / 1000.0;
-        _tapIndicators.Add((rect, now));
+        _tapIndicators.Add((rect, 0));
     }
 
     private readonly Dictionary<PortalType, Texture2D> _portalTextures = new();
@@ -2014,10 +2028,7 @@ public partial class Main : Node
         bool isPossessing = _state != null && !ReferenceEquals(_state.ControlledEntity, _state.Player);
         bool isPossessionTargeting = _gameController?.IsPossessionTargetingActive ?? false;
 
-        if (_hud != null && _state != null)
-            _hud.OnTurnCompleted(result, _state);
         _statusEffectBar?.Refresh(_state.Player);
-        _menuButtonBar?.SetAutoExploreActive(_gameController?.IsAutoExploreActive ?? false);
         if (isPossessionTargeting)
             _menuButtonBar?.SetPossessionMode(MenuButtonBar.PossessionMode.Targeting);
         else if (isPossessing)
@@ -2032,15 +2043,12 @@ public partial class Main : Node
         if (_equipmentPanel?.Visible == true && _state != null)
             _equipmentPanel.Refresh(_state);
 
-        // Camera follows the controlled entity. Forced possession exits snap; voluntary tweens.
+        // The camera follows by itself, every frame. Only a spirit thrown back into its body is there at once.
         var forcedExit = result.Events.OfType<PossessionExitedEvent>()
             .FirstOrDefault(e => e.Reason is not "voluntary" and not null);
         if (forcedExit != null && _gameView != null && _state != null)
             PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer); // snap
-        else if (_gameView != null && _state != null)
-            PlayerCamera.AnimateTo(_gameView, _state.ControlledEntity, this, zoom: _currentZoom, renderer: _renderer);
         _miniMap?.Refresh(_state);
-        _toastLog?.RecordTurn(result, _state);
         _groundHazardOverlay?.Refresh(_state);
 
         // Update fog-of-war — TurnController called RecomputeFov twice this turn
@@ -2056,13 +2064,40 @@ public partial class Main : Node
         _entitySprites?.UpdateVisibility(_state);
         _entitySprites?.UpdateStatusTints(_state);
         _itemSprites?.UpdateVisibility(_state);
+        // Whoever died in this turn has yet to be shown falling. What is left of him shows after that (Faded).
+        foreach (var death in result.Events.OfType<DeathEvent>()) _corpseSprites?.Await(death.ActorId);
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
         UpdatePortalVisibility(_state);
-        // Update floating HP bars after visibility is resolved for this turn.
-        if (_entitySprites != null)
-            _floatingHpBars?.Refresh(_state, _entitySprites);
     }
+
+    /// <summary>One thing in the turn has just been shown: now its line may be written, its number rise and the bar fall.</summary>
+    private void OnBeat(TurnEvent e)
+    {
+        if (_state == null) return;
+        if (e is MoveEvent && e.ActorId == _state.ControlledEntity.Id) PlayerCamera.Return();
+        var change = _shownHealth.Apply(e);
+        _toastLog?.RecordEvent(e, _state);
+        if (change != null)
+        {
+            _hud?.Refresh();
+            if (_entitySprites != null) _floatingHpBars?.Refresh(_state, _entitySprites);
+        }
+    }
+
+    /// <summary>The turn has been shown. Whatever the screen says is what is so.</summary>
+    private void OnSettled()
+    {
+        if (_state == null) return;
+        _shownHealth.Settle(_state);
+        _hud?.Refresh();
+        if (_entitySprites == null) return;
+        _entitySprites.RemoveTheDead(_state, id => _gameController?.IsFading(id) == true);
+        _corpseSprites?.UncoverAllBut(id => _gameController?.IsFading(id) == true, _state);
+        _floatingHpBars?.Refresh(_state, _entitySprites);
+    }
+
+    private readonly ShownHealth _shownHealth = new();
 
     private void OnGameEnded(bool playerWon)
     {
@@ -2359,9 +2394,10 @@ public partial class Main : Node
         ClearMenuLayer(menuLayer);
         menuLayer.Visible = true;
 
-        var panel = new MainMenuPanel();
+        var panel = new MainMenuPanel { RunUnderWay = _gameController != null && _state is { IsGameOver: false } };
         menuLayer.AddChild(panel);
 
+        panel.ContinueRequested     += () => menuLayer.Visible = false;
         panel.NewGameRequested      += OnNewGameRequested;
         panel.ExploreModeRequested  += OnExploreModeRequested;
         panel.TestingModeRequested  += ShowTestMenu;
@@ -3419,8 +3455,8 @@ public partial class Main : Node
     private (int x0, int y0, int x1, int y1) ComputeVisibleTileRect()
     {
         var viewport = _gameView!.GetViewport().GetVisibleRect().Size;
-        var topLeftScreen = new Vector2(0, PlayerCamera.UiTopMargin);
-        var bottomRightScreen = new Vector2(viewport.X, viewport.Y - PlayerCamera.UiBottomMargin);
+        var topLeftScreen = new Vector2(0, PlayerCamera.ClearTop);
+        var bottomRightScreen = new Vector2(viewport.X, viewport.Y - PlayerCamera.ClearBottom);
 
         Vector2 ToLocal(Vector2 screen) => (screen - _gameView.Position) / _gameView.Scale;
 
@@ -3643,9 +3679,7 @@ public partial class Main : Node
         btnZoomIn.CustomMinimumSize = new Vector2(36, 36);
         btnZoomIn.Pressed += () =>
         {
-            _currentZoom = System.Math.Min(_renderer.MaxZoom, _currentZoom + ZoomStep);
-            if (_gameView != null && _state != null)
-                PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer);
+            ZoomTo(_currentZoom + ZoomStep);
         };
 
         var btnZoomOut = new Button { Text = "−" };
@@ -3653,9 +3687,7 @@ public partial class Main : Node
         btnZoomOut.CustomMinimumSize = new Vector2(36, 36);
         btnZoomOut.Pressed += () =>
         {
-            _currentZoom = System.Math.Max(_renderer.MinZoom, _currentZoom - ZoomStep);
-            if (_gameView != null && _state != null)
-                PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer);
+            ZoomTo(_currentZoom - ZoomStep);
         };
 
         panel.AddChild(btnZoomIn);

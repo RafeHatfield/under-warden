@@ -55,6 +55,9 @@ public sealed partial class ToastLog : Control
     // Each toast records its creation time; _Process culls expired toasts.
     private readonly List<(RichTextLabel Label, double ExpireTime, double FadeEndTime)> _activeToasts = new();
 
+    // The game's own time, so that lines wait while the phone stutters or the app is away.
+    private double _now;
+
     // Circular message history for recall. Plain strings (no nodes).
     private readonly List<string> _history = new();
 
@@ -66,7 +69,7 @@ public sealed partial class ToastLog : Control
 
     public override void _Process(double delta)
     {
-        double now = Time.GetTicksMsec() / 1000.0;
+        double now = _now += delta;
         for (int i = _activeToasts.Count - 1; i >= 0; i--)
         {
             var (label, expireTime, fadeEndTime) = _activeToasts[i];
@@ -101,15 +104,12 @@ public sealed partial class ToastLog : Control
     /// <summary>Show an arbitrary message as a toast (e.g. auto-explore stop reason).</summary>
     public void AddMessage(string text) => SpawnToast(text, ToastCategory.Neutral);
 
-    /// <summary>Add messages from a completed turn's events.</summary>
-    public void RecordTurn(TurnResult result, GameState state)
+    /// <summary>One thing in the turn has been shown: write its line.</summary>
+    public void RecordEvent(TurnEvent evt, GameState state)
     {
-        foreach (var evt in result.Events)
-        {
-            var (msg, category) = FormatEvent(evt, state);
-            if (msg != null)
-                SpawnToast(msg, category);
-        }
+        var (msg, category) = FormatEvent(evt, state);
+        if (msg != null)
+            SpawnToast(msg, category);
     }
 
     // -------------------------------------------------------------------------
@@ -212,7 +212,7 @@ public sealed partial class ToastLog : Control
 
         _stack.AddChild(label);
 
-        double now = Time.GetTicksMsec() / 1000.0;
+        double now = _now;
         _activeToasts.Add((label, now + displayDuration, now + displayDuration + FadeDuration));
     }
 

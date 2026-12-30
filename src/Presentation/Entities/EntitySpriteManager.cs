@@ -154,6 +154,13 @@ public sealed class EntitySpriteManager
         }
     }
 
+    /// <summary>Take away the picture of everyone who died without it being shown, somewhere out of sight. `falling` are still being shown.</summary>
+    public void RemoveTheDead(GameState state, Func<int, bool> falling)
+    {
+        foreach (var m in state.Monsters)
+            if (_sprites.ContainsKey(m.Id) && m.Get<Fighter>()?.IsAlive != true && !falling(m.Id)) RemoveEntity(m.Id);
+    }
+
     /// <summary>
     /// Get the sprite for an entity, if it exists.
     /// </summary>

@@ -96,6 +96,13 @@ public sealed class InputHandler
         }
 
         var (gridX, gridY) = _renderer.ScreenToGrid(screenPos);
+        HandleGridTap(gridX, gridY);
+    }
+
+    /// <summary>The same for a square of the map.</summary>
+    public void HandleGridTap(int gridX, int gridY)
+    {
+        if (!_acceptingInput || _state == null || _state.IsGameOver) return;
 
         if (!_state.Map.InBounds(gridX, gridY))
         {

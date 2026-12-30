@@ -723,6 +723,14 @@ public sealed class ReviewLighting
                                       tileY * _tileH + _tileH / 2f);
     }
 
+    /// <summary>The same, onto a point between two tiles: the figure walks, and its lamp goes along. The tile it counts for is the nearer one.</summary>
+    public void Follow(Vector2 at)
+    {
+        _lampTileX = Mathf.FloorToInt(at.X / _tileW);
+        _lampTileY = Mathf.FloorToInt(at.Y / _tileH);
+        if (_light != null) _light.Position = at;
+    }
+
     // --- the §6.2.1 knobs ---------------------------------------------------------------
 
     public float Radius

@@ -32,12 +32,18 @@ public sealed class FloatingHpBarManager
 
     private static readonly Color BgColor   = new(0.1f, 0.1f, 0.1f, 0.8f);
     private static readonly Color FillColor = new(0.85f, 0.15f, 0.15f, 1f);
+    private static readonly Color LostColor = new(0.95f, 0.85f, 0.65f, 1f);
 
     private readonly Node2D _entityLayer;
     private readonly IMapRenderer _renderer;
 
     // Keyed by entity ID. Each value is a Node2D root containing bg + fill ColorRects.
-    private readonly Dictionary<int, (Node2D Root, ColorRect Fill)> _bars = new();
+    private readonly Dictionary<int, Bar> _bars = new();
+
+    private sealed class Bar { public required Node2D Root; public required ColorRect Fill, Lost; public Vector2 Above; public float Is, Was, Wait; }
+
+    /// <summary>What health to show for someone. It runs behind the rules by as much as the turn is still being shown.</summary>
+    public Func<Logic.ECS.Entity, int> HealthOf { get; init; } = e => e.Get<Fighter>()?.Hp ?? 0;
 
     public FloatingHpBarManager(Node2D entityLayer, IMapRenderer renderer)
     {
@@ -54,9 +60,7 @@ public sealed class FloatingHpBarManager
     /// - Hides/removes bars for full-HP or non-visible monsters.
     /// - Cleans up bars for monsters no longer in AliveMonsters.
     ///
-    /// Bar position is derived from the monster's logical grid coordinate (not the sprite's
-    /// current animated position) so the bar snaps to the correct tile immediately when
-    /// the turn resolves rather than lagging one turn behind animated movement.
+    /// Where the bar is each frame is Follow's work: it goes along with the picture.
     /// </summary>
     public void Refresh(GameState state, EntitySpriteManager spriteManager)
     {
@@ -71,7 +75,8 @@ public sealed class FloatingHpBarManager
             if (fighter == null) continue;
 
             bool visible = state.Map.IsVisible(monster.X, monster.Y);
-            bool damaged = fighter.Hp < fighter.MaxHp;
+            int hp = HealthOf(monster);
+            bool damaged = hp < fighter.MaxHp;
 
             if (!visible || !damaged)
             {
@@ -88,29 +93,17 @@ public sealed class FloatingHpBarManager
                 continue;
             }
 
-            // Position from logical grid coordinate — not the sprite's animated position.
-            // Sprites are tweened between positions; reading sprite.GlobalPosition during
-            // OnTurnCompleted (before PlayTurn starts) gives the PRE-move position, causing
-            // the bar to lag one turn behind whenever the monster moves. Using the logical
-            // position keeps the bar anchored to where the monster will be after animation.
-            var spriteLocalPos = _renderer.GridToScreenCenter(monster.X, monster.Y);
-            // The sprite is centered on that spot, moved by its own offset, and may be mostly empty at the top.
+            // The sprite is centered on its spot, moved by its own offset, and may be mostly empty at the top.
             float top = (sprite.Offset.Y - sprite.Texture.GetHeight() / 2f + PictureBounds.DrawnPart(sprite.Texture).Position.Y) * sprite.Scale.Y;
-            var barPos = spriteLocalPos + new Vector2(-BarWidth / 2f, Mathf.Floor(top) - Gap);
-
-            if (_bars.TryGetValue(monster.Id, out var existing))
+            if (!_bars.TryGetValue(monster.Id, out var bar))
             {
-                // Update existing bar position and fill width.
-                existing.Root.Position = barPos;
-                UpdateFill(existing.Fill, fighter.Hp, fighter.MaxHp);
+                bar = _bars[monster.Id] = CreateBar(sprite.Position);
+                bar.Was = 1;
             }
-            else
-            {
-                // Create a new bar for this monster.
-                var (root, fill) = CreateBar(barPos);
-                UpdateFill(fill, fighter.Hp, fighter.MaxHp);
-                _bars[monster.Id] = (root, fill);
-            }
+            bar.Above = new Vector2(-BarWidth / 2f, Mathf.Floor(top) - Gap);
+            float now = Math.Clamp((float)hp / Math.Max(1, fighter.MaxHp), 0f, 1f);
+            if (now < bar.Is || bar.Is == 0) bar.Wait = 0.25f;
+            bar.Is = now;
         }
 
         // Remove bars for monsters that are no longer alive (died this turn).
@@ -124,19 +117,32 @@ public sealed class FloatingHpBarManager
             RemoveBar(id);
     }
 
+    /// <summary>Each frame: stay above him while he walks, and let what he just lost linger a moment before it drains.</summary>
+    public void Follow(EntitySpriteManager sprites, double delta)
+    {
+        foreach (var (id, bar) in _bars)
+        {
+            if (sprites.GetSprite(id) is { } sprite && GodotObject.IsInstanceValid(sprite)) { bar.Root.Position = sprite.Position + bar.Above; bar.Root.Visible = sprite.Visible; }
+            if ((bar.Wait -= (float)delta) <= 0) bar.Was = Mathf.MoveToward(bar.Was, bar.Is, (float)delta * 1.6f);
+            bar.Was = Math.Max(bar.Was, bar.Is);
+            bar.Fill.Size = new Vector2(BarWidth * bar.Is, BarHeight);
+            bar.Lost.Size = new Vector2(BarWidth * bar.Was, BarHeight);
+        }
+    }
+
     /// <summary>
     /// Remove all bars immediately. Call on floor transitions.
     /// </summary>
     public void Clear()
     {
-        foreach (var (root, _) in _bars.Values)
-            root.SafeFree();
+        foreach (var bar in _bars.Values)
+            bar.Root.SafeFree();
         _bars.Clear();
     }
 
     // -------------------------------------------------------------------------
 
-    private (Node2D Root, ColorRect Fill) CreateBar(Vector2 position)
+    private Bar CreateBar(Vector2 position)
     {
         var root = new Node2D
         {
@@ -155,26 +161,22 @@ public sealed class FloatingHpBarManager
             Position = Vector2.Zero,
         };
 
+        var lost = new ColorRect { Color = LostColor, Material = Map.GameLook.Unlit, Size = new Vector2(BarWidth, BarHeight) };
+
         var fill = new ColorRect
         {
             Color = FillColor,
             Material = Map.GameLook.Unlit,
-            // Width is set by UpdateFill; height is fixed.
             Size  = new Vector2(BarWidth, BarHeight),
             Position = Vector2.Zero,
         };
 
         root.AddChild(bg);
+        root.AddChild(lost);
         root.AddChild(fill);
         _entityLayer.AddChild(root);
 
-        return (root, fill);
-    }
-
-    private static void UpdateFill(ColorRect fill, int hp, int maxHp)
-    {
-        float fraction = maxHp > 0 ? Math.Clamp((float)hp / maxHp, 0f, 1f) : 0f;
-        fill.Size = new Vector2(BarWidth * fraction, BarHeight);
+        return new Bar { Root = root, Fill = fill, Lost = lost };
     }
 
     private void RemoveBar(int entityId)

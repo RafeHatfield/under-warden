@@ -103,6 +103,40 @@ public sealed partial class GameController : Node
     private HeldInputKind _heldInputKind = HeldInputKind.None;
     private int           _heldInputItemId;
 
+    // A tap on the map that comes while a turn is being shown is held the same way, and for the same reason: three quick taps at an orc used to
+    // be one blow. It remembers whom it was aimed at. If he is dead by then, it is dropped and doesn't become a step onto his square.
+    private readonly record struct HeldTap(int X, int Y, int? FoeId);
+    private HeldTap? _heldTap;
+    private readonly HashSet<int> _seenAtTap = new();
+
+    private Entity? FoeAt(int x, int y) =>
+        _state?.Monsters.FirstOrDefault(m => m.X == x && m.Y == y && m.Get<Fighter>()?.IsAlive == true && _state.Map.IsVisible(x, y));
+
+    private void HoldTap(int x, int y)
+    {
+        _heldInputKind = HeldInputKind.None;
+        _heldTap = new(x, y, FoeAt(x, y)?.Id);
+        _seenAtTap.Clear();
+        foreach (var m in _state!.AliveMonsters)
+            if (_state.Map.IsVisible(m.X, m.Y)) _seenAtTap.Add(m.Id);
+    }
+
+    private void ReleaseTap(HeldTap tap)
+    {
+        if (_state == null) return;
+        if (tap.FoeId is { } id)
+        {
+            var foe = _state.Monsters.FirstOrDefault(m => m.Id == id && m.Get<Fighter>()?.IsAlive == true);
+            if (foe != null && _state.Map.IsVisible(foe.X, foe.Y)) _input.HandleGridTap(foe.X, foe.Y);
+            return;
+        }
+        // Someone came into sight since, or stepped onto that very square: the player hasn't answered that yet.
+        if (FoeAt(tap.X, tap.Y) != null) return;
+        foreach (var m in _state.AliveMonsters)
+            if (_state.Map.IsVisible(m.X, m.Y) && !_seenAtTap.Contains(m.Id)) return;
+        _input.HandleGridTap(tap.X, tap.Y);
+    }
+
     /// <summary>True while auto-explore is actively running.</summary>
     public bool IsAutoExploreActive => _autoExploreMode;
 
@@ -138,6 +172,31 @@ public sealed partial class GameController : Node
     /// <summary>Fired each time a turn completes. UI can update from this.</summary>
     public event Action<TurnResult>? TurnCompleted;
 
+    /// <summary>The moment a thing in the turn counts, while the turn is being shown: the blow lands, the potion is down.</summary>
+    public event Action<TurnEvent>? Beat;
+
+    /// <summary>A dead one has faded, and what is left of it may show.</summary>
+    public event Action<int>? Faded;
+
+    /// <summary>The turn has been shown and the player may act again. Everything on the screen should say what is so by now.</summary>
+    public event Action? Settled;
+
+    /// <summary>Where someone who is lunging stands meanwhile, or null when he isn't.</summary>
+    public Vector2? StandOf(int id) => _animator?.StandOf(id);
+
+    /// <summary>He is dead and is still being shown falling.</summary>
+    public bool IsFading(int id) => _animator?.IsFading(id) == true;
+
+    /// <summary>Exploring began or stopped.</summary>
+    public event Action<bool>? ExploringChanged;
+
+    private void SetExploring(bool on)
+    {
+        if (_autoExploreMode == on) return;
+        _autoExploreMode = on;
+        ExploringChanged?.Invoke(on);
+    }
+
     /// <summary>Fired when the game ends.</summary>
     public event Action<bool>? GameEnded; // true = player won
 
@@ -154,10 +213,7 @@ public sealed partial class GameController : Node
     /// </summary>
     public override void _Process(double delta)
     {
-        // Poll tween completion instead of using TweenCallback + Callable.From.
-        // Callable.From(delegate) on a non-GodotObject creates a GCHandle that
-        // Godot 4.6 C# doesn't reliably release, causing memory explosion in combat.
-        _animator?.CheckComplete();
+        _animator?.Advance(delta);
     }
 
     public void Initialize(GameState state, EntitySpriteManager entitySprites, Node animationRoot,
@@ -185,7 +241,10 @@ public sealed partial class GameController : Node
         _gameView = gameView;
         _showPropInspect = showPropInspect;
         _animator = new TurnAnimator(animationRoot, entitySprites, _renderer, vfxOverlay);
+        _animator.PlayerId = state.Player.Id;
         _animator.AnimationComplete += OnAnimationComplete;
+        _animator.Beat += e => Beat?.Invoke(e);
+        _animator.Faded += id => Faded?.Invoke(id);
 
         _input.SetState(state);
         _input.SetRenderer(_renderer);
@@ -301,6 +360,7 @@ public sealed partial class GameController : Node
     /// </summary>
     private void HoldInput(HeldInputKind kind, int itemId)
     {
+        _heldTap         = null;
         _heldInputKind   = kind;
         _heldInputItemId = itemId;
         Diag.Log($"  HELD ({kind}) itemId={itemId} until phase returns to WaitingForInput (phase={Phase})");
@@ -313,6 +373,7 @@ public sealed partial class GameController : Node
     /// </summary>
     private void ClearHeldInput()
     {
+        _heldTap = null;
         if (_heldInputKind == HeldInputKind.None) return;
         Diag.Log($"  held input ({_heldInputKind}) cleared — superseded");
         _heldInputKind = HeldInputKind.None;
@@ -332,6 +393,12 @@ public sealed partial class GameController : Node
     /// </summary>
     private void DrainHeldInput()
     {
+        if (_heldTap is { } tap)
+        {
+            _heldTap = null;
+            ReleaseTap(tap);
+            return;
+        }
         if (_heldInputKind == HeldInputKind.None) return;
         if (_state == null || Phase != GamePhase.WaitingForInput) return;
 
@@ -797,17 +864,27 @@ public sealed partial class GameController : Node
     /// </summary>
     public void HandleTap(Vector2 screenPos)
     {
-        // Dismiss inspect panel on any normal tap — the player is acting, not inspecting.
-        _inspectPanel?.Hide();
         _longPress?.Cancel();
 
-        // Any tap cancels auto-explore or path-following.
-        if (_autoExploreMode || (_pendingPath != null && _pendingPath.Count > 0))
+        // A card is open: the tap puts it away, and does nothing else.
+        if (_inspectPanel?.Visible == true) { _inspectPanel.Hide(); return; }
+
+        // A tap stops exploring.
+        if (_autoExploreMode)
         {
-            _autoExploreMode = false;
-            _pendingPath = null;
+            SetExploring(false);
             _animator!.SpeedMultiplier = 1.0f;
-            PlayerCamera.ActiveMode = CameraMode.Deadzone;
+            return;
+        }
+
+        // While a turn is being shown. On a walk, a tap turns him that way at the next square; a tap on himself or on where he was going stops him.
+        if (_state != null && Phase is GamePhase.Processing or GamePhase.Animating)
+        {
+            var (x, y) = _renderer.ScreenToGrid(screenPos);
+            bool walking = _pendingPath is { Count: > 0 };
+            bool stop = walking && ((x == _state.Player.X && y == _state.Player.Y) || _pendingPath!.Last() == (x, y));
+            _pendingPath = null;
+            if (!stop) HoldTap(x, y);
             return;
         }
 
@@ -848,6 +925,11 @@ public sealed partial class GameController : Node
             CancelPossessionTargeting();
         }
     }
+
+    /// <summary>A finger has landed on the map, wandered off, or lifted. Lifting returns true when the finger was only looking.</summary>
+    public void FingerDown(Vector2 at) => _longPress?.Begin(at);
+    public void FingerWanders() => _longPress?.End();
+    public bool FingerUp() => _longPress?.Lift() == true;
 
     /// <summary>
     /// Handle a long-press or stationary hover at the given screen position.
@@ -1100,9 +1182,8 @@ public sealed partial class GameController : Node
         if (_state == null || Phase != GamePhase.WaitingForInput) return;
         Diag.Log("StartAutoExplore");
         _pendingPath = null;
-        _autoExploreMode = true;
+        SetExploring(true);
         _animator!.SpeedMultiplier = AutoExploreSpeedMultiplier;
-        PlayerCamera.ActiveMode = CameraMode.HardFollow;
         AutoExploreSystem.Activate(_state);
         AdvanceAutoExplore();
     }
@@ -1113,9 +1194,8 @@ public sealed partial class GameController : Node
         var action = AutoExploreSystem.GetNextAction(_state);
         if (action == null)
         {
-            _autoExploreMode = false;
+            SetExploring(false);
             _animator!.SpeedMultiplier = 1.0f;
-            PlayerCamera.ActiveMode = CameraMode.Deadzone;
             Phase = GamePhase.WaitingForInput;
             _input.SetAcceptingInput(true);
             DrainHeldInput();
@@ -1136,9 +1216,8 @@ public sealed partial class GameController : Node
         // Any manual tap cancels auto-explore.
         if (_autoExploreMode)
             Diag.Log($"OnActionChosen: action={action.Kind}, cancelled auto-explore");
-        _autoExploreMode = false;
+        SetExploring(false);
         if (_animator != null) _animator.SpeedMultiplier = 1.0f;
-        PlayerCamera.ActiveMode = CameraMode.Deadzone;
         if (_state != null)
             if (_state.Player.Get<AutoExploreState>() is { } ae) ae.IsActive = false;
 
@@ -1228,9 +1307,8 @@ public sealed partial class GameController : Node
         _pendingDescend = null;
         foreach (var evt in result.Events)
         {
-            if (evt is DeathEvent dead)
-                _entitySprites?.RemoveEntity(dead.ActorId);
-            else if (evt is IdentificationEvent)
+            // A dead one keeps its picture until it has faded: TurnAnimator takes it away.
+            if (evt is IdentificationEvent)
                 { inventoryChanged = true; identificationChanged = true; }
             else if (evt is PickUpEvent pick)
                 { _itemSprites?.RemoveItem(pick.ItemId); inventoryChanged = true; }
@@ -1323,6 +1401,7 @@ public sealed partial class GameController : Node
             _equipmentPanel?.Refresh(_state!);
 
         Diag.Log($"  -> PlayTurn (gameOver={result.GameOver})");
+        if (_animator != null) _animator.Flowing = _autoExploreMode || _pendingPath != null;
         if (result.GameOver)
         {
             Phase = GamePhase.GameOver;
@@ -1345,6 +1424,7 @@ public sealed partial class GameController : Node
 
         Diag.Log("  OAC: UpdatePositions");
         _entitySprites?.UpdatePositions(_state);
+        Settled?.Invoke();
 
         if (Phase == GamePhase.GameOver)
         {

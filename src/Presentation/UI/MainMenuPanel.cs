@@ -10,10 +10,14 @@ namespace UnderWarden.Presentation.UI;
 /// </summary>
 public sealed partial class MainMenuPanel : Control
 {
+    [Signal] public delegate void ContinueRequestedEventHandler();
     [Signal] public delegate void NewGameRequestedEventHandler();
     [Signal] public delegate void ExploreModeRequestedEventHandler();
     [Signal] public delegate void TestingModeRequestedEventHandler();
     [Signal] public delegate void OptionsRequestedEventHandler();
+
+    /// <summary>There is a run behind this menu. Then it can be gone back to, and a new game asks before it throws that one away.</summary>
+    public bool RunUnderWay { get; init; }
 
     public override void _Ready()
     {
@@ -69,6 +73,19 @@ public sealed partial class MainMenuPanel : Control
         var spacer = new Control { CustomMinimumSize = new Vector2(0, 32), MouseFilter = MouseFilterEnum.Ignore };
         vbox.AddChild(spacer);
 
+        if (RunUnderWay)
+        {
+            var continueBtn = new TouchButton
+            {
+                Text              = "Continue",
+                FontSize          = 27,
+                BackgroundColor   = new Color(0.15f, 0.45f, 0.15f, 0.95f),
+                CustomMinimumSize = new Vector2(320, 88),
+            };
+            continueBtn.Pressed += () => EmitSignal(SignalName.ContinueRequested);
+            vbox.AddChild(continueBtn);
+        }
+
         // New Game button
         var newGameBtn = new TouchButton
         {
@@ -77,7 +94,13 @@ public sealed partial class MainMenuPanel : Control
             BackgroundColor   = new Color(0.15f, 0.45f, 0.15f, 0.95f),
             CustomMinimumSize = new Vector2(280, 64),
         };
-        newGameBtn.Pressed += () => EmitSignal(SignalName.NewGameRequested);
+        bool sure = !RunUnderWay;
+        newGameBtn.Pressed += () =>
+        {
+            if (sure) { EmitSignal(SignalName.NewGameRequested); return; }
+            sure = true;
+            newGameBtn.Text = "End this run?";
+        };
         vbox.AddChild(newGameBtn);
 
         // Debug-only buttons

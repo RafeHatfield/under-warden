@@ -106,8 +106,25 @@ public sealed class CorpseSpriteManager
         foreach (var (entityId, sprite) in _sprites)
         {
             var corpse = state.Corpses.FirstOrDefault(c => c.Id == entityId);
-            sprite.Visible = corpse != null && state.Map.IsVisible(corpse.X, corpse.Y);
+            sprite.Visible = corpse != null && !_waiting.Contains(entityId) && state.Map.IsVisible(corpse.X, corpse.Y);
         }
+    }
+
+    // Killed this turn and still being shown falling: the remains wait for that.
+    private readonly HashSet<int> _waiting = new();
+
+    public void Await(int entityId) => _waiting.Add(entityId);
+
+    /// <summary>It has fallen: show what is left of it.</summary>
+    public void Uncover(int entityId, GameState state)
+    {
+        if (_waiting.Remove(entityId)) UpdateVisibility(state);
+    }
+
+    /// <summary>The turn is over. Whoever isn't still falling lies there.</summary>
+    public void UncoverAllBut(Func<int, bool> falling, GameState state)
+    {
+        if (_waiting.RemoveWhere(id => !falling(id)) > 0) UpdateVisibility(state);
     }
 
     /// <summary>Free the sprite for a corpse that left the world (e.g. raised into a monster).</summary>
