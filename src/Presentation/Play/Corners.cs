@@ -14,8 +14,8 @@ namespace UnderWarden.Presentation.Play;
 ///
 /// The bar is the top of a drawer. Its seven places are always the first row; what doesn't fit lies in rows below it, whose upper edge shows at the
 /// foot of the screen, and the tab says how many things are down there. Tap the tab, or stroke the bar upwards, and the drawer rises: the first row
-/// stays on top and the others come up under it. A row is only there when something lies in it. They stay the way they were left, in a fight too,
-/// and the room moves up to make space. A finger resting on a thing lifts it: carry it to another place (over the tab, if its row is still down),
+/// stays on top and the others come up under it. A row is only there when something lies in it. They stay the way they were left, in a fight too.
+/// The room behind it never moves for the drawer; whoever ends up under it looks out over its rim. A finger resting on a thing lifts it: carry it to another place (over the tab, if its row is still down),
 /// or let it go where it is to look at it.
 ///
 /// The manners are Shattered Pixel Dungeon's: one thin bar, one toolbar, a button that is only there while there is something to press it for, and a
@@ -74,7 +74,7 @@ internal sealed partial class Corners : PlayScreen
     private string?[] _seats = new string?[BarOrder.Places];
     /// <summary>How many rows are out, and on their way there.</summary>
     private Spring _out = new(0);
-    private bool _sliding, _exploring;
+    private bool _sliding, _exploring, _looked;
     private float _slideFrom, _side, _pitch, _front, _t, _nudge, _over;
     private int? _carried;
     private int _outBefore;
@@ -87,8 +87,18 @@ internal sealed partial class Corners : PlayScreen
     private static void Keep() { using var f = FileAccess.Open(KeptIn, FileAccess.ModeFlags.Write); f?.StoreString(Order.Write()); }
 
     public override float Zoom => 3;
-    private float _edge;
+    /// <summary>The upper edge of the bar, and of the tab on it.</summary>
+    private float _rim, _edge;
     public override float Edge => _edge;
+
+    protected override bool Covers(Vector2 at) => at.Y > _rim || new[] { _tab, _strike, _home }.Any(b => b.Out && new Rect2(b.Position + new Vector2(0, b == _tab ? 30 : 0), b.Size).HasPoint(at));
+
+    /// <summary>On the bar's rim, on both sides of the tab, up to whatever stands on the right.</summary>
+    protected override IEnumerable<Vector2> Seats()
+    {
+        float right = _home.Out ? _home.Position.X : _strike.Out ? _strike.Position.X : W;
+        foreach (float x in new[] { 51f, 138, 225, W - 225, W - 138, W - 51 }) if (x + 39 < right) yield return new Vector2(x, _rim - 42);
+    }
 
     protected override void Build()
     {
@@ -148,7 +158,8 @@ internal sealed partial class Corners : PlayScreen
         for (int i = 0; i < _places.Length; i++) Put(_places[i], x0 + i % Across * (_side + gap), 6, _side, _side);
         foreach (var r in _rows) r.Size = new Vector2(W, _pitch);
         Speech.Widest = W - 124;
-        Map.PlayerCamera.ClearTop = Top + 40;
+        // The room is framed for the drawer when it is down, and stays there.
+        (Map.PlayerCamera.ClearTop, Map.PlayerCamera.ClearBottom) = (Top + 40, H - _front);
         Rise();
     }
 
@@ -169,9 +180,9 @@ internal sealed partial class Corners : PlayScreen
         Put(_tab, W / 2 - 90, edge - 51 - 30, 180, 90);
         Put(_strike, W - 132, edge - 136, 120, 120);
         Put(_home, _strike.Out ? W - 300 : W - 168, edge - 136, 156, 120);
-        Put(Words!, 16, edge - 54 - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
+        Put(Words!, 16, edge - (_looked ? 90 : 54) - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
         Board.Foot = _edge = edge - 60;
-        Map.PlayerCamera.ClearBottom = H - edge;
+        _rim = edge;
     }
 
     // ── what lies where ──────────────────────────────────────────────────────────────
@@ -392,8 +403,8 @@ internal sealed partial class Corners : PlayScreen
         // The face on the button moves when its owner does.
         if (_strike.Out && _foe != null && On.SpriteOf(_foe.Id)?.Texture is { } now && now != _strike.Picture) { _strike.Picture = now; _strike.QueueRedraw(); }
         Hover((float)delta);
-        if (!_sliding && _out.Step(delta, 24, .72f)) Rise();
-        else if (_sliding) Rise();
+        // The words make room for the faces on the rim.
+        if (_out.Step(_sliding ? 0 : delta, 24, .72f) || _sliding || Looked != _looked) { _looked = Looked; Rise(); }
         _hand.QueueRedraw();
         // Until the rows have been out once, the tab draws the eye when there is something behind it that would help now.
         if (Order.Known || _tab.Hidden == 0 || !Foes().Any(f => PossessionSystem.IsValidTarget(f, State.Player, State)) || (_nudge += (float)delta) < 1.8f) return;

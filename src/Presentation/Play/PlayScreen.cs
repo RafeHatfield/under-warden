@@ -80,8 +80,6 @@ internal abstract partial class PlayScreen : Control, IItemRow
         AddChild(Marks);
         AddChild(Board);
         MoveChild(Board, Words!.GetIndex() + 1);
-        AddChild(_edges = new Sketch { Paint = PaintEdges });
-        MoveChild(_edges, 0);
         Resized += Place;
         Place();
         Fill();
@@ -92,27 +90,65 @@ internal abstract partial class PlayScreen : Control, IItemRow
     private void Place()
     {
         (Top, Bottom) = PlayLook.Insets(GetViewport());
-        (_edges.Position, _edges.Size) = (Vector2.Zero, Size);
         Layout();
     }
 
     public void Refresh(GameState state) => Fill();
 
-    private Sketch _edges = null!;
+    // ── whoever can't be seen from here ──────────────────────────────────────────────
 
-    public override void _Process(double delta) => _edges.QueueRedraw();
+    /// <summary>A face at the rim for each one that sees Sasha from under the bar or beyond the glass. Pressing the face is pressing its owner.</summary>
+    private readonly Dictionary<int, (Button Face, int Seat)> _faces = new();
 
-    /// <summary>Whoever sees Sasha from beyond the edge of the glass looks in at that edge.</summary>
-    private void PaintEdges(Sketch s)
+    /// <summary>Is that spot of the glass covered by something of the screen's own?</summary>
+    protected virtual bool Covers(Vector2 at) => at.Y > H - Bottom;
+    /// <summary>Where faces can stand along the foot, by their middles.</summary>
+    protected virtual IEnumerable<Vector2> Seats() => Enumerable.Range(0, 7).Select(i => new Vector2(60 + i * 105, Edge - 45));
+
+    /// <summary>Somebody's face stands along the foot now.</summary>
+    protected bool Looked { get; private set; }
+
+    public override void _Process(double delta) => Faces();
+
+    private void Faces()
     {
-        foreach (var foe in Foes())
+        const float half = 39;
+        var seats = Seats().ToList();
+        var away = Foes().Select(f => (Foe: f, At: OnScreen((Feet(f) + Head(f)) / 2))).Where(f => f.At.Y < Top || f.At.X < 0 || f.At.X > W || Covers(f.At)).ToList();
+        foreach (var (id, (face, _)) in _faces.ToList())
+            if (away.All(f => f.Foe.Id != id)) { face.Out = false; if (!face.Visible) { _faces.Remove(id); face.SafeFree(); } }
+        var taken = new HashSet<int>();
+        foreach (var (foe, at) in away)
         {
-            var at = OnScreen(Feet(foe) - new Vector2(0, 14));
-            if (new Rect2(0, Top, W, H - Top).HasPoint(at) || On.SpriteOf(foe.Id)?.Texture is not { } picture) continue;
-            var edge = at.Clamp(new Vector2(46, Top + 210), new Vector2(W - 46, H - Bottom - 330));
-            s.Stretch(Ink.Frame("speech"), new Rect2(edge - new Vector2(39, 39), new Vector2(78, 78)), 5, 5, tint: new Color(1.1f, .5f, .4f));
-            s.Thing(picture, edge, 2, Ink.Lamplit);
+            if (On.SpriteOf(foe.Id)?.Texture is not { } picture) continue;
+            if (!_faces.TryGetValue(foe.Id, out var known))
+            {
+                var made = new Button { Somebody = true, Stone = Ink.Frame("slab_hot"), Times = 2, Size = new Vector2(2 * half, 2 * half) };
+                made.Tapped = () => On.Game.TapSquare(foe.X, foe.Y);
+                made.Held = () => On.Game.LookAt(OnScreen(Feet(foe)));
+                AddChild(made);
+                MoveChild(made, 0);
+                made.OutAtOnce(false);
+                known = (made, -1);
+            }
+            var (button, seat) = known;
+            Vector2 to;
+            if (at.X >= 0 && at.X <= W && at.Y > Top)
+            {
+                // It keeps its seat while it has one, or it would hop about under the thumb.
+                if (seat < 0 || seat >= seats.Count || taken.Contains(seat))
+                    seat = Enumerable.Range(0, seats.Count).Where(i => !taken.Contains(i)).OrderBy(i => Math.Abs(seats[i].X - at.X)).FirstOrDefault(-1);
+                if (seat < 0) { button.Out = false; _faces[foe.Id] = (button, seat); continue; }
+                taken.Add(seat);
+                to = seats[seat];
+            }
+            else (seat, to) = (-1, at.Clamp(new Vector2(half + 7, Top + 210), new Vector2(W - half - 7, Edge - 130)));
+            button.Position = (to - new Vector2(half, half)).Round();
+            if (!button.Out) button.Out = true;
+            if (button.Picture != picture) { button.Picture = picture; button.QueueRedraw(); }
+            _faces[foe.Id] = (button, seat);
         }
+        Looked = taken.Count > 0;
     }
 
     // ── what the game tells it ────────────────────────────────────────────────────────
