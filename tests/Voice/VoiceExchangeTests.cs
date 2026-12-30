@@ -49,7 +49,7 @@ public class VoiceExchangeTests
     private static void AssertBalanced(string bbcode)
     {
         var open = new Stack<string>();
-        foreach (Match m in Regex.Matches(bbcode, @"\[(/?)(i|color)(?:=[^\]]*)?\]"))
+        foreach (Match m in Regex.Matches(bbcode, @"\[(/?)(i|color|font_size)(?:=[^\]]*)?\]"))
         {
             if (m.Groups[1].Value == "") open.Push(m.Groups[2].Value);
             else Assert.That(open.TryPop(out var top) && top == m.Groups[2].Value, Is.True, bbcode);

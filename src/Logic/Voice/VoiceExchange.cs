@@ -37,6 +37,10 @@ public static class VoiceExchange
     public const string SashaColor = "#e6d8b8";
     public const string ChuckleColor = "#c9a227";
 
+    // The card sets the size of upright text and leaves italics at the default, so Hollowmark is drawn at 16
+    // and an untagged answer would come out half as big again. Drop these when the card sets both.
+    private const int RibbonAnswerSize = 16, RibbonChuckleSize = 13;
+
     /// <summary>Split an authored line into its turns. Never empty for a non-blank line.</summary>
     public static IReadOnlyList<VoiceTurn> Parse(string line)
     {
@@ -85,7 +89,9 @@ public static class VoiceExchange
         {
             if (sb.Length > 0) sb.Append('\n');
             if (turn.Speaker == VoiceSpeaker.Hollowmark) sb.Append(turn.Text);
-            else sb.Append("[/color][/i]").Append(Style(turn)).Append($"[i][color={HollowmarkColor}]");
+            else sb.Append($"[/color][/i][font_size={(turn.Speaker == VoiceSpeaker.Sasha ? RibbonAnswerSize : RibbonChuckleSize)}]")
+                   .Append(Style(turn))
+                   .Append($"[/font_size][i][color={HollowmarkColor}]");
         }
         return sb.ToString();
     }
