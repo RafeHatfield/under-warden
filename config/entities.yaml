@@ -1579,6 +1579,7 @@ consumables:
 
   potion_of_speed:
     name: "Potion of Speed"
+    description: "For a while you move twice to everybody else's once."
     is_potion: true
     spell_id: "haste"
     targeting: "self"
@@ -1588,6 +1589,7 @@ consumables:
 
   potion_of_protection:
     name: "Potion of Protection"
+    description: "Your skin turns blows for a good while."
     is_potion: true
     spell_id: "drink_protection"
     targeting: "self"
@@ -1597,6 +1599,7 @@ consumables:
 
   potion_of_regeneration:
     name: "Potion of Regeneration"
+    description: "Your wounds close by themselves, a little every turn."
     is_potion: true
     spell_id: "drink_regeneration"
     targeting: "self"
@@ -1606,6 +1609,7 @@ consumables:
 
   potion_of_invisibility:
     name: "Potion of Invisibility"
+    description: "Nobody can see you until it wears off."
     is_potion: true
     spell_id: "invisibility"
     targeting: "self"
@@ -1615,6 +1619,7 @@ consumables:
 
   potion_of_heroism:
     name: "Potion of Heroism"
+    description: "You hit more often, and harder."
     is_potion: true
     spell_id: "drink_heroism"
     targeting: "self"
@@ -1628,6 +1633,7 @@ consumables:
 
   potion_of_weakness:
     name: "Potion of Weakness"
+    description: "Whoever gets it hits weakly. Better them than you."
     is_potion: true
     spell_id: "drink_weakness"
     targeting: "self"
@@ -1639,6 +1645,7 @@ consumables:
 
   potion_of_slowness:
     name: "Potion of Slowness"
+    description: "Whoever gets it moves at half their pace. Better them than you."
     is_potion: true
     spell_id: "drink_slowness"
     targeting: "self"
@@ -1650,6 +1657,7 @@ consumables:
 
   potion_of_blindness:
     name: "Potion of Blindness"
+    description: "Whoever gets it can't see. Better them than you."
     is_potion: true
     spell_id: "drink_blindness"
     targeting: "self"
@@ -1661,6 +1669,7 @@ consumables:
 
   potion_of_paralysis:
     name: "Potion of Paralysis"
+    description: "Whoever gets it can't move for a few turns. Better them than you."
     is_potion: true
     spell_id: "drink_paralysis"
     targeting: "self"
@@ -1672,6 +1681,7 @@ consumables:
 
   tar_potion:
     name: "Tar Potion"
+    description: "Sticky. Whoever gets it wades."
     is_potion: true
     spell_id: "drink_tar"
     targeting: "self"
@@ -1689,6 +1699,7 @@ consumables:
 
   root_potion:
     name: "Root Potion"
+    description: "Drunk, it turns your skin to bark. Thrown, it ties somebody's feet."
     is_potion: true
     spell_id: "drink_root"
     targeting: "self"
@@ -1700,6 +1711,7 @@ consumables:
 
   sunburst_potion:
     name: "Sunburst Potion"
+    description: "Drunk, it steadies your aim. Thrown, it blinds."
     is_potion: true
     spell_id: "drink_sunburst"
     targeting: "self"
@@ -1711,6 +1723,7 @@ consumables:
 
   fire_potion:
     name: "Fire Potion"
+    description: "It bursts, and whoever it hits burns."
     is_potion: true
     spell_id: "throw_fire"
     targeting: "single_target"
@@ -1721,6 +1734,7 @@ consumables:
 
   antidote_potion:
     name: "Antidote Potion"
+    description: "Cures the plague."
     is_potion: true
     spell_id: "drink_antidote"
     targeting: "self"

@@ -35,9 +35,9 @@ public partial class Main : Node
     private Node2D? _gameView;
     private HUD? _hud;
     private ToastLog? _toastLog;
-    private GameOverScreen? _gameOverScreen;
+    private Play.Ending? _ending;
     private QuickSlotBar? _inventoryPanel;
-    private EquipmentPanel? _equipmentPanel;
+    private Play.Bag? _bag;
     private MenuButtonBar? _menuButtonBar;
     // Stored as field so SetupPresentation can call SetGameState after each floor build.
     private DebugOverlay? _debugOverlay;
@@ -113,7 +113,7 @@ public partial class Main : Node
     // Msg button — created once, anchored to bottom-left of ViewportOverlay (Phase 5).
     private MsgButton? _msgButton;
     // Message log panel — full-screen overlay opened by Msg button (Phase 6.2).
-    private MessageLogPanel? _messageLogPanel;
+    private Play.Past? _past;
     // Status effect badge row — created once, anchored to top-left of ViewportOverlay (Phase 5).
     // Hides itself when the player has no active effects, so no viewport clutter during normal play.
     private StatusEffectBar? _statusEffectBar;
@@ -202,9 +202,9 @@ public partial class Main : Node
     private MemoRegistry? _memoRegistry;
     private readonly MemoDeliveryEvaluator _memoEvaluator = new();
 
-    // Inbox panel — created once alongside _gameOverScreen; shown after run ends when
+    // Inbox panel — created once alongside _ending; shown after run ends when
     // PendingMemos is non-empty.
-    private MemoInboxPanel? _memoInboxPanel;
+    private Play.Letters? _letters;
 
     // Stats accumulation for game-over screen
     private int _turnCount;
@@ -734,6 +734,8 @@ public partial class Main : Node
         _monsterFactory = new MonsterFactory(content.Monsters, _entityFactory, _itemFactory);
         _consumableFactory = new ConsumableFactory(content.Consumables, _entityFactory);
         _spellItemFactory = new SpellItemFactory(content.SpellItems, _entityFactory);
+        _told = content.SpellItems.Select(p => (p.Key, p.Value.Description)).Concat(content.Consumables.Select(p => (p.Key, p.Value.Description)))
+            .Where(p => p.Description != "").ToDictionary(p => p.Key, p => p.Description);
 
         try
         {
@@ -975,18 +977,23 @@ public partial class Main : Node
         var layer = GetNode<CanvasLayer>("UILayer");
         foreach (var name in new[] { "StatusBar", "ViewportOverlay", "QuickSlotBar", "MenuButtons", "BottomSafeArea", "ToastLog" }) layer.GetNode<Control>(name).Visible = _screen == null;
         if (_toastLog != null) _toastLog.Visible = _screen == null;
+        _stage = new Play.Stage
+        {
+            Screen = _screen, ToldOf = type => _told.GetValueOrDefault(type),
+            State = state, Sprites = _spriteMapping!, GameView = _gameView!, Renderer = _renderer, SpriteOf = id => _entitySprites?.GetSprite(id), HealthOf = _shownHealth.Of,
+            Bag = OnGearRequested, Menu = () => ShowMainMenu(), Log = ShowPast,
+        };
+        _bag?.SafeFree();
+        layer.GetNode<Control>("EquipmentPanel").AddChild(_bag = new Play.Bag { On = _stage });
         if (_screen == null) return;
         layer.AddChild(_screen);
         layer.MoveChild(_screen, 0);
-        _stage = new Play.Stage
-        {
-            State = state, Sprites = _spriteMapping!, GameView = _gameView!, Renderer = _renderer, SpriteOf = id => _entitySprites?.GetSprite(id), HealthOf = _shownHealth.Of,
-            Bag = OnGearRequested, Menu = () => ShowMainMenu(), Log = () => _messageLogPanel?.Open(_toastLog?.History ?? System.Array.Empty<string>()),
-        };
         _screen.Open(_stage);
         _toastLog!.Told += _screen.Told;
     }
     private Play.Stage? _stage;
+    /// <summary>What the books say of a type of scroll, wand or potion.</summary>
+    private IReadOnlyDictionary<string, string> _told = new Dictionary<string, string>();
 
     private void SetupPresentation(GameState state)
     {
@@ -1101,14 +1108,6 @@ public partial class Main : Node
         };
         _rectDebugDraw?.SetQuickSlotBar(_inventoryPanel);
 
-        // Equipment panel — full-screen overlay, starts hidden.
-        _equipmentPanel = new EquipmentPanel();
-        _equipmentPanel.SpriteMappingInstance = _spriteMapping;
-        equipmentPanelNode.AddChild(_equipmentPanel);
-        _equipmentPanel.EquipRequested     += itemId => _gameController?.HandleEquipRequest(itemId);
-        _equipmentPanel.UnequipRequested   += slot   => _gameController?.HandleUnequipRequest(slot);
-        _equipmentPanel.ItemDropRequested  += itemId => _gameController?.HandleDropRequest(itemId);
-
         // Combat log
         _toastLog = new ToastLog();
         toastLogNode.AddChild(_toastLog);
@@ -1117,28 +1116,15 @@ public partial class Main : Node
         OpenPlayScreen(state);
 
         // Game over screen (reused across floor transitions — create once, hide/show)
-        if (_gameOverScreen == null)
-        {
-            _gameOverScreen = new GameOverScreen();
-            uiLayer.AddChild(_gameOverScreen);
-            _gameOverScreen.ReplayRequested += OnReplayRequested;
-        }
-        else
-        {
-            _gameOverScreen.Visible = false;
-        }
+        if (_ending == null) uiLayer.AddChild(_ending = new Play.Ending { Sasha = () => _state == null ? null : _entitySprites?.GetSprite(_state.Player.Id), Again = OnReplayRequested });
+        else _ending.Close();
 
         // Memo inbox panel (created once, shown after run ends when memos are pending)
-        if (_memoInboxPanel == null)
-        {
-            _memoInboxPanel = new MemoInboxPanel();
-            uiLayer.AddChild(_memoInboxPanel);
-            _memoInboxPanel.InboxClosed += OnInboxClosed;
-        }
-        // Hide on EVERY setup, not just first creation (mirrors _gameOverScreen above). A modal left
+        if (_letters == null) uiLayer.AddChild(_letters = new Play.Letters { Done = OnInboxClosed });
+        // Hide on EVERY setup, not just first creation (mirrors _ending above). A modal left
         // visible from a prior run would keep IsRibbonSurfaceAvailable false for the whole next run,
         // silencing the ribbon — the device regression where voice never fired for a session.
-        _memoInboxPanel.Visible = false;
+        else _letters.Close();
 
         PlayerCamera.Update(_gameView!, state.ControlledEntity, _currentZoom, _renderer);
 
@@ -1227,8 +1213,9 @@ public partial class Main : Node
         if (_stage != null) _stage.Game = _gameController;
         if (_screen != null) _gameController.Rests = _screen.FingerRests;
         _gameController.Initialize(state, _entitySprites!, this, _itemSprites, (Play.IItemRow?)_screen ?? _inventoryPanel,
-            _equipmentPanel, _toastLog, _monsterFactory, _renderer, _gameView, _entityFactory,
+            _toastLog, _monsterFactory, _renderer, _gameView, _entityFactory,
             _vfxOverlay, showPropInspect: ReadShowPropInspect(), corpseSprites: _corpseSprites);
+        _gameController.Stage = _stage;
         _gameController.TurnCompleted += OnTurnCompleted;
         _gameController.GameEnded += OnGameEnded;
         _gameController.FloorTransitionRequested += OnFloorTransitionRequested;
@@ -1256,12 +1243,8 @@ public partial class Main : Node
 
         // Message log panel — Phase 6.2. Created once, lives at UILayer root (same level as
         // EquipmentPanel) so it sits above everything else when visible. Starts hidden.
-        if (_messageLogPanel == null)
-        {
-            _messageLogPanel = new MessageLogPanel();
-            GetNode<CanvasLayer>("UILayer").AddChild(_messageLogPanel);
-        }
-        _messageLogPanel.Visible = false;   // clean slate each run — see the memo-inbox note above
+        if (_past == null) GetNode<CanvasLayer>("UILayer").AddChild(_past = new Play.Past());
+        else _past.Close();   // clean slate each run — see the memo-inbox note above
 
         // Hollowmark ribbon (M1.5b) — its own Control, created once, top band clear of touch controls.
         // History anchor renders the scheduler's serialized last-20; quiet button mutes the current floor.
@@ -1276,13 +1259,13 @@ public partial class Main : Node
         }
 
         // Msg button — Phase 5. Created once and parented to the ViewportOverlay zone.
-        // The Pressed lambda captures `this` (Main), resolving _toastLog/_messageLogPanel at
+        // The Pressed lambda captures `this` (Main), resolving _toastLog/_past at
         // call time so they always refer to the current floor's objects after floor transitions.
         if (_msgButton == null)
         {
             _msgButton = new MsgButton();
             GetNode<Control>("UILayer/ViewportOverlay").AddChild(_msgButton);
-            _msgButton.Pressed += () => _messageLogPanel?.Open(_toastLog?.History ?? System.Array.Empty<string>());
+            _msgButton.Pressed += ShowPast;
         }
 
         // Status effect bar — Phase 5. Created once, lives in ViewportOverlay just below
@@ -1861,10 +1844,10 @@ public partial class Main : Node
         if (!_state.IsDungeonMode) return "not-dungeon";
         if (_state.IsGameOver) return "game-over";
         if (GetNodeOrNull<CanvasLayer>("MenuLayer") is { Visible: true }) return "menu-layer";
-        if (_equipmentPanel?.Visible == true) return "equipment-panel";
-        if (_memoInboxPanel?.Visible == true) return "memo-inbox";
-        if (_messageLogPanel?.Visible == true) return "message-log";
-        if (_gameOverScreen?.Visible == true) return "game-over-screen";
+        if (_bag?.Up == true) return "bag";
+        if (_letters?.Up == true) return "letters";
+        if (_past?.Up == true) return "what happened";
+        if (_ending?.Up == true) return "ending";
         return null;
     }
 
@@ -2115,8 +2098,7 @@ public partial class Main : Node
         else
             _menuButtonBar?.SetPossessionMode(MenuButtonBar.PossessionMode.Idle);
 
-        if (_equipmentPanel?.Visible == true && _state != null)
-            _equipmentPanel.Refresh(_state);
+        if (_state != null) _bag?.Refresh(_state);
 
         // The camera follows by itself, every frame. Only a spirit thrown back into its body is there at once.
         var forcedExit = result.Events.OfType<PossessionExitedEvent>()
@@ -2178,9 +2160,10 @@ public partial class Main : Node
 
     private void OnGameEnded(bool playerWon)
     {
-        var stats = $"Turns: {_turnCount}\nMonsters killed: {_monstersKilled}\n" +
-                    $"Damage dealt: {_damageDealt}\nDamage taken: {_damageTaken}";
-        _gameOverScreen?.Show(playerWon, stats);
+        // The room stays, and whoever lies in it. What was over it has done its work.
+        if (_screen != null) _screen.Visible = false;
+        // What Hollowmark says over the body, and once Sasha is home, has its two places here: the last two arguments.
+        _ending?.Show(playerWon, _currentDepth, [("turns", $"{_turnCount}"), ("killed", $"{_monstersKilled}"), ("dealt", $"{_damageDealt}"), ("taken", $"{_damageTaken}")]);
 
         if (_state != null && _persistentState != null)
         {
@@ -2402,24 +2385,21 @@ public partial class Main : Node
 
     private void OnGearRequested()
     {
-        if (_equipmentPanel == null || _state == null) return;
-        if (_equipmentPanel.Visible)
-            _equipmentPanel.Hide();
-        else
-            _equipmentPanel.Show(_state);
+        if (_bag?.Up == true) _bag.Close();
+        else _bag?.Open();
     }
 
     private void OnReplayRequested()
     {
         // Hide the game-over screen first in all paths.
-        _gameOverScreen?.Hide();
+        _ending?.Close();
 
         // If there are pending Under-Warden memos, show the inbox before returning
         // to the main menu. OnInboxClosed handles the menu navigation.
         if (_persistentState != null && _persistentState.UnderWarden.PendingMemos.Count > 0
-            && _memoInboxPanel != null && _memoRegistry != null && _persistenceProvider != null)
+            && _letters != null && _memoRegistry != null && _persistenceProvider != null)
         {
-            _memoInboxPanel.Show(_persistentState, _persistenceProvider, _memoRegistry);
+            _letters.Open(_persistentState, _persistenceProvider);
         }
         else
         {
@@ -2434,8 +2414,6 @@ public partial class Main : Node
     /// </summary>
     private void OnInboxClosed()
     {
-        if (_memoInboxPanel != null)
-            _memoInboxPanel.Visible = false;
         _currentDepth = 1;
         ShowMainMenu();
     }
@@ -2471,29 +2449,33 @@ public partial class Main : Node
         ClearMenuLayer(menuLayer);
         menuLayer.Visible = true;
 
-        var panel = new MainMenuPanel { RunUnderWay = _gameController != null && _state is { IsGameOver: false } };
-        menuLayer.AddChild(panel);
-
-        panel.ContinueRequested     += () => menuLayer.Visible = false;
-        panel.NewGameRequested      += OnNewGameRequested;
-        panel.ExploreModeRequested  += OnExploreModeRequested;
-        panel.TestingModeRequested  += ShowTestMenu;
-        panel.OptionsRequested      += ShowOptions;
-
-        // Quiet one-line notice (e.g. a corrupt save was set aside). Bottom-anchored, unobtrusive.
-        if (!string.IsNullOrEmpty(notice))
+        bool under = _gameController != null && _state is { IsGameOver: false };
+        // The notice is a quiet line, such as that a corrupt save was set aside.
+        if (!string.IsNullOrEmpty(notice)) GD.Print($"[Main] menu notice: {notice}");
+        var menu = new Play.Menu("The Under-Warden", Play.Ink.Icon("keys"), notice ?? "", overRoom: under);
+        menuLayer.AddChild(menu);
+        if (under)
         {
-            GD.Print($"[Main] menu notice: {notice}");
-            var label = new Label
-            {
-                Text = notice,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                AnchorTop = 0.92f, AnchorBottom = 1f, AnchorLeft = 0f, AnchorRight = 1f,
-            };
-            label.AddThemeColorOverride("font_color", new Color(0.8f, 0.8f, 0.8f));
-            menuLayer.AddChild(label);
+            menu.Closed = () => menuLayer.Visible = false;
+            menu.Add("Go on", _ => menu.Close(), warm: true);
+            menu.Add("What happened", _ => { menu.Close(); ShowPast(); });
         }
+        bool sure = !under;
+        menu.Add("New game", key =>
+        {
+            if (sure) { OnNewGameRequested(); return; }
+            (sure, key.Grave, key.Word) = (true, true, "End this run?");
+        }, warm: !under);
+        menu.Add("Options", _ => ShowOptions());
+        if (OS.IsDebugBuild())
+        {
+            menu.Add("Explore mode", _ => OnExploreModeRequested(), quiet: true);
+            menu.Add("Testing", _ => ShowTestMenu(), quiet: true);
+        }
+        menu.Open();
     }
+
+    private void ShowPast() => _past?.Open(_toastLog?.History ?? System.Array.Empty<string>());
 
     /// <summary>
     /// Startup entry: silently RESUME a valid non-terminal mid-run save (no menu, no prompt), reusing
@@ -2540,7 +2522,7 @@ public partial class Main : Node
                     bool won = loaded.IsDungeonVictory
                         || (loaded.Ending == Logic.Endgame.EndingType.None && loaded.PlayerWon);
                     OnGameEnded(won);
-                    if (_gameOverScreen == null) ShowMainMenu();   // no game-over UI exists yet at startup
+                    if (_ending == null) ShowMainMenu();   // no game-over UI exists yet at startup
                 }
                 else
                 {
@@ -2605,23 +2587,40 @@ public partial class Main : Node
         var menuLayer = GetNode<CanvasLayer>("MenuLayer");
         ClearMenuLayer(menuLayer);
 
-        // Pass the loaded tileset ID so the panel can detect changes made this session.
-        var loadedId = _spriteMapping?.TilesetId ?? "ultimate_fantasy";
-        var panel = new OptionsPanel(loadedId, _debugOverlay, _voiceSettings, newSettings =>
-        {
-            _voiceSettings = newSettings;                                   // live for the next TryDeliver
-            Presentation.Persistence.VoiceSettingsStore.Save(newSettings);  // survives across runs (device store)
-        },
-        onExportSave: OS.IsDebugBuild() ? ExportSaveForDebug : null,
-        voiceDiagOn: _voiceDiag,
-        onVoiceDiagToggle: OS.IsDebugBuild() ? (on =>
-        {
-            _voiceDiag = on;
-            Diag.Log($"[voice-diag] {(on ? "ENABLED" : "disabled")} — per-turn reason codes to diag_structured.jsonl");
-        }) : null);
-        menuLayer.AddChild(panel);
+        var menu = new Play.Menu("Options", overRoom: _gameController != null && _state is { IsGameOver: false });
+        menuLayer.AddChild(menu);
 
-        panel.BackRequested += () => ShowMainMenu();
+        void Voice(Logic.Voice.VoiceSettings now)
+        {
+            _voiceSettings = now;                                   // live for the next TryDeliver
+            Presentation.Persistence.VoiceSettingsStore.Save(now);  // survives across runs (device store)
+        }
+        menu.Add("Hollowmark talks", k => { Voice(_voiceSettings with { Mode = _voiceSettings.CycleMode() }); k.Aside = Play.Menu.Says(_voiceSettings.Mode); }, aside: Play.Menu.Says(_voiceSettings.Mode));
+        // Only the old bars ask how long her card stays. The new screens keep a line until it has been read.
+        if (_uiLook == Play.PlayLook.Classic)
+        {
+            menu.Add("Her lines stay", k => { Voice(_voiceSettings with { Duration = _voiceSettings.CycleDuration() }); k.Aside = $"{_voiceSettings.Duration}"; }, aside: $"{_voiceSettings.Duration}");
+            menu.Add("Her lines go", k => { Voice(_voiceSettings with { Dismiss = _voiceSettings.CycleDismiss() }); k.Aside = $"{_voiceSettings.Dismiss}"; }, aside: $"{_voiceSettings.Dismiss}");
+        }
+        menu.Add("Back", _ => ShowMainMenu(), warm: true);
+
+        if (OS.IsDebugBuild())
+        {
+            static string OnOff(bool on) => on ? "on" : "off";
+            var tilesets = new[] { "under_warden", "ultimate_fantasy", "16bit_fantasy" };
+            int tiles = Math.Max(0, System.Array.IndexOf(tilesets, _spriteMapping?.TilesetId));
+            menu.Add($"Tiles: {tilesets[tiles]}", k => { tiles = (tiles + 1) % tilesets.Length; SettingsFile.Set("tileset", $"\"{tilesets[tiles]}\""); k.Word = $"After restart: {tilesets[tiles]}"; }, quiet: true);
+            if (_debugOverlay != null)
+                menu.Add($"Overlay {OnOff(_debugOverlay.Visible)}", k => { _debugOverlay.Visible = !_debugOverlay.Visible; SettingsFile.Set("show_debug_overlay", _debugOverlay.Visible ? "true" : "false"); k.Word = $"Overlay {OnOff(_debugOverlay.Visible)}"; }, quiet: true);
+            menu.Add("Export save", _ => ExportSaveForDebug(), quiet: true);
+            menu.Add($"Voice log {OnOff(_voiceDiag)}", k =>
+            {
+                _voiceDiag = !_voiceDiag;
+                Diag.Log($"[voice-diag] {(_voiceDiag ? "ENABLED" : "disabled")} — per-turn reason codes to diag_structured.jsonl");
+                k.Word = $"Voice log {OnOff(_voiceDiag)}";
+            }, quiet: true);
+        }
+        menu.Open();
     }
 
     /// <summary>

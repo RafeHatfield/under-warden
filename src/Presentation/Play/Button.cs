@@ -7,6 +7,7 @@ namespace UnderWarden.Presentation.Play;
 /// Holding it is a second thing (Held). Sliding off takes it back. The square that hears a finger is the whole of it, picture or not.
 ///
 /// One that can be carried (Carried) comes loose under a resting finger. Moved on, it goes along; let go where it is, it is looked at (Held).
+/// One that lifts at once (LiftsAtOnce) doesn't wait for the finger to rest.
 /// One that slides (Slid) hands a quick stroke on to whatever it is part of.
 /// </summary>
 internal partial class Button : Control
@@ -26,6 +27,7 @@ internal partial class Button : Control
     public Action? Tapped, Held;
     /// <summary>The thing has come loose and the finger is here. Dropped is where it was let go.</summary>
     public Action<Vector2>? Carried, Dropped;
+    public bool LiftsAtOnce;
     /// <summary>How far a stroke that began on this one has gone, and whether it is over.</summary>
     public Action<Vector2, bool>? Slid;
     /// <summary>Its picture is somewhere else just now.</summary>
@@ -79,6 +81,7 @@ internal partial class Button : Control
     private void Moves(Vector2 to)
     {
         float far = to.DistanceTo(_from);
+        if (_finger == Finger.Down && LiftsAtOnce && Carried != null && far > 16) { _finger = Finger.Carries; _scale.To = 1; QueueRedraw(); }
         if (_finger == Finger.Down && Slid != null && far > 20) { _finger = Finger.Slides; _scale.To = 1; QueueRedraw(); }
         if (_finger == Finger.Rests && Carried != null && far > 16) _finger = Finger.Carries;
         if (_finger == Finger.Slides) Slid!(to - _from, false);

@@ -25,6 +25,8 @@ internal sealed partial class Speech : Control
     public enum Shape { Bubble, Strip, Bare }
 
     public Shape Look { get; init; }
+    /// <summary>What was said last stays up for good.</summary>
+    public bool Stays { get; init; }
     /// <summary>Where it hangs, asked every frame. A bubble: the top of his head. A strip: its top left. Bare words: their bottom left.</summary>
     public Func<Vector2> Place { get; init; } = () => Vector2.Zero;
     public Func<Sprite2D?> His { get; init; } = () => null;
@@ -68,6 +70,9 @@ internal sealed partial class Speech : Control
 
     private void Close() { foreach (var l in _up) l.Open.To = 0; }
 
+    /// <summary>How tall a line of theirs is with its frame.</summary>
+    public float HighOf(Said said) => Mathf.Max(1, Ink.Lines(said.Words, Widest - 110, Ink.Plain, Ink.Sans).Count) * 36 + 30;
+
     private void Raise(Said said)
     {
         var rows = Ink.Lines(said.Words, Widest - 110, Ink.Plain, Ink.Sans);
@@ -80,7 +85,7 @@ internal sealed partial class Speech : Control
             _below = Hides(new Rect2(Place(), room)) > Hides(new Rect2(new Vector2(Place().X, Below() - room.Y), room));
         }
         _up.Add(new Line { Said = said, Rows = rows, Size = size, Read = said.Laugh ? 1.5f : .9f + said.Words.Length * .042f });
-        foreach (var old in _up.SkipLast(2)) old.Open.To = 0;
+        if (!Stays) foreach (var old in _up.SkipLast(2)) old.Open.To = 0;
     }
 
     public override void _Process(double delta)
@@ -89,7 +94,7 @@ internal sealed partial class Speech : Control
         if (!Waits && _up.Count == 0 && _next.Count == 0 && _later.TryDequeue(out var talk)) foreach (var s in talk) _next.Enqueue(s);
         if (_next.Count > 0 && (_up.Count == 0 || (_up[^1].Open.To > .5f && _up[^1].Age > _up[^1].Read))) Raise(_next.Dequeue());
         // Somebody waits to speak, or he has stood there for a long while.
-        if (_up.Count > 0 && _next.Count == 0 && _up[^1].Age > _up[^1].Read + (_later.Count > 0 ? .4f : 12)) Close();
+        if (!Stays && _up.Count > 0 && _next.Count == 0 && _up[^1].Age > _up[^1].Read + (_later.Count > 0 ? .4f : 12)) Close();
         foreach (var l in _up) { l.Age += (float)delta; l.Open.Step(delta, 24, l.Open.To > .5f ? .72f : 1); if (!float.IsNaN(l.Y.At)) l.Y.Step(delta, 22, .85f); }
         if (_up.RemoveAll(l => l.Open.To < .5f && l.Open.At < .04f) > 0 || _up.Count > 0) QueueRedraw();
     }

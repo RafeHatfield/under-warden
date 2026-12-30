@@ -36,7 +36,7 @@ public sealed partial class ToastLog : Control
     private const float FadeDuration    = 0.8f;  // seconds to fade to zero
     private const int   MaxToasts       = 5;
     private const int   FontSize        = 24;
-    private const int   HistorySize     = 20;   // messages to keep for MessageLogPanel recall
+    private const int   HistorySize     = 200;  // messages to keep for the page of what happened
 
     // Layout insets, all relative to the ToastLog node's own rect — never to a window size.
     // The node is anchored full-width in Main.tscn and vertically bounded to the clear strip
@@ -97,7 +97,7 @@ public sealed partial class ToastLog : Control
 
     /// <summary>
     /// Read-only view of the message history, oldest-first. Each entry is the raw BBCode
-    /// string that was displayed as a toast. Used by MessageLogPanel to populate the log.
+    /// string that was displayed as a toast. The page of what happened (Play.Past) shows it.
     /// </summary>
     public IReadOnlyList<string> History => _history;
 

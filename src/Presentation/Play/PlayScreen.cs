@@ -27,7 +27,14 @@ internal sealed class Stage
     public required Func<int, Sprite2D?> SpriteOf;
     public required Func<Entity, int> HealthOf;
     public required Action Bag, Menu, Log;
+    public required Func<string, string?> ToldOf;
     public GameController Game = null!;
+    public PlayScreen? Screen;
+
+    public Texture2D? PictureOf(Entity item)
+        => Sprites.GetItemSpritePath(ItemDisplay.GetSpriteKey(item, State.IdentificationRegistry, State.AppearancePool)) is { } path ? Ink.Picture(path) : null;
+    /// <summary>What the books say of a thing of this type.</summary>
+    public string? Told(Entity item) => item.Get<ItemTag>()?.TypeId is { } type ? ToldOf(type) : null;
 }
 
 /// <summary>
@@ -156,7 +163,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     protected Entity? Someone(int id) => State.Player.Id == id ? State.Player : State.Monsters.FirstOrDefault(m => m.Id == id);
     protected bool Seen(Entity who) => who == State.Player || State.Map.IsVisible(who.X, who.Y);
 
-    protected IEnumerable<Entity> Foes()
+    protected internal IEnumerable<Entity> Foes()
     {
         var me = State.ControlledEntity;
         return State.Monsters.Where(m => m != me && m.Get<Fighter>()?.IsAlive == true && State.Map.IsVisible(m.X, m.Y)
@@ -166,8 +173,9 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     protected bool InReach(Entity foe) => Math.Max(Math.Abs(foe.X - State.ControlledEntity.X), Math.Abs(foe.Y - State.ControlledEntity.Y)) <= 1;
 
-    protected Texture2D? PictureOf(Entity item)
-        => On.Sprites.GetItemSpritePath(ItemDisplay.GetSpriteKey(item, State.IdentificationRegistry, State.AppearancePool)) is { } path ? GD.Load<Texture2D>(path) : null;
+    protected Texture2D? PictureOf(Entity item) => On.PictureOf(item);
+    /// <summary>The upper edge of what lies along the foot of the screen. A card stands on it.</summary>
+    public virtual float Edge => H - Bottom - 200;
 
     protected string NameOf(Entity item) => ItemDisplay.GetDisplayName(item, State.IdentificationRegistry, State.AppearancePool);
 

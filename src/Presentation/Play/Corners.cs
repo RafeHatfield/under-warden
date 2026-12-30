@@ -85,9 +85,10 @@ internal sealed partial class Corners : PlayScreen
     private const string KeptIn = "user://bar.txt";
     private static BarOrder Order => _kept ??= BarOrder.Read(FileAccess.FileExists(KeptIn) ? FileAccess.GetFileAsString(KeptIn) : "");
     private static void Keep() { using var f = FileAccess.Open(KeptIn, FileAccess.ModeFlags.Write); f?.StoreString(Order.Write()); }
-    private static int _newInBag;
 
     public override float Zoom => 3;
+    private float _edge;
+    public override float Edge => _edge;
 
     protected override void Build()
     {
@@ -95,10 +96,10 @@ internal sealed partial class Corners : PlayScreen
         Button Cut(string icon, Action tapped) { var b = new Button { Picture = Ink.Icon(icon), Stone = stone, Tapped = tapped }; AddChild(b); return b; }
 
         int run = State.Rng.Seed - State.CurrentDepth * 1_000_003;
-        if (run != Order.Run) { Order.Begin(run); _newInBag = 0; }
+        if (run != Order.Run) { Order.Begin(run); Bag.Fresh.Clear(); }
 
         AddChild(_plate = new Sketch { Paint = PaintPlate });
-        AddChild(_portrait = new Portrait { Of = () => On.SpriteOf(State.ControlledEntity.Id), Tapped = () => { _newInBag = 0; On.Bag(); Fill(); }, New = _newInBag });
+        AddChild(_portrait = new Portrait { Of = () => On.SpriteOf(State.ControlledEntity.Id), Tapped = On.Bag, New = Bag.Fresh.Count });
         _keys = Cut("keys", On.Menu);
         _chart = Cut("chart", () => _sheet.Unroll(State));
         _keys.Times = _chart.Times = 2;
@@ -169,7 +170,7 @@ internal sealed partial class Corners : PlayScreen
         Put(_strike, W - 132, edge - 136, 120, 120);
         Put(_home, _strike.Out ? W - 300 : W - 168, edge - 136, 156, 120);
         Put(Words!, 16, edge - 54 - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
-        Board.Foot = edge - 60;
+        Board.Foot = _edge = edge - 60;
         Map.PlayerCamera.ClearBottom = H - edge;
     }
 
@@ -199,7 +200,7 @@ internal sealed partial class Corners : PlayScreen
             p.QueueRedraw();
         }
         Count();
-        _portrait.New = _newInBag;
+        _portrait.New = Bag.Fresh.Count;
 
         _blood.Set(FullOf(State.ControlledEntity));
         _body.Set(FullOf(State.Player));
@@ -243,7 +244,7 @@ internal sealed partial class Corners : PlayScreen
     {
         Fill();
         var spot = Spot(thing);
-        if (spot == _portrait) { _portrait.New = ++_newInBag; _portrait.Hop(); }
+        if (spot == _portrait) { Bag.Fresh.Add(thing.Id); _portrait.New = Bag.Fresh.Count; _portrait.Hop(); }
         else spot.Jump();
     }
 
