@@ -11,19 +11,18 @@ namespace UnderWarden.Presentation.Entities;
 /// Manages floor sprites for items sitting on dungeon tiles.
 ///
 /// Sprite selection priority:
-///   1. KeyItemComponent → direct world_24x24 key sprite (tile 5039) with lock color tint
+///   1. KeyItemComponent → the tileset's "key", or the old world_24x24 key (tile 5039), with lock color tint
 ///   2. ItemTag.TypeId → SpriteMapping.GetItemSpritePath() (primary path)
 ///   3. item.Name.ToLower().Replace(' ', '_') → SpriteMapping (legacy fallback, GD.PrintErr fires)
-///   4. Tinted selection diamond placeholder if neither lookup finds a sprite.
+///   4. A tied bundle if neither lookup finds a sprite.
 ///
 /// Items are FOV-gated — only shown when their tile is currently visible.
 /// Call RemoveItem when the player picks up an item to free its sprite node.
 /// </summary>
 public sealed class ItemSpriteManager
 {
-    // Grey stone floor tile from the 16bf world sheet — visible but clearly a placeholder.
-    // Used when no sprite is registered for an item. Tile 1091 is a plain grey floor square.
-    private const string FallbackTilePath = "res://src/Presentation/assets/sprites_16bf/world_24x24/oryx_16bit_fantasy_world_1091.png";
+    // A tied bundle: there is something here, and nobody has drawn it yet. Used when no sprite is registered for an item.
+    private const string FallbackTilePath = "res://src/Presentation/assets/cast/items/bundle.png";
 
     private readonly Node2D _parent;
     private readonly SpriteMapping _spriteMapping;
@@ -103,7 +102,8 @@ public sealed class ItemSpriteManager
             if (newTexture == null || newTexture == sprite.Texture) continue;
 
             sprite.Texture  = newTexture;
-            sprite.Modulate = Colors.White; // clear any fallback tint
+            sprite.Modulate = Colors.White;
+            ContactShade.Attach(sprite);
         }
     }
 
@@ -111,7 +111,6 @@ public sealed class ItemSpriteManager
     {
         string? itemPath = ResolveItemSpritePath(item);
         Texture2D? texture = null;
-        bool usingFallback = false;
 
         if (itemPath != null)
             texture = GD.Load<Texture2D>(itemPath);
@@ -119,7 +118,6 @@ public sealed class ItemSpriteManager
         if (texture == null)
         {
             texture = GD.Load<Texture2D>(FallbackTilePath);
-            usingFallback = true;
             if (texture == null)
             {
                 GD.PrintErr($"ItemSpriteManager: no texture found for item '{item.Name}'");
@@ -128,7 +126,7 @@ public sealed class ItemSpriteManager
         }
 
         // Key items use the lock color tint so the floor sprite matches the locked chest color.
-        Color modulate = usingFallback ? FallbackTint(item) : Colors.White;
+        Color modulate = Colors.White;
         var keyComp = item.Get<KeyItemComponent>();
         if (keyComp != null)
             modulate = DungeonRenderer.GetLockColor(keyComp.LockColorId);
@@ -150,29 +148,28 @@ public sealed class ItemSpriteManager
             Visible = false, // Hidden until FOV reveals tile
         };
 
+        ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
+        _parent.MoveChild(sprite, 0);      // same depth as whoever stands on it, so the first in line is behind: a dropped ring lies under the troll
         _sprites[item.Id] = sprite;
     }
 
     /// <summary>
     /// Resolve the sprite resource path for an item entity.
     ///
-    /// Key items (KeyItemComponent): use the world_24x24 key sprite directly via TileThemeConfig.
-    ///   This bypasses the items tileset since the key sprite lives in world_24x24, not items_16x16.
+    /// Key items (KeyItemComponent): the tileset's "key". The old tilesets have none, and take the world_24x24 key via
+    ///   TileThemeConfig.
     ///
-    /// Identification-aware: unidentified potions use black bottle sprites, unidentified wands
-    /// use the plain wand sprite, unidentified scrolls use the rune scroll sprite, and
-    /// unidentified rings use material sprites (cycling 76-80).
+    /// Identification-aware: what you haven't worked out yet shows one picture for its whole category: a tagged bottle, a scroll in
+    /// strange writing, a plain wand, a tagged ring.
     ///
     /// Primary: ItemTag.TypeId → mystery sprite (unidentified) or true sprite (identified).
     /// Fallback: name-based key derivation for items without ItemTag.
     /// </summary>
     private string? ResolveItemSpritePath(Entity item, GameState? state = null)
     {
-        // Key items use the world_24x24 key sprite (tile 5039) via TileThemeConfig.
-        // This is the only item type that uses a world-sprite rather than an item-sheet sprite.
-        if (item.Get<KeyItemComponent>() != null && _tileThemeConfig != null)
-            return _tileThemeConfig.GetTexturePath(5039);
+        if (item.Get<KeyItemComponent>() != null && (_spriteMapping.GetItemSpritePath("key") ?? _tileThemeConfig?.GetTexturePath(5039)) is { } key)
+            return key;
 
         var registry = state?.IdentificationRegistry;
         var pool     = state?.AppearancePool;
@@ -200,22 +197,4 @@ public sealed class ItemSpriteManager
     /// <summary>Legacy overload used by CreateSprite (called before state is always available).</summary>
     private string? ResolveItemSpritePath(Entity item)
         => ResolveItemSpritePath(item, _lastState);
-
-    /// <summary>
-    /// Fallback tint for the selection diamond placeholder.
-    /// Green = consumable, gold = weapon, blue = armor, white = unknown.
-    /// </summary>
-    private static Color FallbackTint(Entity item)
-    {
-        if (item.Get<Consumable>() != null)
-            return new Color(0.2f, 0.9f, 0.2f);
-
-        var equippable = item.Get<Equippable>();
-        if (equippable != null)
-            return equippable.IsWeapon
-                ? new Color(0.9f, 0.7f, 0.1f)
-                : new Color(0.4f, 0.6f, 1.0f);
-
-        return Colors.White;
-    }
 }

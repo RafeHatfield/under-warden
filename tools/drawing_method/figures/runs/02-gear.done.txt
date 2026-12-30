@@ -1,0 +1,69 @@
+Round 02-gear: done. 60 of 60 made; 25 kept the drawing's shape. Credits before 3346, after 3286 (60 spent).
+Run by the overnight watcher, 2026-12-27 23:43 PST, from ffc52086.
+
+== --go printed (one 'made, 1 credit' line per picture left out):
+credits before: 3346.0
+ALL 60 MADE. Credits after: 3286.0; the calls reported 60
+
+== --check printed:
+leather_armor_s150_1337     outline  0.92  drift  0.00  match  0.41  shape moved, look at it
+leather_armor_s150_1338     outline  0.91  drift  1.00  match  0.29  shape moved, look at it
+leather_armor_s190_1337     outline  0.96  drift  0.00  match  0.56  shape moved, look at it
+leather_armor_s190_1338     outline  0.96  drift  0.00  match  0.60  SHAPE HELD
+leather_armor_s225_1337     outline  0.97  drift  0.00  match  0.62  SHAPE HELD
+leather_armor_s225_1338     outline  0.98  drift  0.00  match  0.73  SHAPE HELD
+studded_leather_s150_1337   outline  0.92  drift  0.00  match  0.56  shape moved, look at it
+studded_leather_s150_1338   outline  0.94  drift  0.00  match  0.41  shape moved, look at it
+studded_leather_s190_1337   outline  0.94  drift  0.00  match  0.69  SHAPE HELD
+studded_leather_s190_1338   outline  0.97  drift  0.00  match  0.79  SHAPE HELD
+studded_leather_s225_1337   outline  0.97  drift  0.00  match  0.87  SHAPE HELD
+studded_leather_s225_1338   outline  0.99  drift  0.00  match  0.86  SHAPE HELD
+chain_mail_s150_1337        outline  0.89  drift  0.00  match  0.35  shape moved, look at it
+chain_mail_s150_1338        outline  0.87  drift  0.00  match  0.39  shape moved, look at it
+chain_mail_s190_1337        outline  0.89  drift  0.00  match  0.57  shape moved, look at it
+chain_mail_s190_1338        outline  0.89  drift  0.00  match  0.45  shape moved, look at it
+chain_mail_s225_1337        outline  0.92  drift  0.00  match  0.65  SHAPE HELD
+chain_mail_s225_1338        outline  0.91  drift  0.00  match  0.53  shape moved, look at it
+leather_helmet_s150_1337    outline  0.91  drift  1.00  match  0.42  shape moved, look at it
+leather_helmet_s150_1338    outline  0.90  drift  0.00  match  0.47  shape moved, look at it
+leather_helmet_s190_1337    outline  0.96  drift  0.00  match  0.68  SHAPE HELD
+leather_helmet_s190_1338    outline  0.93  drift  0.00  match  0.59  shape moved, look at it
+leather_helmet_s225_1337    outline  0.99  drift  0.00  match  0.75  SHAPE HELD
+leather_helmet_s225_1338    outline  0.97  drift  0.00  match  0.77  SHAPE HELD
+leather_boots_s150_1337     outline  0.93  drift  0.00  match  0.51  shape moved, look at it
+leather_boots_s150_1338     outline  0.90  drift  1.00  match  0.49  shape moved, look at it
+leather_boots_s190_1337     outline  0.95  drift  0.00  match  0.58  shape moved, look at it
+leather_boots_s190_1338     outline  0.94  drift  0.00  match  0.53  shape moved, look at it
+leather_boots_s225_1337     outline  0.97  drift  0.00  match  0.66  SHAPE HELD
+leather_boots_s225_1338     outline  0.98  drift  0.00  match  0.72  SHAPE HELD
+shield_s150_1337            outline  0.95  drift  1.00  match  0.07  shape moved, look at it
+shield_s150_1338            outline  0.94  drift  1.00  match  0.24  shape moved, look at it
+shield_s190_1337            outline  1.00  drift  0.00  match  0.51  shape moved, look at it
+shield_s190_1338            outline  0.97  drift  0.00  match  0.54  shape moved, look at it
+shield_s225_1337            outline  1.00  drift  0.00  match  0.65  SHAPE HELD
+shield_s225_1338            outline  1.00  drift  0.00  match  0.85  SHAPE HELD
+club_s150_1337              outline  0.85  drift  0.00  match  0.34  shape moved, look at it
+club_s150_1338              outline  0.81  drift  1.00  match  0.22  shape moved, look at it
+club_s190_1337              outline  0.88  drift  0.00  match  0.44  shape moved, look at it
+club_s190_1338              outline  0.93  drift  0.00  match  0.49  shape moved, look at it
+club_s225_1337              outline  0.90  drift  0.00  match  0.44  shape moved, look at it
+club_s225_1338              outline  0.98  drift  0.00  match  0.74  SHAPE HELD
+mace_s150_1337              outline  0.86  drift  0.00  match  0.22  shape moved, look at it
+mace_s150_1338              outline  0.82  drift  0.00  match  0.35  shape moved, look at it
+mace_s190_1337              outline  0.95  drift  0.00  match  0.68  SHAPE HELD
+mace_s190_1338              outline  0.89  drift  0.00  match  0.31  shape moved, look at it
+mace_s225_1337              outline  0.96  drift  0.00  match  0.71  SHAPE HELD
+mace_s225_1338              outline  0.89  drift  0.00  match  0.27  shape moved, look at it
+battleaxe_s150_1337         outline  0.88  drift  0.00  match  0.62  shape moved, look at it
+battleaxe_s150_1338         outline  0.78  drift  1.00  match  0.31  shape moved, look at it
+battleaxe_s190_1337         outline  0.93  drift  0.00  match  0.69  SHAPE HELD
+battleaxe_s190_1338         outline  0.94  drift  0.00  match  0.57  shape moved, look at it
+battleaxe_s225_1337         outline  0.95  drift  0.00  match  0.76  SHAPE HELD
+battleaxe_s225_1338         outline  0.95  drift  0.00  match  0.70  SHAPE HELD
+greatsword_s150_1337        outline  0.83  drift  1.00  match  0.38  shape moved, look at it
+greatsword_s150_1338        outline  0.87  drift  0.00  match  0.60  shape moved, look at it
+greatsword_s190_1337        outline  0.93  drift  0.00  match  0.66  SHAPE HELD
+greatsword_s190_1338        outline  0.98  drift  0.00  match  0.81  SHAPE HELD
+greatsword_s225_1337        outline  0.97  drift  0.00  match  0.84  SHAPE HELD
+greatsword_s225_1338        outline  0.99  drift  0.00  match  0.87  SHAPE HELD
+60 of 60 pictures are here, 25 kept the drawing's shape.

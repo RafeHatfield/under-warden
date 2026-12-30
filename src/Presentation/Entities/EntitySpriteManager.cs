@@ -34,6 +34,8 @@ public sealed class EntitySpriteManager
 
     /// <summary>§183's hero light response. See the shader's own header for the ruling.</summary>
     private const string HeroShaderPath = "res://src/Presentation/assets/shaders/hero_light.gdshader";
+    /// <summary>His moving pictures. Null while the tileset gives him one.</summary>
+    private HeroFigure? _hero;
     // Cached grid positions — avoids O(n) monster scan in UpdateVisibility each turn.
     private readonly Dictionary<int, (int X, int Y)> _positions = new();
 
@@ -160,6 +162,24 @@ public sealed class EntitySpriteManager
         return _sprites.GetValueOrDefault(entityId);
     }
 
+    /// <summary>Tell the hero's pictures that the next moves of his sprite are steps. Nothing for anyone else.</summary>
+    public void HeroSteps(int entityId) => HeroOf(entityId)?.Step();
+
+    /// <summary>
+    /// Tell the hero's pictures that the next move of his sprite is a lunge at someone at `target` on the screen. Nothing for anyone else.
+    /// He is drawn in front of his neighbours for it, or the blade would be behind whoever he strikes. UpdatePositions settles that.
+    /// </summary>
+    public void HeroLunges(int entityId, Vector2? target)
+    {
+        if (HeroOf(entityId) is not { } hero) return;
+        var sprite = _sprites[entityId];
+        hero.Lunge(target is { } at && at.X > sprite.Position.X + 1);
+        if (hero.Fights) sprite.ZIndex += 1;
+    }
+
+    private HeroFigure? HeroOf(int entityId)
+        => _hero != null && GodotObject.IsInstanceValid(_hero) && _sprites.TryGetValue(entityId, out var sprite) && _hero.GetParent() == sprite ? _hero : null;
+
     private void CreateSprite(Entity entity, string spriteBase, bool isHero = false)
     {
         if (_spriteMapping == null)
@@ -197,6 +217,9 @@ public sealed class EntitySpriteManager
             Offset = new Vector2(0, offsetY),
             ZIndex = _renderer.GetEntitySortOrder(entity.X, entity.Y),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            // As for furniture: lit by every lamp, shadowed by none. A figure's head is drawn over the square behind it, and if that is
+            // a wall, the wall's own shadow would black the head out.
+            LightMask = ReviewLighting.PropLightMask,
         };
 
         // ── §183: THE HERO RECEIVES LESS OF THE LAMP'S TOP END ───────────────────────────────
@@ -229,7 +252,9 @@ public sealed class EntitySpriteManager
                 GD.PrintErr($"[EntitySpriteManager] hero light shader missing: {HeroShaderPath}");
         }
 
+        ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
+        if (isHero) _hero = HeroFigure.Attach(sprite, _spriteMapping);
         _sprites[entity.Id] = sprite;
         _positions[entity.Id] = (entity.X, entity.Y);
     }
@@ -263,7 +288,7 @@ public sealed class EntitySpriteManager
         {
             if (_spriteMapping != null)
             {
-                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId);
+                var spriteBase = _spriteMapping.GetSpriteBase(tag.TypeId, monster.Id);
                 if (spriteBase != null) return spriteBase;
 
                 // TypeId exists but isn't in the tileset YAML — missing mapping, not a code bug.

@@ -1,0 +1,69 @@
+Round 03-potions: done. 60 of 60 made; 19 kept the drawing's shape. Credits before 3286, after 3226 (60 spent).
+Run by the overnight watcher, 2026-12-27 23:52 PST, from 9b43db61.
+
+== --go printed (one 'made, 1 credit' line per picture left out):
+credits before: 3286.0
+ALL 60 MADE. Credits after: 3226.0; the calls reported 60
+
+== --check printed:
+healing_s150_1337           outline  0.97  drift  0.00  match  0.77  SHAPE HELD
+healing_s150_1338           outline  0.92  drift  0.00  match  0.61  SHAPE HELD
+healing_s190_1337           outline  0.99  drift  0.00  match  0.86  SHAPE HELD
+healing_s190_1338           outline  0.98  drift  0.00  match  0.77  SHAPE HELD
+protection_s150_1337        outline  0.96  drift  1.00  match  0.65  shape moved, look at it
+protection_s150_1338        outline  0.94  drift  0.00  match  0.61  SHAPE HELD
+protection_s190_1337        outline  1.00  drift  0.00  match  0.90  SHAPE HELD
+protection_s190_1338        outline  0.99  drift  0.00  match  0.88  SHAPE HELD
+speed_s150_1337             outline  0.85  drift  0.00  match  0.17  shape moved, look at it
+speed_s150_1338             outline  0.92  drift  0.00  match  0.32  shape moved, look at it
+speed_s190_1337             outline  0.93  drift  0.00  match  0.45  shape moved, look at it
+speed_s190_1338             outline  0.98  drift  0.00  match  0.50  shape moved, look at it
+regeneration_s150_1337      outline  0.88  drift  0.00  match  0.29  shape moved, look at it
+regeneration_s150_1338      outline  0.96  drift  1.00  match  0.22  shape moved, look at it
+regeneration_s190_1337      outline  0.96  drift  0.00  match  0.57  shape moved, look at it
+regeneration_s190_1338      outline  0.98  drift  0.00  match  0.58  shape moved, look at it
+heroism_s150_1337           outline  0.88  drift  0.00  match  0.42  shape moved, look at it
+heroism_s150_1338           outline  0.95  drift  0.00  match  0.57  shape moved, look at it
+heroism_s190_1337           outline  0.89  drift  0.00  match  0.46  shape moved, look at it
+heroism_s190_1338           outline  0.99  drift  0.00  match  0.74  SHAPE HELD
+antidote_s150_1337          outline  0.86  drift  0.00  match  0.54  shape moved, look at it
+antidote_s150_1338          outline  0.80  drift  0.00  match  0.50  shape moved, look at it
+antidote_s190_1337          outline  0.89  drift  0.00  match  0.57  shape moved, look at it
+antidote_s190_1338          outline  0.88  drift  0.00  match  0.67  SHAPE HELD
+weakness_s150_1337          outline  0.86  drift  0.00  match  0.45  shape moved, look at it
+weakness_s150_1338          outline  0.78  drift  0.00  match  0.53  shape moved, look at it
+weakness_s190_1337          outline  0.91  drift  0.00  match  0.59  shape moved, look at it
+weakness_s190_1338          outline  0.86  drift  0.00  match  0.54  shape moved, look at it
+slowness_s150_1337          outline  0.94  drift  0.00  match  0.66  SHAPE HELD
+slowness_s150_1338          outline  0.94  drift  0.00  match  0.58  shape moved, look at it
+slowness_s190_1337          outline  0.96  drift  0.00  match  0.73  SHAPE HELD
+slowness_s190_1338          outline  0.95  drift  0.00  match  0.60  shape moved, look at it
+blindness_s150_1337         outline  0.87  drift  0.00  match  0.66  shape moved, look at it
+blindness_s150_1338         outline  0.87  drift  0.00  match  0.69  shape moved, look at it
+blindness_s190_1337         outline  0.91  drift  0.00  match  0.78  SHAPE HELD
+blindness_s190_1338         outline  0.91  drift  0.00  match  0.78  SHAPE HELD
+paralysis_s150_1337         outline  0.87  drift  0.00  match  0.55  shape moved, look at it
+paralysis_s150_1338         outline  0.86  drift  0.00  match  0.41  shape moved, look at it
+paralysis_s190_1337         outline  0.89  drift  0.00  match  0.48  shape moved, look at it
+paralysis_s190_1338         outline  0.91  drift  0.00  match  0.56  shape moved, look at it
+tar_s150_1337               outline  0.90  drift  1.00  match  0.48  shape moved, look at it
+tar_s150_1338               outline  0.87  drift  0.00  match  0.48  shape moved, look at it
+tar_s190_1337               outline  0.92  drift  0.00  match  0.73  SHAPE HELD
+tar_s190_1338               outline  0.90  drift  0.00  match  0.60  shape moved, look at it
+root_s150_1337              outline  0.84  drift  0.00  match  0.38  shape moved, look at it
+root_s150_1338              outline  0.78  drift  0.00  match  0.30  shape moved, look at it
+root_s190_1337              outline  0.87  drift  0.00  match  0.50  shape moved, look at it
+root_s190_1338              outline  0.88  drift  0.00  match  0.44  shape moved, look at it
+sunburst_s150_1337          outline  0.93  drift  0.00  match  0.75  SHAPE HELD
+sunburst_s150_1338          outline  0.90  drift  0.00  match  0.59  shape moved, look at it
+sunburst_s190_1337          outline  0.96  drift  0.00  match  0.80  SHAPE HELD
+sunburst_s190_1338          outline  0.92  drift  0.00  match  0.65  SHAPE HELD
+fire_s150_1337              outline  0.77  drift  0.00  match  0.37  shape moved, look at it
+fire_s150_1338              outline  0.83  drift  0.00  match  0.37  shape moved, look at it
+fire_s190_1337              outline  0.88  drift  0.00  match  0.53  shape moved, look at it
+fire_s190_1338              outline  0.89  drift  1.00  match  0.44  shape moved, look at it
+unknown_s150_1337           outline  0.85  drift  1.00  match  0.35  shape moved, look at it
+unknown_s150_1338           outline  0.92  drift  0.00  match  0.60  shape moved, look at it
+unknown_s190_1337           outline  0.92  drift  0.00  match  0.75  SHAPE HELD
+unknown_s190_1338           outline  0.94  drift  0.00  match  0.78  SHAPE HELD
+60 of 60 pictures are here, 19 kept the drawing's shape.
