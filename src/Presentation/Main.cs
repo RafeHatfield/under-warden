@@ -989,6 +989,7 @@ public partial class Main : Node
         layer.AddChild(_screen);
         layer.MoveChild(_screen, 0);
         _screen.Open(_stage);
+        _screen.Speech.Laughs = FeelTheChuckle;
         _toastLog!.Told += _screen.Told;
     }
     private Play.Stage? _stage;
@@ -2116,6 +2117,13 @@ public partial class Main : Node
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
         UpdatePortalVisibility(_state);
+    }
+
+    /// <summary>The two of them say it over the room, and it can be read again on the page of what happened.</summary>
+    private void SayOnScreen(string line)
+    {
+        _screen?.Speak(line);
+        _toastLog?.Note(Logic.Voice.VoiceExchange.ToBbcode(line));
     }
 
     /// <summary>One thing in the turn has just been shown: now its line may be written, its number rise and the bar fall.</summary>

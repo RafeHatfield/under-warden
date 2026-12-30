@@ -168,8 +168,6 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     public virtual void Told(string text, UI.ToastCategory kind, TurnEvent? about)
     {
-        // Hers, by its color: the rules say a few of her lines themselves.
-        if (text.StartsWith("[color=#b090d0]")) { Speak(Plain(text)); return; }
         if (text.StartsWith("Sign: ")) { Board.Show("The sign says", Plain(text["Sign: ".Length..])); return; }
         // The number over the head has said it already.
         if (about is AttackEvent or HealEvent or DotDamageEvent or HotHealEvent) return;

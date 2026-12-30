@@ -43,7 +43,8 @@ internal abstract partial class Page : Sheet
             var label = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, AutowrapMode = TextServer.AutowrapMode.Word, SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
             label.AddThemeFontOverride("normal_font", Ink.Sans);
             label.AddThemeFontOverride("bold_font", Ink.Bold);
-            foreach (var size in new[] { "normal_font_size", "bold_font_size" }) label.AddThemeFontSizeOverride(size, Ink.Plain);
+            label.AddThemeFontOverride("italics_font", Ink.Sans);
+            foreach (var size in new[] { "normal_font_size", "bold_font_size", "italics_font_size" }) label.AddThemeFontSizeOverride(size, Ink.Plain);
             label.AddThemeConstantOverride("line_separation", 3);
             label.AddThemeColorOverride("default_color", color);
             label.AppendText(line);

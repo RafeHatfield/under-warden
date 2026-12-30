@@ -38,6 +38,8 @@ internal sealed partial class Speech : Control
         public Said Said; public List<string> Rows = new(); public Vector2 Size; public float Age, Read; public Spring Open = new(0) { To = 1 }, Y = new(float.NaN);
     }
 
+    /// <summary>She laughs, now.</summary>
+    public Action? Laughs;
     /// <summary>Something lies over the room. They hold their tongues.</summary>
     public bool Waits;
 
@@ -81,6 +83,7 @@ internal sealed partial class Speech : Control
             _below = Hides(new Rect2(Place(), room)) > Hides(new Rect2(new Vector2(Place().X, Below() - room.Y), room));
         }
         _up.Add(new Line { Said = said, Rows = rows, Size = size, Read = said.Laugh ? 1.5f : .9f + said.Words.Length * .042f });
+        if (said.Laugh) Laughs?.Invoke();
         if (!Stays) foreach (var old in _up.SkipLast(2)) old.Open.To = 0;
     }
 

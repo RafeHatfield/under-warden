@@ -104,6 +104,14 @@ public sealed partial class ToastLog : Control
     /// <summary>Show an arbitrary message as a toast (e.g. auto-explore stop reason).</summary>
     public void AddMessage(string text) => SpawnToast(text, ToastCategory.Neutral);
 
+    /// <summary>Keep a line for the page of what happened without showing it here: it is on the screen in some other way.</summary>
+    public void Note(string bbcode)
+    {
+        _history.Add(bbcode);
+        if (_history.Count > HistorySize)
+            _history.RemoveAt(0);
+    }
+
     /// <summary>One thing in the turn has been shown: write its line.</summary>
     public void RecordEvent(TurnEvent evt, GameState state)
     {
@@ -164,9 +172,7 @@ public sealed partial class ToastLog : Control
         Told?.Invoke(bbcode, category, _about);
 
         // Record in history (strip bbcode tags for plain text history).
-        _history.Add(bbcode);
-        if (_history.Count > HistorySize)
-            _history.RemoveAt(0);
+        Note(bbcode);
         if (!Visible) return;
 
         // Enforce max visible toasts — remove oldest if over limit.
