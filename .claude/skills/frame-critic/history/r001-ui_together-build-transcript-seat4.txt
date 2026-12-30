@@ -1,0 +1,44 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: 2 is the only frame where the props say "repaired by people who hold a line." The sawhorse A-frame stands across the mouth of the top corridor, inside the gap between the two wall blocks (x≈505–565, y≈390–450). It fills the opening, so it reads as a barricade someone put there on purpose. The three X-braced timber frames and the squat barrel run along the bottom-left edge of the room (x≈185–365, y≈650–705) as a working obstruction, not as scattered loot. The right wall carries on down at x≈690 with a dark corridor behind it, so the room's outline closes where in 1 it stops dead. The figure is drawn with more care than in the other two: dark outline, plumed hat, a red coat with shading and a grey cloak, all in a darker palette that suits the floor.
+
+WORST: 3
+
+WORST_WHY: 3 mixes two drawing angles in one top-down frame. The wall stub at the bottom (x≈310–405, y≈645–710) has a slanted dark-blue side face (x≈375–405). The edges of the top corridor (x≈505–535, y≈395–450) and the right wall (x≈695) have the same angled faces. Those are oblique 3/4 faces on a map that is otherwise seen straight from above. The A-frame barricade at top right (x≈580–690, y≈405–465) sits on top of the wall block instead of in the opening, and the gap to its left (x≈505–565) is left empty. It looks dropped one tile off its spot. The X-frames at bottom left hang over the wall line at y≈690 instead of sitting on the floor. The figure is the same bright cyan, flat-coloured, cartoon-proportioned sprite as in 1. It is the most saturated thing in the frame and it clashes with the cold, straight tone.
+
+FLAGGED: 1, 2, 3
+
+All three share the base layer, and its faults are visible at a glance:
+- **Wall tops:** the top surface of every wall block (for example x≈440–500, y≈80–390, and the right block x≈565–690) is a mottled brown noise texture, like a clouds filter. It has no stone courses, no joints and no edges.
+- **Void:** the unlit area top-left (x≈0–440, y≈0–390) is split into large flat polygon shapes with hard straight edges, like a Voronoi pattern. It reads as procedurally generated, not drawn.
+- **Cracks:** the cracks are uniform 1px black vector lines that ignore the tiles. One runs from about (440,515) to (300,640) straight across tile seams. One arc crosses the floor and on into the dark at x≈560–750, y≈640–720. Others cross wall tops and void alike.
+- **Floor:** each floor tile has a random flat value plus the same small hatch-scratch mark repeated, so the tiles look stamped. The floor is also lit in hard square tile-sized blocks laid over a smooth gradient, so you can see the light stepping. In 1 and 3 that shows as a yellow square block around the figure (x≈365–450, y≈495–580).
+- **2's own fault:** the brightest patch of floor sits right of and below the figure (about x 450–540, y 480–560), while the figure stands in comparatively dim light. The light doesn't come from the person who is supposed to be carrying it.
+
+SHIP: NONE
+
+FLIP 1:
+- Repaint the wall-top surfaces with drawn structure: laid stone courses, or capstones with visible joints and a lit leading edge. Replace the noise fill entirely.
+- Replace the faceted polygon void with a flat near-black, or a very low-contrast hand-drawn rock texture with no hard straight facet edges.
+- Delete the overlay cracks. Redraw cracks per tile: they should follow the joints, change width, stop at tile edges where the stone changes, and never cross the void.
+- Swap the repeated hatch-scratch mark for at least 4–6 hand-drawn floor tile variants that differ in wear, chips and joint depth, not just flat value.
+- Remove the per-tile square light blocks around the figure and keep only the smooth falloff, or dither the step so tile edges don't show.
+- Fill the open top corridor mouth (x≈505–565, y≈390–450) with a repair element: lashed timber, a rope-bound barricade or a pinned hide.
+- Bring the timber bundle at bottom (x≈380–500, y≈590–640) and the crate at left (x≈190–305, y≈475–515) down from saturated orange into the floor's value range. Add contact shadows, plus visible rope wraps and pin heads, so they sit on the floor instead of floating over it like stickers.
+- Repaint the figure: darker outline, lower-saturation palette with no bright cyan, and adult proportions in place of the cartoon head-to-body ratio.
+
+FLIP 2:
+- Every base-layer item from FLIP 1: wall-top texture, void facets, overlay cracks, repeated floor stamp, square light blocks.
+- Centre the light falloff on the figure. At the moment the hotspot sits at about (490,520), right of the figure at (410,490). Make the figure's own tile the brightest point.
+- Remove the stray bright tile-shaped highlights on the floor (around x≈395–470, y≈555–580) that don't follow the falloff.
+- Give the X-frames and barrel at bottom left (y≈650–705) contact shadows, and make sure their feet sit on floor tiles, not on the wall line. Show the lashings at the crossing points as rope, not flat brown.
+- Give the sawhorse in the top corridor a shadow cast away from the light, plus a visible binding at its apex.
+
+FLIP 3:
+- Every base-layer item from FLIP 1, plus the figure repaint.
+- Remove every slanted side face: the stub at x≈375–405, y≈645–710, the corridor edge at x≈505–535, y≈395–450, and the right wall at x≈695. Draw all walls in the same straight-down view as the rest of the map.
+- Move the A-frame barricade off the wall top (x≈580–690, y≈405–465) and into the empty corridor mouth at x≈505–565.
+- Pull the X-frames at bottom left back onto the floor so they don't overlap the wall edge at y≈690, and add contact shadows.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

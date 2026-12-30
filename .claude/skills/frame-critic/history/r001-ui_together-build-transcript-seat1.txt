@@ -1,0 +1,48 @@
+RANK: 3 > 2 > 1
+
+BEST: 3
+
+BEST_WHY: 3 is the only frame where the props tell the fiction. Along the bottom-left edge of the room (about x 185–305, y 650–705) there are three X-braced wooden stakes in a row. Each has its own dark shadowed underside, and the timbers cross at slightly different angles, so they look like knocked-together field barricades rather than one sprite stamped three times. The A-frame trestle across the doorway mouth (about x 510–560, y 395–445) blocks the opening and is lit from below by the room, so it sits in the space instead of on top of it. 3 is also the only frame with a dark one-pixel edge running down the faces of the corridor walls (the column at x ~490–500 from y 70 to 430, and the new right-hand wall at x ~690). That edge separates the wall mass from the floor, where in 1 and 2 the wall just stops. The figure has real shading: a red coat with a darker fold line, a grey cloak with a lit edge, and a white plume. It is the most finished sprite on any of the three screens.
+
+WORST: 1
+
+WORST_WHY: Two props in 1 are flat orange rectangles with no texture, no shading, no outline and no wood grain: the upright block at about (280, 585) and the long slab at about (440, 610). They are the brightest, most saturated things on screen, so the eye goes to them first. They look like placeholder boxes, and the detailed pixel-art chest and shelf a few tiles to the right (about x 640–750, y 465–505) make that worse. Those two have plank lines, metal banding and dark outlines, so the room holds two kinds of art that don't belong together. The light pool round the figure also comes in whole tiles. There is a bright full-tile square at about (375–445, 475–540) and a separate bright strip under it, with hard edges where it should fade. So the falloff looks like a grid of brightness values rather than light. The figure is a cyan-haired chibi with a round cartoon face, which goes against the dry, straight tone.
+
+FLAGGED: 1, 2, 3
+
+- 1: the flat orange placeholder blocks, described above.
+- 2: the upright post at about (278, 590) is a flat beige rectangle with one rope band and no surface detail. The fire at about (600, 545) is a red-and-black spiky symbol that looks like a pasted UI icon, not a fire sitting in the floor. Its orange light also floods the right half of the floor into one even orange, so the floor detail washes out from x 470 to 750.
+- 3 (and 1 and 2 as well): the dark surround in the top-left (x 0–440, y 0–390), and the column at top-right (x 570–690, y 70–380), are split into big angular facets. These are long straight-edged shards with no link to the grid, the walls or any material. They look like a Voronoi/noise filter run over the empty space. 3 also has the same flat untextured post at about (278, 585) as 2.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the upright block at about (280, 585) and the slab at about (440, 610) with real sprites at the same level of detail as the chest and shelf: a dark outline, a lit top face, a shadowed side face and a grain or plank pattern.
+- Bring the saturation of those props down to match the floor and walls. Nothing on the floor should be brighter or more saturated than the figure's lit tile.
+- Smooth the light falloff so brightness changes gradually inside each tile. At the moment, the square at (375–445, 475–540) and the strip below it step at tile edges.
+- Replace the long hairline cracks that cross many tiles in one smooth vector-like curve. Examples run from (420, 520) to (240, 580), and from (570, 720) curving up to (750, 650). Use cracks that follow or stop at the stone joints and change width along their length.
+- Replace the faceted shards in the dark surround (top-left x 0–440, y 0–390; right column x 570–750, y 70–380) with either plain unlit rock or a rock texture that follows the grid. No large straight-edged facets.
+- Swap the mottled sponge-noise on the wall tops (the vertical wall at x 440–500 and the left wall at x 120–180) for a material: courses of stone, rubble or packed fill with real edges, not blurry low-frequency blotches.
+- Add a dark edge line where each wall face meets the floor, as on the corridor walls in 3.
+- Replace the cyan-haired chibi figure with a figure drawn in proportions and colours that fit a dry, cold setting.
+
+FLIP 2:
+- Texture the upright post at about (278, 590): give it a grain, a shaded side face, a top face that reads from above and an outline, and give the rope band a shadow.
+- Redraw the fire at about (600, 545) as an object on the floor, with a container or bed of coals, a bright core, a gradient into the floor and a contact shadow. It should not be a flat spiky symbol in a circle.
+- Limit the fire's light so the floor stays readable. Bring its intensity down so the joints and scratches in x 470–750, y 470–640 stay visible instead of flattening into one orange.
+- Make the lighting match the setup: the figure is meant to carry the only light. Either remove the fire's light or bring it well below the figure's.
+- Smooth the per-tile steps in the light pool round the figure, at about (360–450, 470–545).
+- Replace the cross-tile hairline cracks and the faceted shards in the dark surround, and swap the sponge-noise wall tops for a material, as in the FLIP 1 items.
+- Add the dark wall-to-floor edge line along every wall face.
+- Replace the chibi figure, as in FLIP 1.
+
+FLIP 3:
+- Texture the upright post at about (278, 585): grain, a shaded side, a top face and an outline, so it matches the barricade stakes beside it.
+- Centre the light on the figure. Right now the figure at about (410, 485) is dimmer than the floor to its right (about x 470–570, y 470–560). The brightest pool should be at the figure's feet, falling off from there.
+- Redraw the fire at about (600, 545) as an object on the floor, not a pasted spiky icon, or remove it. It is a second light in a scene meant to have one.
+- Smooth the per-tile blocks of brightness on the lit floor (x 400–580, y 470–610). The light should fade within tiles, not step at their edges.
+- Replace the faceted shards in the dark surround (x 0–440, y 0–390, and the column at x 570–690, y 70–380) with plain unlit rock or a texture that follows the grid.
+- Replace the long hairline cracks that sweep across many tiles, such as (420, 520) to (240, 580) and (570, 720) to (750, 650), with cracks that follow the stone joints.
+- Swap the sponge-noise on the wall tops (x 440–500 vertical wall; x 120–180 left wall) for real stone courses or packed rubble with hard edges.
+- Thicken the front face of the wall (the strip at y ~425–455 along the top of the room) so it reads as a solid face with mass. Make the small marks at about (300, 432) and (460, 435) read clearly as driven pins or ties, not stray glyphs.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

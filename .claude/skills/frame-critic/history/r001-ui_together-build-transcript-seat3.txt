@@ -1,0 +1,52 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+BEST_WHY: Frame 3 is the only one where the props belong to the fiction and to the light. The three cross-braced timber barricades along the bottom floor row (about x185–310, y650–705) have dark lashing where the members cross, so they read as salvaged timber pinned together rather than shop furniture. The A-frame brace in the north doorway (about x505–565, y390–450) does the same job. The upright post at x265–295, y540–640 has been toned down to the floor's lit value, and the rope band near its foot (y~625) is shaded, so it sits inside the light instead of floating on top of it. The corridor walls have a dark edge line down their inner faces (x~495, y100–420, and x~690 on the right), which gives the wall tops a clean edge against the corridor floor. Frames 1 and 2 don't have that line, so their wall tops bleed into the floor. Even so, I would not ship this frame (see FLIP 3).
+
+WORST: 2
+WORST_WHY: Two of its props are flat, untextured orange shapes that look like placeholder blocks. One is the post at x265–295, y550–620, with no grain, no rope and one flat highlight face. The other is the plank at x390–490, y590–630, a bevelled orange bar with no wood detail. A few tiles away, the chest (x640–690, y460–505), the shelf (x705–750, y465–505) and the barrel (x598, y610) are fully rendered asset-pack pieces with metal banding and dark outlines, so the frame mixes two levels of finish. All of the orange props are more saturated than anything else in the frame and ignore the light: the plank at y~610 is as bright as the floor right beside the figure. A treasure chest and a bookshelf in the corridor also look like a generic adventure game, not a filing system nobody has ever looked after. With no brazier, the light shows its shape plainly: the bright area is a rectangle (about x255–470, y455–640) with straight edges where the falloff should be smooth.
+
+FLAGGED: 1, 2, 3
+
+The defects shared by all three frames, each visible at a glance:
+- **Wall tops look like a filter.** All of them are covered in a smeared brown mottle: the strip at x440–500, y80–420, the block at x570–630, y80–420, and the band at y390–425. It looks like a noise or photo filter, not drawn stone.
+- **The darkness shows a polygon pattern.** In the dark area at the top left (x0–440, y0–390) and in the right corridor (x630–750, y100–390) there are large, faint, flat-shaded polygons with straight edges. That is the look of an untouched procedural Voronoi texture.
+- **Floor cracks ignore the tiles.** The hairline cracks are long, smooth, even-width curves. One runs from about (240,580) up to (445,515), another from (570,720) to (750,650). Both cross many tile joints without changing direction or width, so they look laid on top rather than cracked into the stone.
+- **The tiles look ghosted.** The floor flags are semi-transparent rectangles stacked on each other, clearest at x620–750, y470–560 and in the dark rows below y700. Some joints show through other stones.
+- **The wall-front band repeats.** The thin strip at y425–455 repeats the same small glyph (x~298, y~432 and x~455, y~432) along a single run.
+
+On top of those, each frame has its own fault:
+- **1:** The post at x265–295, y540–640 is a flat pink-orange slab.
+- **2:** The flat placeholder post and plank described above.
+- **3:** The light shape (see FLIP 3).
+
+SHIP: NONE
+
+FLIP 1:
+- Redraw the post at x265–295, y540–640 with grain, a cut or worn top face and an actual rope lashing. Bring its colour down to the floor's lit value at that distance from the figure.
+- Light the crate (x185–300, y475–515) and the log bundle (x380–500, y595–640) with the same falloff as the floor. Right now they are flat orange at full brightness wherever they sit.
+- Desaturate the prop orange toward the grey-brown of the floor and walls. These are old salvaged timbers, not new pine.
+- Replace the wall-top mottle (x440–500, y80–420; x570–630, y80–420; band y390–425) with drawn stone: individual coursed blocks with a consistent top-left edge highlight, no noise texture.
+- Remove the large flat-shaded polygons from the dark areas (x0–440, y0–390; x630–750, y100–390). Fill the dark with a plain near-black, or with stone that simply fades out, not a visible Voronoi pattern.
+- Redraw the floor cracks so they follow the joints, branch, and change width, and stop each one inside one or two tiles. Delete the long arcs from (240,580)→(445,515) and (570,720)→(750,650).
+- Make the floor tiles opaque, with one joint line between neighbours. No overlapping translucent rectangles (x620–750, y470–560).
+- Break the repetition in the wall-front band at y425–455: vary the block lengths and don't repeat the glyph at a fixed interval.
+- Redraw the brazier at x600, y545 as an object with depth and a physical rim. It currently reads as a flat red-and-orange icon pasted on the floor.
+- Re-dress the figure (x390–430, y465–510) to fit the cold, straight tone. The turquoise helmet and chibi proportions read as cheerful and adventurous, and the bright teal is the only cool colour in the light.
+
+FLIP 2:
+- Replace the flat orange post (x265–295, y550–620) and plank (x390–490, y590–630) with finished sprites that have wood grain, outlines and wear, at the same level of detail as the barrel and chest.
+- Either redraw the chest (x640–690, y460–505) and shelf (x705–750, y465–505) as patched, re-roped, re-pinned salvage, or remove them. A tidy treasure chest and bookcase don't belong in this place.
+- Apply the light falloff to every prop. The plank at y~610 should not match the floor directly under the figure.
+- Smooth the light falloff so the lit area is a radial gradient, not a rectangle with straight edges at x~470 and y~640.
+- Apply every fix for the shared surfaces listed under FLIP 1: wall-top mottle, polygons in the dark, cracks that ignore the joints, ghosted tiles, and the repeating wall-front band.
+- Re-dress the figure as in FLIP 1.
+
+FLIP 3:
+- Centre the brightest part of the light on the figure (x410, y490). Right now the hotspot sits at about x470–600, between the figure and the brazier, so it looks as if the figure isn't carrying the light. Either drop the brazier's contribution or move the falloff origin to the figure.
+- Redraw the brazier at x600, y545 with a rim, a base and depth. It is the same flat icon as in frame 1.
+- Ground the A-frame brace in the doorway (x505–565, y390–450). Its feet currently overlap the wall-top band at y420–450. Either seat them on the floor tile or show where the brace is pinned into the wall.
+- Bring the barricades and the spool (x185–365, y650–705) into the falloff. They are about as saturated as the post was before it was toned down, and they are brighter than the floor tiles they stand on.
+- Apply every fix for the shared surfaces listed under FLIP 1: wall-top mottle, polygons in the dark, cracks that ignore the joints, ghosted tiles, and the repeating wall-front band.
+- Re-dress the figure (x385–435, y440–515). The plumed hat and red coat read as a swashbuckler, which is the "adventurous" tone the brief rules out. Use something worn, padded or plain that fits a 400-year holding action.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

@@ -1,0 +1,46 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+BEST_WHY: Frame 2 is the only one where the props look like they belong to the room. The barrel at the bottom-left, beside the third X-barricade (about 340,675), has a dark rim, banding and a cast shadow on the floor, so it sits on the stones. The sawhorse in the mouth of the right-hand corridor (about 535,420) is placed where the wall line breaks, so it reads as something blocking a gap rather than dropped on a tile. The corridor walls on either side of it (x≈495 and x≈690) have a thin dark edge that separates the wall tops from the corridor floor, which 1 and 3 don't manage. The warm falloff across the floor is smoother than in 1, without the bright square tile patches.
+
+WORST: 3
+WORST_WHY: Both of 3's distinctive props look like placeholders. The crate or bench at the upper-left of the room (190–300, 478–515) is a flat, saturated orange slab with heavy outlines and almost no shading. The bundle of logs lying diagonally across the lower middle (380–500, 595–640) is the same over-bright orange and looks glossy, with no contact shadow, so it floats over the floor. Neither looks repaired, salvaged or used. They are much brighter than anything else in the frame and look pasted on top of it. A faint ring-shaped seal at the right (about 570–640, 465–510) is half-visible and blends into the floor tiles, so it reads as a texture error rather than something placed. The figure is a cheerful chibi with teal hair and a round shield, which is adventurous and cute: the opposite of the brief.
+
+FLAGGED: 1, 2, 3
+- All three share these environment faults:
+  - The cracks are single-weight dark vector curves that ignore the tiles and joints: the long stroke from about 300,640 up to 440,515, the arc across the lower right from 570,650 to 750,720, and similar lines across the dark upper-left. They look like lines drawn over the floor, not breaks in it.
+  - The wall-top masses (the upper-left block, the 440–500 column, the 565–690 column) are mottled noise cut into big Voronoi-like shards. That looks like a filter, not stone.
+  - The fire emblem at about 600,545 is a red-and-black starburst inside a circle. It reads as an interface icon, not a fire on the floor.
+- In 1, around the figure (about 390–450, 540–585), the light steps up in bright square tile-sized patches instead of falling off smoothly. The sawhorse at the top right (580–690, 405–465) is a flat bright-orange cartoon shape that sits over the wall line. The dark block at the bottom middle (310–405, 645–710) has a slanted side face drawn in perspective, which breaks the straight-down view.
+- 2's figure (cavalier with a red coat and a white plume, about 385–440, 435–515) is drawn smoother and at a finer pixel density than everything around it, and its swashbuckling look fights the tone. The brightest part of the floor sits to the right of the figure (about 470–560, 470–560), not on it, so the light doesn't come from the person carrying it.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the chibi figure (teal hair, round shield, big head) with a figure in normal proportions and a muted palette, at the same pixel density as the floor tiles.
+- Light the floor with a smooth falloff and remove the bright square tile patches at 390–450, 540–585.
+- Redraw the sawhorse at 580–690, 405–465 in the environment's dull palette, with lashed joints, wear, a shadow, and its feet on the floor plane instead of over the wall line.
+- Remove the slanted side face on the block at 310–405, 645–710 so it is seen from straight above like every other wall.
+- Replace the vector crack curves with breaks that follow the stone joints, with chipped edges, varied width, and a lighter edge on the lit side.
+- Replace the Voronoi-noise wall tops with a hand-made stone or rubble cap texture that reads at tile scale.
+- Redraw the fire at 600,545 as a physical object in the room (embers, a ring of stones, light thrown onto the nearby floor) and remove the circular badge outline.
+
+FLIP 2:
+- Redraw the cavalier at the environment's pixel density with the same outline weight, and drop the plume and swashbuckler costume for something that suits the tone.
+- Centre the light falloff on the figure; at the moment the brightest area sits about 90px to its right.
+- Replace the vector crack curves with breaks that follow the joints, as in FLIP 1.
+- Replace the Voronoi-noise wall tops with a hand-made cap texture, as in FLIP 1.
+- Redraw the fire emblem at 600,545 as a physical object, as in FLIP 1.
+- Pull the three X-barricades at 185–310, 650–710 down to the barrel's darker values and give them rope lashings and contact shadows so they match the barrel next to them.
+
+FLIP 3:
+- Redraw the crate at 190–300, 478–515 with top and side values, plank seams, wear, and a contact shadow, and cut its orange saturation to the environment's level.
+- Redraw the log bundle at 380–500, 595–640 with bark and end-grain detail, visible rope or pin bindings, a cast shadow, and matte rather than glossy values.
+- Either draw the ring seal at 570–640, 465–510 clearly as an inlaid object or remove it. A half-visible ring reads as a rendering error.
+- Replace the chibi figure, as in FLIP 1.
+- Replace the vector crack curves with breaks that follow the joints, as in FLIP 1.
+- Replace the Voronoi-noise wall tops with a hand-made cap texture, as in FLIP 1.
+- Redraw the fire emblem at 600,545 as a physical object, as in FLIP 1.
+
+I judged all three from the full-size frames as they opened. I tried to crop and enlarge the lit areas for a closer look, but that command was refused, so the coordinates above are estimates from the full frames.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

@@ -1,0 +1,38 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+
+BEST_WHY: The props in 1 are the only ones that sit inside the scene's lighting. The three crossed-stake barricades along the lower-left wall (x≈185–310, y≈650–705) and the A-frame trestle across the north doorway (x≈505–565, y≈395–450) are drawn in a dark, shaded brown. They pick up the warm light on the side facing the fire and fall off away from it, so they look like timber lit by the room, not stickers placed on it. They also fit the fiction: lashed stakes and a trestle jammed into a doorway read as field repairs that nobody bothered to make neat. The rope band low on the pale standing stone (x≈260–295, y≈620–630) is a small, believable binding rather than a decoration. The figure in 1 has the most finished sprite of the set: a separate cape silhouette, a hat plume, and a readable outline at play size.
+
+WORST: 2
+
+WORST_WHY: The figure's light is a hard-edged rectangle, not a falloff. The lit floor stops on straight lines at about y≈635 along the bottom and x≈490 on the right, and on the right the bright patch breaks into tile-sized squares, so the lightmap grid shows through. The orange pillar (x≈265–297, y≈550–620) and the orange plank (x≈390–490, y≈590–630) are flat, fully saturated orange fills with a single darker edge and no grain. They are much brighter than everything around them and don't darken with distance from the figure, which makes them look like collision placeholders. The chest and shelf on the right (x≈640–750, y≈460–505) are generic stock-looking pieces with no sign of repair, and the figure is a round-faced chibi with a teal helmet and a cheerful round shield. Both pull against the cold, straight tone.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the large flat polygon facets painted over the dark wall masses. The worst are the block at x≈200–440, y≈150–390 and the diagonal wedge at x≈570–690, y≈130–380. They read as a Voronoi filter, not stone. Replace them with real wall-top construction: coursed blocks, packed rubble or fill, at the same tile scale as the floor.
+- Remove the thin black meandering crack lines that run across the floor, over tile joints and into the unlit area. Examples: the line from x≈300, y≈590 up through x≈440, y≈520, and the arc at x≈570–750, y≈640–720. Where cracks are kept, make them follow joints or break at tile edges, and keep them off wall tops.
+- Replace the mottled noise on the lit wall tops (x≈440–500, y≈300–430 and the lower-left wall cap x≈120–180, y≈390–700) with hand-placed texture. The current speckle is the same at every scale and reads as a filter.
+- Redraw the brazier at x≈580–615, y≈525–565. Right now it is a red-and-black disc with a star, which reads as a UI hazard icon. Draw it as an object: a pan, a rim and coals, plus a flame silhouette or a frame-to-frame flicker. Or remove it, since the fiction says the figure carries the only light, and the hottest point in the frame is currently the brazier, not the figure.
+- Break up the floor tile pattern. The same few light-beige slab shapes repeat at even spacing across x≈190–700, y≈460–700. Vary slab size and wear, and add grime and staining along the wall bases so the floor looks used for centuries rather than tiled.
+- Make the light fall off smoothly from the figure. Around x≈400–520, y≈470–560 the brightest area still steps in tile-sized squares.
+
+FLIP 2:
+- Replace the rectangular light pool with radial falloff centred on the figure. The straight cut-offs at y≈635 and x≈490 have to go entirely.
+- Redraw the pillar (x≈265–297, y≈550–620) and the plank (x≈390–490, y≈590–630) as textured objects, with wood grain or stone, a value range, and binding or pins showing how they were fixed. Bring their saturation down to match the floor, and make them take the light: dim on the side away from the figure.
+- Redraw the chest and shelf (x≈640–750, y≈460–505) as patched, re-roped salvaged pieces in the scene palette, so they don't read as default dungeon props.
+- Redraw the figure with a grimmer, straighter silhouette and palette. Lose the bright teal helmet and the toy-round shield, and stop the sprite looking like a mascot.
+- Apply every environment fix listed under FLIP 1: remove the polygon facets in the dark masses, the free-floating crack lines and the noise-filter wall tops, and break up the floor repeat.
+- Give the wall stub at x≈310–375, y≈645–710 the same wall-cap treatment as the main walls. Right now it is a mottled square with a brick strip pasted on it.
+
+FLIP 3:
+- Redraw the crate or table at the left (x≈190–300, y≈475–515) and the rope-lashed log (x≈380–500, y≈590–640) with real material: grain, knots, rope texture, and shading. At the moment they are flat orange fills, as bright at the room edge as next to the figure and more saturated than anything else on screen. Bring them into the scene's value and saturation range, and make them darken with distance from the light.
+- Keep the idea behind the log, timber bound with rope, because it suits the fiction, but draw the lashing as rope wraps with thickness rather than two darker orange bands.
+- Fix the hard lower edge of the light at y≈635–645 under the plank and the stub wall, so that it fades out instead.
+- Fix or remove the brazier icon as described in FLIP 1, and settle which light is the figure's. Right now the warm hotspot sits on the brazier, and the figure's area reads as a separate, paler pool.
+- Redraw the figure as in FLIP 2: no teal helmet, no toy shield, and a silhouette that fits a cold, straight setting.
+- Apply the environment fixes listed under FLIP 1: polygon facets, free-floating cracks, noise-filter wall tops and floor repetition.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
