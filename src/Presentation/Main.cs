@@ -944,7 +944,7 @@ public partial class Main : Node
         if (depth == 1 && _voiceRibbonRegistry != null && _voiceTierMeta != null)
         {
             _voiceScheduler = new Logic.Voice.VoiceScheduler(_voiceRibbonRegistry, _voiceTierMeta, _baseSeed);
-            _voiceTriggerReader.Reset();
+            _voiceTriggerReader.Reset(runNumber: _persistentState?.RunCounter.TotalRuns ?? 0);
         }
         _voiceScheduler?.OnFloorEntered();      // clear the floor-silence flag on entering any floor
         _state.VoiceScheduler = _voiceScheduler; // attach so mid-run saves serialize it
@@ -1857,10 +1857,14 @@ public partial class Main : Node
                 ? _voiceScheduler.TryDeliver(families, _voiceSettings.Mode, _state.TurnCount,
                       currentRibbonTier: null, surf, out reason)
                 : null;
-            if (delivery != null && _screen != null) _screen.Speak(delivery.Line);
+            if (delivery != null && _screen != null) SayOnScreen(delivery.Line);
             else if (delivery != null)
-                _voiceRibbon.ShowLine(delivery.Line, _voiceSettings.DurationSeconds,
+            {
+                // The card wraps its text in Hollowmark's own colour; Sasha's turns step out of it.
+                _voiceRibbon.ShowLine(Logic.Voice.VoiceExchange.ToRibbonBbcode(delivery.Line), _voiceSettings.DurationSeconds,
                     manualDismiss: _voiceSettings.Dismiss == Logic.Voice.VoiceDismiss.Manual);
+                if (Logic.Voice.VoiceExchange.HasChuckle(delivery.Line)) FeelTheChuckle();
+            }
 
             if (_voiceDiag)   // debug-only device diagnostic (E)
                 Diag.Event("voice_turn", new
@@ -2062,8 +2066,9 @@ public partial class Main : Node
             else if (evt is VoiceLineEvent voiceEvt && _state != null)
             {
                 var line = _voiceLineRegistry?.GetLine(voiceEvt.TriggerId, _state.Rng, _voiceLineFiredSet);
-                if (line != null)
-                    _toastLog?.AddMessage($"[color=#b090d0]{line}[/color]");
+                if (line != null && _screen != null) SayOnScreen(line);
+                else if (line != null)
+                    _toastLog?.AddMessage(Logic.Voice.VoiceExchange.ToBbcode(line));
             }
         }
 
@@ -2147,8 +2152,8 @@ public partial class Main : Node
     {
         // The room stays, and whoever lies in it. What was over it has done its work.
         if (_screen != null) _screen.Visible = false;
-        // What Hollowmark says over the body, and once Sasha is home, has its two places here: the last two arguments.
-        _ending?.Show(playerWon, _currentDepth, [("turns", $"{_turnCount}"), ("killed", $"{_monstersKilled}"), ("dealt", $"{_damageDealt}"), ("taken", $"{_damageTaken}")]);
+        var (over, home) = HollowmarksLastWords(playerWon);
+        _ending?.Show(playerWon, _currentDepth, [("turns", $"{_turnCount}"), ("killed", $"{_monstersKilled}"), ("dealt", $"{_damageDealt}"), ("taken", $"{_damageTaken}")], over, home);
 
         if (_state != null && _persistentState != null)
         {
@@ -2243,6 +2248,48 @@ public partial class Main : Node
         // the net for any mid-run save that slipped through (its state IsGameOver → routed back here).
         if (_persistenceProvider != null)
             Logic.Persistence.MidRun.MidRunFile.Delete(_persistenceProvider.GetMidRunSaveFilePath());
+    }
+
+    /// <summary>
+    /// What Hollowmark says over the body, and what she says once Sasha is home. Either may be nothing.
+    /// </summary>
+    private (string? Over, string? Home) HollowmarksLastWords(bool playerWon)
+    {
+        if (_state is not { IsDungeonMode: true } || _persistentState == null || _voiceRibbonRegistry == null
+            || _voiceSettings.Mode == Logic.Voice.VoiceMode.Silent)
+            return (null, null);
+
+        var run = new PostRunContext(
+            Died: !playerWon,
+            CauseOfDeath: _state.PlayerDeathCause,
+            KillerSpecies: _state.PlayerDeathKillerSpecies,
+            FloorReached: _currentDepth,
+            RunNumber: _persistentState.RunCounter.TotalRuns,
+            Ending: _state.Ending);
+        string? killerFaction = run.KillerSpecies != null
+            ? _monsterFactory?.GetDefinition(run.KillerSpecies)?.Faction
+            : null;
+
+        var death = Logic.Voice.RunEndVoice.DeathLine(_voiceRibbonRegistry, run);
+        var home = Logic.Voice.RunEndVoice.HomecomingLine(_voiceRibbonRegistry, run, killerFaction,
+            _persistentState.HollowmarkMeta.BetweenRunsLinesFired);
+        _persistentState.MarkDirty();   // a milestone may have been said; flushed with the rest of the run below
+
+        return (death, home);
+    }
+
+    /// <summary>
+    /// Hollowmark laughs with her rings: three soft ticks, felt in the hand on a phone. Does nothing on a
+    /// device that can't buzz.
+    /// </summary>
+    private void FeelTheChuckle()
+    {
+        var tween = CreateTween();
+        foreach (var pause in new[] { 0.0, 0.16, 0.10 })
+        {
+            tween.TweenInterval(pause);
+            tween.TweenCallback(Callable.From(() => Godot.Input.VibrateHandheld(18, 0.35f)));
+        }
     }
 
     /// <summary>
@@ -2499,7 +2546,7 @@ public partial class Main : Node
                         ? new Logic.Voice.VoiceScheduler(_voiceRibbonRegistry, _voiceTierMeta, loaded.Rng.Seed)
                         : null);
                 loaded.VoiceScheduler = _voiceScheduler;
-                _voiceTriggerReader.Reset();
+                _voiceTriggerReader.Reset(_persistentState?.RunCounter.TotalRuns ?? 0, resumedFrom: loaded);
                 if (loaded.IsGameOver)
                 {
                     // Load-time terminal net: never resume into play. Route to the death/victory flow,

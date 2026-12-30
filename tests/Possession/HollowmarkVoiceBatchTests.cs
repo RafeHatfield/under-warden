@@ -12,9 +12,8 @@ namespace UnderWarden.Tests.Possession;
 /// Hollowmark voice batches 1a (revised) + 1b + 1c + 1d: hp_threshold, region_first_entry,
 /// trap_first, kill_streak_clean, long_idle, species_first_sight, item_identified,
 /// overnight_identified, on_death triggers.
-/// Content-only — no scheduler wiring; pools are sized for the future once-per-run
-/// shuffle-bag scheduler, not enforced by the registry today (GetLine is
-/// first-line-first, then random with replacement). overnight_identified is
+/// Content checks only. Which trigger raises which pool is VoiceTriggerReaderTests and
+/// RunEndVoiceTests; the shuffle bag is VoiceSchedulerTests. overnight_identified is
 /// forward-authored: the overnight identification mechanic exists only in design
 /// docs, not in code. on_death.* keys are flat by design (not on_death.monster.*)
 /// so the registry's one-segment compound-key fallback degrades any unmatched
@@ -55,6 +54,13 @@ public class HollowmarkVoiceBatchTests
         "plague_zombie", "wraith", "lich", "necromancer", "plague_necromancer",
         "cultist_blademaster", "cave_spider", "web_spider", "giant_spider",
         "fire_beetle", "slime", "large_slime", "greater_slime",
+    };
+
+    // Species whose first sight can also be an exchange, with Sasha answering (docs/systems/voice_delivery.md).
+    private static readonly HashSet<string> SpeciesWithExchange = new()
+    {
+        "orc", "orc_brute", "orc_skirmisher", "orc_shaman", "troll", "skeleton", "zombie", "wraith",
+        "necromancer", "cave_spider", "giant_spider", "fire_beetle", "slime",
     };
 
     // entities.yaml top-level sections that item_identified.* categories map to.
@@ -171,29 +177,31 @@ public class HollowmarkVoiceBatchTests
         var pools = LoadPools();
         var expected = new Dictionary<string, int>
         {
-            ["hp_threshold.25"] = 4,
-            ["hp_threshold.10"] = 4,
+            ["hp_threshold.25"] = 6,
+            ["hp_threshold.10"] = 5,
             ["hp_threshold.1"] = 3,
             ["region_first_entry.boundary"] = 2,
-            ["region_first_entry.dimhalls"] = 2,
-            ["region_first_entry.crossing"] = 2,
-            ["region_first_entry.inner_court"] = 2,
-            ["region_first_entry.weighing"] = 2,
-            ["kill_streak_clean"] = 6,
-            ["long_idle"] = 6,
-            ["overnight_identified"] = 16,
+            ["region_first_entry.dimhalls"] = 3,
+            ["region_first_entry.crossing"] = 3,
+            ["region_first_entry.inner_court"] = 3,
+            ["region_first_entry.weighing"] = 3,
+            ["kill_streak_clean"] = 7,
+            ["long_idle"] = 8,
+            ["overnight_identified"] = 13,
         };
         foreach (var trap in FloorTrapComponentRoster)
-            expected[$"trap_first.{trap}"] = 2;
+            expected[$"trap_first.{trap}"] = trap is "fire_trap" or "acid_trap" or "hole_trap" ? 2 : 3;
         foreach (var species in SpeciesFirstSightKeys)
-            expected[$"species_first_sight.{species}"] = 1;
-        foreach (var category in ItemCategories)
-            expected[$"item_identified.{category}"] = 10;
+            expected[$"species_first_sight.{species}"] = SpeciesWithExchange.Contains(species) ? 2 : 1;
+        expected["item_identified.potion"] = 8;
+        expected["item_identified.scroll"] = 7;
+        expected["item_identified.wand"] = 9;
+        expected["item_identified.ring"] = 9;
         foreach (var species in SpeciesFirstSightKeys)
             expected[$"on_death.{species}"] = 1;
         expected["on_death.hazard"] = 4;
         expected["on_death"] = 3;
-        expected["spell_break_used"] = 25;
+        expected["spell_break_used"] = 20;
         foreach (var run in MilestoneRunNumbers)
             expected[$"between_runs.milestone.run_{run}"] = 1;
         expected["between_runs.died.unshriven"] = 4;
@@ -202,12 +210,12 @@ public class HollowmarkVoiceBatchTests
         expected["between_runs.died.cultist"] = 3;
         expected["between_runs.died.hazard"] = 3;
         foreach (var band in DiedBandKeys)
-            expected[$"between_runs.died.{band}"] = 3;
+            expected[$"between_runs.died.{band}"] = band is "band_2" or "band_3" ? 2 : 3;
         expected["between_runs.weighing_loss"] = 3;
         expected["between_runs.survived.clean_audit"] = 3;
         expected["between_runs.survived.theft"] = 3;
         expected["between_runs.survived.swap"] = 1;
-        expected["between_runs"] = 6;
+        expected["between_runs"] = 9;
 
         var totalLines = 0;
         foreach (var (key, count) in expected)
@@ -217,7 +225,8 @@ public class HollowmarkVoiceBatchTests
             totalLines += pools[key].Count;
         }
 
-        Assert.That(totalLines, Is.EqualTo(244), "Total new-line count across all new pools should be 244.");
+        Assert.That(totalLines, Is.EqualTo(259),
+            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges.");
     }
 
     [Test]
