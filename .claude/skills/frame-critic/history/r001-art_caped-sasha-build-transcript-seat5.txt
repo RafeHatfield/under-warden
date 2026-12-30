@@ -1,0 +1,46 @@
+RANK: 3 > 2 > 1
+
+BEST: 3
+
+BEST_WHY: 3 is the only frame whose props carry the fiction and are drawn to the same finish as each other. The timber bundle below and right of the figure (about x380–500, y595–640) is shaded log by log and tied with a visible rope lashing around its middle. The pillar left of the figure (x260–295, y540–640) has a rope binding at its base. The pallet at top-left of the room (x190–300, y475–515) has lit top edges and shadowed slat gaps. All three read as rough field repairs, which is what the brief describes. The light pool is also centred on the figure (brightest tiles at x380–450, y480–545) and falls off from there, as specified. That ranks it first, but it is not shippable. Everything below the props is shared with the other two frames and is defective (see FLAGGED).
+
+WORST: 1
+
+WORST_WHY: The pillar (x265–295, y550–620) and the bench or plank (x395–490, y590–630) are solid orange boxes with no texture, no material and no edge detail. They show one flat orange top face and one darker orange side face. They look like graybox stand-ins that were never swapped for art. They are also the most saturated things in the frame and are just as bright at the edge of the light as next to the figure, so they look pasted on rather than lit. Meanwhile the chest and shelf on the far right (x640–750, y460–505) are drawn in a different, much more detailed style. That puts two levels of finish side by side in one room. The shelf also runs off the right edge of the frame flush against the wall line, so it looks parked rather than placed.
+
+FLAGGED: 1, 2, 3
+
+- All three: the top surfaces of the walls (the vertical strip at x440–500, y100–390, and the band at x120–500, y390–420) are a blurry brown-and-grey smudge, like a "clouds" filter. There is no stone, no edges and no pixel structure, and it is the softest thing on screen in a pixel-art frame.
+- All three: the void outside the rooms (top-left, x0–440, y0–390) is broken into large flat dark polygons with straight facet edges. It looks like a leftover low-poly triangulation, not rock.
+- All three: black hairline cracks run across the floor in long smooth curves of even width, ignoring the tile joints. Examples: from about (240,575) up to (460,515), and an arc at the lower right from (570,720) through (750,650). They look like vector splines laid over the tiles, not damage to stone.
+- All three: lit floor tiles get random per-tile brightness, so around the figure the floor turns into a patchwork of brighter and darker squares (x380–450, y520–550). It reads as noise, not wear.
+- 1: the flat orange placeholder blocks described above.
+- 2: the light is not on the figure. The figure (x385–435, y460–515) stands in comparatively dim floor while the brightest pool sits to its right (x470–600, y470–560). That contradicts the one rule the frame is built on.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the orange pillar (x265–295, y550–620) and the orange plank (x395–490, y590–630) with finished sprites: wood or stone texture, a lit edge, a shadowed side, and repair detail such as rope, pins or hide patches.
+- Bring all props into one range of colour and value so none is more saturated than the figure. Darken the props by their distance from the light, as the floor already is.
+- Draw the chest and shelf (x640–750, y460–505) at the same detail level as the rest of the scene, and pull the shelf off the frame edge so it sits on the floor grid.
+- Shared fixes below.
+
+FLIP 2:
+- Centre the light pool on the figure at x410, y485. Right now the brightest tiles are 60–150px to its right.
+- If the red-and-orange starburst disc (x580–620, y525–565) gives off light, stop it doing so. If it doesn't, cut the warm wash around it. Either way the figure must be the only light.
+- Replace the figure. A red coat with gold trim and a large white plumed hat reads as swashbuckling adventure. The brief's tone is cold, flat, and about orc soldiers who have dug in.
+- The X-frame barricades at the bottom-left (x185–305, y650–705) cut into the wall edge at x185. Move them so their feet stand on the floor, clear of the wall.
+- Shared fixes below.
+
+FLIP 3:
+- Remove the glow from the starburst disc (x580–620, y525–565). It casts a second warm pool across the right half of the room, and the figure must be the only light. Also redraw the disc's bright radial red-and-yellow burst. It reads as an arcade hazard icon, not an object in a filing system for souls.
+- Replace the figure. Its oversized head, cyan helmet and round shield are cute chibi proportions, which is the "spooky-fun" register the brief rules out. It is also the brightest, most saturated thing in the frame.
+- Shared fixes below.
+
+SHARED, applies to all of FLIP 1, 2 and 3:
+- Redraw the wall tops (x440–500, y100–390 and x120–500, y390–420) as real pixel art, such as cut stone with edges and joints, and remove the soft filter-noise fill. Give the wall top a value clearly different from both the lit floor and the void.
+- Replace the faceted polygon fill in the void with solid dark or a hand-drawn rock texture with no straight facet lines.
+- Remove the smooth spline cracks across the floor. Any damage should be broken joints, chipped corners or single cracked slabs that follow the tile grid.
+- Remove the random per-tile brightness on lit floor. Vary individual stones by small amounts, and let the light fall off smoothly with distance.
+- The wall-face band (x180–750, y420–455) repeats the same small marks at fixed intervals, for example the "≡"-like glyph at x298 and the bracket at x455. Break up the repeat with varied stones, or with repairs such as driven pins, rope or timber patches, so the wall reads as built and mended over time, not tiled.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

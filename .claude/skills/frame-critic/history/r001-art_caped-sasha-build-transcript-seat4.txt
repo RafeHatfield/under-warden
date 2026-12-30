@@ -1,0 +1,53 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: The figure at about (410,480) is the only properly drawn object in any of the three frames. The plumed hat, red coat, pale sleeve and dark cloak edge each have their own clean outline and two or three shades. It is lit by the same warm light as the floor around it, so it sits in the scene instead of being pasted on top. The barrel at (340,680) has a dark rim, drawn staves and a darker underside, so it reads as standing on the floor. The three X-barricades to its left (190–300,650–705) have a highlight on the top edge and a shadow on the bottom edge of each crossed timber. That is the only place in the set where a repair prop looks hand-made rather than flat-filled. Ranking first does not make it shippable. It has every shared defect listed under FLAGGED.
+
+WORST: 2
+WORST_WHY: Two objects are drawn at a slant in a view that is otherwise straight down. The dark block at (310–405,645–710) has a black slanted side face running down its right edge at about (375–405,650–710). A matching dark slanted strip sits against the doorway jamb at (505–540,395–450). Nothing else in the frame has side faces, so these look like a camera bug. The figure at (410,485) has an oversized round head and a bright cyan helmet and armour. It is lit at full brightness no matter where the light falls, and has no shadow, so it reads as a sticker on the map. Its cheerful look also fights the dry, cold tone. The A-frame on the right wall-top (580–690,405–465) has its legs spread across the top of the wall instead of standing on the floor, so it doesn't rest on anything.
+
+FLAGGED: 1, 2, 3
+
+What all three share, visible at a glance:
+- **Dark areas:** big flat polygonal shards in the dark regions, clearest at top-left (0–440,0–390) and inside the right-hand wall mass (570–690,110–380). They look like a procedural cell texture, not stone.
+- **Wall tops:** the top surfaces of the walls (440–500,80–420 and 120–180,390–700) are mottled brown blotches that look like a noise filter, with no masonry.
+- **Cracks:** cracks are drawn as long thin black curves that ignore every tile joint, for example (560,720)→(750,655) and (240,640)→(470,520). They look like lines dragged over the finished floor.
+- **Pillar:** the tall block at (260–295,540–640) is an untextured peach rectangle.
+- **Brazier:** at (600,545) it is a red disc with a star-burst in it, which reads as an icon, not a fire.
+- **Light falloff:** the light steps tile by tile in irregular bright squares, for example the yellow patch at (360–450,460–590) in 2 and 3 and the bright tiles at (400–520,470–580) in 1. It looks like unfinished per-tile lighting, not a gradient.
+
+File 2 also has the slanted side faces described above.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the polygonal shards in every dark region with the same masonry used on the floor, darkened by the falloff, or with flat near-black. Remove the cell texture completely.
+- Redraw the wall tops as cut capstones with joints and edge highlights, replacing the brown noise blotches. Make them clearly a different value from the lit floor.
+- Delete the long curved crack lines that cross tiles. Redraw any cracks as short, jagged, pixel-drawn breaks that stay inside one stone or follow its joints.
+- Give the pillar at (260–295,540–640) a stone texture, a lit edge on the side facing the light, a dark edge on the far side, and a shadow cast away from the light.
+- Redraw the brazier at (600,545) as a physical object: a metal bowl or iron basket with coals and a flame that spills light onto the stones around it. Replace the star icon.
+- Smooth the light falloff so that tiles next to each other never jump by more than one brightness step, and remove the isolated bright tiles at (400–520,470–580).
+- Move the X-barricades at (190–300,650–705) fully onto floor tiles. Right now their lower ends overlap the wall edge at y≈690.
+- Add lashing to the A-frame in the doorway (510–565,390–450), such as rope wraps or a driven pin where the legs cross. Right now it is two plain orange planks.
+
+FLIP 2:
+- Remove the slanted side faces on the block at (375–405,650–710) and the strip at (505–540,395–450). Every surface must be drawn straight from above.
+- Replace the cyan helmeted figure, or redraw it in muted colours with normal proportions. Light it with the same falloff as the floor and give it a contact shadow.
+- Move the A-frame at (580–690,405–465) off the wall top so it stands on floor tiles, and add rope or pin lashing at the joint.
+- Replace the dark-region shards with masonry or flat dark, and remove the cell texture.
+- Redraw the wall tops as cut capstones with joints, replacing the noise blotches.
+- Delete the long curved crack lines that cross tiles, and redraw any cracks within a single stone.
+- Texture and shade the pillar at (260–295,540–640), and add its shadow.
+- Redraw the brazier at (600,545) as a bowl or basket with coals and flame, replacing the icon.
+- Smooth the per-tile light steps, especially the yellow square at (360–450,460–590).
+
+FLIP 3:
+- Replace the cyan helmeted figure, or redraw it in muted colours with normal proportions. Light it with the same falloff as the floor and give it a contact shadow.
+- Redraw the crate at (190–300,475–515) and the log bundle at (380–500,595–640). They are flat saturated orange with one shade step. Give them wood grain, a darker end-grain face, worn edges, and contact shadows. Draw the rope on the logs as twisted strands rather than a single orange band.
+- Replace the dark-region shards with masonry or flat dark, and remove the cell texture.
+- Redraw the wall tops as cut capstones with joints, replacing the noise blotches. The dark block at (310–375,645–710) needs the same treatment.
+- Delete the long curved crack lines that cross tiles, and redraw any cracks within a single stone.
+- Texture and shade the pillar at (260–295,540–640), and add its shadow.
+- Redraw the brazier at (600,545) as a bowl or basket with coals and flame, replacing the icon.
+- Smooth the per-tile light steps, especially the yellow square at (360–450,460–590) and the blocky bright patches right of the brazier (620–750,470–560).
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

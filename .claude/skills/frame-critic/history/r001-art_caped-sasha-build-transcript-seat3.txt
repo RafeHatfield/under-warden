@@ -1,0 +1,57 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: 2 is first because of its props. The three X-frame cheval barricades along the bottom-left wall (around x 185–310, y 650–705) and the A-frame trestle in the north doorway (x 505–565, y 390–450) are proper pixel art. Each timber has a lit top edge and a dark underside. The crossing members overlap at a visible joint rather than merging into one shape, and each frame sits on the floor with its own contact shadow. They read as salvaged timber pinned together, which fits the fiction. The barrel beside them (x 320–365, y 650–705) has stave lines and a darker hoop band, so it has volume rather than being a flat ellipse. The figure is also the best-drawn sprite in the set: a clean dark outline, a cloak with two value steps, and a separate highlight on the hat plume.
+
+WORST: 3
+
+WORST_WHY: 3 mixes finished props with what look like placeholders. The plank at x 390–490, y 590–630 is a single flat orange rectangle with a darker bevel edge and no grain, wear or pixel texture. The upright post at x 265–300, y 548–622 is the same flat orange with no surface detail. Next to them, the chest (x 640–690, y 462–505) and the barrel (x 585–615, y 592–630) are fully shaded pixel art, so the flat pieces look unfinished. The chest itself is a stock treasure-chest silhouette with a red lid and gold banding, which is the "adventurous" tone the brief rules out. The open shelf unit cut off at the right edge (x 705–750, y 462–505) sits on the same row as the chest, like an inventory placed on a grid rather than objects that belong in the room. 3 also has every defect listed below that all three frames share.
+
+FLAGGED: 1, 2, 3
+
+Defects all three frames share, each visible at a glance:
+- **Faceted darkness:** the unlit wall masses are cut into large straight-edged polygon shards with no relation to the tile grid. The clearest are the big pale wedge in the upper left (x 0–440, y 60–390) and the diagonal shard top right (x 570–750, y 100–380). This looks like a Voronoi or crystallise filter.
+- **Floor cracks:** they are one-pixel black curves that run uninterrupted across many tiles without regard to joints, for example from x 230, y 580 up to x 450, y 515, and the long arc bottom right from x 560, y 720 to x 750, y 650. They read as a vector overlay, not damage in the stone.
+- **Floor pattern:** the paving is overlapping rectangles of random sizes with no coursing or bond. Joints end mid-stone and slabs overlap, so it looks stamped noise rather than laid stone.
+- **Blocky light:** near the figure the light breaks into hard square patches (1 and 3, x 365–450, y 465–545) instead of a falloff.
+- **Repeated wall stamp:** the strip along the top wall (y 420–450) has the same "≡" glyph at x 295 and the same hook-shaped mark at x 455 in every frame.
+
+Defects specific to one frame:
+- **1:** the crate (x 190–305, y 475–515) and the post (x 260–297, y 537–640) are smooth-gradient vector shapes, a different rendering method from the pixel floor beside them. The glowing red-orange disc at x 580–620, y 525–565 throws its own orange pool, which contradicts the single carried light.
+- **2:** the light is not centred on the figure. The hottest floor is at roughly x 470–560, y 480–540, to the right of the figure at x 410. The disc's glow is again a second light source. The flat beige post (x 260–297, y 537–640) is the same untextured block as in 1.
+- **3:** the untextured plank and post described under WORST_WHY.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the faceted polygon shading in the dark wall masses (upper left x 0–440, y 60–390; upper right x 570–750, y 100–380) with stone fill that follows the tile grid. Each tile should get its own value variation, with no straight edges running across tile boundaries.
+- Remove the one-pixel vector crack lines. Redraw cracks as pixel-drawn breaks that start and stop at joints, change width, and chip the slab edges they run along.
+- Rebuild the floor as coursed slabs, either a running bond or deliberate irregular flags, so no joint ends mid-stone and no slab overlaps another.
+- Replace the square light patches around the figure (x 365–450, y 465–545) with a smooth or finely dithered radial falloff centred on the figure.
+- Redraw the crate (x 190–305, y 475–515) and the post (x 260–297, y 537–640) as pixel art at the floor's pixel scale, using the floor's palette steps instead of smooth gradients.
+- Stop the floor disc (x 580–620, y 525–565) emitting light: drop its orange halo and lower its brightness so the figure is the only light.
+- Break up the repeated wall-strip glyphs at x 295 and x 455 (y 420–450) with at least three or four variants placed irregularly.
+
+FLIP 2:
+- Recentre the light pool on the figure. At present the brightest floor is about 80px to its right (x 470–560, y 480–540).
+- Remove the floor disc's (x 580–620, y 525–565) own orange glow so it stops acting as a second light.
+- Redraw the flat beige post (x 260–297, y 537–640) with pixel texture and edge wear to the standard of the barricades. Give its rope band at y 625 actual strands and knots.
+- Replace the faceted polygon shading in the dark wall masses (upper left and upper right) with grid-aligned stone.
+- Remove the one-pixel vector cracks and redraw them as pixel-drawn breaks that follow joints.
+- Rebuild the floor as coursed slabs with no overlapping rectangles.
+- Fix the right-hand corridor wall (x 685–700, y 100–450), which has an extra wall-face column the other frames lack and which ends abruptly at the floor line. Either finish its base or remove it.
+- Vary the repeated wall-strip glyphs at x 295 and x 455.
+
+FLIP 3:
+- Replace the flat orange plank (x 390–490, y 590–630) and post (x 265–300, y 548–622) with finished pixel-art props. Give them grain, end-cut faces, lashing or pins, and contact shadows, matching the chest and barrel.
+- Replace the treasure chest (x 640–690, y 462–505) with something that belongs in an administered, worked-over space: a lashed supply crate, a hide-covered bundle, or a ledger box. Avoid gold banding and the stock chest silhouette.
+- Move the shelf unit at the right edge (x 705–750, y 462–505) off the chest's row, or angle it against the wall, so the props stop reading as a grid-aligned inventory row.
+- Replace the faceted polygon shading in the dark wall masses (upper left and upper right) with grid-aligned stone.
+- Remove the one-pixel vector cracks and redraw them as pixel-drawn breaks that follow joints.
+- Rebuild the floor as coursed slabs with no overlapping rectangles.
+- Replace the square light patches around the figure (x 365–450, y 465–545) with a smooth or finely dithered radial falloff.
+- Vary the repeated wall-strip glyphs at x 295 and x 455.
+
+All observations come from the images at their delivered size. I couldn't zoom into them because the crop command was not approved, so pixel coordinates are approximate.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
