@@ -1,0 +1,44 @@
+RANK: 3 > 2 > 1
+
+BEST: 3
+BEST_WHY: Image 3 is the only frame whose props tell the fiction. The bound bundle of timber in the lower middle of the room (about x380–500, y595–640) has two visible lashing bands where rope bites into the logs. The plank pallet at top-left (x190–300, y475–515) has raised end battens, so it reads as boards nailed across bearers and not as a flat box. Both say "salvaged wood, repaired without care". The light is also right. The brightest floor tiles sit directly under and beside the figure (x390–440, y470–530) and fall off outward from there, so the figure really is the light source. Being first only means it is the least broken of the three. It has the same shared faults listed under 1 and 2.
+
+WORST: 1
+WORST_WHY:
+- **Broken wall stub.** At bottom centre (x310–405, y645–710) a block of wall ends in a slanted grey shape on its right edge (x375–405). It does not line up with the grid or with any other wall face, so it reads as a rendering error.
+- **Trestle sits inside the wall.** The orange A-frame at top right (x580–685, y405–465) stands on the wall's top face and not on the floor. Its legs end on the brick strip, so it looks pasted on.
+- **Flat barricades.** The three crossed-X barricades at bottom left (x185–310, y650–705) are flat strokes in one colour with no wood grain, no lashing and no shadow on the floor.
+- **Placeholder post.** The pale beige post (x260–295, y540–640) is a smooth gradient rectangle with no texture. It is the most placeholder-looking object in the frame.
+- **Wrong tone.** The figure is a big-headed chibi with cyan hair and a round orange shield. That is "adventurous and cute", the opposite of "dry, cold, straight".
+- **Procedural backdrop.** Every surface outside the room is a mottled camouflage noise, split into large straight-edged angular facets (top-left x0–440, y0–390; right x570–750, y100–420). It looks like a generator's output, not painted stone.
+- **Cracks ignore the stone.** The floor crack lines are thin hairlines that run on through tile joints and into the dark area without changing. The arc at lower right (x570–750, y640–720) and the diagonal at x300–440, y520–600 are examples. They read as an overlay drawn on top, not as damage to the stones.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Redraw the wall stub at x310–405, y645–710 as a square-edged block on the grid, and delete the slanted grey right side.
+- Move the A-frame trestle off the wall-top strip so its feet stand on floor tiles, and give it a contact shadow on the floor.
+- Repaint the three X barricades with at least three wood values, a lashing at the crossing and a cast shadow.
+- Replace the beige post with a textured stone or timber pillar: grain or tool marks, a darker base where it meets the floor, and a shadow.
+- Replace the chibi figure with one whose proportions and palette match the environment: about the same head-to-body ratio as a standing adult, and no saturated cyan.
+- Replace the camouflage noise and angular facets in the unlit and wall-top areas with real rock or masonry at the same pixel scale as the floor bricks.
+- Remove the full-frame crack overlay. Draw the cracks inside individual tiles instead, with ends that stop at the joints and a lighter edge on one side.
+
+FLIP 2:
+- Recentre the light pool on the figure. Right now the hottest floor (around x480–540, y490–560) is a tile to the right of the figure, and the figure sits in dimmer light at the pool's left edge.
+- Redraw the figure, or the whole environment, so they share one pixel density and rendering style. The cavalier has fine detail, sub-tile outlines and a soft plume, against chunky blurred floor and walls. The red coat and white plume also read as swashbuckler, not a worn-out frontier soldier.
+- The A-frame (x505–565, y395–450) is jammed into the corridor mouth and overlaps the walls on both sides. Either make it a real barricade that blocks the corridor, with lashing and a footing, or move it clear of the walls.
+- Barricades, post, backdrop noise, facets and crack overlay: the same fixes as FLIP 1, items 3–7. All of those faults are present here unchanged.
+- Keep the barrel (x320–365, y650–705). Its hoop shading and contact shadow are the best-drawn prop in any of the three frames, and it is the standard the other props should meet.
+
+FLIP 3:
+- Bring the timber bundle and pallet down from flat saturated orange to the darker, desaturated wood of the walls. Add grain and end-grain rings to the log ends. They currently match the trestle orange in image 1 exactly and read as untextured placeholders.
+- Give both props a contact shadow. The timber bundle currently sits on top of the crack lines (x380–500, y600–640) with no occlusion.
+- Replace the beige post the same way as FLIP 1, item 4.
+- Replace the chibi figure the same way as FLIP 1, item 5.
+- Replace the camouflage noise and angular facets in the void and on the wall tops, the same way as FLIP 1, item 6.
+- Draw cracks inside individual tiles instead of using the full-frame overlay, the same way as FLIP 1, item 7.
+- The dark wall stub at x310–375, y645–710 stops short of the room edge on its right and leaves the floor ragged beside it. Either square it off to a full tile or fill that floor tile.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

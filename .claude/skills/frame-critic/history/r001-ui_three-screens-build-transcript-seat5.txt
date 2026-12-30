@@ -1,0 +1,46 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+BEST_WHY: The props are the only ones in the set that look drawn for this place rather than dropped in. Bottom-left, along the south wall at about x185–310, y650–705, there are three crossed-timber barricades. Each one has its own lean and its own dark lashing at the cross point. They read as things someone knocked together and pinned, which fits a frontier that gets repaired over and over. The A-frame trestle jammed into the north doorway (about x505–565, y395–450) works the same way: it is a repair in the place where a repair would go. The figure (x385–435, y440–515) has the most internal detail of any sprite in the deck. It has a separate cape silhouette, a hat brim and a plume, with a dark outline that keeps it off the floor. This frame is ranked first because the other two are worse, not because it is shippable.
+
+WORST: 1
+WORST_WHY: The two props in the middle of the lit area are plain orange boxes with no texture. One is the upright at x265–297, y548–620. The other is the plank lying at x393–490, y592–630. Each has one flat face colour and one darker side, with no grain, no edge wear and no outline. They are placeholder geometry sitting right where the light falls. Three tiles to the right, the chest and shelf (x640–750, y460–505) are proper outlined pixel-art sprites, so one frame mixes finished assets with grey-box stand-ins. The chest is also the wrong object for the setting: a treasure chest makes the place look adventurous, not like an administered filing system. Under the plank there is a hard-edged lighter rectangle on the floor (about x260–500, y580–635). The light's edge is a straight line instead of a falloff.
+
+FLAGGED: 1, 2, 3
+
+The same defects are visible at a glance in all three frames, because they share the environment:
+- Wall tops (upper half, e.g. x0–440, y0–390 and x570–750, y70–390): these are big flat slabs broken into huge irregular polygon facets with a mottled noise fill. That is a Voronoi/noise filter. It does not look like masonry, rubble or anything built.
+- Thin black crack lines wander across floor and walls with no regard for the tiles. One long curve runs across the bottom right at x570–750, y640–720. Another runs diagonally through the lit floor at x300–450, y520–600. They cross brick joints and grout instead of following them, so they read as a line overlay stamped on top.
+- In the unlit floor (bottom band, x60–750, y700–900), the bricks are rectangles at random unrelated values: a patchwork of flat grey blocks with no joints and no wear.
+- In the lit zone, the wall top just above the floor (x440–500, y200–420) is the same tan, the same value and the same noise as the lit floor. The wall reads as more floor, not as raised mass.
+- The left wall column (x120–180, y390–700) is lit at an even tan all the way down, ignoring distance from the light carrier, and ends in a straight vertical edge.
+
+Defects specific to each frame:
+- 1: untextured orange box props (above).
+- 2: the light's brightest point sits east of the figure (about x480–560, y480–560), not on the figure that is supposed to carry it. The floor there is blown out to a flat peach where the brick texture disappears. The upright post (x262–295, y537–640) is an untextured beige box with one rope band.
+- 3: the crate (x190–305, y475–515) and lashed log (x380–500, y590–640) are flat, oversaturated orange with only a few slashes of plank detail. They are halfway between placeholder and finished. The post at x262–295 is the same untextured beige box as in 2.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the upright (x265–297, y548–620) and the plank (x393–490, y592–630) with real sprites: wood grain, a 1px dark outline, worn ends, and lashing or driven pins where the parts meet. The palette and saturation should match the chest beside them.
+- Replace the treasure chest at x640–675 with a utilitarian object such as a hide-wrapped bundle, a pinned tally rack or a filing crate.
+- Remove the hard-edged lit rectangle under the plank (x260–500, y580–635) so the floor follows the same radial falloff as everywhere else.
+- Carry out every shared flip listed under FLIP 3.
+
+FLIP 2:
+- Move the light origin onto the figure, or, if the rune disc at x580–620, y525–565 emits light, keep it to a small local pool. The carried light must stay the dominant source.
+- Clamp the floor highlight so x480–560, y480–560 keeps visible brick joints and texture. Nothing on the floor should go to flat peach.
+- Texture the upright post (x262–295, y537–640): grain, split ends, an outline, and the rope band shading around the form.
+- Carry out every shared flip listed under FLIP 3.
+
+FLIP 3:
+- Redraw the crate (x190–305, y475–515) and the lashed log (x380–500, y590–640). Drop the saturation by about a third and add grain, edge wear, dark outlines and shading on the rope bindings, so they sit at the same level of finish as the figure.
+- Texture the upright post (x262–295, y537–640) as in FLIP 2.
+- Shared flip, wall tops: replace the polygon-facet noise fill (all wall-top areas, upper half and left column) with a hand-made top surface, such as coursed block tops, rubble or packed fill. Give it a consistent value well below the lit floor, so walls read as solid mass at every distance from the light.
+- Shared flip, wall/floor separation: separate the wall top from the lit floor at x440–500, y200–420. Put the wall top at least two value steps darker than the floor at the same distance from the light, and give the top edge a 1px highlight.
+- Shared flip, cracks: delete the free-floating black crack lines that cross floor and walls (e.g. x570–750, y640–720 and x300–450, y520–600). Where cracks are wanted, draw them per tile, following and breaking at the brick joints.
+- Shared flip, dark floor: fill the patchwork rectangles in the dark floor (x60–750, y700–900) with the same jointed brick tile used in the lit area, so only the light changes between the two zones.
+- Shared flip, left column: make the left wall column (x120–180, y390–700) and the north corridor strip (x505–565, y400–460) fall off with distance from the light like everything else. Remove the uniform tan fill and the straight vertical light edges.
+- Shared flip, wall faces: break up the repeated glyph on the north wall face (the same mark appears at about x295, y435 and x455, y435) with variants so the face doesn't read as one stamped strip.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

@@ -1,0 +1,55 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: The props in 2 are the only ones in the deck that are actually drawn rather than blocked in. The three chevaux-de-frise at bottom-left (x≈185–310, y≈650–705) each have a lit upper edge, a shadowed underside and a visible lashing at the cross. They are spaced unevenly and lean slightly differently, so they read as three objects someone built, not one sprite copied three times. The A-frame trestle in the north doorway (x≈505–565, y≈395–450) catches light on its near legs and darkens toward the corridor, which places it in the space. The figure (y≈440–515) has a dark outline, a cloak with readable folds and a plumed hat, and it sits at a scale that matches the floor tiles. It is the only figure in the deck that doesn't look like it came from a different game.
+
+WORST: 3
+
+WORST_WHY:
+- The pillar (x≈265–297, y≈548–620) and the bench (x≈393–492, y≈590–632) are flat orange boxes with a two-tone bevel. They have no grain, no wear and no joinery. They are placeholder geometry.
+- Top-right, a glossy red treasure chest and a tidy bookshelf (x≈640–750, y≈460–505) are generic stock-RPG pieces. They say "loot room", not a 400-year-old salvage line.
+- The light around the figure is a hard-edged rectangle (x≈258–495, y≈455–635) with straight horizontal and vertical cutoffs. It does not fall off from the figure; it stops on tile edges. The bottom edge at y≈635 is a ruler-straight step from lit floor to dark.
+- The figure is a small chibi sprite with a saturated cyan helmet and a heavy outline. It is drawn at a different pixel density from the noisy environment around it.
+
+FLAGGED: 1, 2, 3
+
+The faults shared by all three:
+- **Wall tops look like a noise filter.** The tops of the walls (e.g. the tall column x≈440–500, y≈70–430 and the ochre band y≈390–425) are a mottled, cloudy fill.
+- **Faceted void.** The void is cut by faint Voronoi-style facet outlines (top-left quadrant, x≈0–440, y≈0–380). That reads as a procedural texture, not cut stone or bedrock.
+- **Cracks ignore the surfaces.** Thin black crack lines run straight across floor, wall face and void alike. Examples: the curve from x≈570, y≈720 up to x≈750, y≈650; the lines crossing the north corridor at y≈180–240; and the diagonal through the lit floor from x≈300, y≈640 to x≈445, y≈520. They read as an overlay drawn on top of the whole frame.
+- **Light centred off the figure.** The brightest warm pool sits at roughly x≈500–620, y≈470–570, to the right of the figure at x≈410, y≈490. In 1 and 3 the figure gets its own small pale square of light, separate from the main pool. Either way, the "only light, carried by the figure" doesn't come from the figure.
+- **Stamped wall face.** The same small "≡" glyph and post pattern repeat along the wall face at y≈425–445 (x≈298 and x≈455).
+
+SHIP: NONE
+
+FLIP 1:
+- Centre the light falloff on the figure (≈x410, y490). Remove the separate pale tile-square under the figure and the off-centre warm pool around the medallion at x≈600, y≈545. If the medallion is meant to glow, give it a small, dim, separate glow.
+- Replace the tile-stepped light boundaries (e.g. the hard horizontal cutoff at y≈640 under the log bundle, x≈380–500) with a smooth radial falloff, or one dithered at sub-tile resolution.
+- Replace the wall-top fill (column x≈440–500, y≈70–430; slab x≈120–180, y≈390–700) with hand-placed coursed stone or rubble at the same pixel density as the floor. Remove the cloudy noise.
+- Remove the facet outlines from the void, or make the void flat black.
+- Clip every crack line to the surface it belongs to. No crack should continue from floor into wall face or void, and each should end in a taper or branch, not run out of frame.
+- Repaint the pillar (x≈265–297, y≈540–640) with stone or timber texture, wear on the top face and an edge highlight. The rope band alone does not make it a finished object.
+- Redraw the crate/pallet at top-left (x≈190–300, y≈475–515) with board seams, nail heads and a darker underside. At present it is two flat orange tones.
+- Redraw the figure at the environment's pixel density. Swap the saturated cyan helmet for a desaturated metal, so it doesn't read as a mascot from another game.
+- Vary the repeated "≡" glyph along the wall face at y≈425–445, or remove it.
+
+FLIP 2:
+- Centre the light on the figure (≈x410, y485). The brightest floor at present is ≈x520–600, y≈480–560, a full tile or more to the figure's right, and the figure stands in dimmer light than the empty floor beside it.
+- Smooth the stepped tile-sized light squares in the falloff (visible ≈x380–470, y≈550–610) into a continuous gradient.
+- Replace the mottled noise on the wall tops (x≈440–500, y≈70–430; x≈570–690, y≈100–420; slab y≈390–425) with drawn stone at the floor's pixel density.
+- Remove the facet outlines from the void (top-left quadrant and x≈570–690, y≈150–380), or make the void flat black.
+- Clip the crack lines to individual surfaces and taper their ends. In particular, the curve at x≈570–750, y≈650–720 and the lines crossing the north corridor must not cross the floor/void boundary.
+- Retexture the pillar (x≈265–297, y≈540–640) to the standard of the chevaux-de-frise. At present it is a flat salmon block with one rope band.
+- Give the medallion at x≈600, y≈545 a darker outer rim and a contact shadow, so it sits in the floor rather than floating as a sticker.
+- Vary the repeated "≡" glyph along the wall face at y≈425–445, or remove it.
+
+FLIP 3:
+- Replace the pillar (x≈265–297, y≈548–620) and bench (x≈393–492, y≈590–632) with drawn assets: grain, end-checks, pins or rope lashings, a darker underside and a contact shadow.
+- Remove the red treasure chest and the bookshelf (x≈640–750, y≈460–505). Replace them with something that fits the fiction, such as stacked salvaged timber, a hide-wrapped bundle or a pinned repair.
+- Replace the rectangular lit zone (x≈258–495, y≈455–635, with hard straight edges) with a radial falloff centred on the figure.
+- Replace the wall-top noise fill and the faceted void with drawn stone and flat black, as in FLIP 1 and FLIP 2.
+- Clip and taper all crack lines so none run from floor into wall or void.
+- Redraw the figure at the environment's pixel density and with a muted palette.
+- Add a contact shadow under the barrel (x≈600, y≈610). At present it floats on the floor.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

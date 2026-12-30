@@ -1,0 +1,49 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+
+BEST_WHY: The props in 2 are the only ones that look built rather than placed. The three X-frame stakes along the bottom-left wall (around x180–310, y650–705) each have a darker lashing at the crossing and slightly different leg angles, so they read as three separate hand-made pieces and not one sprite stamped three times. The timber A-frame wedged into the doorway at the top-right of the room (around x505–565, y390–450) does what the fiction describes: a crude brace jammed into a gap with no attempt to make it tidy. The barrel next to the stakes (around x320–365, y650–705) has hoop bands and a shaded top. It sits on its own contact shadow instead of floating. The character sprite (around x385–440, y440–515) is the only figure in the set with clean outlines and worked shading on the cloak and hat. Being ranked first does not make it shippable. Its faults are listed under FLIP 2.
+
+WORST: 1
+
+WORST_WHY: The two props in the lit area are untextured solid-orange boxes: the tall pillar at about x265–297, y548–622 and the flat plank at about x390–492, y590–632. Each is one flat orange with one slightly darker side face. There is no grain, no edge wear, no outline and no pixel work. They look like collision volumes or greybox placeholders, and they sit at the brightest point in the frame. Beside them, the chest and shelf at the top right (about x640–750, y460–505) are detailed pixel sprites with outlines. That puts two levels of finish side by side and makes the orange blocks look even more unfinished. 1 also has every environment fault shared by all three frames:
+- The unlit void in the upper left and upper right is cut into large flat-shaded polygon facets, like a Voronoi or shatter pattern (for example the wedges around x200–440, y60–390 and x570–750, y100–390). It looks like a procedural filter, not stone.
+- The wall tops (the brown band at x440–500, y80–420, and the left column at x120–180, y390–700) are blotchy, airbrushed noise with no stone shapes in them. It reads as a texture filter.
+- The cracks are thin black lines of constant 1px width that run straight across many floor tiles (from about x235,575 to x440,515, then on to x520,470). They ignore the tile joints entirely and look drawn on top of the tiles, not into them.
+- The lighting comes in tile-sized steps. Single floor squares near the figure (around x360–390, y515–545) are noticeably brighter than their neighbours, with hard square edges.
+
+FLAGGED: 1, 2, 3
+
+The orange placeholder blocks in 1 are an obvious defect on their own. In 2 and 3, the polygon-faceted void, the filtered noise on the wall tops, and the 1px vector cracks running through tile joints are each visible at a glance. 2 also has the light visibly centred on empty floor beside the figure instead of on the figure (details under FLIP 2).
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the solid-orange pillar (about x265–297, y548–622) and plank (about x390–492, y590–632) with hand-pixelled sprites at the same detail level as the chest and shelf: 1px dark outline, wood grain, chipped edges, a 2–3 step ramp on the top face. Better still, make them repair objects (a post lashed with rope, a plank pinned with iron pins) so they also say something about the fiction.
+- Give every prop a soft contact shadow so it sits on the floor instead of floating over it.
+- Repaint the void areas (top-left, top-right, below the room) as solid near-black, or as a quiet rock texture with no visible facets. Remove the large flat polygon wedges entirely.
+- Repaint the wall tops as actual coursed blocks or rough-hewn rock, with edges and a lit lip along the wall edge facing the light. Replace the blotchy airbrushed noise.
+- Redraw the cracks as tapering, branching pixel cracks of varied width that stop or deflect at tile joints. Delete the long constant-width 1px black curves that cross six or more tiles.
+- Make the light fall off smoothly, or dither it at sub-tile resolution, so no single floor square reads as a separately lit block. In particular, smooth the hard brighter square near x360–390, y515–545 and the hard right edge of the lit area around x490–500.
+- Use the same rendering style for the character sprite and the props. At present it has a bright cyan/orange palette and thick outlines that look like they came from a different asset pack.
+
+FLIP 2:
+- Centre the light on the figure. At present the hottest area of floor is at about x470–560, y470–560, to the right of and below the figure, while the figure itself (x385–440, y440–515) sits in a dimmer patch. Either move the light's centre onto the figure or remove whatever second source is driving it.
+- Turn down the glow of the red/orange disc at about x580–620, y525–570, or remove it. It is the most saturated object in the frame and pulls the eye away from the figure.
+- Give the pale pillar at about x260–297, y538–640 a surface: stone courses or wood grain, an outline, and a darker side plane. At present it is a flat beige slab with only a rope band near its base drawn.
+- Remove the faceted polygon pattern from the void areas, especially the large diagonal wedge inside the right-hand wall at about x570–690, y110–420.
+- Repaint the wall tops as actual coursed blocks or rough-hewn rock, with edges and a lit lip along the wall edge facing the light. Replace the blotchy airbrushed noise.
+- Redraw the cracks as tapering, branching pixel cracks that respect the tile joints. Remove the long constant-width curves, such as the one running from about x235,575 through x460,515, and the one in the lower right around x570–750, y640–720.
+- Fix the stepped, tile-by-tile brightness across the lit floor, around x400–560, y470–600. Smooth the falloff or dither it below tile size.
+
+FLIP 3:
+- Repaint the crate/table at about x190–305, y475–515. It is a flat orange box with only a few darker lines, has no outline, and the top and side faces barely differ in value. Give it planks, nail heads, a clear top/side value split and a contact shadow.
+- Repaint the rope-bound log bundle at about x380–500, y590–640. It is smeared orange with no readable cylinder ends and no grain. Draw end-grain circles on the logs, give the rope wraps highlight and shadow, and add a contact shadow.
+- Give the pale pillar at about x258–297, y538–640 a surface (stone or wood texture, outline, darker side plane). At present it is an untextured beige slab.
+- Bring the character sprite (about x385–435, y462–512) to the same detail and palette as the environment. At present it is a bright cyan chibi with heavy outlines and reads as a different asset pack.
+- Turn down the glow of the red/orange disc at about x580–620, y525–570, or remove it, so the figure stays the light source and focal point.
+- Remove the faceted polygon pattern from the void areas, especially the large diagonal wedge inside the right-hand wall at about x570–690, y110–420.
+- Repaint the wall tops as actual coursed blocks or rough-hewn rock, with edges and a lit lip along the wall edge facing the light. Replace the blotchy airbrushed noise.
+- Redraw the 1px constant-width cracks as tapering, branching pixel cracks that respect the tile joints. In particular, replace the one running from about x235,575 to x445,515.
+- Smooth the stepped tile-by-tile light near the figure (around x360–390, y515–545) so no single tile reads as separately lit.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

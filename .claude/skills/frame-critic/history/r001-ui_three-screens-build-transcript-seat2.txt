@@ -1,0 +1,36 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: The props in 1 are the only ones in the set drawn at the same pixel density as the floor and lit by the same light. The three X-frame barricades along the bottom-left wall (≈185–310, 650–705) have a dark outline and a lit top edge, and they fade into the dark as they move away from the figure. The barrel beside them (≈320–365, 650–705) has banding and a rim, and its value sits correctly between the lit floor and the fog. The A-frame trestle in the north doorway (≈505–565, 390–450) is wedged into the gap like a field repair, which fits the fiction. The red-coated figure has clean outlines and a readable silhouette, and it is not a chibi. Ranking first does not make it shippable. It has the faults described under FLAGGED, which all three frames share.
+
+WORST: 2
+WORST_WHY: 2 breaks the camera. The wall stub at the bottom edge of the room (≈310–405, 645–710) is drawn with slanted, extruded dark side faces, as if seen at an oblique 3D angle, while everything around it is straight top-down. The doorway jambs at the top (≈505–535, 395–455) and the right jamb (≈690–725, 395–450) have the same skewed dark faces. That reads as a rendering bug at a glance. The hide stretched on the A-frame at the top right (≈580–690, 405–465) lies on top of the wall's top surface instead of sitting in the doorway. The figure is a small cyan-haired chibi sprite with a round shield (≈390–430, 465–510). It looks cheerful and adventurous, which works against the dry, straight tone.
+
+FLAGGED: 1, 2, 3
+(These faults appear in all three frames. The plinth left of centre (≈260–295, 540–640) is a flat beige rectangle with no texture, edge or shading, which reads as a placeholder. Thin black lines run straight across the floor and walls (for example from ≈440,515 down-left past ≈300,640, and an arc from ≈570,720 to the right edge), ignoring tile joints, so they look like vector strokes laid over the art rather than cracks in stone. The wall tops (the tall block at ≈440–500, 100–420 and the right block at ≈570–690, 70–420) use a blurry, mottled noise texture at a different resolution from the crisp tile edges, which reads like a filter. In the unlit area at the top left, the dark is broken into large faceted polygons, like a Voronoi filter. The red starburst at ≈580–620, 525–565 has hard edges and gives off no light of its own. On top of those: 2 has the skewed extrusions, and 3 has the props described below.)
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the flat beige plinth at ≈260–295, 540–640 with a drawn object: a stone or timber post with a top face, a shadowed side, a contact shadow, and binding marks drawn into the post itself.
+- Remove the long black overlay strokes from the floor and walls. Make cracks part of individual tiles' pixel art, and have them stop or turn at tile joints.
+- Redraw the wall-top surfaces as pixel art at the floor's pixel density, replacing the smeared noise. The top should be at least one clear value step away from both the lit floor and the wall face.
+- Replace the faceted polygons in the unlit area (top left, and the band at ≈0–180, 600–900) with plain fall-off to near-black, or with real tile detail that fades out.
+- Give the starburst at ≈580–620, 525–565 a drawn form: a vessel or grate with a rim, plus a local glow or spill on the surrounding floor. If it is not a light source, lower its saturation so it doesn't read as one.
+- Reduce the orange saturation of the lit floor around ≈420–560, 470–560. It currently goes to a near-flat peach that wipes out the tile joints. Keep the joints visible at peak brightness.
+- Draw the grey rectangles in the fogged lower band (≈60–750, 700–900) as darkened copies of the lit tiles. At the moment they read as untextured placeholder blocks.
+
+FLIP 2:
+- Remove the oblique side faces on the wall stub at ≈310–405, 645–710 and on the door jambs at ≈505–535, 395–455 and ≈690–725, 395–450. Draw them as straight top-down blocks like the rest of the walls.
+- Move the hide-on-A-frame (≈580–690, 405–465) down into the doorway opening, so its feet are on the floor and it is not drawn over the wall top.
+- Replace the chibi cyan-haired figure with a figure in proportions that fit the tone: muted palette, no oversized head, no bright cyan.
+- All the shared fixes listed under FLIP 1: plinth, overlay crack strokes, wall-top noise texture, polygon dark, starburst, floor saturation and fogged placeholder rectangles.
+
+FLIP 3:
+- Redraw the crate at ≈190–300, 475–515. It is currently flat, saturated orange planks with tidy, even shading, like a primitive. Give it worn, mismatched boards, rope or pins, darker values matching its distance from the light, and a contact shadow.
+- Redraw the timber bundle at ≈380–500, 590–640 with lashings that read as rope, wood grain, and a value that drops with distance. It is currently as bright and saturated as the floor right next to the light, so it looks pasted on.
+- Remove the faint circular ring on the floor at ≈570–620, 470–520. It looks like a leftover decal or ghosted sprite.
+- Give the wall stub at ≈310–375, 645–710 a clear top surface and face, so it reads as a wall end rather than a dark patch bleeding into the floor.
+- Replace the chibi cyan-haired figure, as in FLIP 2.
+- All the shared fixes listed under FLIP 1: plinth, overlay crack strokes, wall-top noise texture, polygon dark, starburst, floor saturation and fogged placeholder rectangles.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
