@@ -74,6 +74,7 @@ public static class PlayerCamera
         var middle = new Vector2(screen.X / 2f, ClearTop + (screen.Y - ClearTop - ClearBottom) / 2f);
         gameView.Scale = new Vector2(_zoom, _zoom);
         // Whole pixels, or the floor's fine lines shimmer while it moves.
-        gameView.Position = (middle - (_at + _pan + Aside) * _zoom).Round();
+        var to = middle - (_at + _pan + Aside) * _zoom;
+        gameView.Position = Aside == Vector2.Zero ? to.Round() : to;
     }
 }
