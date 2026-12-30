@@ -30,7 +30,7 @@ If the phone or the signing refuses one more app, stop and tell Rafe. Don't remo
 
 ## What the art critic can and can't judge here
 
-It judges the test room. Against the last round (4bfeaa7e) the only change in that room is the hero: clearer colors and the cape. It sees one still
+It judges the test room. Against the last round (4bfeaa7e) the only change in that room is the hero: clearer colors, the cape, and the hat with its plume. It sees one still
 picture, so a pass says nothing about how he moves, and nothing about the light, which is for the normal game only. Rafe's own look does. `item_exit`
 in `docs/FRAME-CRITIC.json` says this.
 
@@ -50,8 +50,8 @@ The room is otherwise the same, so expect the last round's points again
 | The lamp's pool fades in steps | `ROUTED-ALREADY`, #234. The test room's old light |
 | New wall-top fill, or a floor whose values follow the courses | Needs Rafe's words again: his answers were for the last builds only |
 
-- **Any point about the hero goes to Rafe, with the picture.** He picked this look himself: *"clearer colours is definitely needed"*, and *"Black, grey
-  lining"* for the cape. Quote those if a point asks for what he already chose, but the entry still needs his word for this build.
+- **Any point about the hero goes to Rafe, with the picture.** He picked this look himself: *"clearer colours is definitely needed"*, *"Black, grey
+  lining"* for the cape, and *"Full white plume"* for the hat. Quote those if a point asks for what he already chose, but the entry still needs his word for this build.
 - Any other new point goes to Rafe too. If he wants an issue for it, open it, and name its number in
   `docs/CRITIC-ROUND-CAPED-SASHA-r001.md` before the gate runs, because the gate looks numbers up in `docs/`.
 - `STALL-REPORT.md` in the folder is October's, from another branch.
@@ -60,7 +60,8 @@ The room is otherwise the same, so expect the last round's points again
 
 - Does Sasha stand out now, at a glance, beside monsters and in narrow passages?
 - Does he breathe and walk well: one step at a time, on a longer walk, and on Explore?
-- He has no attack or hit picture yet. He lunges and flashes red as before.
+- Does the plume move the right amount: drifting while he stands, trailing and settling on a walk, whipping on a cut, flying up when he is hit?
+- Do the cut and the flinch read, on all four sides? The blade is a stand-in: the game doesn't draw the weapon he carries yet, or a helmet.
 - The light, as before: candles, embers, worn paths, and the edge where rock meets the dark.
-- To stop him moving, set `player_idle_frames` and `player_walk_frames` to 0 in `config/tilesets/under_warden.yaml` and build again. To get the old light
+- To stop him moving, set `player_idle_frames` to 1 and the other three `player_..._frames` to 0 in `config/tilesets/under_warden.yaml` and build again. To get the old light
   back, set `"changesOn": false` in `src/Presentation/assets/look/first_theme.json`.
