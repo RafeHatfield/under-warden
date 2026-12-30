@@ -130,6 +130,8 @@ internal sealed partial class Corners : PlayScreen
             (i < Across ? _foot : _rows[i / Across - 1]).AddChild(p);
         }
         AddChild(_guard);
+        // Whoever goes on tapping is still fighting in their head.
+        _guard.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true } or InputEventScreenTouch { Pressed: true }) _guards = .7f; };
         AddChild(_strike = new Button { Somebody = true, Stone = Ink.Frame("slab_hot"), Tapped = Strike });
         AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
         foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
