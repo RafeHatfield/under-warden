@@ -29,6 +29,27 @@ reflavor is a *separate* item and does not touch this canon.)
   loss, surface unavailable (5b provides the probe) — means the scheduler NEVER
   consumes: no bag advance, no one-shot burn. Consumption happens only on delivery.
 
+## Exchanges: Sasha answers (2026-12-30)
+Rafe's words: "Yes Sasha should answer about 1 in 4. At least one response needs to be 'Shut up, Hollowmark'
+in response to a sarcastic remark, followed by a wand version of a chuckle."
+- FORMAT: a line in a pool may hold several turns, one per line of text. Hollowmark speaks unless the turn
+  starts with "- " (Sasha) or "~ " (her chuckle). `VoiceExchange` parses and dresses them. The scheduler
+  knows nothing about any of this: an exchange is one line, one draw, one card.
+- SPEAKERS: hers stays italic violet. His is upright and warm. The chuckle is brass, and the phone gives
+  three soft ticks. The card wraps its text in her style, so `ToRibbonBbcode` steps out of it for the others.
+- HOW OFTEN: about one line in four, kept by how many exchanges each pool holds, not by a dice roll.
+  "Shut up, Hollowmark." is in three pools at most, always after a jab, and she always laughs.
+- HISTORY keeps the raw line, which reads as dialogue as it is.
+- Nothing settles Sasha's gender (docs/under_warden_style_bible.md).
+
+## What raises what
+`VoiceTriggerReader`, on each committed turn: hp_threshold, trap_first, species_first_sight, spell_break_used,
+item_identified, kill_streak_clean (five kills, nothing lost, three a run), long_idle (a wait after twenty
+quiet turns with nothing in sight, three a run), region_first_entry (waits for a quiet turn; the Boundary on
+one run in three). `RunEndVoice`, when a run ends: on_death and between_runs, shown with the results.
+Not raised yet: overnight_identified and past_sasha_encounter (no such moment in the game), and trap_first in
+a normal game, which places no floor traps.
+
 ## Determinism
 - The scheduler owns a DEDICATED SeededRandom (seeded run-seed XOR constant),
   serialized as (Seed, CallCount) exactly like the gameplay stream. Bag shuffles and

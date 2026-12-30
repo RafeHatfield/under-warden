@@ -10,10 +10,9 @@
 # hollowmark.yaml pool key must resolve to exactly one family here, and every family must own >=1
 # pool — cross-validated headlessly (VoiceTiersPoolCrossCheckTests); a typo is a CI failure.
 #
-# Not every family is emitted by the trigger reader yet (on_death, kill_streak_clean,
-# region_first_entry, item_identified, overnight_identified, spell_break_used, between_runs,
-# past_sasha_encounter are future derivations) — they carry tiers so the cross-validation passes and
-# so they light up the moment their reader derivation lands.
+# Not every family is raised by the trigger reader. on_death and between_runs are spoken at the end of a
+# run by RunEndVoice, outside the scheduler. overnight_identified and past_sasha_encounter have no
+# mechanic to raise them yet. All of them carry tiers so the cross-validation passes.
 
 ambient_cutoff_tier: 20   # Tactical mode renders only families with tier strictly above this
 

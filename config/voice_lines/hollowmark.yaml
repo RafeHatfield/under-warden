@@ -1,23 +1,34 @@
+# Hollowmark's lines, and Sasha's answers.
+#
+# One line of text is one turn. Hollowmark speaks unless the turn starts with "- " (Sasha) or "~ " (her
+# chuckle, her brass rings ticking). So "Boss. You're leaking.\n- It isn't all mine.\nIt is, though." is
+# her, Sasha, her. Parsed by src/Logic/Voice/VoiceExchange.cs; two to five turns, and Sasha is brief.
+#
+# Sasha answers about one time in four. More and it stops being funny. "Shut up, Hollowmark." is only ever
+# an answer to a jab that earned it, she always laughs, and three pools is the most that may have it.
+# Never write a "he" or "she" for Sasha (docs/under_warden_style_bible.md).
+
 past_sasha_encounter.looted_body:
   - "Sasha a la Tuesday. A bold vintage. Notes of acid, regret, and one bad decision regarding a troll."
-  - "This one's the candle Sasha. He had a theory. The troll was unconvinced."
-  - "Boss. Don't look at the face. The dungeon was not gentle with him on the way down."
-  - "The corridor Sasha. He thought it was clear. It was, briefly, in the technical sense."
+  - "Oh. That's you. That was you. I'd know those boots anywhere."
+  - "Boss. Don't look at the face. The dungeon was not gentle on the way down."
+  - "The corridor Sasha. Thought it was clear. It was, briefly, in the technical sense."
+  - "- I look smaller.\nYou're lying down, Boss."
 
 past_sasha_encounter.looted_body.on_loot:
-  - "Take what's left. He won't mind. He didn't mind anything, by the end."
+  - "Take what's left. You won't mind. You didn't mind anything, by the end."
   - "The dungeon kept the better half. Of course it did. It always does."
-  - "Boss. The dagger. He carried it for nine floors. It deserves to come back up."
+  - "Take it, Boss. It's been carried all this way. It deserves to come back up."
 
 past_sasha_encounter.quipping_shade.before:
-  - "Boss. Look. He stayed."
-  - "He's been waiting. Don't ask me how I know that."
-  - "Boss. Careful. He has something to say."
+  - "Boss. Look. That one stayed."
+  - "This one's been waiting. Don't ask me how I know that."
+  - "Boss. Careful. This one has something to say."
 
 past_sasha_encounter.quipping_shade.after:
-  - "He always was the funny one. We both were."
-  - "He remembered. So did I."
-  - "Don't dwell, Boss. He didn't."
+  - "You always were the funny one. We both were."
+  - "Sasha remembered. So did I."
+  - "Don't dwell, Boss. That one didn't."
 
 past_sasha_encounter.possessed_corpse.identify:
   - "Boss. Stop. That one's not yours anymore."
@@ -30,32 +41,34 @@ past_sasha_encounter.possessed_corpse.pre_spell_break:
 
 past_sasha_encounter.possessed_corpse.post_spell_break:
   - "That wasn't you anymore, Boss. You can have the gear back now."
-  - "Done. He's at rest. Take what's his. Yours. His."
+  - "Done. At rest. Take what's Sasha's. Yours. Sasha's."
   - "Boss. Take a breath. The dispel held. The body's quiet."
 
-# ── Batch 1a/1b: taxonomy triggers (scheduler pending; pools sized for
-#    once-per-run-per-line semantics the future ribbon scheduler will enforce) ──
+# ── Batch 1a/1b: taxonomy triggers (raised by VoiceTriggerReader, dealt by VoiceScheduler) ──
 
-# ── HP thresholds (index 0 = canon first-fire) ──
+# ── HP thresholds ──
 
 hp_threshold.25:
   - "Boss. You're leaking."
-  - "A quarter left, Boss. I'm counting even if you're not."
+  - "That's most of you on the floor, Boss. Get the rest behind a door."
   - "Boss. Bind that. It's not getting shallower."
   - "That one landed, Boss. Stop pretending it didn't."
+  - "Boss. You're leaking.\n- It isn't all mine.\nIt is, though."
+  - "How bad is it?\n- I've had worse.\nNot today you haven't."
 
 hp_threshold.10:
   - "Boss. BOSS. Drink something."
-  - "Ten percent, Boss. That's a number I don't say twice."
+  - "I can hear your heart, Boss. It's not supposed to do that."
   - "Boss. Now. Whatever you're saving, this is what for."
-  - "Don't make me do the pull, Boss. Drink."
+  - "Don't make me come and get you. Please."
+  - "Boss.\n- Holl.\nI know. Move."
 
 hp_threshold.1:
   - "Goodbye."
   - "Boss."
   - "Stay."
 
-# ── Region first-entry (keys land as authored; region scheme ruling pending — see PR-description note) ──
+# ── Region first-entry (five floors to a region; the Boundary greets one run in three) ──
 
 region_first_entry.boundary:
   - "This is the Boundary. The Unshriven hold it because they have to. We pass through because we have to. Try not to make friends."
@@ -64,66 +77,77 @@ region_first_entry.boundary:
 region_first_entry.dimhalls:
   - "The Dimhalls. The lamps down here gave up before I was bound. Watch your feet."
   - "Dimhalls, Boss. Everything here is between places. Don't be one of them."
+  - "- I can't see a thing.\nNobody's asked you to admire it."
 
 region_first_entry.crossing:
   - "The Crossing. There was traffic through here once. Good freight-work on those arches. I knew the style."
   - "Halfway, Boss. The Crossing. From here down, the Paths stop pretending to be a place."
+  - "- You've been here?\nNo. I know who cut those arches, though. Knew. He drank."
 
 region_first_entry.inner_court:
   - "Inner Court, Boss. Mind your manners. Everything down here has a title."
   - "The Inner Court. The stonework gets proud from here on. So does everything else."
+  - "Stand up straight.\n- I am.\nOh. Well, try to look it."
 
 region_first_entry.weighing:
   - "The Weighing, Boss. They audit souls down here. Try not to look like inventory."
   - "Last region, Boss. Whatever you owe, it gets counted here. Walk straight."
+  - "Last stretch, Boss.\n- You've gone quiet.\nSo have you."
 
 # ── Trap first-of-type (keys = the 9 PoC-canonical TrapType values in FloorTrapComponent.cs) ──
 
 trap_first.spike_trap:
   - "Spikes, Boss. The floor's honest down here. It hates you openly."
   - "Spike plate. Old work, still sharp. Someone maintains these. Step wide."
+  - "Spikes.\n- I found them.\nYou found all of them."
 
 trap_first.fire_trap:
-  - "Flame trap, Boss. Thermal trigger. I've built cleaner, but it works."
-  - "Fire, Boss. Mind the reagents on your belt. They mind you back."
+  - "I built one of those for a bakery once. Mine only lit the oven. Are you all right?"
+  - "You're on fire.\n- I'd noticed.\nYou're being very calm about it.\n- I'm being very busy about it."
 
 trap_first.acid_trap:
   - "Acid. On purpose, I hope."
-  - "Acid pool, Boss. It doesn't want you. It just doesn't move for anyone."
+  - "Acid. Well. You've been meaning to replace those boots."
 
 trap_first.web_trap:
-  - "Webbing. It won't stop you, Boss. It makes you late."
+  - "Web. You'll be wading for a bit, Boss. Try to look as if you meant to."
   - "Web, Boss. Everything down here is patient. Now you have to be."
+  - "Web.\n- I'm admiring the workmanship.\nAdmire it faster."
 
 trap_first.alarm_plate:
-  - "Alarm plate. Nothing's hurt but your anonymity, Boss. Expect company."
+  - "That was an alarm, Boss. So that's everyone awake."
   - "Alarm. The floor just took attendance, Boss. You're marked present."
+  - "Was that you?\n- It might have been you.\nI haven't got feet, Boss."
 
 trap_first.root_trap:
   - "Roots, Boss. Nothing grows down here on its own. Somebody planted these."
-  - "Root trap. The floor's holding your ankle, Boss. It doesn't want anything. It was told to."
+  - "Roots have your ankle, Boss. Pull, don't kick. You always kick."
+  - "Something's got your foot.\n- It can have the boot.\nYou only own the two."
 
 trap_first.teleport_trap:
   - "Teleport plate. Look around before you ask questions, Boss."
   - "Teleporter, Boss. Wherever we are, the map's wrong now. Start over."
+  - "Where are we?\n- You're the one who does portals.\nI do good ones."
 
 trap_first.gas_trap:
   - "Gas, Boss. Hold your breath and move. Argue with me later."
   - "Gas trap. If the air tastes like coins, Boss, stop tasting it."
+  - "Don't breathe in.\n- I'd started.\nThen stop."
 
 trap_first.hole_trap:
   - "Hole trap. The fast way down, Boss. Nobody chooses it twice."
-  - "A hole. Gravity's honest work, Boss. Everything else down here should take notes."
+  - "Well, that's one way to find the stairs.\n- I meant to do that.\nI know. I heard you meaning it the whole way down."
 
 # ── Kill streak ≥5 no-damage (≤3 fires/run) ──
 
 kill_streak_clean:
   - "Showing off, are we."
   - "Five clean, Boss. Don't get poetic about it."
-  - "Clean work. I saw. Don't ask me to say it twice."
-  - "That's a streak, Boss. Streaks end. Plan for the ending."
+  - "That was beautiful. Don't look so pleased, you'll trip."
+  - "Five of them and not a mark on you. Who are you trying to impress, Boss? There's only me."
   - "Efficient. I'd say I taught you that, but you'd argue."
   - "Not one scratch. Somewhere the Under-Warden is amending a file."
+  - "Showing off, are we.\n- Nobody's watching.\nI'm watching."
 
 # ── Long idle (20+ silent turns; ≤3 fires/run) ──
 
@@ -134,55 +158,70 @@ long_idle:
   - "I've counted the bricks, Boss. Twice. Move."
   - "Take your time. The dead do."
   - "Boss. If we're camping, say so. I'll start identifying things."
+  - "Are we resting, or are we lost?\n- Resting.\nIn which direction?"
+  - "What are you waiting for?\n- An idea.\nI'll get comfortable."
 
 # ── Species first-sight (keys = entities.yaml monster ids; excludes troll_probe_* fixtures) ──
 
 species_first_sight.orc:
   - "Unshriven. He'd rather be fighting what's below, Boss. You'll do."
+  - "Orc.\n- Does he look cross to you?\nFour hundred years on one post, Boss. I'd be cross."
 species_first_sight.orc_grunt:
   - "Orc, Boss. A soldier on the wrong shift. It's not personal. Duck anyway."
 species_first_sight.orc_brute:
   - "Brute. Built like the argument's over, Boss. Don't reopen it."
+  - "That's a big one, Boss.\n- They fall the same.\nThey fall on you. Stand back a bit."
 species_first_sight.orc_scout:
   - "Scout, Boss. He's not hiding. He's letting you know they know."
 species_first_sight.orc_veteran:
   - "Veteran, Boss. The armor's patched in eight places. He earned all eight."
 species_first_sight.orc_skirmisher:
   - "Skirmisher, Boss. He moves more than you do. I know. Insulting."
+  - "He's quick.\n- I'm experienced.\nYou're forty-two.\n- Shut up, Hollowmark.\n~ tink. tink-tink."
 species_first_sight.orc_shaman:
   - "Shaman. Orcs sing at their work, Boss. The quiet ones are doing the other kind."
+  - "- That shaman's being suspicious.\nHe's being quiet.\n- Same thing."
 species_first_sight.orc_chieftain:
   - "Chieftain, Boss. Somebody has to give the orders. The orders stop when he does."
 species_first_sight.troll:
   - "Troll. Everything you spend on it comes back with interest, Boss. Bad loan."
+  - "Troll. Everything you spend on it comes back with interest, Boss. Bad loan.\n- I've owed worse people.\nAnd look where that got us."
 species_first_sight.troll_ancient:
   - "Ancient troll. The young ones grow back, Boss. This one's had practice being killed."
 species_first_sight.skeleton:
-  - "Skeleton. Whoever it was is long gone. What's left still bites."
+  - "Skeleton. Nothing in there to stab, Boss. Hit it with something blunt. An opinion, if that's all you've got."
+  - "- Anyone we know?\nHard to say. They all lose weight."
 species_first_sight.zombie:
   - "Zombie. Nobody's home, Boss. You're arguing with a door."
+  - "- Can we go round him?\nHe's slow, Boss. A cart could go round him."
 species_first_sight.plague_zombie:
   - "Plague-carrier, Boss. The bite outlives the biter. Decline it."
 species_first_sight.wraith:
   - "Wraith. It won't cut you, Boss. It subtracts you."
+  - "- What does it want?\nYou. Keep it short."
 species_first_sight.lich:
   - "Lich. He did this to himself on purpose, Boss. Never trust anything that volunteered."
 species_first_sight.necromancer:
   - "Necromancer. Every corpse in the room is on his side, Boss. Mind the floor."
+  - "Necromancer. Don't die near him, Boss.\n- I hadn't planned to.\nYou never plan to."
 species_first_sight.plague_necromancer:
   - "Plague-necromancer, Boss. Same trade as the other kind. Uglier product."
 species_first_sight.cultist_blademaster:
   - "Blademaster, Boss. That stance is trained. Whoever taught him knew steel."
 species_first_sight.cave_spider:
   - "Cave spider. Venom, Boss. Small bites add up. So do small spiders."
+  - "Spider, Boss.\n- How many legs has it got left?\nAll of them. You haven't started yet."
 species_first_sight.web_spider:
   - "Web spider. It doesn't need to catch you, Boss. It needs you slower."
 species_first_sight.giant_spider:
   - "Giant spider. Everything the small one does, Boss, with conviction."
+  - "- That's not a spider. That's a horse.\nIt's got more legs than a horse.\n- I'm not counting them."
 species_first_sight.fire_beetle:
   - "Fire beetle. It's a lamp that hates you, Boss. Don't stand in the glow."
+  - "That beetle's on fire.\n- Is that good?\nNot for us."
 species_first_sight.slime:
   - "Slime. Acid, Boss. It ruins gear before it ruins you. Priorities."
+  - "Slime. Mind your gear.\n- What about me?\nYou heal. Good work doesn't."
 species_first_sight.large_slime:
   - "Large slime, Boss. Same argument as the small one, louder."
 species_first_sight.greater_slime:
@@ -194,37 +233,31 @@ item_identified.potion:
   - "Potion, named. One less gamble on the belt, Boss."
   - "Sorted, Boss. Drink with confidence. Well. With more confidence."
   - "Brewed properly, whatever else, Boss. Someone down here keeps their standards."
-  - "Named, Boss. Knowledge is cheap when it isn't urgent. Stock up."
   - "That's settled. Label it in your head, Boss. I've labeled it in mine."
   - "Identified. The good ones announce themselves eventually, Boss. So do the others."
-  - "Another potion off the mystery shelf, Boss. The shelf stays full down here."
-  - "Known, Boss. Now it's equipment. Before, it was a bet."
   - "That one's honest now, Boss. It wasn't lying before. You just weren't listening right."
   - "Filed, Boss. Somebody taught me to keep a ledger of these. I keep it."
+  - "- What was in that?\nWell, you're still standing. That narrows it down.\n- Shut up, Hollowmark.\n~ tink. tink-tink."
 
 item_identified.scroll:
   - "Scroll, named, Boss. The words were always there. Now they're yours."
   - "Sorted. Whoever scribed that had a steady hand, Boss. Respect the penmanship."
-  - "Named, Boss. Paper keeps its secrets badly. Everything else down here keeps them better."
   - "That's one more thing you can read, Boss. Literacy pays. Eventually."
   - "Identified. Careful with the ones that read back, Boss."
   - "Known, Boss. Ink fades. What it did to the last reader doesn't."
-  - "Scroll's sorted. File the wording away, Boss. Wording matters down here."
   - "Named. The Paths run on paperwork, Boss. Now you hold some."
-  - "That one's yours now, Boss. Knowledge signed for is knowledge owed."
-  - "Identified, Boss. Read it like you mean it. The scroll can tell."
+  - "- Did I say it right?\nNear enough. Something happened."
 
 item_identified.wand:
   - "Wand, named. Good core, lazy finish, Boss. I'd have sanded it."
   - "Identified. It's not conscious, Boss. I checked."
   - "Named, Boss. Point the working end away from us. That's the whole trade."
-  - "Sorted. A wand's a promise with a handle, Boss. Now you know what it promised."
-  - "Sorted, Boss. Hold it like you mean it. Tools can tell."
   - "Named. Whoever wound the core knew the old method, Boss. It'll hold."
   - "Identified, Boss. Charges are a budget. Spend like it."
   - "Known. It does one thing well, Boss. That's a career down here."
   - "Wand, sorted. Mind the grip wear, Boss. Its last owner used it plenty. Consider why."
   - "Named, Boss. Don't tap it when it's slow. They hate that."
+  - "Identified. It's not conscious, Boss. I checked.\n- How?\nI was rude to it."
 
 item_identified.ring:
   - "Ring, named. Fine work, Boss. Small things take the most skill."
@@ -232,11 +265,10 @@ item_identified.ring:
   - "Named, Boss. Jewelry with a job. The best kind."
   - "Sorted. Whoever sized that had thin fingers and patience, Boss."
   - "Known. A ring works while you sleep, Boss. Respect the work ethic."
-  - "Ring's named, Boss. Small weight, long lever."
   - "Identified. Metal remembers being shaped, Boss. This one was shaped kindly."
   - "Sorted, Boss. One finger's worth of advantage. Take every finger you can get."
   - "Named. Somebody loved this once, Boss. It ended up down here anyway."
-  - "Known, Boss. Put it on or pocket it. Either way it's done being a question."
+  - "- Does it suit me?\nIt's magic, Boss, not a miracle.\n- Shut up, Hollowmark.\n~ tink. tink-tink."
 
 # ── Overnight identification (mechanic unimplemented; forward-authored, content-only) ──
 
@@ -244,7 +276,6 @@ overnight_identified:
   - "Morning, Boss. Worked that one out while you snored. You're welcome."
   - "Solved it overnight, Boss. The dark's good for thinking. It's most of what I do."
   - "One mystery fewer, Boss. Call it rent."
-  - "Sorted it while you slept. Slow work, Boss, done right. The best kind."
   - "Morning. I named your mystery, Boss. It behaved once it was named. Most things do."
   - "Night shift's done, Boss. One item, fully understood. Some nights that's everything."
   - "Worked it out by feel, Boss. The old way. It still works."
@@ -253,10 +284,8 @@ overnight_identified:
   - "Named it in the dark, Boss. Things confess quicker when it's quiet."
   - "Item's sorted, Boss. The Paths talked in their sleep again. I tried not to listen."
   - "One more named, Boss. Somebody had to know these things. Now it's me. Then you."
-  - "Overnight work, Boss. No rush jobs. The dead don't buy, but they judge."
-  - "Solved, Boss. It's honest work if you can get it. I got it."
-  - "Morning. Your mystery's a tool now, Boss. Best trade there is."
   - "Sorted by dawn, Boss. I'd have finished sooner, but you snore in E flat."
+  - "Worked it out.\n- Did you sleep?\nI don't sleep, Boss. Did you?"
 
 # ── On death: killer species (cause "monster" + PlayerDeathKillerSpecies) ──
 
@@ -265,7 +294,7 @@ on_death.orc:
 on_death.orc_grunt:
   - "The line held, Boss. That's all he was doing. The line held."
 on_death.orc_brute:
-  - "The brute, Boss. I said don't trade hits. You traded."
+  - "The brute, Boss. I said don't reopen it. You reopened it."
 on_death.orc_scout:
   - "He counted you first, Boss. The count came due."
 on_death.orc_veteran:
@@ -334,29 +363,24 @@ spell_break_used:
   - "That one snapped clean, Boss."
   - "Cheap work. It came apart cheap."
   - "Unmade. I do the unmaking around here."
-  - "There. It never fit him anyway."
   - "Broken, Boss. Whoever cast that cut corners."
   - "Snapped. Good thread, bad knot."
-  - "It's mine now. It's nothing now."
-  - "Off. Like a bad label."
   - "Broken. It argued. Briefly."
   - "Undone, Boss. Clean edges. You're welcome."
   - "Gone. The Paths can bill me."
   - "Snapped, Boss. I know the maker's style. Knew."
-  - "Broken. Some knots want to be found."
   - "There, Boss. Enchantment's just a promise. I break promises."
   - "Done. That one had a signature. Sloppy one."
-  - "Unpicked. Slow hands somewhere are ashamed."
-  - "Broken, Boss. Point me at the next lie."
   - "Off him. Spells stick to the desperate."
   - "Snapped. I felt where it was thin."
   - "Done, Boss. Old binding. Older than it should be."
-  - "Broken. Give me a moment. Joke. Go."
-  - "Unmade. Nothing holds if I say so."
+  - "Got it. Give me a second. No, I'm fine. Go."
   - "Broken, Boss. That's the whole trade. Breaking and knowing where."
+  - "Broken.\n- You went quiet there.\nI'm allowed to go quiet. Left or right?"
+  - "Done.\n- That was quick.\nIt was badly made. Don't tell anyone how quick."
 
 # ── Between-runs (results screen). Selection contract:
-#    docs/systems/between_runs_conditioning.md. Selector unbuilt.
+#    docs/systems/between_runs_conditioning.md. Selector: RunEndVoice.
 #    Milestone keys are depth-1 by design; key = fired-set line id. ──
 
 between_runs.milestone.run_1:
@@ -397,17 +421,15 @@ between_runs.died.hazard:
   - "No enemy to blame, Boss. That's the Paths' idea of a joke. Nobody laughs."
 
 between_runs.died.band_1:
-  - "Shallow end, Boss. Everyone drowns somewhere before they swim. Again tomorrow."
   - "Five floors is still down, Boss. Down doesn't grade on effort. We'll fix the start."
-  - "Early exit, Boss. The Paths see everyone twice. They've seen worse twice too."
+  - "- That was quick.\nI wasn't going to say it."
+  - "Early night, Boss. You'll hate me for saying it, but you needed one."
 between_runs.died.band_2:
-  - "Middle-shallow, Boss. Far enough to cost, close enough to sting. Both fade."
   - "Ten floors is real work, Boss. The Paths took it personally. Take that as flattery."
   - "You're past the tourist depths now. The Paths noticed. That's the price of being noticed."
 between_runs.died.band_3:
   - "Halfway down, Boss. The Paths stop being a place around there. You saw it. It saw back."
   - "Fifteen deep. Most ledgers close shallower. Yours stays open. Rest first."
-  - "Deep enough that the maps get honest, Boss. So does the danger. Fair trade. Mostly."
 between_runs.died.band_4:
   - "Deep run, Boss. Titles and pride down there, and you walked through most of it."
   - "Twenty floors is knocking on the audit, Boss. They heard. Next time we answer properly."
@@ -431,12 +453,15 @@ between_runs.survived.theft:
   - "The defiant exit. The ledger will remember. Good. Let it."
   - "Taken, not granted, Boss. Some things you don't wait to be owed. Rest. We're wanted now."
 between_runs.survived.swap:
-  - "You offered instead, Boss. Nobody offers. Almost nobody. Now there are two of you."
+  - "You offered instead, Boss. Nobody offers. Almost nobody. That makes two of us."
 
 between_runs:
   - "Run's filed, Boss. Rest. The Paths keep."
   - "Done for today. The account stays open. So do I."
+  - "- How long was I out?\nLong enough. Eat something.\n- You sound tired.\nI'm a wand, Boss."
   - "That's the run, Boss. No summary from me. The memo people have that covered."
   - "Rest, Boss. Down there keeps. It always keeps."
+  - "- Same bed.\nSame bed. Same boots, too, I'm afraid."
   - "Another one for the ledger. Sleep first. Arithmetic after."
   - "Closed for the day, Boss. Same door tomorrow. It'll pretend it never saw us."
+  - "- I dreamt I was dead.\nYes, well. Get up."

@@ -10,155 +10,78 @@
 #         Multi-line mural text...
 #       min_depth: 1   # optional, default 1
 #       max_depth: 99  # optional, default 99
+#
+# These belong to the Paths: the Unshriven, the office, and the southern work Hollowmark knows on sight
+# (mural_customs_house and mural_market_square are for marya_fragments mf_stonework and mf_wend_bells).
+# The older set is in docs/archive/story/murals_inscriptions_set_aside_2026-12.yaml.
 
 version: "1.0"
 
 murals:
-  # ==========================================================================
-  # TIER 1: Early Mystery (Levels 1-10)
-  # ==========================================================================
-
-  - id: mural_ancient_site
+  - id: mural_muster
     min_depth: 1
-    max_depth: 10
+    max_depth: 5
     text: |
-      A vast mural depicts an ancient citadel being carved from living stone.
-      Hooded figures work methodically, their faces obscured. Runes glow
-      faintly around the construction. The scene conveys obsessive preparation
-      for something momentous.
+      A line of soldiers, painted shoulder to shoulder, shields up. They were
+      men when the paint was wet. Someone has come back since and given each
+      of them tusks.
 
-  - id: inscription_founding_order
-    min_depth: 2
-    max_depth: 8
+  - id: mural_first_warden
+    min_depth: 1
     text: |
-      Carved in archaic script, worn by centuries:
-      "Here stands the Citadel of the Crimson Order.
-      We seek what immortals possess.
-      We will have it."
+      A woman in a plain grey robe holds out a ledger. The soldiers in front
+      of her are kneeling to sign it. None of them is looking at the page.
 
-  - id: mural_ritual_ground
+  - id: mural_the_line
+    min_depth: 1
+    max_depth: 5
+    text: |
+      A single white line runs the whole length of the wall at shin height. It
+      has been repainted so many times that it stands out from the stone. It
+      has never once been moved.
+
+  - id: mural_tally
+    min_depth: 1
+    text: |
+      Not a mural so much as a count. Strokes in fives, floor to ceiling,
+      around the corner and back. The last few are fresh.
+
+  - id: mural_customs_house
+    min_depth: 1
+    text: |
+      A relief of a customs house with a row of bells along the roof. The
+      carving is southern, undercut so deep the bells have shadows of their
+      own. It has no business this far down.
+
+  - id: mural_market_square
     min_depth: 3
-    max_depth: 9
     text: |
-      A faded mural shows hooded ritualists arranging objects in geometric
-      patterns. Torches burn at cardinal points. In the center lies a massive
-      circle inscribed with symbols. The craftsmanship is obsessively precise —
-      every detail meant to endure through centuries.
+      A market square at noon. A fountain, a dog asleep, a woman arguing over
+      fish. Nobody in it is doing anything important. It is the most carefully
+      painted wall on the floor.
 
-  - id: inscription_warning_previous
-    min_depth: 4
-    max_depth: 7
-    text: |
-      Scratched hastily into stone, in different hands than the formal carvings:
-      "Don't go deeper. The ritual is still active.
-      Bodies don't stay buried here. They get taken."
-
-  - id: mural_falling_heroes
+  - id: mural_descent
     min_depth: 1
-    max_depth: 6
     text: |
-      A mural of proud warriors descending into shadow. Each figure is depicted
-      progressively smaller, swallowed by the dark below. The last is barely
-      a smudge of pigment. Someone added a single word beneath in charcoal:
-      "STOP."
+      A painted staircase going down, with people on it. The ones at the top
+      carry bags. Lower down they carry less. At the bottom they are only
+      walking.
 
-  # ==========================================================================
-  # TIER 2: The Two Dragons (Levels 11-20)
-  # ==========================================================================
-
-  - id: mural_golden_pair
-    min_depth: 11
-    max_depth: 18
+  - id: mural_scales
+    min_depth: 1
     text: |
-      A breathtaking mural portrays two massive dragons in flight. They are
-      rendered in gold and silver leaf, their wings spread wide. They fly
-      together across an expansive sky, bonded. Their eyes glow with
-      intelligence. Whoever carved this understood dragon nature intimately.
+      A pair of scales, taller than you are. One pan holds a heart and the
+      other holds a stack of paper. The paper is winning.
 
-  - id: mural_ritual_preparation
-    min_depth: 12
-    max_depth: 19
+  - id: inscription_visitors
+    min_depth: 1
     text: |
-      Ritualists work methodically across sequential panels spanning years.
-      Early scenes show study. Middle panels show construction. The final
-      panel shows them at the ritual ground, arms raised, ready.
-      Each figure's face shows absolute determination. This was their life's work.
+      Cut small and neat beside the door: VISITORS ARE REMINDED THAT THEY ARE
+      VISITORS.
 
-  - id: inscription_ritual_theory
-    min_depth: 13
-    max_depth: 18
+  - id: mural_feast
+    min_depth: 1
+    max_depth: 5
     text: |
-      Written in scholarly hand, precise and academic:
-      "The dragon's immortal power resides in the Ruby Heart.
-      Binding ritual: attraction — capture — completion.
-      One dragon, perfectly prepared. Nothing can stop this."
-
-  - id: mural_dragon_bound
-    min_depth: 14
-    max_depth: 20
-    text: |
-      A golden dragon descends on a ritual ground, wings spread, magnificent.
-      Then: the circle ignites. Binding runes explode with light. The dragon
-      writhes, trapped. The final panel: only a crystalline Ruby Heart
-      remains, glowing on the stone.
-
-  - id: inscription_triumph
-    min_depth: 15
-    max_depth: 19
-    text: |
-      Triumphant script, exuberant and bold:
-      "THE FIRST BINDING IS COMPLETE.
-      THE RUBY HEART IS OURS.
-      TODAY, IMMORTALITY. TOMORROW, THE WORLD."
-
-  # ==========================================================================
-  # TIER 3: The Prison (Levels 18-25)
-  # ==========================================================================
-
-  - id: mural_second_dragon
-    min_depth: 18
-    max_depth: 22
-    text: |
-      A second dragon, darker and more terrible than the first, descends in
-      blind rage. Claws rake across stone. Fire erupts. Ritualists scatter.
-      The dragon's face is contorted with grief and fury — a heartbreak
-      rendered in such detail that the stone itself seems to scream.
-
-  - id: mural_incomplete_binding
-    min_depth: 19
-    max_depth: 22
-    text: |
-      A human figure lies bound in glowing chains that don't quite fit.
-      The runes are corrupted, flickering, barely holding. Around the figure,
-      ritualists collapse from exhaustion. The binding worked — partially.
-      The muralist left this scene deliberately rough, imperfect, unstable.
-
-  - id: inscription_frantic_warning
-    min_depth: 20
-    max_depth: 22
-    text: |
-      Carved frantically, almost illegibly, by hands that shook:
-      "The dragon is BOUND but not BROKEN.
-      He will not die. He will not leave.
-      We cannot kill what we have already half-destroyed.
-      What do we do? WHAT DO WE DO?"
-
-  - id: mural_souls_cycle
-    min_depth: 21
-    max_depth: 25
-    text: |
-      A haunting mural shows a bound figure reaching out with one hand.
-      Around him, translucent shapes appear — souls trapped in spectral form.
-      Bodies appear and disappear in a cycle, spiraling down. Centuries
-      of repetition. The figure stands at the center, watching, waiting.
-      His expression contains infinite despair.
-
-  - id: mural_crossroads
-    min_depth: 24
-    max_depth: 25
-    text: |
-      The final mural is unfinished, deliberately incomplete.
-      It shows a figure standing before a glowing heart, six paths branching:
-      one climbs, one descends, one transforms, one destroys, one speaks,
-      one frees. The figure's face is blank — waiting to be filled in.
-      The muralists were asking: what will YOU choose?
+      Orcs at a long table, cups raised to an empty chair. The painter has
+      taken great trouble over the chair.
