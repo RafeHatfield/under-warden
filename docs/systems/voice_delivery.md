@@ -35,7 +35,7 @@ in response to a sarcastic remark, followed by a wand version of a chuckle."
 - FORMAT: a line in a pool may hold several turns, one per line of text. Hollowmark speaks unless the turn
   starts with "- " (Sasha) or "~ " (her chuckle). `VoiceExchange` parses and dresses them. The scheduler
   knows nothing about any of this: an exchange is one line, one draw, one card.
-- SPEAKERS: hers stays italic violet. His is upright and warm. The chuckle is brass, and the phone gives
+- SPEAKERS: hers stays italic violet. Sasha's is upright and warm. The chuckle is brass, and the phone gives
   three soft ticks. The card wraps its text in her style, so `ToRibbonBbcode` steps out of it for the others.
 - HOW OFTEN: about one line in four, kept by how many exchanges each pool holds, not by a dice roll.
   "Shut up, Hollowmark." is in three pools at most, always after a jab, and she always laughs.

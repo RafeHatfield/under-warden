@@ -31,7 +31,7 @@ public static class VoiceExchange
     public const string SashaPrefix = "- ";
     public const string ChucklePrefix = "~ ";
 
-    // Hers is the violet the ribbon and the toast log already use. His is warm and upright, so the two
+    // Hers is the violet the ribbon and the toast log already use. Sasha's is warm and upright, so the two
     // can be told apart at a glance and without the colour. The chuckle is brass, and small.
     public const string HollowmarkColor = "#b090d0";
     public const string SashaColor = "#e6d8b8";

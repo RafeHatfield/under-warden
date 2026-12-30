@@ -89,7 +89,7 @@ public class VoiceExchangeTests
             var turns = VoiceExchange.Parse(line);
             Assert.That(turns.Count, Is.InRange(2, 5), pool);
             Assert.That(turns.Any(t => t.Speaker == VoiceSpeaker.Sasha), Is.True, $"{pool}: only an exchange takes more than one row.");
-            // Two of hers in a row is how she carries on past him; it is never two of his.
+            // Two of hers in a row is how she carries on regardless; it is never two of Sasha's.
             for (int i = 1; i < turns.Count; i++)
                 Assert.That(turns[i].Speaker == VoiceSpeaker.Sasha && turns[i - 1].Speaker == VoiceSpeaker.Sasha, Is.False, pool);
             foreach (var t in turns.Where(t => t.Speaker == VoiceSpeaker.Sasha))
