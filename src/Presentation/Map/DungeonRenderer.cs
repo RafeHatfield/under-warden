@@ -24,6 +24,9 @@ public sealed class TileLayer
     /// </summary>
     public HashSet<(int X, int Y)> DarkTileKeys { get; } = new();
 
+    /// <summary>Called at the end of every <see cref="DungeonRenderer.UpdateVisibility"/>, for what depends on which squares have been seen.</summary>
+    public System.Action<GameMap>? SightChanged { get; set; }
+
     /// <summary>True for the new drawings, which stand in lamplight. False for the old ones, which were drawn at full brightness.</summary>
     public bool Lamplit { get; init; }
 
@@ -676,14 +679,15 @@ public sealed class DungeonRenderer
             // wall cell changed 98 device pixels where a floor prop changes about 900. The
             // renderer seated it and the wall drew straight over it.
             //
-            // +5 clears the tallest thing at the cell. The wall's own stack is the base sprite at
-            // GetTileSortOrder, its face child at +1 and its binding child at +1; the floor
-            // overlay family reaches +4 (channel 1, occlusion 2, event 3, grit 4). Five is one
-            // above the highest of those, and it stays below the entity layer, which is odd-
-            // numbered by GetEntitySortOrder and therefore always in front.
+            // +3 clears the tallest thing at the cell. The wall's own stack is the base sprite at
+            // GetTileSortOrder, its face child at +1 and its binding child at +1, and the prop's
+            // shade lies one under the prop. (The floor overlay family reaches +4, but it is laid
+            // on floor only.) It must not be more: whoever stands on the square below sorts at the
+            // same number, comes later in the tree and so is in front, and a tall figure's head
+            // reaches up into this square.
             //
             // A thing that you walk over is +1, like bones: whatever stands on the same square, an item too, is drawn over it.
-            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 5 : isOverlay ? 1 : 2),
+            ZIndex = renderer.GetTileSortOrder(gx, gy) + (onWallTop ? 3 : isOverlay ? 1 : 2),
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             // Non-blocking overlays (puddles, moss) are 0.7 alpha — subtle atmosphere
             Modulate = isOverlay && !onWallTop && !isFlat ? new Color(1f, 1f, 1f, 0.7f) : Colors.White,
@@ -761,7 +765,7 @@ public sealed class DungeonRenderer
         }
         if (RunsUpScreen(map, x, y))
         {
-            Piece(side.Top, y - 1, renderer.GetTileSortOrder(x, y - 1) + 5);   // on the wall behind, like a thing hung there
+            Piece(side.Top, y - 1, renderer.GetTileSortOrder(x, y - 1) + 3);   // on the wall behind, like a thing hung there
             Piece(side.Bottom, y, own);
         }
         else
@@ -793,9 +797,21 @@ public sealed class DungeonRenderer
     public static bool RunsUpScreen(GameMap map, int x, int y)
         => (!map.InBounds(x, y - 1) || map.IsWallTile(x, y - 1)) && (!map.InBounds(x, y + 1) || map.IsWallTile(x, y + 1));
 
-    /// <summary>The small key in the top right corner of a locked chest or door. The offsets are for a 24 px square.</summary>
+    /// <summary>The small key in the top right corner of a locked chest or door. The old picture's offsets are for a 24 px square.</summary>
     private static Sprite2D? KeyIcon(TileThemeConfig themeConfig, IMapRenderer renderer, int x, int y, int zIndex, int? color)
     {
+        // The lamplit look has a small key of its own, drawn at the size it is shown.
+        if (color is int c && GD.Load<Texture2D>("res://src/Presentation/assets/cast/items/key_mark.png") is { } mark)
+        {
+            var bright = GetLockColor(c) * 1.2f;       // the picture is a pale key
+            return new Sprite2D
+            {
+                Texture = mark, Position = renderer.GridToScreen(x, y) + new Vector2(18f, 4f) * (renderer.TileWidth / 32f), Centered = false,
+                ZIndex = zIndex, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                SelfModulate = bright with { A = 1f },
+                Material = GameLook.Unlit,      // which key it wants must be readable in the dark
+            };
+        }
         var path = themeConfig.GetTexturePath(5039);
         var tex = GD.Load<Texture2D>(path);
         if (tex == null)
@@ -804,18 +820,11 @@ public sealed class DungeonRenderer
             return null;
         }
         float k = renderer.TileWidth / 24f;
-        var icon = new Sprite2D
+        return new Sprite2D
         {
             Texture = tex, Position = renderer.GridToScreen(x, y) + new Vector2(13f, 1f) * k, Centered = false,
             Scale = new Vector2(0.4f, 0.4f) * k, ZIndex = zIndex, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
         };
-        if (color is int c)
-        {
-            var bright = GetLockColor(c) * 1.8f;       // the picture is a gray key
-            icon.SelfModulate = bright with { A = 1f };
-            icon.Material = GameLook.Unlit;      // which key it wants must be readable in the dark
-        }
-        return icon;
     }
 
     private static readonly Dictionary<string, int> _emptyRowsBelow = new();
@@ -973,6 +982,7 @@ public sealed class DungeonRenderer
                 sprite.Visible = false;
             }
         }
+        layer.SightChanged?.Invoke(map);
     }
 
     // Programmatic shadow modulate for wall-adjacent Dark floor tiles when visible.

@@ -155,7 +155,7 @@ public sealed class ReviewLighting
     public void Detach()
     {
         foreach (var n in _nodes) n.SafeFree();
-        _nodes.Clear(); _lights.Clear(); _fireLights.Clear(); _wallShadows.Clear(); _doorShadows.Clear();
+        _nodes.Clear(); _lights.Clear(); _fireLights.Clear(); _glows.Clear(); _wallShadows.Clear(); _doorShadows.Clear();
         _light = null; _ambient = null; _root = null;
     }
 
@@ -483,6 +483,81 @@ public sealed class ReviewLighting
         }
         ApplyShadowStyle();
         return n;
+    }
+
+    private readonly List<(PointLight2D Light, Sprite2D Own, int X, int Y)> _glows = new();
+
+    /// <summary>
+    /// The things that glow by themselves (<see cref="LookChanges.Glows"/>): a small light at the flame, and the flame's own pixels drawn
+    /// past the lamp. No shadows and no flicker: they are cheap, and only the tended fire moves (bible 9.2). They shine only in squares
+    /// that the hero can see now (<see cref="SeeGlows"/>), because a light without shadows would show through a wall.
+    /// </summary>
+    public int AddGlows(IReadOnlyList<PlacedProp> props, TileLayer layer, Node2D gameView, IReadOnlyDictionary<int, LookChanges.Glow> glows)
+    {
+        if (_light == null || glows.Count == 0) return 0;
+        for (int i = 0; i < props.Count; i++)
+        {
+            var p = props[i];
+            if (!glows.TryGetValue(p.TileId, out var g) || p.Light != null) continue;
+            if (!layer.PropSprites.TryGetValue((i, 0), out var cell) || cell.Sprite is not Sprite2D sp || sp.Texture == null) continue;
+            var l = new PointLight2D
+            {
+                Name = $"Glow_{p.TileId}",
+                Texture = GlowTexture(g.RadiusTiles), Color = g.Color, Energy = g.Energy, BlendMode = Light2D.BlendModeEnum.Add,
+                Position = sp.Position + new Vector2(_tileW / 2f, g.Y * _tileH / 32f),
+                ShadowEnabled = false, Enabled = false, RangeItemCullMask = GroundLightMask | PropLightMask,
+            };
+            gameView.AddChild(l);
+            _nodes.Add(l);
+            var own = new Sprite2D
+            {
+                Texture = OwnPixels(sp.Texture, g.OwnFrom), Centered = false, FlipH = sp.FlipH, Visible = false,
+                Material = GameLook.Unlit, SelfModulate = new Color(1f, 1f, 1f, g.Own),
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            };
+            sp.AddChild(own);
+            _glows.Add((l, own, p.X, p.Y));
+        }
+        return _glows.Count;
+    }
+
+    /// <summary>Per frame: a glow shines while its square is in sight. A room that is only remembered stays dark.</summary>
+    public void SeeGlows(GameMap map)
+    {
+        foreach (var (light, own, x, y) in _glows)
+        {
+            bool seen = map.IsVisible(x, y);
+            if (light.Enabled == seen) continue;
+            light.Enabled = seen;
+            own.Visible = seen;
+        }
+    }
+
+    private readonly Dictionary<float, Texture2D> _glowTextures = new();
+    private Texture2D GlowTexture(float radiusTiles)
+    {
+        if (!_glowTextures.TryGetValue(radiusTiles, out var tex))
+            _glowTextures[radiusTiles] = tex = BuildRadialFalloff(
+                Mathf.Max(Mathf.RoundToInt(radiusTiles * Mathf.Max(_tileW, _tileH) * 2f), 2), 1.0f);
+        return tex;
+    }
+
+    private readonly Dictionary<Texture2D, Texture2D> _ownPixels = new();
+
+    /// <summary>The part of a picture that shines by itself: its flame or embers, or, when <paramref name="redder"/> is 0, what is greener than red.</summary>
+    private Texture2D OwnPixels(Texture2D tex, float redder)
+    {
+        if (_ownPixels.TryGetValue(tex, out var made)) return made;
+        var img = tex.GetImage();
+        if (img.IsCompressed()) img.Decompress();
+        img.Convert(Image.Format.Rgba8);
+        for (int y = 0; y < img.GetHeight(); y++)
+            for (int x = 0; x < img.GetWidth(); x++)
+            {
+                var c = img.GetPixel(x, y);
+                if (redder > 0f ? c.R - c.B < redder : c.G <= c.R + 0.02f) img.SetPixel(x, y, new Color(0, 0, 0, 0));
+            }
+        return _ownPixels[tex] = ImageTexture.CreateFromImage(img);
     }
 
     /// <summary>

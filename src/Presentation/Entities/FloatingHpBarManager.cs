@@ -21,14 +21,14 @@ namespace UnderWarden.Presentation.Entities;
 ///   ├── ColorRect (background, dark semi-transparent, 32×4px)
 ///   └── ColorRect (fill, red, (hp/maxHp)*32 × 4px)
 ///
-/// Positioning: sprite.GlobalPosition + upward offset (-24px Y).
+/// Positioning: just above the top of what is drawn, so a troll's bar is higher than a spider's.
 /// The bar root is offset left by half the bar width so it centers over the sprite.
 /// </summary>
 public sealed class FloatingHpBarManager
 {
     private const float BarWidth    = 22f;  // slightly narrower than 24px tile
     private const float BarHeight   = 3f;
-    private const float VerticalOffset = -16f; // just above top of 24px sprite (centered at origin)
+    private const float Gap         = 4f;   // from the top of the figure to the top of the bar
 
     private static readonly Color BgColor   = new(0.1f, 0.1f, 0.1f, 0.8f);
     private static readonly Color FillColor = new(0.85f, 0.15f, 0.15f, 1f);
@@ -81,7 +81,8 @@ public sealed class FloatingHpBarManager
             }
 
             // Monster is visible and damaged — check sprite exists (guard, not expected to fail).
-            if (spriteManager.GetSprite(monster.Id) == null)
+            var sprite = spriteManager.GetSprite(monster.Id);
+            if (sprite?.Texture == null)
             {
                 RemoveBar(monster.Id);
                 continue;
@@ -93,7 +94,9 @@ public sealed class FloatingHpBarManager
             // the bar to lag one turn behind whenever the monster moves. Using the logical
             // position keeps the bar anchored to where the monster will be after animation.
             var spriteLocalPos = _renderer.GridToScreenCenter(monster.X, monster.Y);
-            var barPos = spriteLocalPos + new Vector2(-BarWidth / 2f, VerticalOffset);
+            // The sprite is centered on that spot, moved by its own offset, and may be mostly empty at the top.
+            float top = (sprite.Offset.Y - sprite.Texture.GetHeight() / 2f + PictureBounds.DrawnPart(sprite.Texture).Position.Y) * sprite.Scale.Y;
+            var barPos = spriteLocalPos + new Vector2(-BarWidth / 2f, Mathf.Floor(top) - Gap);
 
             if (_bars.TryGetValue(monster.Id, out var existing))
             {

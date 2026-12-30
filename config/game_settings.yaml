@@ -3,8 +3,9 @@
 # Missing file → silent fallback to defaults (no error).
 
 # Which tileset to use. Must match a file in config/tilesets/{id}.yaml.
-# Supported values: ultimate_fantasy, 16bit_fantasy (once TASK-006 is complete)
-tileset: "16bit_fantasy"
+# under_warden is the game's own art, drawn for the lamplit floors. 16bit_fantasy and ultimate_fantasy are the bought sets it replaced:
+# put one of those names here to see the old pictures again.
+tileset: "under_warden"
 
 # Which map renderer to use.
 # Supported values: topdown (default, 16bf world tiles 24x24), iso (legacy isometric)

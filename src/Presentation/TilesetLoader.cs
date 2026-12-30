@@ -143,6 +143,15 @@ public static class TilesetLoader
                 case "items_root":      config.ItemsRoot = value; break;
                 case "items_pattern":   config.ItemsPattern = value; break;
                 case "player_sprite":   config.PlayerSprite = value; break;
+                case "player_idle_frames": config.PlayerIdleFrames = ParseInt(value, 0); break;
+                case "player_walk_frames": config.PlayerWalkFrames = ParseInt(value, 0); break;
+                case "player_attack_frames": config.PlayerAttackFrames = ParseInt(value, 0); break;
+                case "player_hit_frames": config.PlayerHitFrames = ParseInt(value, 0); break;
+                case "player_plume":    config.PlayerPlume = value; break;
+                case "player_head_points":
+                    config.PlayerHeadPoints = value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(p => p.Split(','))
+                        .Select(p => (ParseInt(p[0], 0), p.Length > 1 ? ParseInt(p[1], 0) : 0)).ToArray();
+                    break;
                 case "entity_y_offset":
                     if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float yOff))
                         config.EntityYOffset = yOff;
@@ -193,11 +202,12 @@ public static class TilesetLoader
     {
 #if DEBUG
         foreach (var (typeId, spriteValue) in config.Entities)
-        {
-            var path = ResolveFrame1Path(config, spriteValue);
-            if (!ResourceLoader.Exists(path))
-                GD.PrintErr($"[TilesetLoader] Missing entity sprite for '{typeId}': {path}");
-        }
+            foreach (var look in UnderWarden.Logic.Content.MonsterLooks.All(spriteValue))
+            {
+                var path = ResolveFrame1Path(config, look);
+                if (!ResourceLoader.Exists(path))
+                    GD.PrintErr($"[TilesetLoader] Missing entity sprite for '{typeId}': {path}");
+            }
         foreach (var (typeId, spriteValue) in config.Items)
         {
             string path;
