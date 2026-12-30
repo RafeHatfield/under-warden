@@ -64,6 +64,9 @@ internal sealed partial class Corners : PlayScreen
     private Sketch _plate = null!, _foot = null!, _hand = null!;
     private Button _keys = null!, _chart = null!, _strike = null!, _seen = null!, _home = null!;
     private Tab _tab = null!;
+    /// <summary>Where the button to strike was a moment ago. A tap that was meant for the one who has just died is nobody's, and doesn't send Sasha walking.</summary>
+    private readonly Control _guard = new() { MouseFilter = MouseFilterEnum.Stop, Visible = false };
+    private float _guards;
     /// <summary>The rows below the first: a strip of stone each, with its places on it.</summary>
     private readonly Sketch[] _rows = new Sketch[Below];
     private readonly Place[] _places = new Place[BarOrder.Places];
@@ -126,6 +129,7 @@ internal sealed partial class Corners : PlayScreen
             var p = _places[i] = new Place { Stone = stone, Tapped = () => Press(n), Held = () => Look(n), Slid = Slide, Carried = at => Carry(n, at), Dropped = Drop };
             (i < Across ? _foot : _rows[i / Across - 1]).AddChild(p);
         }
+        AddChild(_guard);
         AddChild(_strike = new Button { Somebody = true, Stone = Ink.Frame("slab_hot"), Tapped = Strike });
         AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
         foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
@@ -179,6 +183,7 @@ internal sealed partial class Corners : PlayScreen
         }
         Put(_tab, W / 2 - 90, edge - 51 - 30, 180, 90);
         Put(_strike, W - 132, edge - 136, 120, 120);
+        Put(_guard, W - 132, edge - 136, 120, 120);
         Put(_home, _strike.Out ? W - 300 : W - 168, edge - 136, 156, 120);
         Put(Words!, 16, edge - (_looked ? 90 : 54) - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
         Board.Foot = _edge = edge - 60;
@@ -220,7 +225,7 @@ internal sealed partial class Corners : PlayScreen
         _foe = Aim != null ? foes.FirstOrDefault() : foes.Contains(_foe!) && InReach(_foe!) ? _foe : foes.FirstOrDefault(InReach);
         if (_foe != null) (_strike.Picture, _strike.Times) = (On.SpriteOf(_foe.Id)?.Texture, 3);
         if (_foe != null || Possessing) Board.Away();
-        if (_foe != null != _strike.Out) _strike.Out = _foe != null;
+        if (_foe != null != _strike.Out) { _strike.Out = _foe != null; if (!_strike.Out) _guards = .7f; }
         if (Possessing) _home.Picture = On.SpriteOf(State.Player.Id)?.Texture;
         if (Possessing != _home.Out) _home.Out = Possessing;
         if (foes.Count > 0) { _seen.Picture = On.SpriteOf(foes[0].Id)?.Texture; _seen.Count = $"{foes.Count}"; }
@@ -403,6 +408,7 @@ internal sealed partial class Corners : PlayScreen
         // The face on the button moves when its owner does.
         if (_strike.Out && _foe != null && On.SpriteOf(_foe.Id)?.Texture is { } now && now != _strike.Picture) { _strike.Picture = now; _strike.QueueRedraw(); }
         Hover((float)delta);
+        _guard.Visible = !_strike.Out && (_guards -= (float)delta) > 0;
         // The words make room for the faces on the rim.
         if (_out.Step(_sliding ? 0 : delta, 24, .72f) || _sliding || Looked != _looked) { _looked = Looked; Rise(); }
         _hand.QueueRedraw();
