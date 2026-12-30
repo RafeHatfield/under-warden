@@ -21,6 +21,9 @@ public static class PlayerCamera
     /// <summary>How hard it pulls. 12 trails a run by about two squares and is still within a third of a second.</summary>
     private const float Pull = 13f, ZoomPull = 16f;
 
+    /// <summary>For the art test rooms alone: they are framed on a square's corner, as every picture they are judged beside was.</summary>
+    public static Vector2 Aside { get; set; }
+
     private static Vector2 _at, _speed, _pan;
     private static float _zoom = DefaultZoom, _zoomSpeed;
     private static Vector2 _panFrom;
@@ -71,6 +74,6 @@ public static class PlayerCamera
         var middle = new Vector2(screen.X / 2f, ClearTop + (screen.Y - ClearTop - ClearBottom) / 2f);
         gameView.Scale = new Vector2(_zoom, _zoom);
         // Whole pixels, or the floor's fine lines shimmer while it moves.
-        gameView.Position = (middle - (_at + _pan) * _zoom).Round();
+        gameView.Position = (middle - (_at + _pan + Aside) * _zoom).Round();
     }
 }

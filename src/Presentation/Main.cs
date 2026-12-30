@@ -256,6 +256,7 @@ public partial class Main : Node
         if (_tileThemeConfig.Themes.Count == 0)
             GD.PrintErr("[Main] TileThemeConfig loaded with no themes — dungeon tiles will not render. Check config/tile_themes.yaml.");
         _renderer = CreateRenderer(ReadMapMode());
+        PlayerCamera.Aside = artRoom ? -new Vector2(_renderer.TileWidth, _renderer.TileHeight) / 2 : Vector2.Zero;
         _currentZoom = Play.PlayLook.Make(_uiLook)?.Zoom ?? _renderer.DefaultZoom;
         GD.Print($"[Main] Map renderer: {_renderer.GetType().Name} (tile={_renderer.TileWidth}x{_renderer.TileHeight}, zoom default={_renderer.DefaultZoom}, min={_renderer.MinZoom}, max={_renderer.MaxZoom})");
         InitFactories();
