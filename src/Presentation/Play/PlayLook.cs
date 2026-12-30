@@ -11,6 +11,8 @@ internal static class PlayLook
 {
     public const string Classic = "classic";
     public static readonly (string Key, string Name)[] All = { ("corners", "Corners"), ("loose", "Loose things"), ("cape", "Inside the cape"), (Classic, "Old bars") };
+    /// <summary>The three to be tried against each other. The menu offers them side by side in a build whose ui_look is one of them.</summary>
+    public static IEnumerable<(string Key, string Name)> New => All.Where(l => l.Key != Classic);
     private const string Kept = "user://ui_look.txt";
 
     public static string Read(string? onCommandLine, string inConfig)

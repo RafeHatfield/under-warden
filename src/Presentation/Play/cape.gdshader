@@ -2,6 +2,7 @@ shader_type canvas_item;
 // His cape, held open towards us: it hangs from his shoulders and widens to the foot of the screen, grey lining out, a black edge round it. Closed,
 // only its hem shows along the bottom. Drawn in dots of three units like everything else on the screen, in the lining's own five greys.
 uniform vec2 size = vec2(750, 1334);
+uniform float top = 0.0;               // where the cloth's own square begins: only the foot of the screen while it is closed
 uniform vec2 from = vec2(375, 640);   // his feet
 uniform float open = 0.0;
 uniform float t = 0.0;
@@ -22,7 +23,7 @@ float half_width(float y, float f) {
 	return w + 7.0 * f * step(.001, deep) + 9.0 * sin(y / 47.0 + t * 1.6);
 }
 void fragment() {
-	vec2 p = (floor(UV * size / dot_) + .5) * dot_;
+	vec2 p = (floor((vec2(0.0, top) + UV * (size - vec2(0.0, top))) / dot_) + .5) * dot_;
 	float f = folds(p);
 	vec3 black = vec3(.075, .070, .085), black_l = vec3(.135, .130, .155);
 	vec4 c = vec4(0.0);

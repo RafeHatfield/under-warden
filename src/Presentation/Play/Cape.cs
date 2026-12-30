@@ -8,12 +8,14 @@ using UnderWarden.Logic.Map;
 namespace UnderWarden.Presentation.Play;
 
 /// <summary>
-/// No bars, no buttons: the whole glass is the dungeon, and everything he owns is where a man like him would have it, inside his cape.
+/// The whole glass is the dungeon, and everything Sasha owns is where somebody with such a cape would have it: inside.
 ///
-/// Press him, or the hem at the foot of the screen, and the cape sweeps open under the thumb. Slide to a thing and let go, in one movement, or let
-/// go at once and it stays open. Pull a thing out of the cape and drop it on whoever it is meant for: himself, a monster, a square. Pull his spirit
-/// out of him onto a monster and he is in it. Rest a finger on the floor and he follows it. Tap the dark and he goes to see what is there.
-/// His health is a ring at his feet, and so is theirs.
+/// Press Sasha, or the hem at the foot of the screen, and the cape sweeps open under the thumb. Slide to a thing and let go, in one movement, or let
+/// go at once and it stays open. Pull a thing out of the cape and drop it on whoever it is meant for: Sasha, a monster, a square. Pull the spirit
+/// out of Sasha onto a monster to be in it. Rest a finger on the floor to be followed. Tap the dark to go and see what is there.
+///
+/// Health is a ring at the feet of whoever has it. When it has been lost and still matters, the carved beam comes down with the number on it. The
+/// healing potion sticks out of the hem, because a fight is no time to look for it. What is said stands in the dark under the room, with no box.
 /// </summary>
 internal sealed partial class Cape : PlayScreen
 {
@@ -23,6 +25,13 @@ internal sealed partial class Cape : PlayScreen
     private readonly ChartSheet _sheet = new();
     private Spring _open = new(0), _title = new(1);
     private float _t, _titleAge;
+
+    private Sketch _dark = null!, _beam = null!;
+    private Loose _draught = null!;
+    private int? _heals;
+    private Draining _blood;
+    private Spring _beamShown = new(0);
+    private float _sinceHurt = 99;
 
     /// <summary>One thing pinned in the lining.</summary>
     private sealed class Pin
@@ -51,13 +60,20 @@ internal sealed partial class Cape : PlayScreen
         _rings = new Rings(On);
         On.GameView.AddChild(_rings);
         On.GameView.MoveChild(_rings, On.GameView.GetNode("EntityLayer").GetIndex());
+        AddChild(_dark = new Sketch { Paint = PaintDark });
+        // Behind the cloth: its foot is tucked into the hem, and the cape covers it when it opens.
+        AddChild(_draught = new Loose { Times = 4, CountColor = new Color("ffd070"), Tapped = Heal });
+        _draught.Held = () => { if (_heals is { } id) Hold(id); };
+        _draught.OutAtOnce(false);
         _cloth = new ColorRect { MouseFilter = MouseFilterEnum.Ignore, Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://src/Presentation/Play/cape.gdshader") } };
         AddChild(_cloth);
         AddChild(_things = new Sketch { Paint = PaintThings });
-        Words = new Words { Centered = true, Most = 2 };
+        Words = new Words { Most = 2 };
         AddChild(Words);
         AddChild(_over = new Sketch { Paint = PaintOver });
-        AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Bubble, Place = () => OnScreen(Head(State.ControlledEntity) - new Vector2(-4, 8)), Hides = Hides });
+        AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Bare, Place = () => new Vector2(8, H - Bottom - 152) });
+        AddChild(_beam = new Sketch { Paint = PaintHealth });
+        _blood.Set(FullOf(State.ControlledEntity), true);
         AddChild(_sheet);
     }
 
@@ -65,19 +81,46 @@ internal sealed partial class Cape : PlayScreen
 
     protected override void Layout()
     {
-        foreach (var c in new Control[] { _cloth, _things, _over }) (c.Position, c.Size) = (Vector2.Zero, Size);
-        (Words!.Position, Words.Size) = (new Vector2(30, H - Bottom - 140), new Vector2(W - 60, 84));
+        foreach (var c in new Control[] { _dark, _things, _over }) (c.Position, c.Size) = (Vector2.Zero, Size);
+        (Words!.Position, Words.Size) = (new Vector2(88, H - Bottom - 140), new Vector2(W - 88 - 136, 84));
+        (_beam.Position, _beam.Size) = (new Vector2(W / 2 - 210, Top), new Vector2(420, 130));
+        (_draught.Position, _draught.Size) = (new Vector2(W - 132, H - Bottom - 134), new Vector2(120, 134));
         ((ShaderMaterial)_cloth.Material).SetShaderParameter("size", Size);
+        _cloth.Position = new Vector2(0, -1);       // measured again in the next frame
         ((ShaderMaterial)_cloth.Material).SetShaderParameter("foot", Bottom);
-        Speech.Widest = Mathf.Min(570, W - 40);
+        Speech.Widest = W - 60;
         Map.PlayerCamera.ClearTop = Top;
-        Map.PlayerCamera.ClearBottom = Bottom + 40;
+        Map.PlayerCamera.ClearBottom = Bottom + 160;
         Pin_();
     }
 
     // ── what is in it ────────────────────────────────────────────────────────────────
 
-    protected override void Fill() => Pin_();
+    protected override void Fill()
+    {
+        Pin_();
+        float full = FullOf(State.ControlledEntity);
+        if (full < _blood.Is - .001f) _sinceHurt = 0;
+        _blood.Set(full);
+        // Only one that is known for what it is, or its place here would give it away.
+        var (entry, potion) = QuickSlotModel.Build(State).Select(e => (e, Item: State.PlayerInventory?.FindFirst(i => i.Id == e.ItemId)))
+            .FirstOrDefault(p => p.Item?.Get<Consumable>()?.IsHealing == true && Known(p.Item));
+        _heals = potion?.Id;
+        if (potion != null) (_draught.Picture, _draught.Count, _draught.Wait, _draught.Dim) = (PictureOf(potion), entry.BadgeCount > 1 ? $"{entry.BadgeCount}" : "", entry.CooldownRemaining, !entry.Available);
+        _draught.Out = potion != null && !Possessing && Aim == null;
+        _draught.QueueRedraw();
+    }
+
+    private bool Known(Entity item) => item.Get<IdentifiableItem>() is not { } known || NameOf(item) == known.IdentifiedName;
+
+    /// <summary>The potion in the hem. It is so near the thumb that it is not drunk for nothing.</summary>
+    private void Heal()
+    {
+        if (_heals is not { } id) return;
+        if (On.HealthOf(State.Player) >= State.Player.Get<Fighter>()!.MaxHp) { Words!.Add("You aren't hurt.", Ink.Bone); return; }
+        _draught.Jump();
+        Use(id);
+    }
 
     private void Pin_()
     {
@@ -216,11 +259,13 @@ internal sealed partial class Cape : PlayScreen
     }
     private int _seenWhenLed;
 
-    /// <summary>Nothing is there yet to walk to: he goes and looks.</summary>
+    /// <summary>Nothing is there to walk to: off to look around.</summary>
     public override bool Tap(Vector2 at)
     {
         var (x, y) = SquareAt(at);
-        if (Aim != null || Reaching || (State.Map.InBounds(x, y) && State.Map.IsExplored(x, y))) return false;
+        if (Aim != null || Reaching) return false;
+        // A wall is as good as the dark: a big room leaves little dark to tap.
+        if (State.Map.InBounds(x, y) && State.Map.IsExplored(x, y) && (State.Map.IsWalkable(x, y) || On.Game.AnythingAt(x, y))) return false;
         On.Game.StartAutoExplore();
         return true;
     }
@@ -260,12 +305,25 @@ internal sealed partial class Cape : PlayScreen
             p.Picked.Step(delta, 28, .45f);
         }
         var cloth = (ShaderMaterial)_cloth.Material;
+        // Closed, it is the hem and nothing more. A phone needn't work out a whole screen of cloth to show that.
+        float from = _open.At < .01f ? H - Bottom - 120 : 0;
+        if (_cloth.Position.Y != from) { (_cloth.Position, _cloth.Size) = (new Vector2(0, from), new Vector2(W, H - from)); cloth.SetShaderParameter("top", from); }
         cloth.SetShaderParameter("open", Mathf.Clamp(_open.At, 0, 1.12f));
         cloth.SetShaderParameter("t", _t);
         cloth.SetShaderParameter("pull", _open.Speed * .12f);
         cloth.SetShaderParameter("from", OnScreen(Feet(State.ControlledEntity)));
         cloth.SetShaderParameter("thumb", _finger == Finger.Slides ? _thumb : new Vector2(-999, -999));
         Words!.Modulate = new Color(1, 1, 1, 1 - Mathf.Clamp(_open.At * 2, 0, 1));
+        if (Opened) _draught.MouseFilter = MouseFilterEnum.Ignore; else if (_draught.Out) _draught.MouseFilter = MouseFilterEnum.Stop;
+        float full = FullOf(State.ControlledEntity);
+        // Low: it bobs, so that the eye finds it.
+        _draught.Nudge = new Vector2(0, -12 - (full < .34f && !Possessing ? Mathf.Round(3 * Mathf.Abs(Mathf.Sin(_t * 4))) * 3 : 0));
+        if (full < .34f || _draught.Nudge.Y != -12) _draught.QueueRedraw();
+        // The beam: when blood has just been lost, for as long as somebody could take more, and for good below half.
+        _sinceHurt += (float)delta;
+        _beamShown.To = Possessing || (full < 1 && (full <= .5f || _sinceHurt < 4 || Opened || Foes().Any())) ? 1 : 0;
+        if (_beamShown.Step(delta, 18, .7f) | _blood.Step(delta) | _beamShown.To > .5f) _beam.QueueRedraw();
+        _dark.QueueRedraw();
         _things.QueueRedraw();
         _over.QueueRedraw();
     }
@@ -277,6 +335,27 @@ internal sealed partial class Cape : PlayScreen
         var (x, y) = SquareAt(_thumb);
         if (State.Map.InBounds(x, y) && (x, y) != (State.ControlledEntity.X, State.ControlledEntity.Y) && State.Map.IsWalkable(x, y)) On.Game.LeadTo(x, y);
     }
+
+    private void PaintHealth(Sketch s)
+    {
+        if (_beamShown.At < .02f) return;
+        float y = 12 - 100 * (1 - _beamShown.At);
+        Beam(s, new Vector2(s.Size.X / 2, y), _blood);
+        if (Possessing) s.Write($"your body {On.HealthOf(State.Player)}", new Vector2(s.Size.X / 2, y + 100), Ink.Sky, Ink.Plain, Ink.Side.Middle);
+    }
+
+    /// <summary>The dark comes up a little from under the room while somebody talks, in steps, as the lamp's own edge does.</summary>
+    private void PaintDark(Sketch s)
+    {
+        float a = Speech.Shown;
+        if (a < .02f) return;
+        const int bands = 9;
+        float from = H - Bottom - 300, high = 180f / bands;
+        for (int i = 0; i < bands; i++) s.DrawRect(new Rect2(0, from + i * high, W, high + 1), new Color(Night, a * Mathf.Min(.85f, .1f * (i + 1))));
+        s.DrawRect(new Rect2(0, from + 181, W, H - from - 181), new Color(Night, a * .85f));
+    }
+    /// <summary>The dark round the room.</summary>
+    private static readonly Color Night = new("0b0a09");
 
     private void PaintThings(Sketch s)
     {
@@ -347,7 +426,8 @@ internal sealed partial class Cape : PlayScreen
         }
         if (Aim is { } aim && State.PlayerInventory?.FindFirst(i => i.Id == aim.Item.Id) is { } held && PictureOf(held) is { } inHand)
         {
-            var at = new Vector2(W / 2, H - Bottom - 100);
+            // It lies where the potion was, and the potion makes room for it.
+            var at = _draught.Position + _draught.Size / 2 + new Vector2(0, -12);
             float b = 60 + 3 * Mathf.Sin(_t * 5);
             s.Thing(inHand, at, 4);
             s.Stretch(Ink.Frame("bracket"), new Rect2(at - new Vector2(b, b), new Vector2(2 * b, 2 * b)), 7, 7);

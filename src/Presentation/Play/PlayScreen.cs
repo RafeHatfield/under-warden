@@ -165,6 +165,15 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     protected string NameOf(Entity item) => ItemDisplay.GetDisplayName(item, State.IdentificationRegistry, State.AppearancePool);
 
+    /// <summary>The carved beam that holds the health of whoever the player moves. `at` is the middle of its top edge.</summary>
+    protected void Beam(Sketch s, Vector2 at, Draining blood)
+    {
+        var beam = new Rect2(at - new Vector2(192, 0), new Vector2(384, 66));
+        s.Stretch(Ink.Frame("lintel"), beam, 18, 9);
+        s.Fill(new Rect2(beam.Position + new Vector2(45, 21), new Vector2(294, 24)), blood.Is, blood.Was);
+        s.Write($"{Math.Max(0, On.HealthOf(State.ControlledEntity))}", beam.GetCenter() + new Vector2(0, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
+    }
+
     protected float FullOf(Entity who) => who.Get<Fighter>() is { MaxHp: > 0 } f ? Mathf.Clamp((float)On.HealthOf(who) / f.MaxHp, 0, 1) : 0;
 
     /// <summary>The spot of the room under someone's feet, in the room's own units.</summary>

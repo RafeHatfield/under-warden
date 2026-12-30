@@ -140,7 +140,7 @@ internal sealed partial class Corners : PlayScreen
         s.Stretch(Ink.Frame("trough"), bar, 5, 3);
         s.Fill(new Rect2(bar.Position + new Vector2(12, 9), bar.Size - new Vector2(24, 18)), _blood.Is, _blood.Was);
         var who = State.ControlledEntity;
-        s.Write($"{On.HealthOf(who)}/{who.Get<Fighter>()?.MaxHp}", bar.GetCenter() + new Vector2(16, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
+        s.Write($"{Math.Max(0, On.HealthOf(who))}/{who.Get<Fighter>()?.MaxHp}", bar.GetCenter() + new Vector2(16, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
         float x = 160;
         if (Possessing)
         {

@@ -29,12 +29,6 @@ internal sealed partial class LooseThings : PlayScreen
     public override float Zoom => 3;
     protected override Vector2 WhereThingsGo() => _satchel.GetGlobalRect().GetCenter();
 
-    /// <summary>A thing lying there, with its number in its own colour over its shoulder.</summary>
-    private sealed partial class Loose : Button
-    {
-        protected override void WriteCount(Vector2 middle) => this.Write(Count, middle + new Vector2(30, -26), CountColor, Ink.Plain, Ink.Side.Middle);
-    }
-
     protected override void Build()
     {
         Button Lay(string? icon, int times, Action tapped) { var b = new Loose { Picture = icon != null ? Ink.Icon(icon) : null, Times = times, Tapped = tapped }; AddChild(b); return b; }
@@ -140,11 +134,8 @@ internal sealed partial class LooseThings : PlayScreen
     private void PaintBeam(Sketch s)
     {
         float middle = s.Size.X / 2;
-        var beam = new Rect2(middle - 192, 12, 384, 66);
-        s.Stretch(Ink.Frame("lintel"), beam, 18, 9);
-        s.Fill(new Rect2(beam.Position + new Vector2(45, 21), new Vector2(294, 24)), _blood.Is, _blood.Was);
         var who = State.ControlledEntity;
-        s.Write($"{On.HealthOf(who)}", beam.GetCenter() + new Vector2(0, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
+        Beam(s, new Vector2(middle, 12), _blood);
         float y = 112;
         if (Possessing) { s.Write($"your body {On.HealthOf(State.Player)}", new Vector2(middle, y), Ink.Sky, Ink.Plain, Ink.Side.Middle); y += 34; }
         else if (string.Join("  ", States(who).Take(2).Select(w => w.Word)) is { Length: > 0 } words) { s.Write(words, new Vector2(middle, y), new Color("ff9a7c"), Ink.Plain, Ink.Side.Middle); y += 34; }

@@ -19,6 +19,34 @@ public sealed partial class MainMenuPanel : Control
     /// <summary>There is a run behind this menu. Then it can be gone back to, and a new game asks before it throws that one away.</summary>
     public bool RunUnderWay { get; init; }
 
+    /// <summary>Main screens to try against each other, or null when there is nothing to choose. Picking one in the middle of a run goes straight back to it.</summary>
+    public IReadOnlyList<(string Key, string Name)>? Screens { get; init; }
+    public string Screen { get; init; } = "";
+    public event Action<string>? ScreenPicked;
+
+    private void OfferScreens(Container under)
+    {
+        if (Screens == null) return;
+        var label = new Label { Text = "Main screen", HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
+        label.AddThemeFontSizeOverride("font_size", 27);
+        label.AddThemeColorOverride("font_color", new Color("c89b4a"));
+        under.AddChild(label);
+        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.Center };
+        row.AddThemeConstantOverride("separation", 12);
+        under.AddChild(row);
+        var all = new List<TouchButton>();
+        void Mark(string on) { for (int i = 0; i < all.Count; i++) { all[i].BackgroundColor = Screens[i].Key == on ? new Color(.55f, .38f, .14f, .95f) : new Color(.22f, .21f, .2f, .95f); all[i].QueueRedraw(); } }
+        foreach (var (key, name) in Screens)
+        {
+            var b = new TouchButton { Text = name, FontSize = 24, CustomMinimumSize = new Vector2(224, 96) };
+            b.Pressed += () => { Mark(key); ScreenPicked?.Invoke(key); };
+            all.Add(b);
+            row.AddChild(b);
+        }
+        Mark(Screen);
+        under.AddChild(new Control { CustomMinimumSize = new Vector2(0, 16), MouseFilter = MouseFilterEnum.Ignore });
+    }
+
     public override void _Ready()
     {
         BuildLayout();
@@ -86,6 +114,8 @@ public sealed partial class MainMenuPanel : Control
             vbox.AddChild(continueBtn);
         }
 
+        OfferScreens(vbox);
+
         // New Game button
         var newGameBtn = new TouchButton
         {
@@ -137,5 +167,7 @@ public sealed partial class MainMenuPanel : Control
         };
         optionsBtn.Pressed += () => EmitSignal(SignalName.OptionsRequested);
         vbox.AddChild(optionsBtn);
+        // The row of main screens is wider than they are.
+        foreach (var b in vbox.GetChildren().OfType<TouchButton>()) b.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
     }
 }

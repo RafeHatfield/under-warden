@@ -94,3 +94,9 @@ internal partial class Button : Control
         this.Stretch(Ink.Frame("bracket"), new Rect2(middle - new Vector2(half, half), new Vector2(2 * half, 2 * half)), 7, 7, tint: new Color(1, 1, 1, lift));
     }
 }
+
+/// <summary>A thing lying there with no stone under it, its number in its own color over its shoulder.</summary>
+internal sealed partial class Loose : Button
+{
+    protected override void WriteCount(Vector2 middle) => this.Write(Count, middle + new Vector2(30, -26), CountColor, Ink.Plain, Ink.Side.Middle);
+}

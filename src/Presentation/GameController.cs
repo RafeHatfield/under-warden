@@ -214,6 +214,14 @@ public sealed partial class GameController : Node
     /// <summary>Main calls this first of all each frame, so that camera, lamp, rings and bars go by where everyone is now and not a frame ago.</summary>
     public void Advance(double delta) => _animator?.Advance(delta);
 
+    /// <summary>Another main screen shows the things from now on.</summary>
+    public void UseRow(Play.IItemRow? row)
+    {
+        if (_inventoryPanel != null) _inventoryPanel.ItemLongPressed -= HandleInventoryLongPress;
+        _inventoryPanel = row;
+        if (row != null) row.ItemLongPressed += HandleInventoryLongPress;
+    }
+
     public void Initialize(GameState state, EntitySpriteManager entitySprites, Node animationRoot,
         ItemSpriteManager? itemSprites = null, Play.IItemRow? inventoryPanel = null,
         EquipmentPanel? equipmentPanel = null, ToastLog? toastLog = null,

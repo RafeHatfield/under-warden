@@ -60,6 +60,9 @@ internal sealed partial class Speech : Control
 
     public void Hush() { _next.Clear(); Close(); }
 
+    /// <summary>How much of it is up, 0 to 1.</summary>
+    public float Shown => _up.Count == 0 ? 0 : Mathf.Clamp(_up.Max(l => l.Open.At), 0, 1);
+
     private void Close() { foreach (var l in _up) l.Open.To = 0; }
 
     private void Raise(Said said)
