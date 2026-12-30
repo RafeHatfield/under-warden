@@ -1857,7 +1857,7 @@ public partial class Main : Node
                 ? _voiceScheduler.TryDeliver(families, _voiceSettings.Mode, _state.TurnCount,
                       currentRibbonTier: null, surf, out reason)
                 : null;
-            if (delivery != null && _screen != null) _screen.Speak(delivery.Line);
+            if (delivery != null && _screen != null) SayOnScreen(delivery.Line);
             else if (delivery != null)
                 _voiceRibbon.ShowLine(delivery.Line, _voiceSettings.DurationSeconds,
                     manualDismiss: _voiceSettings.Dismiss == Logic.Voice.VoiceDismiss.Manual);
@@ -2062,7 +2062,8 @@ public partial class Main : Node
             else if (evt is VoiceLineEvent voiceEvt && _state != null)
             {
                 var line = _voiceLineRegistry?.GetLine(voiceEvt.TriggerId, _state.Rng, _voiceLineFiredSet);
-                if (line != null)
+                if (line != null && _screen != null) SayOnScreen(line);
+                else if (line != null)
                     _toastLog?.AddMessage($"[color=#b090d0]{line}[/color]");
             }
         }
@@ -2111,6 +2112,13 @@ public partial class Main : Node
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
         UpdatePortalVisibility(_state);
+    }
+
+    /// <summary>The two of them say it over the room, and it can be read again on the page of what happened.</summary>
+    private void SayOnScreen(string line)
+    {
+        _screen?.Speak(line);
+        _toastLog?.Note($"[color=#b090d0]{line}[/color]");
     }
 
     /// <summary>One thing in the turn has just been shown: now its line may be written, its number rise and the bar fall.</summary>
