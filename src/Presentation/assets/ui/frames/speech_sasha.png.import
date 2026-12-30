@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doucvvxjyhm0l"
-path="res://.godot/imported/speech_tail.png-3ba9324b9ad509b7f34d78c3222761c1.ctex"
+uid="uid://bhhqbvqe8wlto"
+path="res://.godot/imported/speech_sasha.png-b795cc293f29ea45dd9657ad7d5e70e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/Presentation/assets/ui/frames/speech_tail.png"
-dest_files=["res://.godot/imported/speech_tail.png-3ba9324b9ad509b7f34d78c3222761c1.ctex"]
+source_file="res://src/Presentation/assets/ui/frames/speech_sasha.png"
+dest_files=["res://.godot/imported/speech_sasha.png-b795cc293f29ea45dd9657ad7d5e70e6.ctex"]
 
 [params]
 

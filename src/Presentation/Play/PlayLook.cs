@@ -4,12 +4,12 @@ namespace UnderWarden.Presentation.Play;
 
 /// <summary>
 /// Which main screen is on, and how big the screen is. The choice is --ui on the command line, else ui_look in config/game_settings.yaml.
-/// Corners is the one Rafe picked (2026-12-30). The cape is parked. "classic" is the old one with the bars, and the art test rooms use it.
+/// Corners is the one Rafe picked (2026-12-30). Inside the cape is parked on the branch ui/cape-parked. "classic" is the old one with the bars, and the art test rooms use it.
 /// </summary>
 internal static class PlayLook
 {
     public const string Classic = "classic";
-    public static readonly string[] All = { "corners", "cape", Classic };
+    public static readonly string[] All = { "corners", Classic };
 
     public static string Read(string? onCommandLine, string inConfig)
     {
@@ -17,7 +17,7 @@ internal static class PlayLook
         return Classic;
     }
 
-    public static PlayScreen? Make(string key) => key switch { "corners" => new Corners(), "cape" => new Cape(), _ => null };
+    public static PlayScreen? Make(string key) => key == "corners" ? new Corners() : null;
 
     /// <summary>
     /// Fill the glass. The game was drawn on 720 units and grown by whole numbers only, which left a black frame on every phone that isn't a

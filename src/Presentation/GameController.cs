@@ -102,7 +102,7 @@ public sealed partial class GameController : Node
     private int           _heldInputItemId;
 
     // A tap on the map that comes while a turn is being shown is held the same way, and for the same reason: three quick taps at an orc used to
-    // be one blow. It remembers whom it was aimed at. If he is dead by then, it is dropped and doesn't become a step onto his square.
+    // be one blow. It remembers whom it was aimed at. If they are dead by then, it is dropped and doesn't become a step onto their square.
     private readonly record struct HeldTap(int X, int Y, int? FoeId);
     private HeldTap? _heldTap;
     private readonly HashSet<int> _seenAtTap = new();
@@ -179,10 +179,10 @@ public sealed partial class GameController : Node
     /// <summary>The turn has been shown and the player may act again. Everything on the screen should say what is so by now.</summary>
     public event Action? Settled;
 
-    /// <summary>Where someone who is lunging stands meanwhile, or null when he isn't.</summary>
+    /// <summary>Where someone who is lunging stands meanwhile, or null when they aren't.</summary>
     public Vector2? StandOf(int id) => _animator?.StandOf(id);
 
-    /// <summary>He is dead and is still being shown falling.</summary>
+    /// <summary>Dead, and still being shown falling.</summary>
     public bool IsFading(int id) => _animator?.IsFading(id) == true;
 
     /// <summary>Exploring began or stopped.</summary>
@@ -594,7 +594,7 @@ public sealed partial class GameController : Node
         string throwName = _state != null
             ? ItemDisplay.GetDisplayName(item, _state.IdentificationRegistry, _state.AppearancePool)
             : item.Name;
-        if (!_dropped) _toastLog?.AddMessage($"{throwName}: tap where to throw it.");
+        _toastLog?.AddMessage($"{throwName}: tap where to throw it.");
     }
 
     /// <summary>
@@ -647,7 +647,7 @@ public sealed partial class GameController : Node
         Phase = GamePhase.Targeting;
         ClearHeldInput();
         _input.EnterTargetingMode(targeting);
-        if (showGenericToast && !_dropped)
+        if (showGenericToast)
         {
             string displayName = _state != null
                 ? ItemDisplay.GetDisplayName(targeting.Item, _state.IdentificationRegistry, _state.AppearancePool)
@@ -808,7 +808,7 @@ public sealed partial class GameController : Node
             return;
         }
 
-        // While a turn is being shown. On a walk, a tap turns him that way at the next square; a tap on himself or on where he was going stops him.
+        // While a turn is being shown. On a walk, a tap turns Sasha that way at the next square; a tap on Sasha or on the end of the walk stops it.
         if (_state != null && Phase is GamePhase.Processing or GamePhase.Animating)
         {
             var (x, y) = _renderer.ScreenToGrid(screenPos);
@@ -860,13 +860,13 @@ public sealed partial class GameController : Node
     /// <summary>A finger has landed on the map, wandered off, or lifted. Lifting returns true when the finger was only looking.</summary>
     // ── what the main screen asks for ──────────────────────────────────────────────────
 
-    /// <summary>What is in his hand and waits for a target, or null.</summary>
+    /// <summary>What is in the hand and waits for a target, or null.</summary>
     public TargetingState? Aiming => Phase == GamePhase.Targeting ? _input.CurrentTargeting : null;
 
-    /// <summary>As if that square had been tapped: strike, walk, open, or put there what is in his hand.</summary>
+    /// <summary>As if that square had been tapped: strike, walk, open, or put there what is in the hand.</summary>
     public void TapSquare(int x, int y) => HandleTap(_renderer.GridToScreenCenter(x, y));
 
-    /// <summary>What is in his hand goes at the nearest one it can reach.</summary>
+    /// <summary>What is in the hand goes at the nearest one it can reach.</summary>
     public void AimAtNearest()
     {
         if (Aiming is not { } aim) return;
@@ -876,54 +876,6 @@ public sealed partial class GameController : Node
 
     /// <summary>Look at what is on that spot of the screen.</summary>
     public void LookAt(Vector2 onScreen) => OnLongPress(onScreen);
-
-    /// <summary>Something on that square is worth a look: someone, a thing, a door.</summary>
-    public bool AnythingAt(int x, int y) => _state != null && (FoeAt(x, y) != null || _state.FloorItems.Any(i => i.X == x && i.Y == y) || _state.Corpses.Any(c => c.X == x && c.Y == y)
-        || _state.Features.Any(f => f.X == x && f.Y == y) || TileKindToInspectKey(_state.Map.GetTileKind(x, y)) != null);
-
-    /// <summary>A resting finger leads him: on to that square, turning on the way as the finger moves. It never strikes.</summary>
-    public void LeadTo(int x, int y)
-    {
-        if (_state == null || FoeAt(x, y) != null || _possessionTargetingActive) return;
-        if (Phase == GamePhase.WaitingForInput) _input.HandleGridTap(x, y);
-        else if (Phase is GamePhase.Processing or GamePhase.Animating && _pendingPath is { Count: > 0 } && _pendingPath.Last() != (x, y)) { _pendingPath = null; HoldTap(x, y); }
-    }
-
-    /// <summary>His spirit let go over that square.</summary>
-    public void PossessAt(int x, int y)
-    {
-        if (_state == null || Phase != GamePhase.WaitingForInput || !ReferenceEquals(_state.ControlledEntity, _state.Player)) return;
-        if (_state.AliveMonsters.FirstOrDefault(m => m.X == x && m.Y == y) is { } host && PossessionSystem.IsValidTarget(host, _state.Player, _state)) OnActionChosen(PlayerAction.Possess(host));
-    }
-
-    /// <summary>A thing can be let go over that square: on himself to use it, else within its reach.</summary>
-    public bool CanUseOn(int itemId, int x, int y)
-    {
-        if (_state == null || FindItemById(itemId) is not { } item || !_state.Map.InBounds(x, y)) return false;
-        if ((x, y) == (_state.Player.X, _state.Player.Y)) return true;
-        if (!_state.Map.IsVisible(x, y) || !_state.Map.IsWalkable(x, y)) return false;
-        bool aimed = item.Get<SpellEffect>() is { Targeting: TargetingMode.SingleTarget or TargetingMode.Location };
-        int range = aimed ? item.Get<SpellEffect>()!.Range : 10;
-        return (range <= 0 || _state.Player.DistanceTo(x, y) <= range) && (item.Get<SpellEffect>()?.Targeting != TargetingMode.SingleTarget || FoeAt(x, y) != null);
-    }
-
-    /// <summary>A thing let go over a square. On himself he uses it. Anywhere else it is cast there if it is cast at things, and thrown if it isn't.</summary>
-    public void UseOn(int itemId, int x, int y)
-    {
-        if (_state == null || Phase != GamePhase.WaitingForInput || !CanUseOn(itemId, x, y) || FindItemById(itemId) is not { } item) return;
-        bool aimed = item.Get<SpellEffect>() is { Targeting: TargetingMode.SingleTarget or TargetingMode.Location };
-        _dropped = (x, y) != (_state.Player.X, _state.Player.Y);
-        if (!_dropped || aimed) HandleInventoryTap(itemId);
-        else EnterThrowTargeting(item);
-        _dropped = false;
-        if ((x, y) != (_state.Player.X, _state.Player.Y) && Phase == GamePhase.Targeting) _input.HandleGridTap(x, y);
-    }
-
-    // It is let go over its target already, so nobody needs telling to tap one.
-    private bool _dropped;
-
-    /// <summary>The main screen may want a resting finger for itself. True if it took it.</summary>
-    public Func<Vector2, bool>? Rests { get; set; }
 
     public void FingerDown(Vector2 at) => _longPress?.Begin(at);
     public void FingerWanders() => _longPress?.End();
@@ -937,7 +889,6 @@ public sealed partial class GameController : Node
     private void OnLongPress(Vector2 screenPos)
     {
         if (_state == null) return;
-        if (Rests?.Invoke(screenPos) == true) return;
 
         // Check the quick-slot bar first — it lives in a CanvasLayer (screen space), same as
         // InspectPanel, so no ToLocal() transform is needed here (unlike the map check below).

@@ -250,4 +250,13 @@ public class ItemInspectTests
         Assert.That(view.Category, Is.EqualTo("Weapon"));
         Assert.That(view.StatLines, Has.Some.Contains("4-8"));
     }
+
+    [Test]
+    public void APotionWithAnEffect_IsAPotion_AndNotAScroll()
+    {
+        var item = new Entity(1, "Potion of Heroism", 0, 0);
+        item.Add(new Consumable(isPotion: true));
+        item.Add(new SpellEffect { SpellId = "drink_heroism" });
+        Assert.That(ItemInspectView.From(item).Category, Is.EqualTo("Potion"));
+    }
 }

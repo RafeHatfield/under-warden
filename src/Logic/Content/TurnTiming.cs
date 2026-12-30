@@ -7,7 +7,7 @@ namespace UnderWarden.Logic.Content;
 /// that a turn with three orcs in it doesn't take three times as long to watch. Times are in seconds from the start of the turn.
 ///
 /// Everyone who only walks does so at once. A blow starts when the one before it has landed, not when its striker is back in place. Whoever
-/// strikes twice waits for himself. A death goes on fading after the player may act again.
+/// strikes twice waits for the first blow. A death goes on fading after the player may act again.
 /// </summary>
 public static class TurnTiming
 {

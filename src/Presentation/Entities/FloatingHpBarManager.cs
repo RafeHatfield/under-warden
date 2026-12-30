@@ -117,7 +117,7 @@ public sealed class FloatingHpBarManager
             RemoveBar(id);
     }
 
-    /// <summary>Each frame: stay above him while he walks, and let what he just lost linger a moment before it drains.</summary>
+    /// <summary>Each frame: stay above its owner on a walk, and let what was just lost linger a moment before it drains.</summary>
     public void Follow(EntitySpriteManager sprites, double delta)
     {
         foreach (var (id, bar) in _bars)

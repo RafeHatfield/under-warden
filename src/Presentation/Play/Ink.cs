@@ -125,7 +125,7 @@ internal struct Spring
     }
 }
 
-/// <summary>How full a bar looks. It drops at once when he is hurt and what he lost drains after it; it fills slowly when he is healed.</summary>
+/// <summary>How full a bar looks. It drops at once at a hurt and what was lost drains after it; it fills slowly at a healing.</summary>
 internal struct Draining
 {
     public float Is, Was; private float _to, _wait;

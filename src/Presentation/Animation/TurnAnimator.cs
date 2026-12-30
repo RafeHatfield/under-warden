@@ -43,7 +43,7 @@ public sealed class TurnAnimator
     /// <summary>One thing on the move. `Show` gets 0 to 1.</summary>
     private sealed record Clip(float Start, float Length, float Beat, TurnEvent Event, Action<float>? Show) { public bool Beaten; }
 
-    // Whoever is lunging, and where he stands meanwhile. The camera and the lamp stay with that.
+    // Whoever is lunging, and where they stand meanwhile. The camera and the lamp stay with that.
     private readonly Dictionary<int, Vector2> _lunging = new();
 
     public Vector2? StandOf(int id) => _lunging.TryGetValue(id, out var home) ? home : null;
@@ -54,7 +54,7 @@ public sealed class TurnAnimator
     /// <summary>Another step of the same walk follows or went before, so steps run on at one speed and don't slow down at every square.</summary>
     public bool Flowing { get; set; }
 
-    /// <summary>Whom the player is. His own death is waited for.</summary>
+    /// <summary>Whom the player is. Sasha's own death is waited for.</summary>
     public int PlayerId { get; set; }
 
     public event Action? AnimationComplete;
@@ -189,7 +189,7 @@ public sealed class TurnAnimator
             if (t >= 1) _lunging.Remove(attack.ActorId);
             if (!attack.Hit)
             {
-                // A miss: he leans in, and the other sways out of the way.
+                // A miss: one leans in, and the other sways out of the way.
                 float sway = Mathf.Sin(t * Mathf.Pi);
                 sprite.Position = home + way * 0.5f * sway;
                 return;

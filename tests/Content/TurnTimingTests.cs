@@ -37,7 +37,7 @@ public class TurnTimingTests
         Assert.That(score.Total, Is.LessThan(3 * TurnTiming.Blow));
         Assert.That(score.Events[0].Beat, Is.LessThan(score.Events[1].Beat));
         Assert.That(score.Events[1].Beat, Is.LessThan(score.Events[2].Beat));
-        // Nobody starts to answer before the blow he answers has landed.
+        // Nobody starts to answer before the blow being answered has landed.
         Assert.That(score.Events[1].Start, Is.GreaterThan(score.Events[0].Beat));
     }
 

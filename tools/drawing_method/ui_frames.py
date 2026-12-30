@@ -1,5 +1,5 @@
-"""The main screen's frames: the stone a button is cut from, the trough his health runs in, the ring round his picture, the brackets on what is
-in his hand and the edge of a speech. The stone has the walls' own colours. Each is stretched from its middle, so its corners stay as drawn.
+"""The main screen's frames: the stone a button is cut from, the trough health runs in, the ring round Sasha's picture, the brackets on what is
+in the hand and the edge of a speech. The stone has the walls' own colours. Each is stretched from its middle, so its corners stay as drawn.
     python3 tools/drawing_method/ui_frames.py           writes src/Presentation/assets/ui/frames/*.png
 """
 import os
@@ -43,7 +43,7 @@ def trough():
     return a
 
 def ring():
-    """round, 44 across, for his picture; the middle is dark and see-through nowhere"""
+    """round, 44 across, for Sasha's picture; the middle is dark and see-through nowhere"""
     n = 44; a = pic(n, n); c = (n - 1) / 2
     for y in range(n):
         for x in range(n):
@@ -71,31 +71,7 @@ def speech(edge):
     n = 16; a = pic(n, n); box(a, 0, 0, n, n, INK, 235); box(a, 1, 1, n - 1, n - 1, edge); box(a, 2, 2, n - 2, n - 2, (24, 19, 30), 240); corners(a, 2)
     for x, y in ((2, 2), (n - 3, 2), (2, n - 3), (n - 3, n - 3)): put(a, x, y, edge)
     return a
-def tail(edge):
-    a = pic(9, 7)
-    for y in range(7):
-        for x in range(y // 2 + (y > 0), 8 - (y + 1) // 2):
-            put(a, x, y, (24, 19, 30), 240)
-        l, r = y // 2, 8 - y // 2
-        put(a, l, y, edge); put(a, r, y, edge)
-    return a
-
-def lintel():
-    """the carved beam over a door: health runs in its groove"""
-    w, h = 64, 22; a = pic(w, h)
-    box(a, 2, 0, w - 2, h, INK); box(a, 0, 4, w, h - 4, INK)
-    box(a, 3, 1, w - 3, h - 1, STONE); box(a, 1, 5, 3, h - 5, STONE_L); box(a, w - 3, 5, w - 1, h - 5, STONE_D)
-    box(a, 3, 1, w - 3, 2, STONE_H); box(a, 3, 2, w - 3, 3, STONE_L); box(a, 3, h - 3, w - 3, h - 1, STONE_D)
-    box(a, 14, 6, w - 14, h - 6, INK); box(a, 15, 7, w - 15, h - 7, (30, 14, 14)); box(a, 14, h - 6, w - 14, h - 5, STONE_L)
-    for cx in (8, w - 9):      # a rosette at each end
-        for y in range(h):
-            for x in range(w):
-                d = ((x - cx) ** 2 + (y - (h - 1) / 2) ** 2) ** .5
-                if d < 4.6: put(a, x, y, BRASS_D if d > 3.6 else BRASS_H if (x + y - cx) < h / 2 - 2 else BRASS)
-        put(a, cx, h // 2, INK); put(a, cx, h // 2 - 1, INK)
-    return a
-
-ALL = dict(slab=slab(), slab_down=slab(True), slab_hot=slab(hot=True), trough=trough(), ring=ring(), bracket=bracket(), speech=speech((176, 144, 208)), speech_tail=tail((176, 144, 208)), speech_his=speech((196, 150, 78)), speech_his_tail=tail((196, 150, 78)), lintel=lintel())
+ALL = dict(slab=slab(), slab_down=slab(True), slab_hot=slab(hot=True), trough=trough(), ring=ring(), bracket=bracket(), speech=speech((176, 144, 208)), speech_sasha=speech((196, 150, 78)))
 if __name__ == '__main__':
     out = os.path.join(os.path.dirname(__file__), '../../src/Presentation/assets/ui/frames'); os.makedirs(out, exist_ok=True)
     for k, a in ALL.items(): Image.fromarray(a).save(f'{out}/{k}.png')

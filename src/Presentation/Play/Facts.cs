@@ -51,7 +51,7 @@ internal sealed record Facts(Texture2D? Picture, bool Somebody, string Name, str
     public static Facts Of(MonsterInfoView who, Texture2D? picture)
     {
         var lines = new List<(string, Color)>();
-        void Say(Color c, params string?[] parts) { var said = parts.Where(p => !string.IsNullOrEmpty(p)).ToList(); if (said.Count > 0) lines.Add((string.Join(", ", said.Select((p, i) => i == 0 ? p : p!.ToLowerInvariant())), c)); }
+        void Say(Color c, params string?[] parts) { var said = parts.Where(p => !string.IsNullOrEmpty(p)).ToList(); if (said.Count > 0) { string all = string.Join(", ", said).ToLowerInvariant(); lines.Add((char.ToUpperInvariant(all[0]) + all[1..], c)); } }
         if (who.Tier == KnowledgeTier.Unknown) lines.Add(("Nothing is known about it. Watch it, or fight it, and you'll learn.", Ink.Bone));
         else
         {
@@ -62,7 +62,7 @@ internal sealed record Facts(Texture2D? Picture, bool Somebody, string Name, str
             if (who.AdviceLine != null) lines.Add((who.AdviceLine, Ink.Brass));
         }
         string tier = who.Tier switch { KnowledgeTier.Observed => "Seen before", KnowledgeTier.Battled => "Fought before", KnowledgeTier.Understood => "Known well", _ => "" };
-        return new(picture, true, who.Name, string.Join(", ", new[] { who.FactionLabel, tier == "" ? null : tier.ToLowerInvariant() }.Where(s => !string.IsNullOrEmpty(s))), lines);
+        return new(picture, true, who.Name, string.Join(", ", new[] { who.FactionLabel == who.Name ? null : who.FactionLabel, tier == "" ? null : who.FactionLabel == null || who.FactionLabel == who.Name ? tier : tier.ToLowerInvariant() }.Where(s => !string.IsNullOrEmpty(s))), lines);
     }
 
     private const float Recess = 132, Gap = 21;

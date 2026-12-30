@@ -12,7 +12,7 @@ internal partial class Sketch : Control
     public override void _Draw() => Paint?.Invoke(this);
 }
 
-/// <summary>What he has seen of the floor, drawn on nothing: small over the room, or large when he takes the chart out.</summary>
+/// <summary>What Sasha has seen of the floor, drawn on nothing: small over the room, or large when the chart is taken out.</summary>
 internal static class Charted
 {
     public static void Draw(CanvasItem on, GameState state, Vector2 middle, Vector2 about, float dot, float radius, float alpha = 1)

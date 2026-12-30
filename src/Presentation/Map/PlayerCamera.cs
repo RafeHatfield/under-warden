@@ -4,10 +4,10 @@ using Godot;
 namespace UnderWarden.Presentation.Map;
 
 /// <summary>
-/// The camera follows whoever the player moves, every frame, on a soft spring: it starts when he starts and settles just after he does. It used to
-/// wait until he was three squares off and then leap there in a tenth of a second, which on a phone is the whole room jumping.
+/// The camera follows whoever the player moves, every frame, on a soft spring: it starts with them and settles just after they do. It used to
+/// wait until they were three squares off and then leap there in a tenth of a second, which on a phone is the whole room jumping.
 ///
-/// A drag looks elsewhere (Pan) and stays there until he moves again. A pinch zooms (ZoomBy) and settles on the nearest half step.
+/// A drag looks elsewhere (Pan) and stays there until somebody moves again. A pinch zooms (ZoomBy) and settles on the nearest half step.
 /// It moves GameView; what it holds in the middle is the clear part of the screen, between the bars (ClearTop, ClearBottom).
 /// </summary>
 public static class PlayerCamera
@@ -41,7 +41,7 @@ public static class PlayerCamera
         Place(gameView);
     }
 
-    /// <summary>Called every frame. `focus` is where his picture is now, in GameView's own space; `zoom` is where the zoom is going.</summary>
+    /// <summary>Called every frame. `focus` is where the picture is now, in GameView's own space; `zoom` is where the zoom is going.</summary>
     public static void Follow(Node2D gameView, double delta, Vector2 focus, float zoom)
     {
         // In steps of a frame at 120, so that a dropped frame doesn't throw the spring.
@@ -59,7 +59,7 @@ public static class PlayerCamera
         Place(gameView);
     }
 
-    /// <summary>He moved: come back from wherever the finger was looking, from there and not in a jump.</summary>
+    /// <summary>Somebody moved: come back from wherever the finger was looking, from there and not in a jump.</summary>
     public static void Return() { _at += _pan; _pan = Vector2.Zero; }
 
     public static void BeginPan() => _panFrom = _pan;

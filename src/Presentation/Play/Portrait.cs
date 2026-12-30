@@ -3,7 +3,7 @@ using Godot;
 namespace UnderWarden.Presentation.Play;
 
 /// <summary>
-/// His head and shoulders in a brass ring, hat and plume over the edge. It is the very picture that stands in the room, so it breathes, lunges, takes
+/// Sasha's head and shoulders in a brass ring, hat and plume over the edge. It is the very picture that stands in the room, so it breathes, lunges, takes
 /// a blow and shakes its feather when the one in the room does. The bag hangs at its rim, because pressing it opens the bag; a number there is how
 /// many things have gone into the bag since it was last open.
 /// </summary>
@@ -24,7 +24,7 @@ internal sealed partial class Portrait : Button
         var corner = middle - new Vector2(Across, Across) * d / 2f;
         DrawTextureRect(Ink.Frame("ring"), new Rect2(corner, new Vector2(Across, Across) * d), false);
         if (Of() is not { Texture: { } figure } host || !IsInstanceValid(host)) return;
-        // The figure's square is 64 dots with his head round (31, 32). The ring's middle is there; below it he is cut round.
+        // The figure's square is 64 dots with the head round (31, 32). The ring's middle is there; below it the figure is cut round.
         var from = new Vector2(31 - Across / 2f, 31 - Across / 2f);
         var tint = host.Modulate * Ink.Lamplit;
         for (int y = 0; y < Across; y++)

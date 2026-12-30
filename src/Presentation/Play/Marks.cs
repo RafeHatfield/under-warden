@@ -23,10 +23,10 @@ internal sealed partial class Marks : Control
     public Marks() { MouseFilter = MouseFilterEnum.Ignore; SetAnchorsPreset(LayoutPreset.FullRect); }
 
     /// <param name="head">over whose head, in the room's own units</param>
-    public void Hurt(Vector2 head, int change, bool his, bool hard)
+    public void Hurt(Vector2 head, int change, bool own, bool hard)
     {
         _side = -_side;
-        var color = change > 0 ? Ink.Leaf : his ? new Color("ff7a5c") : hard ? new Color("ffd070") : Ink.Bone;
+        var color = change > 0 ? Ink.Leaf : own ? new Color("ff7a5c") : hard ? new Color("ffd070") : Ink.Bone;
         _marks.Add(new Mark { Text = change > 0 ? $"+{change}" : $"{-change}", Color = color, Size = hard ? Ink.Title : Ink.Big, At = head, Drift = new Vector2(_side * 16, -26) });
         QueueRedraw();
     }

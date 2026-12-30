@@ -365,8 +365,8 @@ public partial class Main : Node
         // Cheap: one Vector2 assignment, no texture work.
         if (_reviewLighting != null && _state != null)
         {
-            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark. It goes where his
-            // picture is and not where he already counts as standing, or it would jump ahead of him at every step.
+            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark. It goes where the
+            // picture is and not where its owner already counts as standing, or it would jump ahead at every step.
             if (WhereHeIs() is { } at) _reviewLighting.Follow(at);
             else _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
@@ -416,7 +416,7 @@ public partial class Main : Node
         }
     }
 
-    /// <summary>Where the picture of whoever the player moves stands now, in GameView's own space. A lunge doesn't count: he comes back.</summary>
+    /// <summary>Where the picture of whoever the player moves stands now, in GameView's own space. A lunge doesn't count: it comes back.</summary>
     private Vector2? WhereHeIs()
         => _state != null && _entitySprites?.GetSprite(_state.ControlledEntity.Id) is { } sprite && GodotObject.IsInstanceValid(sprite)
             ? _gameController?.StandOf(_state.ControlledEntity.Id) ?? sprite.Position : null;
@@ -1165,7 +1165,7 @@ public partial class Main : Node
         _corpseSprites?.Sync(state);
         _corpseSprites?.UpdateVisibility(state);
         // Initial HP bar pass — shows bars for any pre-damaged monsters at floor start.
-        if (_entitySprites != null && _screen is not Play.Cape)
+        if (_entitySprites != null)
             _floatingHpBars?.Refresh(state, _entitySprites);
 
         // Game controller — free old one if it exists
@@ -1211,7 +1211,6 @@ public partial class Main : Node
         _gameController = new GameController();
         AddChild(_gameController);
         if (_stage != null) _stage.Game = _gameController;
-        if (_screen != null) _gameController.Rests = _screen.FingerRests;
         _gameController.Initialize(state, _entitySprites!, this, _itemSprites, (Play.IItemRow?)_screen ?? _inventoryPanel,
             _toastLog, _monsterFactory, _renderer, _gameView, _entityFactory,
             _vfxOverlay, showPropInspect: ReadShowPropInspect(), corpseSprites: _corpseSprites);
@@ -1403,13 +1402,11 @@ public partial class Main : Node
         if (_fingers.Count == 1)
         {
             (_dragStartScreenPos, _isDragging, _dragStartRecorded) = (at, false, true);
-            if (_screenHasFinger = _screen?.TakesFinger(at) == true) return;
             _gameController!.FingerDown(at);
         }
         else if (_fingers.Count == 2)
         {
             // From here on it is a pinch, whatever the first finger was about.
-            if (_screenHasFinger) return;
             _dragStartRecorded = false;
             _gameController!.FingerWanders();
             _pinchFrom = Mathf.Max(20, Spread());
@@ -1421,8 +1418,6 @@ public partial class Main : Node
     {
         if (!_fingers.ContainsKey(finger)) return;
         _fingers[finger] = at;
-        _screen?.FingerMoves(at);
-        if (_screenHasFinger) return;
         if (_fingers.Count == 2)
         {
             _currentZoom = Mathf.Clamp(_zoomAtPinch * Spread() / _pinchFrom, _renderer.MinZoom, _renderer.MaxZoom);
@@ -1437,7 +1432,7 @@ public partial class Main : Node
             _gameController!.FingerWanders();
             PlayerCamera.BeginPan();
         }
-        // A finger that rested has become a look or a lead, and doesn't drag the view as well.
+        // A finger that rested has become a look, and doesn't drag the view as well.
         if (_isDragging && !_gameController!.Looking) PlayerCamera.Pan(_gameView!, moved);
     }
 
@@ -1445,12 +1440,6 @@ public partial class Main : Node
     {
         if (!_fingers.Remove(finger)) return;
         // Settle on a half step, where the pictures' dots are even.
-        if (_screenHasFinger)
-        {
-            if (_fingers.Count == 0) { _screenHasFinger = _dragStartRecorded = false; _screen?.FingerLifts(at); }
-            return;
-        }
-        if (_fingers.Count == 0) _screen?.FingerLifts(at);
         if (_fingers.Count == 1) ZoomTo(Mathf.Round(_currentZoom / ZoomStep) * ZoomStep);
         if (_fingers.Count > 0 || !_dragStartRecorded) return;
         _dragStartRecorded = false;
@@ -1460,12 +1449,8 @@ public partial class Main : Node
         Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
         var localPos = _gameView!.ToLocal(_dragStartScreenPos);
         SpawnTapIndicator(localPos);
-        if (_screen?.Tap(_dragStartScreenPos) == true) return;
         _gameController.HandleTap(localPos);
     }
-
-    /// <summary>The main screen took this finger. The room hears nothing of it.</summary>
-    private bool _screenHasFinger;
 
     private float Spread() { var two = _fingers.Values.Take(2).ToArray(); return two[0].DistanceTo(two[1]); }
 
@@ -1481,7 +1466,7 @@ public partial class Main : Node
 
         if (_screen != null)
         {
-            // A brass frame snaps round the square. Nothing for a tap on the dark or on his own.
+            // A brass frame snaps round the square. Nothing for a tap on the dark or on Sasha's own.
             if (_state == null || !_state.Map.InBounds(gridX, gridY) || !_state.Map.IsExplored(gridX, gridY)) return;
             var frame = new NinePatchRect
             {
@@ -2121,7 +2106,7 @@ public partial class Main : Node
         _entitySprites?.UpdateVisibility(_state);
         _entitySprites?.UpdateStatusTints(_state);
         _itemSprites?.UpdateVisibility(_state);
-        // Whoever died in this turn has yet to be shown falling. What is left of him shows after that (Faded).
+        // Whoever died in this turn has yet to be shown falling. What is left of them shows after that (Faded).
         foreach (var death in result.Events.OfType<DeathEvent>()) _corpseSprites?.Await(death.ActorId);
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
@@ -2139,7 +2124,7 @@ public partial class Main : Node
         if (change != null)
         {
             _hud?.Refresh();
-            if (_entitySprites != null && _screen is not Play.Cape) _floatingHpBars?.Refresh(_state, _entitySprites);
+            if (_entitySprites != null) _floatingHpBars?.Refresh(_state, _entitySprites);
         }
     }
 
@@ -2153,7 +2138,7 @@ public partial class Main : Node
         if (_entitySprites == null) return;
         _entitySprites.RemoveTheDead(_state, id => _gameController?.IsFading(id) == true);
         _corpseSprites?.UncoverAllBut(id => _gameController?.IsFading(id) == true, _state);
-        if (_screen is not Play.Cape) _floatingHpBars?.Refresh(_state, _entitySprites);
+        _floatingHpBars?.Refresh(_state, _entitySprites);
     }
 
     private readonly ShownHealth _shownHealth = new();

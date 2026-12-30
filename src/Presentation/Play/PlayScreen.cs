@@ -9,7 +9,7 @@ using UnderWarden.Presentation.Map;
 
 namespace UnderWarden.Presentation.Play;
 
-/// <summary>Where the things he can use are shown. GameController tells it when they change and hears when one is held.</summary>
+/// <summary>Where the things Sasha can use are shown. GameController tells it when they change and hears when one is held.</summary>
 public interface IItemRow
 {
     event Action<int>? ItemLongPressed;
@@ -38,7 +38,7 @@ internal sealed class Stage
 }
 
 /// <summary>
-/// The main screen: everything that lies over the room while he plays. There are three of these to choose from (PlayLook), and they share what is
+/// The main screen: everything that lies over the room during play. What any such screen needs is
 /// here: how a thing is used, where someone's head is on the glass, what Hollowmark says and what a blow writes.
 /// </summary>
 internal abstract partial class PlayScreen : Control, IItemRow
@@ -61,7 +61,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     public abstract float Zoom { get; }
     protected abstract void Build();
     protected abstract void Layout();
-    /// <summary>What he carries, how he is and what is chosen may have changed.</summary>
+    /// <summary>What Sasha carries, how Sasha is and what is chosen may have changed.</summary>
     protected abstract void Fill();
     /// <summary>Where on the glass a thing that is picked up flies to, and what happens when it gets there.</summary>
     protected abstract Vector2 WhereItGoes(Entity thing);
@@ -102,7 +102,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     public override void _Process(double delta) => _edges.QueueRedraw();
 
-    /// <summary>Whoever sees him from beyond the edge of the glass looks in at that edge.</summary>
+    /// <summary>Whoever sees Sasha from beyond the edge of the glass looks in at that edge.</summary>
     private void PaintEdges(Sketch s)
     {
         foreach (var foe in Foes())
@@ -120,7 +120,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     /// <summary>One thing in the turn has been shown. `change` is whom it hurt or healed.</summary>
     public virtual void OnBeat(TurnEvent e, (int Id, int Change)? change)
     {
-        if (e.ActorId == State.ControlledEntity.Id) { Speech.HeActs(); Board.SomebodyActs(); }
+        if (e.ActorId == State.ControlledEntity.Id) { Speech.SashaActs(); Board.SomebodyActs(); }
         if (change is { } c && Someone(c.Id) is { } who && Seen(who))
             Marks.Hurt(Head(who), c.Change, who == State.Player, e is AttackEvent { IsCritical: true });
         else if (e is AttackEvent { Hit: false } miss && Someone(miss.TargetId) is { } spared && Seen(spared))
@@ -135,7 +135,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
         // Hers, by its color: the rules say a few of her lines themselves.
         if (text.StartsWith("[color=#b090d0]")) { Speak(Plain(text)); return; }
         if (text.StartsWith("Sign: ")) { Board.Show("The sign says", Plain(text["Sign: ".Length..])); return; }
-        // The number over his head has said it already.
+        // The number over the head has said it already.
         if (about is AttackEvent or HealEvent or DotDamageEvent or HotHealEvent) return;
         Words?.Add(Plain(text).Replace('_', ' '), kind switch { UI.ToastCategory.Positive => Ink.Bone, UI.ToastCategory.Danger => new Color("ff9a7c"), _ => Ink.Bone });
     }
@@ -143,19 +143,11 @@ internal abstract partial class PlayScreen : Control, IItemRow
     public void Speak(string line) => Speech.Talk(Said.Read(line));
     public virtual void OnSettled() => Fill();
     public virtual void OnExploring(bool on) { }
-    /// <summary>A finger came down on the room. True takes it: the room hears nothing more of it.</summary>
-    public virtual bool TakesFinger(Vector2 at) => false;
-    public virtual void FingerMoves(Vector2 at) { }
-    public virtual void FingerLifts(Vector2 at) { }
-    /// <summary>A finger rests on a spot. True if the screen did something with it, or else it is a look.</summary>
-    public virtual bool FingerRests(Vector2 at) => false;
-    public virtual bool Tap(Vector2 at) => false;
-
     private static string Plain(string marked) => System.Text.RegularExpressions.Regex.Replace(marked, @"\[/?[a-z]+(=[^\]]*)?\]", "");
 
     // ── what it can ask ──────────────────────────────────────────────────────────────
 
-    /// <summary>What is in his hand and waits for a target.</summary>
+    /// <summary>What is in the hand and waits for a target.</summary>
     protected TargetingState? Aim => On.Game?.Aiming;
     protected bool Reaching => On.Game?.IsPossessionTargetingActive == true;
     protected bool Possessing => !ReferenceEquals(State.ControlledEntity, State.Player);
@@ -178,15 +170,6 @@ internal abstract partial class PlayScreen : Control, IItemRow
     public virtual float Edge => H - Bottom - 200;
 
     protected string NameOf(Entity item) => ItemDisplay.GetDisplayName(item, State.IdentificationRegistry, State.AppearancePool);
-
-    /// <summary>The carved beam that holds the health of whoever the player moves. `at` is the middle of its top edge.</summary>
-    protected void Beam(Sketch s, Vector2 at, Draining blood)
-    {
-        var beam = new Rect2(at - new Vector2(192, 0), new Vector2(384, 66));
-        s.Stretch(Ink.Frame("lintel"), beam, 18, 9);
-        s.Fill(new Rect2(beam.Position + new Vector2(45, 21), new Vector2(294, 24)), blood.Is, blood.Was);
-        s.Write($"{Math.Max(0, On.HealthOf(State.ControlledEntity))}", beam.GetCenter() + new Vector2(0, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
-    }
 
     protected float FullOf(Entity who) => who.Get<Fighter>() is { MaxHp: > 0 } f ? Mathf.Clamp((float)On.HealthOf(who) / f.MaxHp, 0, 1) : 0;
 
@@ -227,7 +210,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     public virtual int? GetItemIdAtGlobalPosition(Vector2 at) => null;
 
-    /// <summary>What ails or helps him, in a word and the turns left. The worst first.</summary>
+    /// <summary>What ails or helps somebody, in a word and the turns left. The worst first.</summary>
     protected IEnumerable<(string Word, bool Bad)> States(Entity who) => who.GetAllComponents().OfType<IStatusEffect>()
         .Where(e => e.EffectName is not ("possessed" or "possession"))
         .Select(e => (Word: e.IsPermanent ? e.EffectName : $"{e.EffectName} {e.RemainingTurns}", Bad: !Good.Contains(e.EffectName))).OrderByDescending(s => s.Bad);
@@ -236,7 +219,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
 }
 
 /// <summary>
-/// The squares that count while something is in his hand, laid on the floor for as long as that lasts: red under whom it can hit, pale where it can
+/// The squares that count while something is in the hand, laid on the floor for as long as that lasts: red under whom it can hit, pale where it can
 /// be thrown. It is a light on the floor and changes nothing of it.
 /// </summary>
 internal sealed partial class Reach : Node2D

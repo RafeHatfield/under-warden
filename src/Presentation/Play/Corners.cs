@@ -120,7 +120,7 @@ internal sealed partial class Corners : PlayScreen
         AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
         foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
         AddChild(_hand = new Sketch { Paint = PaintHand });
-        AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Strip, Place = () => new Vector2(12, Top + 172), Below = () => Words!.Position.Y - 6, Hides = Hidden });
+        AddChild(Speech = new Speech { Sasha = () => On.SpriteOf(State.Player.Id), Place = () => new Vector2(12, Top + 172), Below = () => Words!.Position.Y - 6, Hides = Hidden });
         AddChild(_sheet);
         _blood.Set(FullOf(State.Player), true);
         _out = new Spring(Order.Out);

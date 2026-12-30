@@ -210,7 +210,7 @@ internal sealed partial class Ending : Sheet
 
     public override void _Ready()
     {
-        Speech Line(Func<Vector2> at) { var s = new Speech { His = Sasha, Look = Speech.Shape.Strip, Place = at, Stays = true }; Body.AddChild(s); return s; }
+        Speech Line(Func<Vector2> at) { var s = new Speech { Sasha = Sasha, Place = at, Stays = true }; Body.AddChild(s); return s; }
         _over = Line(() => new Vector2(24, Top + 160));
         _home = Line(() => new Vector2(_slab.Position.X + 24, _slab.Position.Y + 150));
     }
