@@ -1,0 +1,51 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+BEST_WHY: The only real gain in 2 is the edge treatment where the corridors meet the room. The north corridor (x≈490–500, y≈70–450) and the right-hand wall block (x≈685–695, y≈100–450) each have a thin dark strip down their sides, so the raised slabs read as standing above the floor. In 1 that same corridor mouth is just a flat brown slab butting into floor. The figure in 2 (red coat, white plume, dark cape, centre-top of the room) is the most carefully drawn object in any of the three frames. It has a clean outline, three or four shading steps on the coat, and a cast shadow that grounds it. The X-braced barricades and the barrel at bottom-left (x≈185–365, y≈650–705) sit on the south wall line like something lashed in place, not just dropped there. That's the only point in the set where the props say "repaired by people who don't care how it looks."
+
+WORST: 3
+WORST_WHY: The projection breaks. The view is meant to be straight down, but the stub of wall at the bottom of the room (x≈310–405, y≈645–710) has a dark slanted parallelogram face down its right side. So does the north corridor mouth on both sides (x≈505–535, y≈395–450), and so does the right wall block (x≈695–725, y≈395–450). Those faces are drawn at an oblique angle that no other wall in the frame uses. Everywhere else, edges are hard square steps. The big A-frame trestle at top-right (x≈580–685, y≈405–465) is pasted across the wall face and the corridor opening, with arms out over the wall top. It doesn't sit on any one tile, so it reads as a sprite on top of the map, not an object in it. It's also the same cartoon figure as 1 (cyan hair, orange body, toy-like), drawn cleaner and more saturated than everything around it.
+
+FLAGGED: 1, 2, 3
+Shared by all three, and visible at a glance:
+- In the dark regions (top-left quadrant, and the right corridor block at x≈570–690, y≈100–380), the surface is split into large soft polygon plates with straight faceted seams. One diagonal seam runs from about (600,380) to (690,100). That's a Voronoi or noise filter over the map, not drawn stone.
+- Thin black crack lines run in long smooth curves across the floor regardless of the tile grid. Examples: from (300,640) up to (440,515), and the arc from (570,720) to (750,650). They have even width and no breakage at the joints, so they read as vector strokes laid on top.
+- The wall tops (x≈440–500, y≈200–420; x≈120–180, y≈390–700) are a brown blotchy dither, like camouflage noise. There's no masonry, no edge wear, no structure.
+- The pale beige post at left-centre (x≈262–297, y≈538–640) is a flat single-value block with one rope band. It's the second-brightest thing in the room and has no texture at all. It looks like a placeholder that was never replaced.
+- The floor flagstones carry the same scratch-hatch overlay on every tile at the same density. They're stamped, not cut.
+
+Specific to 1: the crate (x≈190–305, y≈475–515) and the log-and-rope bundle (x≈380–500, y≈590–640) are flat orange fills with one highlight value. They're a different, cleaner rendering style from the noisy environment under them.
+
+Specific to 3: the slanted wall faces described above.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the polygon-plate noise in unlit areas with true black, or with the same stone tiles fading to black. Remove the faceted diagonal seams completely.
+- Snap the floor cracks to tile joints, or redraw them as short broken pixel runs that change direction at joints and stay inside each stone. Delete the long continuous vector curves.
+- Redraw the wall-top surfaces as stone with visible block edges and a lighter rim on the edge that faces the room. Drop the brown dither noise.
+- Give the north corridor mouth (x≈500–570, y≈380–455) the same dark side strips as the other wall edges, so the slabs read as raised there too.
+- Texture the beige post at (262–297, 538–640) and bring its value below the lit floor around it, so it stops being a placeholder block.
+- Re-render the crate and the log bundle with grain, plank seams, at least three shading values, and a cast shadow on the floor. Lower their saturation to the palette of the environment.
+- Vary the scratch overlay per tile: a different pattern and density on each, with some tiles left clean.
+- Bring the player figure's saturation and level of detail in line with the environment, or bring the environment up to the figure's.
+
+FLIP 2:
+- Remove the polygon-plate noise and the faceted seams in the dark areas (top-left, and the right corridor block at x≈570–690, y≈100–380).
+- Replace the long vector crack curves on the floor with grid-aware cracks that break at joints.
+- Redraw the wall tops as stone with block edges in place of the brown dither.
+- Texture the beige post at (262–297, 538–640) and bring its value down.
+- Pull the light hotspot down: the floor at x≈460–580, y≈470–560 is blown out to near-flat yellow and loses all tile joints. Keep the joints visible at peak brightness.
+- Vary the per-tile scratch overlay so the floor stops looking stamped.
+- Seat the A-frame at the corridor mouth (x≈505–565, y≈390–450) on the floor tiles, with a contact shadow, not overlapping the wall face.
+
+FLIP 3:
+- Delete the slanted parallelogram faces on the bottom wall stub (x≈375–405, y≈645–710), on both sides of the north corridor mouth (x≈505–535, y≈395–450), and on the right block (x≈695–725, y≈395–450). Replace them with the same square-stepped dark edge strips used everywhere else.
+- Shrink the A-frame trestle at top-right (x≈580–685, y≈405–465) to fit inside one tile, or one tile span, on the floor. Remove the arms that reach out over the wall top, and add a contact shadow.
+- Remove the polygon-plate noise and the faceted seams in the dark areas.
+- Replace the long vector crack curves on the floor with grid-aware cracks that break at joints.
+- Redraw the wall tops as stone with block edges in place of the brown dither.
+- Texture the beige post at (262–297, 538–640) and bring its value down.
+- Vary the per-tile scratch overlay on the floor.
+- Bring the player figure's saturation and level of detail in line with the environment.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

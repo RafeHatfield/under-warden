@@ -1,0 +1,43 @@
+RANK: 3 > 2 > 1
+
+BEST: 3
+
+BEST_WHY: In 3 the props are the only things on the floor that tell the story of the place. Three X-shaped barricades of lashed timber stand in a row along the bottom-left wall (about x 190–300, y 650–705), and an A-frame sawhorse is jammed into the top doorway (about x 510–560, y 395–450). They read as soldiers' work: crude, functional, put where they're needed rather than where they look good. Each barricade has a light edge on top and a dark edge on the side away from the light, so they stand up off the floor instead of lying on it like decals. The figure is a dark cloaked shape with a red coat and a white plume, sitting on a clean dark outline. It is the only figure across the three frames that matches the cold, straight tone. The wall to the right of the corridor (x ~685–695, y 100–450) has a drawn inner edge and a cast shadow, so the wall's thickness reads as a solid. In 1 and 2 that same wall is a soft smear.
+
+WORST: 1
+
+WORST_WHY: Two props in 1 are untextured flat-orange shapes. One is the upright block at x ~265–297, y 548–622; the other is the long slab at x ~392–490, y 592–630. Each is one flat orange fill with a lighter top face: no grain, no outline, no wear. They sit next to the chest and shelf at the top right (x ~640–750, y 460–505), which are detailed pixel art at a different level of finish. So the frame looks like a level with some art missing. The figure is a bright chibi with cyan hair and a big round head, which reads as cheerful and works against the tone. The light under the figure is a block of whole bright-yellow squares (x ~365–450, y 470–545) with a hard square edge. It reads as a light value set per square of the grid, not as a light that fades smoothly.
+
+FLAGGED: 1, 2
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the flat-orange upright block (x ~265–297, y 548–622) and slab (x ~392–490, y 592–630) with finished art: wood grain or stone texture, a 1px dark outline, and wear on the corners. Finish them to the same level as the chest at x ~640–690.
+- Replace the cyan-haired chibi figure with a figure drawn to the same proportions and dark colours as the one in 3. The chibi head-to-body ratio reads as comedic.
+- Remove the square-by-square light around the figure (the yellow blocks at x ~365–450, y 470–545). Make the light fade smoothly from the figure, or dither its edge, so no square of the grid has its own visible brightness step.
+- Redraw the empty dark space outside the rooms (top-left area, x 0–440, y 0–390, and right of x 630, y 100–380). It is filled with large flat polygon shards with straight edges, which read as a procedural fill. Use solid rock with a texture that doesn't call attention to itself, or plain black.
+- Stop the thin crack lines crossing the boundary between wall and floor at the same weight. The line from about (520,240) runs straight from the top of the wall into the corridor without changing. Clip cracks to one surface each, and vary their thickness along their length.
+- Redo the tops of the walls (the brown band at y ~390–430 and the upright strips at x ~440–500 and x ~570–630). The mottled brown noise looks like a filter. Use stones, timber or packed earth with a direction to it.
+- Break up the floor's patchwork of random light and dark rectangles (for example x ~470–640, y 460–620) so the joints follow a single cut-stone layout. At the moment smaller rectangles overlap the stones at random.
+
+FLIP 2:
+- The pale pillar (x ~258–296, y 537–643) is a flat beige box with one rope band. Give it a timber or stone texture and a shaded side that falls away from the light, to the same standard as the timber bundle at x ~380–500, y 590–640.
+- Replace the cyan-haired chibi figure; same reason as in FLIP 1.
+- The orange wash from the fire bowl (x ~580–620, y 525–565) is brighter over a larger area than the figure's own light, and it overexposes the floor to the right (x ~480–700, y 460–620) to an almost even flat orange that drowns the floor's texture. Lower the fire bowl's brightness and range, or keep its light inside its own square of the grid.
+- Remove the square-by-square brightness steps around the figure (x ~365–450, y 470–545).
+- Redraw the polygon-shard fill in the empty dark space; same as in FLIP 1.
+- Clip the crack lines to one surface each and vary their weight; same as in FLIP 1.
+- Replace the noise texture on the wall tops with a deliberate material; same as in FLIP 1.
+
+FLIP 3:
+- Centre the light on the figure. The brightest area is at about (480–520, 500–560), around 80px right of and below the figure at (410,490), so the figure stands at the edge of its own light. Move the centre of the light onto the figure, or, if the fire bowl is lighting the room, make it the bright point and darken the area around the figure accordingly.
+- Remove the square-by-square brightness steps in the lit floor (the separately bright squares at x ~395–470, y 555–585).
+- The pillar (x ~258–296, y 537–643) is the same flat beige box as in 2. Give it texture and a shaded side; the barricades in this frame show the standard to match.
+- The barrel (x ~322–365, y 650–705) is drawn at a lower contrast than the barricades beside it, and it reads as cleaner, newer art. Match its outline weight and its wear to the barricades.
+- Redraw the polygon-shard fill in the empty dark space; same as in FLIP 1.
+- Clip the crack lines to one surface each and vary their weight; same as in FLIP 1.
+- Replace the noise texture on the wall tops (y ~390–430 band) with a deliberate material; same as in FLIP 1.
+
+I couldn't enlarge the images for a closer look because the crop command was blocked, so every position here is estimated by eye from the full-size frames.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

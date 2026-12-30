@@ -1,0 +1,51 @@
+I could only look at the three frames as displayed (about 750×911). Running a zoomed crop needed a permission I didn't have, so I didn't inspect them pixel by pixel. All three share the same room, floor, walls and darkness, and differ only in the figure and the props, so most of the defects below are in all three.
+
+RANK: 2 > 1 > 3
+
+BEST: 2
+BEST_WHY: Its props are the only ones that look placed and made. The barrel at about (320–365, 650–705) has rim bands and a darker side, so it reads as a round object sitting on the floor. The orange A-frame trestle at about (505–565, 390–450) stands inside the opening of the upper corridor, so it reads as a barricade blocking that passage rather than a stray object. The lamp-light falloff around the figure is also smooth, without banding: warm at the figure, cold blue-grey by the lower wall run at y≈750. But I ranked it first because its props are less broken than the others', not because it is good.
+
+WORST: 3
+WORST_WHY: Its two main props look like placeholders. The crate at the upper left (about 190–305, 475–515) and the log bundle at the centre (about 380–500, 590–640) are both flat, highly saturated orange with a few dark lines and no texture. They have no grain, no wear and no contact shadow, so they look pasted onto the floor. Their orange is brighter than the lit floor right under the light, so they stand out more than the figure does. The "rope" on the log bundle is just a lighter orange blob. There is also a faint circular mark on the floor at about (570–640, 470–520), half lost in the floor texture. It reads like a stamp left behind, not something placed.
+
+FLAGGED: 1, 2, 3
+
+These defects show at a glance and are in all three frames:
+- The wall tops are a blotchy, mottled noise texture, worst on the lit run at about (440–500, 120–450) and the block at (570–690, 100–400). It looks like a filter was run over them, not like stone.
+- The unlit areas (upper left, left edge, bottom) break into large flat polygons, as if a Voronoi pattern were laid over the darkness. It looks generated.
+- The floor cracks are thin, smooth vector-style curves that ignore the tile grid. One runs from about (290, 610) to (440, 515), and another arcs across (560–750, 640–720). They sit on top of the tiles instead of being drawn into them.
+- The pillar at about (262–296, 538–640) is a plain beige rectangle with no shading on its sides. It is the clearest placeholder in the set.
+
+In 1 only: the A-frame at about (578–690, 405–465) overlaps the top edge of the wall and the lit floor strip, so it reads as clipping through the wall. The dark block at about (310–405, 645–710) has a slanted side face that doesn't match the straight-down view used everywhere else.
+
+In 2 only: the red-coated, feather-hatted figure is drawn at a visibly finer pixel scale, with more colours, than the walls, floor and props around it. It looks like a sprite from a different game.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the beige pillar at (262–296, 538–640) with a stone pillar that has a lit side and an unlit side, a top face and a contact shadow.
+- Move the A-frame at (578–690, 405–465) fully onto the floor, below the top edge of the wall, or into the corridor opening, so that no part of it overlaps the wall.
+- Redraw the dark block at (310–405, 645–710) straight from above, removing the slanted side face.
+- Move the three X-barricades at (185–310, 650–705) off the boundary between wall and floor, so each stands entirely on floor tiles. Add rope lashings at the crossings so they read as repairs, not stamps.
+- Replace the noise texture on the wall tops with hand-drawn block or rubble shapes: two or three value steps, and edges that catch the light on the side facing it.
+- Remove the polygon pattern from the dark areas. Either let them fall to a near-black colour with no texture, or carry the real wall and floor texture into the dark.
+- Redraw the floor cracks as pixel cracks that follow tile edges and break across a tile only now and then, with a 1px highlight on the edge facing the light.
+
+FLIP 2:
+- Redraw the figure at the same pixel density and palette size as the environment, or redraw the environment to match the figure. One pixel scale across the whole frame.
+- Replace the beige pillar at (262–296, 538–640) with a shaded stone pillar.
+- Move the three X-barricades at (185–310, 650–705) off the wall/floor boundary and add rope lashings at the crossings.
+- Add a light rope or pin detail where the A-frame meets the corridor walls at (505–565, 390–450), so it reads as fixed in place.
+- Replace the noise texture on the wall tops with hand-drawn stone.
+- Remove the polygon pattern from the dark areas.
+- Redraw the floor cracks as pixel cracks that follow the tile grid.
+
+FLIP 3:
+- Redraw the crate at (190–305, 475–515) with plank seams, grain, a lit top separate from its side, and a contact shadow. Lower its saturation so it sits below the lit floor's value.
+- Redraw the log bundle at (380–500, 590–640) with bark texture, cut log ends, and rope with a twisted strand pattern. Lower its saturation to the same level and give it a contact shadow.
+- Either commit to the circular floor mark at (570–640, 470–520) as a crisp inlaid design or remove it.
+- Replace the beige pillar at (262–296, 538–640) with a shaded stone pillar.
+- Replace the noise texture on the wall tops with hand-drawn stone.
+- Remove the polygon pattern from the dark areas.
+- Redraw the floor cracks as pixel cracks that follow the tile grid.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

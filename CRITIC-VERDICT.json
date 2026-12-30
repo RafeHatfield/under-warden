@@ -1,7 +1,7 @@
 {
  "schema": "frame-critic/1",
  "verdict": "INSTALL-LATEST",
- "lane": "art/new-look-in-game",
+ "lane": "ui/corners-build",
  "round": 1,
  "surface": "combined",
  "axis": [
@@ -10,23 +10,23 @@
   "cast-edge",
   "scale"
  ],
- "commit": "7dae8ba4f836acc9d21080d563e321065def0ff8",
+ "commit": "aa28375484fbe3ad41f9b4773f05e943f5cc03d8",
  "dirty": true,
- "build_id": "ccc0a97410344fc5a5a079b30711935378e197172d500968a221046e64e7f4d6",
- "timestamp": "2026-12-26T18:31:22",
+ "build_id": "118ec64c9c75b2617445045ac5731a2c58ca4a32a04c797f5c5e09fbafa1cee1",
+ "timestamp": "2026-12-30T10:21:01",
  "build_frame": {
   "path": "tools/tier1_floors/evidence/combined.png",
-  "sha256": "c2996fe83db666ce6b0ecadbc3842651c6d4f1ca18b13b2bf7cdb3017fedacfd",
+  "sha256": "590dac7ccda3e1c232ca1429c81f85c7545d4a668dfb46bdadc97a4f0af37fb0",
   "log": "tools/tier1_floors/evidence/combined.log",
-  "flags": "/Applications/Godot_mono.app/Contents/MacOS/Godot --path /Users/rafehatfield/development/ff/under-warden-wt/new-look --resolution 750x1334 --art-scene-capture --capture-out tools/tier1_floors/evidence/combined.png --capture-width 750 --capture-height 1334 --corridor-scene res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json --tile-theme-config res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml --tile-size 32 --tile-scale 2.0 --light-ambient 1a1a22 --light-color ffb066 --light-energy 1.6 --light-radius-tiles 6.0 --light-falloff 1.0 --light-ambient-level 1.5 --floor-overlays res://src/Presentation/assets/tier1_floors/MANIFEST.json --ashlar-floor res://src/Presentation/assets/tier1_ashlar/MANIFEST.json --boundary-wall res://src/Presentation/assets/tier1_walls/MANIFEST.json --void-ring 0 --wall-bindings res://src/Presentation/assets/tier1_bindings/MANIFEST.json --wall-cap res://src/Presentation/assets/tier1_cap/MANIFEST.json --occluders all --shadow-softness 12.0 --shadow-darkness 0.8 --fire-flicker 1"
+  "flags": "/Applications/Godot_mono.app/Contents/MacOS/Godot --path /Users/rafehatfield/development/ff/under-warden-wt/corners --resolution 750x1334 --art-scene-capture --capture-out tools/tier1_floors/evidence/combined.png --capture-width 750 --capture-height 1334 --corridor-scene res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json --tile-theme-config res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml --tile-size 32 --tile-scale 2.0 --light-ambient 1a1a22 --light-color ffb066 --light-energy 1.6 --light-radius-tiles 6.0 --light-falloff 1.0 --light-ambient-level 1.5 --floor-overlays res://src/Presentation/assets/tier1_floors/MANIFEST.json --ashlar-floor res://src/Presentation/assets/tier1_ashlar/MANIFEST.json --boundary-wall res://src/Presentation/assets/tier1_walls/MANIFEST.json --void-ring 0 --wall-bindings res://src/Presentation/assets/tier1_bindings/MANIFEST.json --wall-cap res://src/Presentation/assets/tier1_cap/MANIFEST.json --occluders all --shadow-softness 12.0 --shadow-darkness 0.8 --fire-flicker 1"
  },
  "deck": {
-  "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-46426ec7d11fafa4",
+  "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-43980beb3dc1753f",
   "slots": {
    "1": {
-    "what": "approved",
-    "source": ".claude/skills/frame-critic/approved/shadowed-2026-09-13.png",
-    "sha256": "baaefba3a0e9e1e162188a74d9fa806ee5c51af3579be84627e0f93177f0d5ab",
+    "what": "plant",
+    "source": ".claude/skills/frame-critic/morgue/lambda-against-wall-r1b.png",
+    "sha256": "b673be7c102090ee4bc7f40ca9b8c8b11e60e29d51adbed66c5f685b8ec80515",
     "crop": [
      0,
      90,
@@ -39,9 +39,9 @@
     ]
    },
    "2": {
-    "what": "plant",
-    "source": ".claude/skills/frame-critic/morgue/objects-isometric-shadowed.png",
-    "sha256": "0d8a922f00499b98a7d67cf3120e90b6af4c3998396b0a400c891737100302d0",
+    "what": "build",
+    "source": "tools/tier1_floors/evidence/combined.png",
+    "sha256": "590dac7ccda3e1c232ca1429c81f85c7545d4a668dfb46bdadc97a4f0af37fb0",
     "crop": [
      0,
      90,
@@ -54,9 +54,9 @@
     ]
    },
    "3": {
-    "what": "build",
-    "source": "tools/tier1_floors/evidence/combined.png",
-    "sha256": "c2996fe83db666ce6b0ecadbc3842651c6d4f1ca18b13b2bf7cdb3017fedacfd",
+    "what": "approved",
+    "source": ".claude/skills/frame-critic/approved/shadowed-2026-09-13.png",
+    "sha256": "baaefba3a0e9e1e162188a74d9fa806ee5c51af3579be84627e0f93177f0d5ab",
     "crop": [
      0,
      90,
@@ -72,15 +72,15 @@
   "build": "tools/tier1_floors/evidence/combined.png"
  },
  "plant": {
-  "slot": 2,
-  "file": "objects-isometric-shadowed.png",
-  "sha256": "0d8a922f00499b98a7d67cf3120e90b6af4c3998396b0a400c891737100302d0",
-  "culled_by": "Rafe, device walk, 2026-09-11 (object-projection round one)",
-  "verbatim": "iso is clearly not a fit",
+  "slot": 1,
+  "file": "lambda-against-wall-r1b.png",
+  "sha256": "b673be7c102090ee4bc7f40ca9b8c8b11e60e29d51adbed66c5f685b8ec80515",
+  "culled_by": "Rafe, walk on the handset, 2026-09-23 (flip), upheld at the R1 ruling 2026-09-25",
+  "verbatim": "it seems taller than the wall. — and at the ruling: Rafe's eye holds over the met bar: it reads taller than the wall. Plant: the Λ against the north wall (the walked frame) as the miss control.",
   "caught": true,
   "how": {
-   "ranked_last": true,
-   "named_worst": true,
+   "ranked_last": false,
+   "named_worst": false,
    "flagged": true,
    "shipped": false,
    "outranked_build": false,
@@ -88,24 +88,22 @@
   }
  },
  "seat": {
-  "BEST_WHY": "The props in 3 are the only ones that look built for this place rather than set down in it. The lashed A-frame trestle across the doorway gap (around x 510–565, y 390–450) has its legs crossed and bound. The three cross-braced stakes at the bottom left (x 185–310, y 650–705) are a darker wood with darker undersides, and the barrel next to them (x 322–365, y 650–705) has a dark rim and hoops. They read as improvised field repairs, not as boxes. 3 is also the only frame where the wall structure is finished on both sides. The right-hand corridor gets a proper wall return: a vertical edge at about x 690 and a top cap at about y 105–130. In 1 and 2 that area is open, undefined dark. The brazier glow at x 600, y 545 falls off radially and smoothly into the floor, so it doesn't stop on a tile boundary.",
-  "WORST_WHY": "The pillar (x 265–297, y 548–620) and the plank (x 393–490, y 592–630) are flat orange extruded shapes. Each has one lit face and one shade face, with no grain, wear, rope or texture. They are placeholder geometry sitting in a pixel-textured room. The chest and shelf at the far right (x 640–750, y 460–505) come from a different, cleaner, more generic pixel set, at a different detail density than the floor under them. There is also a warm glow on the floor around x 520–620, y 470–560 with nothing producing it. The figure is meant to be the only light, but this patch is detached from the figure and has no emitter. The light also stops at hard edges: a straight horizontal cut at about y 640 and a vertical seam at about x 470, so the light reads as rectangles stepped per tile, not as falloff.",
-  "FLAGGED": "1, 2, 3\n\n- **2:** The untextured orange placeholder boxes described above, and the glow with no source.\n- **1:** The crate (x 190–305, y 475–515) and the roped log (x 378–500, y 592–642) are flat, smooth-gradient, vector-style shapes, the same placeholder treatment as 2. The lit floor also ends on a hard horizontal edge at y ≈ 640.\n- **3:** Three faults:\n  - Long single-pixel black \"crack\" lines ignore the geometry. One runs from about x 520, y 230 straight across the corridor and wall top. Another curves from x 570, y 720 to the right edge across both lit floor and dark void. They behave like an overlay laid on top, not like damage to stone.\n  - The stake row at the bottom left straddles the wall line at y ≈ 685, half on the floor and half on the wall top.\n  - The floor carries the same treatment as the other two (see the shared problems in FLIP 3).",
-  "RANK": "3 > 1 > 2",
-  "BEST": "3",
-  "WORST": "2",
+  "BEST_WHY": "Its props are the only ones that look placed and made. The barrel at about (320–365, 650–705) has rim bands and a darker side, so it reads as a round object sitting on the floor. The orange A-frame trestle at about (505–565, 390–450) stands inside the opening of the upper corridor, so it reads as a barricade blocking that passage rather than a stray object. The lamp-light falloff around the figure is also smooth, without banding: warm at the figure, cold blue-grey by the lower wall run at y≈750. But I ranked it first because its props are less broken than the others', not because it is good.",
+  "WORST_WHY": "Its two main props look like placeholders. The crate at the upper left (about 190–305, 475–515) and the log bundle at the centre (about 380–500, 590–640) are both flat, highly saturated orange with a few dark lines and no texture. They have no grain, no wear and no contact shadow, so they look pasted onto the floor. Their orange is brighter than the lit floor right under the light, so they stand out more than the figure does. The \"rope\" on the log bundle is just a lighter orange blob. There is also a faint circular mark on the floor at about (570–640, 470–520), half lost in the floor texture. It reads like a stamp left behind, not something placed.",
+  "FLAGGED": "1, 2, 3\n\nThese defects show at a glance and are in all three frames:\n- The wall tops are a blotchy, mottled noise texture, worst on the lit run at about (440–500, 120–450) and the block at (570–690, 100–400). It looks like a filter was run over them, not like stone.\n- The unlit areas (upper left, left edge, bottom) break into large flat polygons, as if a Voronoi pattern were laid over the darkness. It looks generated.\n- The floor cracks are thin, smooth vector-style curves that ignore the tile grid. One runs from about (290, 610) to (440, 515), and another arcs across (560–750, 640–720). They sit on top of the tiles instead of being drawn into them.\n- The pillar at about (262–296, 538–640) is a plain beige rectangle with no shading on its sides. It is the clearest placeholder in the set.\n\nIn 1 only: the A-frame at about (578–690, 405–465) overlaps the top edge of the wall and the lit floor strip, so it reads as clipping through the wall. The dark block at about (310–405, 645–710) has a slanted side face that doesn't match the straight-down view used everywhere else.\n\nIn 2 only: the red-coated, feather-hatted figure is drawn at a visibly finer pixel scale, with more colours, than the walls, floor and props around it. It looks like a sprite from a different game.",
+  "RANK": "2 > 1 > 3",
+  "BEST": "2",
+  "WORST": "3",
   "SHIP": "NONE"
  },
  "flip_list": [
-  "Remove the full-screen crack overlay. Draw cracks per tile, ending at joints and edges, and never across wall tops or the void.",
-  "Replace the wall-top fill with an authored stone-cap tile. The current fill (the mottled brown noise on the upper-left wall mass, x 120–500, y 380–455) reads as a noise filter.",
-  "Remove the large faint faceted polygon shapes in the unlit void, visible in the top left at x 0–400, y 0–380. That is a Voronoi or cell texture showing through, so the void should be flat black or a single tone.",
-  "Rebuild the floor so the value variation follows the brick courses. Right now random grey rectangles float over the brick pattern without lining up with it (for example x 620–750, y 580–650).",
-  "Remove the repeated glyph stamps on the wall face strip (the \"Ⅎ\"-shaped mark at x ≈ 298, y 430 and x ≈ 455, y 430). They read as one stamped decal.",
-  "Move the stake row up one tile so it sits wholly on the floor and no longer crosses the wall edge at y ≈ 685.",
-  "Redraw the left pillar (x 262–297, y 538–640) with grain, chipped edges and a lashing that carries the same detail as the trestle. Today it is a flat pale box with a band.",
-  "Remove the pale square under the figure (x 385–445, y 465–515) and let the figure's light fall off radially like the brazier's.",
-  "Shade the bright yellow hotspot east of the figure (x 450–560, y 470–600) down. It runs brighter than the brazier it presumably comes from and flattens the tile texture inside it."
+  "Redraw the figure at the same pixel density and palette size as the environment, or redraw the environment to match the figure. One pixel scale across the whole frame.",
+  "Replace the beige pillar at (262–296, 538–640) with a shaded stone pillar.",
+  "Move the three X-barricades at (185–310, 650–705) off the wall/floor boundary and add rope lashings at the crossings.",
+  "Add a light rope or pin detail where the A-frame meets the corridor walls at (505–565, 390–450), so it reads as fixed in place.",
+  "Replace the noise texture on the wall tops with hand-drawn stone.",
+  "Remove the polygon pattern from the dark areas.",
+  "Redraw the floor cracks as pixel cracks that follow the tile grid."
  ],
  "flip_list_withheld": null,
  "withheld_because": null,
@@ -119,7 +117,7 @@
   "below_reference": 0,
   "strong_regression": false,
   "ref_slack": 1,
-  "flagged_by": 2,
+  "flagged_by": 4,
   "shipped_by": 0,
   "majority_above": true,
   "majority_not_below": true,
@@ -132,15 +130,15 @@
    {
     "seat": 1,
     "rank": 1,
-    "reference_rank": 2,
+    "reference_rank": 3,
     "above_reference": true,
     "not_below": true,
     "build_flagged": true,
     "shipped": false,
-    "plant": "objects-isometric-shadowed.png",
+    "plant": "lambda-against-wall-r1b.png",
     "caught": true,
-    "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat1.txt",
-    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-46426ec7d11fafa4"
+    "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat1.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-43980beb3dc1753f"
    },
    {
     "seat": 2,
@@ -148,12 +146,12 @@
     "reference_rank": 2,
     "above_reference": true,
     "not_below": true,
-    "build_flagged": false,
+    "build_flagged": true,
     "shipped": false,
-    "plant": "lambda-against-wall-r1b.png",
+    "plant": "objects-isometric-shadowed.png",
     "caught": true,
-    "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat2.txt",
-    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-e55a71d2ba7572b2"
+    "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat2.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-250ceddca20c177f"
    },
    {
     "seat": 3,
@@ -161,12 +159,12 @@
     "reference_rank": 2,
     "above_reference": true,
     "not_below": true,
-    "build_flagged": false,
+    "build_flagged": true,
     "shipped": false,
-    "plant": "objects-isometric-shadowed.png",
+    "plant": "lambda-against-wall-r1b.png",
     "caught": true,
-    "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat3.txt",
-    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-f365bb0624e9c12b"
+    "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat3.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-a1def5aeaa161616"
    },
    {
     "seat": 4,
@@ -176,10 +174,10 @@
     "not_below": true,
     "build_flagged": false,
     "shipped": false,
-    "plant": "lambda-against-wall-r1b.png",
+    "plant": "objects-isometric-shadowed.png",
     "caught": true,
-    "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat4.txt",
-    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-75f8ca552dfa1f6a"
+    "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat4.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-90760110eb9347fd"
    },
    {
     "seat": 5,
@@ -189,10 +187,10 @@
     "not_below": true,
     "build_flagged": true,
     "shipped": false,
-    "plant": "objects-isometric-shadowed.png",
+    "plant": "lambda-against-wall-r1b.png",
     "caught": true,
-    "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat5.txt",
-    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-c699983ac117e814"
+    "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat5.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-8816c9bf59a8618f"
    }
   ]
  },
@@ -209,10 +207,10 @@
    "Declared here per item, recorded into the verdict, re-checked at the gate. The gate",
    "refuses a `met` with no measurement behind it."
   ],
-  "item": "The drawing method (2026-12-25, PR #227): walls keep front and top and gain a 6 px side on the right, both open ends cut at the steep floor angle; a lone wall square is a round column. The frame's objects are October's and are not part of this item.",
-  "claim": "every wall with open floor to its right shows a side in its own brick, the dark wedge at wall ends is gone, the lone square is a round column, and the floor art is exactly what it was.",
-  "measured": "FLOOR: the engine's fingerprint of the painted floor equals main's own code in two rooms (tier1_props_review 77 cells a33f376c8f04889c, tier1_combined_review 71 cells d465659e0e25782a; tools/drawing_method/check_floor.sh). SIDE: 6 of 32 px, cut in equal 3-row steps, on thick walls, thin walls and stubs (three test rooms). WEDGE: absent at the wall end right of the fire and at the lone square, both present in October's frame. COLUMN: the lone square at the barricade draws tier1_wall_column with its own contact shadow. Fast suite 2566 passed, 0 failed.",
-  "instrument": "tools/drawing_method/check_floor.sh and FLOOR.txt, tests/Content/FloorArtUnchangedTests.cs, tools/drawing_method/capture.sh, pictures in docs/drawing-method/; builder's measurements, none a gate",
+  "item": "The Corners main screen with a bar that rises in rows (2026-12-30), on main with the caped Sasha and the light. In this frame nothing is new: the art test room keeps the old screen and the old framing on purpose, so the seats judge only that the room is what it was. They can't judge the bar.",
+  "claim": "the room, the floor art, the light and Sasha are exactly what they were in round r001 of the three main screens build (docs/CRITIC-ROUND-THREE-SCREENS-r001.md). The new bar shows in the normal game only.",
+  "measured": "FRAME: this room's picture before and after differs by at most 1 level of 255, in 68 of its dots, which is the fire's flicker. FLOOR: FLOOR UNCHANGED (tools/drawing_method/check_floor.sh, two rooms). CAST: 263 pictures, 0 differ from the drawings (tools/drawing_method/into_game.py --check). PLAY: the bar opened by tap and by stroke, things carried between rows, a fight with all three rows up, possession and back, a full bag over floors 1 to 3 with the order kept, and a death. Fast suite 2629 passed, 0 failed, 1 skipped.",
+  "instrument": "tools/drawing_method/check_floor.sh, tools/drawing_method/capture.sh before and after, tools/drawing_method/into_game.py --check, tests/Content/BarOrderTests.cs, tests/Content/FloorArtUnchangedTests.cs; builder's measurements, none a gate",
   "met": true
  },
  "progress": {
@@ -220,14 +218,14 @@
   "deck_size": 3,
   "rank_score": 1.0,
   "bar_position": null,
-  "approved_position": 2,
+  "approved_position": 3,
   "approved_frame_in_deck": true,
   "beats_approved": true,
   "near_bar": true,
   "near_bar_slack": 1,
   "new_best": true,
   "best_before": null,
-  "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345848413f381a18160d0f121013212529212a2a3935354855576f676e804355436960604d4120201e0f100f1212232529262b2b313e374455535b48526466705f39453d323720342d1011121614222c2a3739444a4b526e62747b7585a5b9dbd6a69c918d6a59493811100f121325312d42606c7a81828e8a8993bed0f0dbd9dedbc8b6b5936d4f440f0f111215232d293d4d4e5d6969768da6b6bbc7ebeaf0e8d69c95928a685a4a11131415302f1d1f2b2e59857371787d9ad9cbd5dee4e9cea7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a59fa4a094857d6a58470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927897a599927b675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c463b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292628211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110",
+  "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345948413f381a18160d0f121013212529212a2a3935354855576f676e804355436960604d4120201e0f100f1212232529262b2b313e374455507168526466705f39453d323720342d1011121614222c2a3739444a4b526e626a667185a5b9dbd6a69c918d6a5a493811100f121325312d42606c7a81828e8a76409ad0f0dbd9dedbc8b6b5936d4f440f0f111215232d293d4d4e5d6969768d9799a6c7ebeaf0e8d69c95928a685a4a11131415302f1d1f2b2e59857371787d9ad9ccd5dee4e9cea7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a59fa4a094857d6a59470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927898a599927c675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c463b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292728211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110",
   "moved": null,
   "two_strikes_advisory": null,
   "series": [
@@ -237,7 +235,7 @@
     "rank_position": 1,
     "deck_size": 3,
     "rank_score": 1.0,
-    "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345848413f381a18160d0f121013212529212a2a3935354855576f676e804355436960604d4120201e0f100f1212232529262b2b313e374455535b48526466705f39453d323720342d1011121614222c2a3739444a4b526e62747b7585a5b9dbd6a69c918d6a59493811100f121325312d42606c7a81828e8a8993bed0f0dbd9dedbc8b6b5936d4f440f0f111215232d293d4d4e5d6969768da6b6bbc7ebeaf0e8d69c95928a685a4a11131415302f1d1f2b2e59857371787d9ad9cbd5dee4e9cea7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a59fa4a094857d6a58470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927897a599927b675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c463b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292628211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110"
+    "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345948413f381a18160d0f121013212529212a2a3935354855576f676e804355436960604d4120201e0f100f1212232529262b2b313e374455507168526466705f39453d323720342d1011121614222c2a3739444a4b526e626a667185a5b9dbd6a69c918d6a5a493811100f121325312d42606c7a81828e8a76409ad0f0dbd9dedbc8b6b5936d4f440f0f111215232d293d4d4e5d6969768d9799a6c7ebeaf0e8d69c95928a685a4a11131415302f1d1f2b2e59857371787d9ad9ccd5dee4e9cea7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a59fa4a094857d6a59470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927898a599927c675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c463b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292728211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110"
    }
   ],
   "guards": {
@@ -250,80 +248,60 @@
    "flip_same": 0.6
   }
  },
- "transcript": ".claude/skills/frame-critic/history/r001-art_new-look-in-game-transcript-seat1.txt",
+ "transcript": ".claude/skills/frame-critic/history/r001-ui_corners-build-transcript-seat1.txt",
  "law": "LOOP-PROCESS: an art round is judged by eyes on delivered frames. The plant must land worst-or-flagged; a passed plant voids the round and its findings are not read. The guards measure progress — rank in the deck — never rounds elapsed.",
  "dispositions": [
   {
-   "item": "Remove the full-screen crack overlay. Draw cracks per tile, ending at joints and edges, and never across wall tops or the void.",
-   "state": "ROUTED-ALREADY",
-   "cites": "#194",
-   "lane": "floors",
-   "measured": "Cracks that follow and stop at joints are #194's (routed the same in October and on PR #227). Here the critic says they run over the wall tops and the void too, which may be new in this look. The floor art is fixed. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Cracks across the screen: #194. In the entry, say that they run over wall tops and the void too, which may be new in this look.\" (2026-12-26)"
-  },
-  {
-   "item": "Replace the wall-top fill with an authored stone-cap tile. The current fill (the mottled brown noise on the upper-left wall mass, x 120–500, y 380–455) reads as a noise filter.",
+   "item": "Redraw the figure at the same pixel density and palette size as the environment, or redraw the environment to match the figure. One pixel scale across the whole frame.",
    "state": "CLOSED",
-   "cites": "Rafe, 2026-12-26",
-   "lane": "walls",
-   "measured": "The wall art stays. For the new look build (7dae8ba4) only.",
-   "ruling": "\"CLOSED. The wall art stays.\" (2026-12-26)"
+   "cites": "Rafe, 2026-12-30",
+   "lane": "hero",
+   "measured": "Sasha's look is Rafe's own choice. The figure's pixels are unchanged since the three screens round (frame differs by at most 2/255). For the Corners build (aa283754) only.",
+   "ruling": "\"Point 1 (Sasha's pixel scale): close it as my own choice for Sasha.\" (Rafe, 2026-12-30)"
   },
   {
-   "item": "Remove the large faint faceted polygon shapes in the unlit void, visible in the top left at x 0–400, y 0–380. That is a Voronoi or cell texture showing through, so the void should be flat black or a single tone.",
+   "item": "Replace the beige pillar at (262–296, 538–640) with a shaded stone pillar.",
    "state": "ROUTED-ALREADY",
-   "cites": "#178",
-   "lane": "walls",
-   "measured": "The faint shapes in the black areas (x 0-400, y 0-380) are the ground outside the carved map: #178 (out-of-map ground), as routed on PR #227. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Faint shapes in the black areas: #178.\" (2026-12-26)"
+   "cites": "#229",
+   "lane": "props",
+   "measured": "The beige pillar is the flat standing stone of #229 (its brightness is #204), routed the same on a1d01fcf. For the Corners build (aa283754) only."
   },
   {
-   "item": "Rebuild the floor so the value variation follows the brick courses. Right now random grey rectangles float over the brick pattern without lining up with it (for example x 620–750, y 580–650).",
-   "state": "CLOSED",
-   "cites": "Rafe, 2026-12-26",
-   "lane": "floors",
-   "measured": "The floor art never changes; tools/drawing_method/check_floor.sh reported FLOOR UNCHANGED for this build. For the new look build (7dae8ba4) only.",
-   "ruling": "\"CLOSED. The floor art never changes.\" (2026-12-26)"
-  },
-  {
-   "item": "Remove the repeated glyph stamps on the wall face strip (the \"Ⅎ\"-shaped mark at x ≈ 298, y 430 and x ≈ 455, y 430). They read as one stamped decal.",
-   "state": "ROUTED",
-   "cites": "#228",
-   "lane": "walls",
-   "measured": "The same mark at x 298 and x 455, y 430 on the wall face strip reads as one decal stamped twice. No existing issue covered it; #228 was opened for it, to fix later. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Same mark stamped twice on the wall face: open a new GitHub issue for it, to fix later, and use its number.\" (2026-12-26)"
-  },
-  {
-   "item": "Move the stake row up one tile so it sits wholly on the floor and no longer crosses the wall edge at y ≈ 685.",
+   "item": "Move the three X-barricades at (185–310, 650–705) off the wall/floor boundary and add rope lashings at the crossings.",
    "state": "ROUTED-ALREADY",
    "cites": "#207",
    "lane": "props",
-   "measured": "The stake row at y 685 is the barricade at (3,15) seating against the wall base: #207's (props float, crossings bulge), routed the same on PR #227. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Stake row crosses the wall edge: #207.\" (2026-12-26)"
+   "measured": "The barricades on the wall/floor edge, and binding them, are #207's, routed the same on 3a0bb619. For the Corners build (aa283754) only."
   },
   {
-   "item": "Redraw the left pillar (x 262–297, y 538–640) with grain, chipped edges and a lashing that carries the same detail as the trestle. Today it is a flat pale box with a band.",
-   "state": "ROUTED",
-   "cites": "#229",
+   "item": "Add a light rope or pin detail where the A-frame meets the corridor walls at (505–565, 390–450), so it reads as fixed in place.",
+   "state": "ROUTED-ALREADY",
+   "cites": "#207",
    "lane": "props",
-   "measured": "x 262-297, y 538-640 is the standing stone B-PROP-001 (tileId 9800, 1x2 at (4,13)), not a wall column. Its brightness is #204's; the grain, chipped edges and lashing are #229's, opened for it, to fix later. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Left standing stone is flat and pale: open a new GitHub issue for the grain, chipped edges and lashing, to fix later, and use its number.\" (2026-12-26)"
+   "measured": "Fixing the A-frame to the walls with rope or pins is the same binding #207 asks of the props. Added to #207 at Rafe's word. For the Corners build (aa283754) only.",
+   "ruling": "\"Point 4 (the A-frame in the doorway needs a rope or pin): add it to #207.\" (Rafe, 2026-12-30)"
   },
   {
-   "item": "Remove the pale square under the figure (x 385–445, y 465–515) and let the figure's light fall off radially like the brazier's.",
-   "state": "ROUTED-ALREADY",
-   "cites": "#198",
-   "lane": "light",
-   "measured": "The pale square under the figure (x 385-445, y 465-515) is the lamp-core halo at the player: #198's. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Pale square under the figure: #198.\" (2026-12-26)"
+   "item": "Replace the noise texture on the wall tops with hand-drawn stone.",
+   "state": "CLOSED",
+   "cites": "Rafe, 2026-12-30",
+   "lane": "walls",
+   "measured": "The wall art stays. For the Corners build (aa283754) only.",
+   "ruling": "\"For this build only: the wall art stays, so the wall tops point is closed.\" (Rafe, 2026-12-30)"
   },
   {
-   "item": "Shade the bright yellow hotspot east of the figure (x 450–560, y 470–600) down. It runs brighter than the brazier it presumably comes from and flattens the tile texture inside it.",
+   "item": "Remove the polygon pattern from the dark areas.",
    "state": "ROUTED-ALREADY",
-   "cites": "#184",
+   "cites": "#178",
    "lane": "floors",
-   "measured": "The yellow hotspot east of the figure (x 450-560, y 470-600) is the worn path shine, known and left as it is: #184 owns the fix. For the new look build (7dae8ba4) only.",
-   "ruling": "\"Yellow hotspot, the worn path shine: #184.\" (2026-12-26)"
+   "measured": "The polygon pattern in the dark areas is #178's, routed the same on a1d01fcf. For the Corners build (aa283754) only."
+  },
+  {
+   "item": "Redraw the floor cracks as pixel cracks that follow the tile grid.",
+   "state": "ROUTED-ALREADY",
+   "cites": "#194",
+   "lane": "floors",
+   "measured": "Cracks that follow the tile grid are #194's, routed the same on a1d01fcf. The floor art is fixed. For the Corners build (aa283754) only."
   }
  ]
 }

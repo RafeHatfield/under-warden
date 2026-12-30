@@ -1,0 +1,39 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+BEST_WHY: In 3 the prop placement makes sense as soldiers' work. An A-frame brace stands across the mouth of the north corridor (about x 505–565, y 395–450), and a row of three X-braces plus a barrel sits on the bottom wall line (about x 185–365, y 650–705). They read as a barricade built where the line has to hold, not as scattered decoration. The corridor walls in 3 also have a thin, lit inner edge at about x 490–500 and x 685–695, so you can see where the wall top ends and the corridor floor begins. In 1 and 2 that boundary is a soft smear. The figure is the only sprite in the set with a dark outline and several values in the coat (red body, darker red folds, grey cape, white plume), so it holds up against the busy floor. 3 still has the same set-wide faults listed below, and it is not shippable.
+
+WORST: 2
+WORST_WHY: 2 mixes two projections. The block jutting into the south of the room (about x 310–405, y 645–710) has a dark slanted face on its right side, at x 375–405. The corridor walls have similar slanted dark side faces at about x 505–535, y 395–450 and x 695–725, y 100–450. These are oblique extrusions in a frame that is otherwise drawn straight from above, and nothing else in the frame has a side face. The A-frame trestle on the right (about x 580–690, y 405–465) sits on the wall top, which is solid rock, not on floor. It reads as a sprite dropped on the wrong layer. The three X-braces at the bottom left straddle the wall edge, half on the wall and half on the floor.
+
+FLAGGED: 1, 2, 3
+- All three: thin, smooth, anti-aliased black curves run across tile edges, wall tops and the empty dark area alike. You can see them crossing the wall top in the upper middle (about x 520–560, y 200–300), the long arc in the lower right (x 570–750, y 640–720), and the diagonal across the lit floor near the pillar (x 300–450, y 510–620). They are vector strokes on top of pixel art, ignore the grid and the walls, and read as a filter pass.
+- All three: the dark rock area in the upper left is cut into large, faint, flat-shaded polygons with straight edges (about x 0–440, y 0–390). It looks like a generated Voronoi fill, not drawn rock.
+- All three: the wall tops are a blotchy, out-of-focus yellow-brown noise (for example x 440–500, y 70–420). Its texture is much larger and softer than the crisp 1-pixel detail of the figure and props, so two resolutions are stacked in one frame.
+- All three: the floor tiles are each stamped with the same small scratchy hatch marks, so the floor reads as one texture repeated per tile.
+- 2: the projection break described above.
+- 3: the brightest patch of floor is at about x 450–560, y 470–580, a tile or two to the right of the figure, which stands in comparatively dull light at x 385–435, y 470–515. The figure is supposed to carry the only light, so the light is visibly not coming from it.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the vector crack strokes with hard-edged pixel cracks, 1 pixel wide, that follow mortar joints and stop at wall edges. No anti-aliasing, and no cracks on wall tops or the empty dark area.
+- Replace the polygon fill in the dark rock area with a flat near-black or a sparse hand-placed rock texture. No straight-edged faceted cells.
+- Redo the wall-top texture at the same pixel density as the sprites. Stone courses with a deliberate 3–4 value ramp, not blurred noise.
+- Add a 1-pixel lit edge where each wall top meets the floor, as 3 has on its corridor walls. That separates the solid area from the walkable one.
+- Repaint the crate (about x 190–305, y 475–515) and the lashed timbers (about x 380–500, y 590–640). They are flat orange with one highlight tone. Give them wood grain, darker end-grain, rope with its own value range, wear and dirt, and pull the saturation down to match the cold, dry tone.
+- Make the hatch marks vary from tile to tile: different stroke counts and directions, and some tiles left clean.
+- Remove the per-tile flat bright squares around the figure (about x 365–450, y 470–580). Light the floor with one continuous falloff, or with a stepped falloff that is the same everywhere.
+
+FLIP 2:
+- Remove the slanted side faces at x 375–405 (south block) and on the corridor walls (x 505–535 and x 695–725), or commit the whole frame to one oblique projection. Do not mix them.
+- Move the A-frame trestle off the wall top (about x 580–690, y 405–465) onto floor, for example across the corridor mouth as in 3.
+- Line the X-braces up with the floor tiles at the bottom left (x 185–310, y 650–705) instead of straddling the wall edge.
+- Apply every item from FLIP 1 that covers the crack strokes, the polygon rock fill, the wall-top texture, the wall-top lit edge, the hatch repetition and the per-tile bright squares.
+
+FLIP 3:
+- Recentre the light falloff on the figure (about x 410, y 490). The brightest patch is now one to two tiles east of it.
+- Apply every item from FLIP 1 that covers the crack strokes, the polygon rock fill, the wall-top texture and the hatch repetition.
+- Carry the lit wall edge already on the corridor walls (x 490–500, x 685–695) around the room's top wall at y ~425 and the west wall at x ~180. At present those edges are soft and the treatment is inconsistent.
+- Give the barrel (about x 320–365, y 650–705) and the X-braces some wear: repair lashings, pins and scuffed ends. They are currently clean, uniform shapes, while the fiction calls for repairs that are endless and ugly.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

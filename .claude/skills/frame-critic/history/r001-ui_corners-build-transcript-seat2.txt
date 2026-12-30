@@ -1,0 +1,42 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+BEST_WHY: The props are the only ones in the set that carry the fiction and look made rather than placed. The sawhorse barricade sits in the doorway at top centre where the vertical corridor meets the room. It is two crossed timbers with a cross-bar, it has its own cast shadow, and it fills the gap on the grid exactly, so it reads as somebody blocking a door. Along the bottom-left wall, the three X-frame stakes and the bound drum beside them are spaced unevenly and lean at slightly different angles, so they read as hand-set rather than stamped. The figure is the most finished sprite in the set: it has a separate cape silhouette, a light rim on the right shoulder, and a value step between coat and belt. The inner wall edges have a thin dark rim (the vertical wall at x≈495 and the right wall at x≈690), so wall top and floor are clearly separated, which neither of the other frames does.
+
+WORST: 2
+WORST_WHY: The pillar at left-centre (x≈265–295, y≈550–620) and the long plank at bottom-centre (x≈395–490, y≈590–630) are flat, saturated orange boxes. Each has one lighter top face, one darker side face, no grain, no binding, no wear and no outline. They look like grey-box blockout objects with a colour swatch applied. They are also the brightest and most saturated things in the frame, so they draw the eye ahead of the figure. Next to them, the chest and bookshelf at top right and the barrel at x≈600 are detailed, outlined RPG sprites with metal banding, so two finishing levels sit side by side. A treasure chest is also the one object here that suggests loot and adventure. A warm glow sits on the floor around x≈520–620, y≈470–560 with no visible source.
+
+FLAGGED: 1, 2, 3
+
+The fault shared by all three: thin, solid black hairline "cracks" are laid over the whole map without regard to what is under them. One runs from the left wall (x≈235, y≈580) up and right across a dozen floor tiles to about x≈440, y≈515. Another sweeps through the lower right (x≈570, y≈720 curving to x≈750, y≈650). The same kind of lines continue over the wall tops and into the unlit void. They have one width and one value along their whole length, they never follow a joint, and they never stop at an edge. They read as a vector overlay. The unlit void at top left and the wall tops (e.g. the column at x≈440–500, y≈70–420) show large faint polygon cells under a sponge-noise mottle, which reads as a procedural filter rather than stone.
+
+Specific to each frame:
+- 2 is flagged for the untextured orange placeholder blocks.
+- 3 is flagged because the light is not on the figure. The figure at x≈410, y≈480 stands in comparative shade, and the hottest floor is a tile or two to its right (x≈470–560, y≈480–560). The picture reads as the light coming from somewhere else.
+- 1 is flagged for the shared overlay fault. It also has a hard-edged, tile-stepped yellow block around the figure (x≈300–450, y≈460–545) where the light pool should fall off smoothly.
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the global black crack overlay. Draw cracks inside individual stones, and have each one start or end at a joint or chip. Taper them, and vary their value so they are lighter where the stone is lit. None should cross a tile boundary or a wall edge.
+- Replace the sponge-noise and polygon-cell texture on the wall tops with drawn masonry or packed rubble that has a readable unit size. Draw a defined dark rim where the wall top meets the floor, as frame 3 does.
+- Fill the unlit void with flat near-black, or a very low-contrast rock that has no visible polygon facets.
+- Smooth the light falloff around the figure. Interpolate per pixel, or use at least 4 sub-tile steps, so the bright area stops reading as a stack of hard yellow squares.
+- Repaint the lashed log bundle (centre-bottom) and the crate (top-left) at the floor's texture density: grain, split ends, a frayed rope wrap. Pull their saturation down toward the floor palette so they stop reading as smooth orange vectors.
+- Give the brazier at right a floor contact shadow, and stop the floor tiles around it from forming visible flat rectangles of colour.
+- Redraw the figure as a soldier in a worn, patched kit with a muted palette. The current chibi with a bright cyan helmet and a round shield has a comic register the tone doesn't support.
+
+FLIP 2:
+- Replace the orange pillar and the orange plank with finished sprites: timber with grain, driven pins, rope or hide lashings, and an outline that matches the chest and barrel. Bring their saturation below the figure's.
+- Remove the treasure chest, or swap it for something administrative or improvised: a strapped document crate, a stack of salvaged timber, or a coil of rope.
+- Either add a visible source for the warm floor glow at x≈520–620, or remove it.
+- All of the FLIP 1 items about the crack overlay, the wall-top texture, the polygon void and the tile-stepped light pool apply here unchanged.
+
+FLIP 3:
+- Re-centre the light on the figure so its brightest pixels fall on and around the sprite, and the floor to its right is lit less than the tile it stands on.
+- Remove the global black crack overlay, as in FLIP 1.
+- Replace the sponge-noise and polygon-cell texture on the wall tops, and flatten the polygon facets out of the void, as in FLIP 1.
+- Cut the floor tiles' random light and dark rectangles (very visible at x≈450–600, y≈560–620) down to small value shifts, so the floor stops looking like noise squares pasted over a brick grid.
+- Redraw the figure as one of the orc garrison. The red coat and white plumed hat read as a swashbuckler, which brings in the "adventurous" register the setting explicitly rules out. Keep the current sprite's level of shading and outline.
+- Add binding detail to the X-frame stakes at bottom left (rope wraps at the crossing, pin heads) to match the sawhorse in the doorway. At the moment they are plain crossed sticks.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
