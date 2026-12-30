@@ -24,6 +24,9 @@ public sealed class TileLayer
     /// </summary>
     public HashSet<(int X, int Y)> DarkTileKeys { get; } = new();
 
+    /// <summary>Called at the end of every <see cref="DungeonRenderer.UpdateVisibility"/>, for what depends on which squares have been seen.</summary>
+    public System.Action<GameMap>? SightChanged { get; set; }
+
     /// <summary>True for the new drawings, which stand in lamplight. False for the old ones, which were drawn at full brightness.</summary>
     public bool Lamplit { get; init; }
 
@@ -979,6 +982,7 @@ public sealed class DungeonRenderer
                 sprite.Visible = false;
             }
         }
+        layer.SightChanged?.Invoke(map);
     }
 
     // Programmatic shadow modulate for wall-adjacent Dark floor tiles when visible.

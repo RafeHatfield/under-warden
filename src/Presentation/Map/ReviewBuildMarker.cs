@@ -146,6 +146,9 @@ public sealed class ReviewBuildMarker
     public int? TileSize { get; private init; }
     public float? TileScale { get; private init; }
 
+    /// <summary>Tries on top of the approved look. Only the normal game's file has any (<see cref="GameLook"/>).</summary>
+    public LookChanges Changes { get; private init; } = LookChanges.None;
+
     private static ReviewBuildMarker? _cached;
     private static bool _looked;
 
@@ -186,7 +189,7 @@ public sealed class ReviewBuildMarker
     /// Read a file with a marker's keys. A review build's marker is one; the normal game's look
     /// (<see cref="GameLook"/>) is the other, and has no scene. Throws when a light value is missing.
     /// </summary>
-    public static ReviewBuildMarker? Read(string path)
+    public static ReviewBuildMarker? Read(string path, string? changes = null)
     {
             using var f = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
             if (f == null) return null;
@@ -257,6 +260,7 @@ public sealed class ReviewBuildMarker
                             ? ts.GetInt32() : (int?)null,
                 TileScale = root.TryGetProperty("tileScale", out var sc)
                             ? (float)sc.GetDouble() : (float?)null,
+                Changes = LookChanges.Read(root, changes),
             };
     }
 }

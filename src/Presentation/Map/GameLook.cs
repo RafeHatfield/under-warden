@@ -30,11 +30,12 @@ public sealed class GameLook
     }
 
     /// <summary>The look, or null with a line in the log: then the game draws config/tile_themes.yaml as it always did.</summary>
-    public static GameLook? TryLoad()
+    /// <param name="changes">Which of the look's changes to draw, for pictures (<see cref="LookChanges"/>). Null: what the file says.</param>
+    public static GameLook? TryLoad(string? changes = null)
     {
         try
         {
-            if (ReviewBuildMarker.Read(Path) is { } set) return new GameLook(set);
+            if (ReviewBuildMarker.Read(Path, changes) is { } set) return new GameLook(set);
             GD.PrintErr($"[Look] {Path} is missing: drawing the old look.");
         }
         catch (System.Exception ex)
@@ -83,6 +84,8 @@ public sealed class GameLook
         Report(LayFloor(bake));
         long floor = clock.ElapsedMilliseconds;
         Report(LayWalls());
+        _faded.Clear();
+        layer.SightChanged = _set.Changes.RockFade > 0 ? FadeRock : null;
         long walls = clock.ElapsedMilliseconds;
 
         string cast = _set.Occluders ?? "all";
@@ -91,12 +94,14 @@ public sealed class GameLook
         _lighting.AddFeatureOccluders(layer, gameView, cast);
         foreach (var (x, y) in layer.DoorOverlaySprites.Keys) DoorChanged(state.Map, x, y);
         _lighting.AddPropLights(state.Props, gameView);
+        Lift(state.Props, layer);
+        int glows = _lighting.AddGlows(state.Props, layer, gameView, _set.Changes.Glows);
         _lighting.ShadowSoftness = _set.ShadowSoftness ?? 12f;
         _lighting.ShadowDarkness = _set.ShadowDarkness ?? 0.8f;
         _lighting.FireFlicker = _set.FireFlicker ?? true;
 
         Report($"[Look] dressed {state.Map.Width}x{state.Map.Height}: floor {floor} ms, walls {walls - floor} ms, all {clock.ElapsedMilliseconds} ms, "
-               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows");
+               + $"{_lighting.OccluderCount} wall shadows, {_lighting.PropOccluderCount} object shadows, changes: {_set.Changes.Names} ({glows} glows)");
         return _lighting;
     }
 
@@ -120,6 +125,80 @@ public sealed class GameLook
         bool Near(int cx, int cy) => System.Math.Abs(cx - x) <= 2 && System.Math.Abs(cy - y) <= 2;
         Report(LayFloor(Occlusion(out _), Near));
         Report(LayWalls(Near));
+    }
+
+    /// <summary><see cref="LookChanges.Lift"/>: SelfModulate, because fog of war owns Modulate. The side goes along, the shade at the foot doesn't.</summary>
+    private void Lift(IReadOnlyList<PlacedProp> props, TileLayer layer)
+    {
+        if (_set.Changes.Lift.Count == 0) return;
+        foreach (var ((index, _), (node, _, _)) in layer.PropSprites)
+        {
+            if (!_set.Changes.Lift.TryGetValue(props[index].TileId, out float k) || node is not Sprite2D s) continue;
+            s.SelfModulate = new Color(k, k, k);
+            foreach (var child in s.GetChildren())
+                if (child is Sprite2D { Material: ShaderMaterial } side) side.SelfModulate = s.SelfModulate;
+        }
+    }
+
+    private readonly Dictionary<(int Gone, int Reach), Texture2D> _fades = new();
+    private readonly Dictionary<(int X, int Y), (Sprite2D Shade, int Gone)> _faded = new();
+
+    /// <summary>
+    /// <see cref="LookChanges.RockFade"/>: rock is drawn only beside floor, and only where the hero has been, so lit rock used to stop dead in a
+    /// straight line. Here its last pixels fade into the dark behind it, and the fade draws back as more is found. A shade laid over the
+    /// rock, unlit and in the background's own color: no picture changes. Runs once a turn, and touches only squares whose edge moved.
+    /// </summary>
+    private void FadeRock(GameMap map)
+    {
+        if (_paint == null || _layer == null) return;
+        foreach (var ((x, y), node) in _layer.TileSprites)
+        {
+            if (!map.IsExplored(x, y) || !_paint.IsWallTile(x, y) || node is not Sprite2D s) continue;
+            int gone = 0;
+            for (int i = 0; i < 9; i++)
+            {
+                int nx = x + i % 3 - 1, ny = y + i / 3 - 1;
+                if (i != 4 && (!_paint.InBounds(nx, ny) || !map.IsExplored(nx, ny)
+                               || (_paint.IsWallTile(nx, ny) && !ReviewLighting.TouchesFloor(_paint, nx, ny)))) gone |= 1 << i;
+            }
+            bool known = _faded.TryGetValue((x, y), out var was) && GodotObject.IsInstanceValid(was.Shade);
+            if (known ? was.Gone == gone : gone == 0) continue;
+            if (!known)
+            {
+                was.Shade = new Sprite2D { Name = "RockFade", Centered = s.Centered, ZIndex = 1, Material = Unlit,
+                                           TextureFilter = CanvasItem.TextureFilterEnum.Nearest };
+                s.AddChild(was.Shade);
+            }
+            // A wall that shows its front has only the upper half of its square for roof.
+            int reach = _set.Changes.RockFade;
+            if (_paint.InBounds(x, y + 1) && !_paint.IsWallTile(x, y + 1)) reach = System.Math.Min(reach, 14);
+            if (!_fades.TryGetValue((gone, reach), out var tex)) _fades[(gone, reach)] = tex = FadeTexture(gone, reach);
+            was.Shade.Texture = tex;
+            _faded[(x, y)] = (was.Shade, gone);
+        }
+    }
+
+    /// <summary>One square of dark that is full at the squares marked in <paramref name="gone"/> (3 by 3, row by row) and nothing
+    /// <paramref name="reach"/> pixels from them.</summary>
+    private static Texture2D FadeTexture(int gone, int reach)
+    {
+        const int T = 32;
+        var dark = RenderingServer.GetDefaultClearColor();
+        var img = Image.CreateEmpty(T, T, false, Image.Format.Rgba8);
+        for (int py = 0; py < T; py++)
+            for (int px = 0; px < T; px++)
+            {
+                float best = float.MaxValue;
+                for (int i = 0; i < 9; i++)
+                {
+                    if ((gone & (1 << i)) == 0) continue;
+                    float dx = (i % 3) switch { 0 => px + 0.5f, 2 => T - px - 0.5f, _ => 0f };
+                    float dy = (i / 3) switch { 0 => py + 0.5f, 2 => T - py - 0.5f, _ => 0f };
+                    best = System.Math.Min(best, Mathf.Sqrt(dx * dx + dy * dy));
+                }
+                img.SetPixel(px, py, dark with { A = 1f - Mathf.SmoothStep(0f, reach, best) });
+            }
+        return ImageTexture.CreateFromImage(img);
     }
 
     /// <summary>
@@ -150,11 +229,12 @@ public sealed class GameLook
     private string LayFloor(OcclusionBake bake, System.Func<int, int, bool>? only = null)
         => Tier1AshlarFloor.Apply(_layer!, _paint!, _set.AshlarFloor!,
                                   (x, y) => _plan.TryGetValue((x, y), out var inc) && inc.Channel != ChannelKind.None,
-                                  bake, only, _worn);
+                                  bake, only, _worn, _set.Changes.WornPath);
 
     private string LayWalls(System.Func<int, int, bool>? only = null)
         => Tier1BoundaryWall.Apply(_layer!, _paint!, _set.BoundaryWall!, _set.VoidChoice ?? 0,
-                                   _set.WallBindings, _set.WallCap, _set.VoidRing, only, _worn);
+                                   _set.WallBindings, _set.WallCap, _set.VoidRing, only, _worn,
+                                   _set.Changes.MarkSpacing);
 
     /// <summary>The families report in maps and tables, for review builds. The game logs their first line, and anything they refused.</summary>
     private static void Report(string text)
