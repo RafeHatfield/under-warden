@@ -195,10 +195,10 @@
       "Declared here per item, recorded into the verdict, re-checked at the gate. The gate",
       "refuses a `met` with no measurement behind it."
     ],
-    "item": "The drawing method (2026-12-25, PR #227): walls keep front and top and gain a 6 px side on the right, both open ends cut at the steep floor angle; a lone wall square is a round column. The frame's objects are October's and are not part of this item.",
-    "claim": "every wall with open floor to its right shows a side in its own brick, the dark wedge at wall ends is gone, the lone square is a round column, and the floor art is exactly what it was.",
-    "measured": "FLOOR: the engine's fingerprint of the painted floor equals main's own code in two rooms (tier1_props_review 77 cells a33f376c8f04889c, tier1_combined_review 71 cells d465659e0e25782a; tools/drawing_method/check_floor.sh). SIDE: 6 of 32 px, cut in equal 3-row steps, on thick walls, thin walls and stubs (three test rooms). WEDGE: absent at the wall end right of the fire and at the lone square, both present in October's frame. COLUMN: the lone square at the barricade draws tier1_wall_column with its own contact shadow. Fast suite 2566 passed, 0 failed.",
-    "instrument": "tools/drawing_method/check_floor.sh and FLOOR.txt, tests/Content/FloorArtUnchangedTests.cs, tools/drawing_method/capture.sh, pictures in docs/drawing-method/; builder's measurements, none a gate",
+    "item": "Every new screen, the new dialogue and the app icon in one test build (2026-12-30): main plus PR #239, PR #236 and PR #238. In this frame nothing is new: the art test room keeps the old screen and the old framing on purpose, so the seats judge only that the room is what it was. They can't judge the screens.",
+    "claim": "the room, the floor art, the light and Sasha are exactly what they were in round r001 of the Corners test build (docs/CRITIC-ROUND-CORNERS-r001.md). The new screens show in the normal game only.",
+    "measured": "FRAME: this room's picture against the caped Sasha build's differs by at most 1 level of 255, which is the fire's flicker. FLOOR: FLOOR UNCHANGED (tools/drawing_method/check_floor.sh, two rooms). CAST: 263 pictures, 0 differ from the drawings (tools/drawing_method/into_game.py --check). PLAY: floors 1 to 5 explored and fought on with all three rows up, every spoken line, sign and mural measured against the smallest iPhone, the bag, the menu, a death with its two lines and the letters. Fast suite 2669 passed, 0 failed, 1 skipped.",
+    "instrument": "tools/drawing_method/check_floor.sh, tools/drawing_method/capture.sh before and after, tools/drawing_method/into_game.py --check, tests/Content/BarOrderTests.cs, tests/Content/FloorArtUnchangedTests.cs; builder's measurements, none a gate",
     "met": true
   },
   "subject": [
