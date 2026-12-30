@@ -57,7 +57,7 @@ public class UnderWardenTilesetTests
     {
         var yaml = File.ReadAllText(Path.Combine(Root, "config/tilesets/under_warden.yaml"));
         int Count(string key) => Regex.Match(yaml, $@"(?m)^{key}:\s*(\d+)") is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
-        for (int i = 1; i <= Math.Max(1, Count("player_idle_frames") + Count("player_walk_frames")); i++)
+        for (int i = 1; i <= Math.Max(1, Count("player_idle_frames") + Count("player_walk_frames") + Count("player_attack_frames") + Count("player_hit_frames")); i++)
             foreach (var part in new[] { "", "_contact" })
                 Assert.That(File.Exists(Path.Combine(Cast, $"figures/sasha_{i}{part}.png")), Is.True, $"sasha_{i}{part}");
     }

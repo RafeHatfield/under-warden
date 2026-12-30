@@ -128,8 +128,8 @@ def made():
         if n == "sasha": continue                                # he is below, with his other pictures
         fig = f(); out[f"figures/{n}_1"] = finished_figure(n) if n in PICKED else fig.draw(SIDE, SIDE); out[f"figures/{n}_1_contact"] = shade(out[f"figures/{n}_1"])
         out[f"figures/{n}_dead"] = a = dull(lying(n, f())); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
-    for i, pose in enumerate(hero.FRAMES.values(), 1):
-        out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, **pose).draw(48, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
+    for i, pose in enumerate((*hero.FRAMES.values(), *hero.ACTS.values()), 1):                                       # 1 to 4 stand and walk, 5 and 6 cut, 7 is hit
+        out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, **pose).draw(48 if i <= len(hero.FRAMES) else SIDE, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
     for n, (a, flat) in item_pictures().items():
         if n in PICKED: a = finished(n, PICKED[n])
         out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)

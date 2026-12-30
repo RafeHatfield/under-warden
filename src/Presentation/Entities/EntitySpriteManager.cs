@@ -162,12 +162,23 @@ public sealed class EntitySpriteManager
         return _sprites.GetValueOrDefault(entityId);
     }
 
-    /// <summary>Tell the hero's pictures whether the next move of his sprite is a step (true) or a lunge (false). Nothing for anyone else.</summary>
-    public void SetStepping(int entityId, bool stepping)
+    /// <summary>Tell the hero's pictures that the next moves of his sprite are steps. Nothing for anyone else.</summary>
+    public void HeroSteps(int entityId) => HeroOf(entityId)?.Step();
+
+    /// <summary>
+    /// Tell the hero's pictures that the next move of his sprite is a lunge at someone at `target` on the screen. Nothing for anyone else.
+    /// He is drawn in front of his neighbours for it, or the blade would be behind whoever he strikes. UpdatePositions settles that.
+    /// </summary>
+    public void HeroLunges(int entityId, Vector2? target)
     {
-        if (_hero != null && GodotObject.IsInstanceValid(_hero) && _sprites.TryGetValue(entityId, out var sprite) && _hero.GetParent() == sprite)
-            _hero.Stepping = stepping;
+        if (HeroOf(entityId) is not { } hero) return;
+        var sprite = _sprites[entityId];
+        hero.Lunge(target is { } at && at.X > sprite.Position.X + 1);
+        if (hero.Fights) sprite.ZIndex += 1;
     }
+
+    private HeroFigure? HeroOf(int entityId)
+        => _hero != null && GodotObject.IsInstanceValid(_hero) && _sprites.TryGetValue(entityId, out var sprite) && _hero.GetParent() == sprite ? _hero : null;
 
     private void CreateSprite(Entity entity, string spriteBase, bool isHero = false)
     {

@@ -60,11 +60,13 @@ public sealed class TilesetConfig
     public string PlayerSprite { get; set; } = "";
 
     /// <summary>
-    /// How many of the player's pictures are for standing (they come first) and how many for walking (they follow). 0 = he has one picture
-    /// and stays still. Only the player moves: docs/ART-BIBLE-v0.md, 9.1.
+    /// How many of the player's pictures are for standing (they come first), then for walking, for the attack and for being hit. 0 = he has one picture
+    /// and stays still, or he has none of that kind. Only the player moves: docs/ART-BIBLE-v0.md, 9.1.
     /// </summary>
     public int PlayerIdleFrames { get; set; }
     public int PlayerWalkFrames { get; set; }
+    public int PlayerAttackFrames { get; set; }
+    public int PlayerHitFrames { get; set; }
 
     /// <summary>
     /// Monster type ID → sprite value. Interpretation depends on FrameStride:

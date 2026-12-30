@@ -43,10 +43,16 @@ found cloak takes its place in its own colors. Nobody wears two. The game has no
 
 ## How he moves in the game
 
-`HeroGait.cs` picks the picture, `HeroFigure.cs` shows it and swaps the shade under him. The tileset says how many he has (`player_idle_frames`, `player_walk_frames`); with neither, he stays still as before.
+`HeroGait.cs` picks the picture, `HeroFigure.cs` shows it and swaps the shade under him. The tileset says how many he has (`player_idle_frames`, `player_walk_frames`, `player_attack_frames`, `player_hit_frames`); with none, he stays still as before.
 
 - Standing: one breath in 1.5 s over pictures 1 and 2. Walking: pictures 3 and 4, a foot a square, each walk starting on the other foot.
-- No walking picture shows for less than 0.08 s, so Explore doesn't flicker. A lunge at a monster is not a step. The attack and the hit still need their own pictures (bible 9.1).
+- No walking picture shows for less than 0.08 s, so Explore doesn't flicker.
+- The attack: two pictures, one cut. 5 shows on the way out of the lunge, 6 on the way back and for 0.12 s more. **The blow lands on the change to the second picture** (bible 9.4), which is when the monster flashes and the sound belongs.
+  He is drawn from one side only. At someone on our right the two are played backwards, so that the blade is on them as he lunges. That ends with his arm out behind him, so the end is cut to 0.04 s.
+- The hit: picture 7, for as long as he flashes red and 0.14 s more.
+- `HeroFigure.cs` reads both off his sprite (how far the lunge has carried it, and its red), so they keep time at any animation speed. In a lunge he is drawn in front of his neighbours, or the blade would be hidden.
+- The blade in his hand is a stand-in. The game draws no worn or carried gear on him yet, so he cuts with the same blade whatever he holds. His hand is a named point (`main_hand`), and that is where the real weapon goes.
+- A hat would be added to all seven in one place, `HERO` in `into_game.py`, and written out again.
 
 # The first round: four ways
 

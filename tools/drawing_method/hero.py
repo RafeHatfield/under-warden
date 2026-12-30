@@ -123,7 +123,7 @@ FRAMES = dict(
     walk_2=dict(chest=(.4, 0), head=(.4, 0), footL=(-.4, .3, -2.2), kneeL=(-.3, .4, -2.6), footR=(.4, 3.2, 2.4), kneeR=(0, 2.0, 0), handR=(-.6, .6, -2.4), handL=(-.4, 1.0, 1.4), hem=1., tail=.4))
 
 # Attack: one motion, no wind-up (his card). He steps in on the good leg and the blade is already coming round; then it is past, and the cape follows. Hit: he takes it low, chin down
-# and knees bent, arms close. Shown to Rafe first: not in the game.
+# and knees bent, arms close. The blade is a stand-in until the weapon he carries is drawn on him.
 ACTS = dict(
     attack_1=dict(hip=(-.6, -1), chest=(-1.4, -1.2), head=(-1.6, -1.4), tilt=-.4, footR=(-1.6, .2, -.6), kneeR=(-1.6, -.4, -2.6), footL=(1.6, 0, 1.4), kneeL=(1.0, -.6, .6),
                   handR=(-3.6, 6.4, -4.6), handL=(1.2, 1.4, 1.6), hem=.8, tail=1.6, blade=(-9, 7, -3)),

@@ -145,6 +145,8 @@ public static class TilesetLoader
                 case "player_sprite":   config.PlayerSprite = value; break;
                 case "player_idle_frames": config.PlayerIdleFrames = ParseInt(value, 0); break;
                 case "player_walk_frames": config.PlayerWalkFrames = ParseInt(value, 0); break;
+                case "player_attack_frames": config.PlayerAttackFrames = ParseInt(value, 0); break;
+                case "player_hit_frames": config.PlayerHitFrames = ParseInt(value, 0); break;
                 case "entity_y_offset":
                     if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float yOff))
                         config.EntityYOffset = yOff;

@@ -70,7 +70,7 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
   back (pack), head (hood/hat if any). Equipment layered by silhouette class.
 - **Frame budget (§9.1): idle 2, walk 2, attack 1–2, hit 1 — six to eight. That is the
   set; additions displace.** The idle pair is where the tilt and the weight-shift live.
-- **Drawn so far:** idle 2 and walk 2, on 2026-12-29. Rafe: *"Animation is good"*. Attack and hit are still to draw.
+- **Drawn:** idle 2, walk 2, attack 2 and hit 1, on 2026-12-29: seven. Rafe: *"Animation is good"*, and to the attack and the hit, *"Yes"*. The blow lands on the second attack picture.
 - Facing: [RAFE TO RULE — 4-direction or fewer; portrait top-down].
 
 ## Sequencing
