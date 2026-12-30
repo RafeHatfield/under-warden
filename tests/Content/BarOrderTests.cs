@@ -72,9 +72,14 @@ public class BarOrderTests
     }
 
     [Test]
-    public void AFullBagHasAPlaceForEverything()
+    public void WhatFindsNoPlace_WaitsInTheBag_AndTakesTheFirstThatComesFree()
     {
         var things = Enumerable.Range(0, 25).Select(i => $"t{i}").ToArray();
-        Assert.That(Seat(new BarOrder(), things).Count(t => t != null), Is.EqualTo(27));
+        var o = new BarOrder();
+        var s = Seat(o, things);
+        Assert.That(s, Has.None.Null);
+        Assert.That(s, Has.Length.EqualTo(21).And.Not.Contains("t19"));
+        int free = Array.IndexOf(s, "t4");
+        Assert.That(Seat(o, things.Where(t => t != "t4").ToArray())[free], Is.EqualTo("t19"));
     }
 }

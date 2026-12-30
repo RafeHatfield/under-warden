@@ -12,21 +12,25 @@ namespace UnderWarden.Presentation.Play;
 /// picture for the bag), the way out top right, the bar with everything usable along the foot, under the thumb. Whoever can be struck shows up as a
 /// button with that one's face on it.
 ///
-/// The bar has seven places. What doesn't fit lies in rows behind it, and the tab on its upper edge says how many. Tap the tab, or stroke the bar
-/// upwards, and the rows slide out; they stay the way they were left, and the room moves up to make space. A finger resting on a thing lifts it:
-/// carry it to another place, or let it go where it is to look at it.
+/// The bar is the top of a drawer. Its seven places are always the first row; what doesn't fit lies in rows below it, whose upper edge shows at the
+/// foot of the screen, and the tab says how many things are down there. Tap the tab, or stroke the bar upwards, and the drawer rises: the first row
+/// stays on top and the others come up under it. A row is only there when something lies in it. They stay the way they were left, in a fight too,
+/// and the room moves up to make space. A finger resting on a thing lifts it: carry it to another place (over the tab, if its row is still down),
+/// or let it go where it is to look at it.
 ///
 /// The manners are Shattered Pixel Dungeon's: one thin bar, one toolbar, a button that is only there while there is something to press it for, and a
 /// second tap on a thing aims it by itself. The drawing and the rest is ours.
 /// </summary>
 internal sealed partial class Corners : PlayScreen
 {
-    private const int Across = BarOrder.Across, Behind = BarOrder.Rows - 1;
+    private const int Across = BarOrder.Across, Below = BarOrder.Rows - 1;
+    /// <summary>How much of the next row shows while it is down.</summary>
+    private const float Peek = 21;
 
     /// <summary>One place on the bar and what lies there.</summary>
     private sealed partial class Place : Button { public string? Name; public int? Item; }
 
-    /// <summary>The tab on the bar's edge. The arrow points where the rows will go, the number is how many things are out of sight.</summary>
+    /// <summary>The tab on the bar's edge. The arrow points where the bar will go, the number is how many things are still out of sight.</summary>
     private sealed partial class Tab : Button
     {
         public int Hidden; public bool Open;
@@ -60,8 +64,8 @@ internal sealed partial class Corners : PlayScreen
     private Sketch _plate = null!, _foot = null!, _hand = null!;
     private Button _keys = null!, _chart = null!, _strike = null!, _seen = null!, _home = null!;
     private Tab _tab = null!;
-    /// <summary>The rows behind the front one: a strip of stone each, with its places on it. [0] is nearest the front.</summary>
-    private readonly Sketch[] _rows = new Sketch[Behind];
+    /// <summary>The rows below the first: a strip of stone each, with its places on it.</summary>
+    private readonly Sketch[] _rows = new Sketch[Below];
     private readonly Place[] _places = new Place[BarOrder.Places];
     private readonly ChartSheet _sheet = new();
     private Draining _blood, _body;
@@ -71,7 +75,7 @@ internal sealed partial class Corners : PlayScreen
     /// <summary>How many rows are out, and on their way there.</summary>
     private Spring _out = new(0);
     private bool _sliding, _exploring;
-    private float _slideFrom, _side, _pitch, _front, _t, _nudge;
+    private float _slideFrom, _side, _pitch, _front, _t, _nudge, _over;
     private int? _carried;
     private int _outBefore;
     private Vector2 _finger;
@@ -102,10 +106,9 @@ internal sealed partial class Corners : PlayScreen
         Words = new Words();
         AddChild(Words);
 
-        // From behind to the front: the tab is stuck on the edge of the last row, and every row comes out from behind the one before it.
         AddChild(_tab = new Tab { Tapped = Toggle, Slid = Slide });
-        for (int r = Behind - 1; r >= 0; r--) AddChild(_rows[r] = new Sketch { Paint = Strip });
-        AddChild(_foot = new Sketch { Paint = Strip });
+        AddChild(_foot = new Sketch { Paint = Strip, MouseFilter = MouseFilterEnum.Stop });
+        for (int r = 0; r < Below; r++) AddChild(_rows[r] = new Sketch { Paint = Strip, MouseFilter = MouseFilterEnum.Stop });
         for (int i = 0; i < _places.Length; i++)
         {
             int n = i;
@@ -116,13 +119,13 @@ internal sealed partial class Corners : PlayScreen
         AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
         foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
         AddChild(_hand = new Sketch { Paint = PaintHand });
-        AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Strip, Place = () => new Vector2(12, Top + 172) });
+        AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Strip, Place = () => new Vector2(12, Top + 172), Below = () => Words!.Position.Y - 6, Hides = Hidden });
         AddChild(_sheet);
         _blood.Set(FullOf(State.Player), true);
         _out = new Spring(Order.Out);
     }
 
-    private static void Strip(Sketch s) => s.Stretch(Ink.Frame("slab_down"), new Rect2(Vector2.Zero, s.Size + new Vector2(0, 12)), 9, 9);
+    private static void Strip(Sketch s) => s.Stretch(Ink.Frame("slab_down"), new Rect2(Vector2.Zero, s.Size + new Vector2(0, 90)), 9, 9);
 
     private static void Put(Control c, float x, float y, float w, float h) => (c.Position, c.Size) = (new Vector2(x, y).Round(), new Vector2(w, h).Round());
 
@@ -138,27 +141,29 @@ internal sealed partial class Corners : PlayScreen
         const float gap = 4;
         _side = Mathf.Min(102, Mathf.Floor((W - 16 - (Across - 1) * gap) / Across));
         _pitch = _side + 8;
-        _front = H - Bottom - _side - 20;
+        _front = H - Mathf.Max(Bottom, Peek) - _pitch - 3;
         float x0 = (W - Across * _side - (Across - 1) * gap) / 2;
-        Put(_foot, 0, _front, W, H - _front);
-        for (int i = 0; i < _places.Length; i++) Put(_places[i], x0 + i % Across * (_side + gap), i < Across ? 10 : 6, _side, _side);
-        foreach (var r in _rows) r.Size = new Vector2(W, _pitch + 12);
+        _foot.Size = new Vector2(W, _pitch);
+        for (int i = 0; i < _places.Length; i++) Put(_places[i], x0 + i % Across * (_side + gap), 6, _side, _side);
+        foreach (var r in _rows) r.Size = new Vector2(W, _pitch);
         Speech.Widest = W - 124;
         Map.PlayerCamera.ClearTop = Top + 40;
         Rise();
     }
 
-    /// <summary>Everything that stands on the bar goes up and down with its rows.</summary>
+    /// <summary>The whole drawer in one piece, and everything that stands on it.</summary>
     private void Rise()
     {
-        float edge = _front;
-        for (int r = 0; r < Behind; r++)
+        // When the last row is up there is nothing left to show below it.
+        float last = Mathf.Clamp(_out.At - (Furthest - 1), 0, 1), edge = Mathf.Round(_front - _pitch * _out.At + (Mathf.Max(Bottom, Peek) - Bottom) * last);
+        _foot.Position = new Vector2(0, edge);
+        for (int r = 0; r < Below; r++)
         {
-            // Only the row that comes out last swings past its place.
-            float up = Mathf.Clamp(_out.At, 0, r + 1 + (Mathf.CeilToInt(_out.To) <= r + 1 ? .25f : 0));
-            _rows[r].Position = new Vector2(0, Mathf.Round(_front - _pitch * up));
-            _rows[r].Visible = _out.At > r + .01f || r == 0 && _out.At > .01f;
-            if (_rows[r].Visible) edge = Mathf.Min(edge, _rows[r].Position.Y);
+            _rows[r].Position = new Vector2(0, edge + _pitch * (r + 1));
+            _rows[r].Visible = r < Furthest;
+            // Still down: in the shade.
+            float up = Mathf.Clamp(_out.At - r, 0, 1);
+            _rows[r].Modulate = Colors.White.Darkened(.55f * (1 - up));
         }
         Put(_tab, W / 2 - 90, edge - 51 - 30, 180, 90);
         Put(_strike, W - 132, edge - 136, 120, 120);
@@ -202,7 +207,7 @@ internal sealed partial class Corners : PlayScreen
         // The one being struck stays on the button while it lives. Nobody wants the button to change its mind under the thumb.
         _foe = Aim != null ? foes.FirstOrDefault() : foes.Contains(_foe!) && InReach(_foe!) ? _foe : foes.FirstOrDefault(InReach);
         if (_foe != null) (_strike.Picture, _strike.Times) = (On.SpriteOf(_foe.Id)?.Texture, 3);
-        if (_foe != null) Board.Away();
+        if (_foe != null || Possessing) Board.Away();
         if (_foe != null != _strike.Out) _strike.Out = _foe != null;
         if (Possessing) _home.Picture = On.SpriteOf(State.Player.Id)?.Texture;
         if (Possessing != _home.Out) _home.Out = Possessing;
@@ -213,21 +218,21 @@ internal sealed partial class Corners : PlayScreen
         Rise();
     }
 
-    /// <summary>The last row that has something in it, counted from the front (0).</summary>
+    /// <summary>The last row that has something in it, counted from the first (0).</summary>
     private int Needed => Array.FindLastIndex(_seats, s => s != null) / Across;
     /// <summary>As far as the rows go: as far as there are things, and always one, so that there is somewhere to put something away.</summary>
-    private int Furthest => Mathf.Clamp(_carried != null ? Needed + (_seats.Skip(Needed * Across).Take(Across).All(s => s != null) ? 1 : 0) : Needed, 1, Behind);
+    private int Furthest => Mathf.Clamp(_carried != null ? Needed + (_seats.Skip(Needed * Across).Take(Across).All(s => s != null) ? 1 : 0) : Needed, 1, Below);
 
     private void Count()
     {
         int seen = (Mathf.RoundToInt(_out.To) + 1) * Across;
-        (_tab.Hidden, _tab.Open) = (_seats.Skip(seen).Count(s => s != null), _out.To > .5f);
+        (_tab.Hidden, _tab.Open) = (_seats.Skip(seen).Count(s => s != null), seen > Needed * Across && _out.To > .5f);
         _tab.QueueRedraw();
     }
 
     protected override Vector2 WhereItGoes(Entity thing) => Spot(thing).GetGlobalRect().GetCenter();
 
-    /// <summary>Where a thing is to be found now: its place, or the tab if its row is in, or the bag at the portrait's rim if it isn't for the bar.</summary>
+    /// <summary>Where a thing is to be found now: its place, or the tab if its row is down, or the bag at the portrait's rim if it isn't for the bar.</summary>
     private Button Spot(Entity thing)
     {
         int at = Array.FindIndex(_places, p => p.Item == thing.Id);
@@ -244,14 +249,19 @@ internal sealed partial class Corners : PlayScreen
 
     private void Press(int n)
     {
+        // The edge of a row that is still down.
+        if (IsDown(n)) { Toggle(); return; }
         var p = _places[n];
         if (p.Name == BarOrder.Boots) On.Game.StartAutoExplore();
         else if (p.Name == BarOrder.Spirit) Spirit();
         else if (p.Item is { } id) Use(id);
     }
 
+    private bool IsDown(int n) => n / Across > Mathf.RoundToInt(_out.To);
+
     private void Look(int n)
     {
+        if (IsDown(n)) { Toggle(); return; }
         var p = _places[n];
         if (p.Item is { } id) Hold(id);
         else if (Caption(p) is { } says) Words!.Add(says, Ink.Bone);
@@ -261,7 +271,8 @@ internal sealed partial class Corners : PlayScreen
 
     // ── the rows ────────────────────────────────────────────────────────────────────
 
-    private void Toggle() => Set(_out.To > .5f ? 0 : Mathf.Max(1, Needed));
+    /// <summary>All of it up, or, if it is, all of it down.</summary>
+    private void Toggle() => Set(_out.To > Furthest - .5f ? 0 : Furthest);
 
     private void Set(int rows)
     {
@@ -285,20 +296,22 @@ internal sealed partial class Corners : PlayScreen
         Set(Mathf.Clamp(at > _slideFrom ? Mathf.CeilToInt(at - .25f) : Mathf.FloorToInt(at + .25f), 0, Furthest));
     }
 
+    /// <summary>How many people stand under a part of the glass.</summary>
+    private int Hidden(Rect2 glass) => State.AliveMonsters.Where(m => State.Map.IsVisible(m.X, m.Y)).Append(State.Player)
+        .Count(who => glass.Intersects(new Rect2(OnScreen(Feet(who)) - new Vector2(36, 100), new Vector2(72, 100))));
+
     // ── putting things in order ──────────────────────────────────────────────────────
 
     private void Carry(int n, Vector2 at)
     {
-        if (_places[n].Picture == null) return;
+        if (_places[n].Picture == null || _carried == null && IsDown(n)) return;
         if (_carried == null)
         {
             _outBefore = Mathf.RoundToInt(_out.To);
             _carried = n;
             _places[n].Away = true;
             _places[n].QueueRedraw();
-            // Every row comes out, so that it can go anywhere.
-            _out.To = Furthest;
-            Count();
+            _over = 0;
         }
         _finger = at;
     }
@@ -306,7 +319,8 @@ internal sealed partial class Corners : PlayScreen
     private void Drop(Vector2 at)
     {
         if (_carried is not { } from) return;
-        int? to = Under(at);
+        // Let go on the tab: put away, in the first empty place below.
+        int? to = Under(at) ?? (OverTab(at) && Array.FindIndex(_seats, Across, s => s == null) is >= 0 and var free ? free : null);
         _carried = null;
         _places[from].Away = false;
         if (to is { } t && t != from)
@@ -320,6 +334,19 @@ internal sealed partial class Corners : PlayScreen
         if (to is { } gone && gone / Across > _outBefore) _tab.Jump();
     }
 
+    private bool OverTab(Vector2 at) => _tab.GetGlobalRect().Grow(12).HasPoint(at);
+
+    /// <summary>A thing held over the tab brings the next row up, so that it can go anywhere.</summary>
+    private void Hover(float delta)
+    {
+        if (_carried == null || !OverTab(_finger) || Mathf.RoundToInt(_out.To) >= Furthest) { _over = 0; return; }
+        if ((_over += delta) < .22f) return;
+        _over = -.25f;
+        _out.To = Mathf.RoundToInt(_out.To) + 1;
+        _tab.Jump();
+        Count();
+    }
+
     private int? Under(Vector2 at)
     {
         int rows = Mathf.RoundToInt(_out.To);
@@ -331,16 +358,19 @@ internal sealed partial class Corners : PlayScreen
     {
         if (_carried is { } n && _places[n].Picture is { } picture)
         {
+            if (Under(_finger) is null && OverTab(_finger)) s.Stretch(Ink.Frame("bracket"), new Rect2(_tab.GlobalPosition + new Vector2(0, 30), new Vector2(_tab.Size.X, 60)).Grow(3 + 3 * Mathf.Sin(_t * 7)), 7, 7);
             if (Under(_finger) is { } to) s.Stretch(Ink.Frame("bracket"), _places[to].GetGlobalRect().Grow(3 + 3 * Mathf.Sin(_t * 7)), 7, 7);
             s.Thing(picture, _finger - new Vector2(0, 58), 4);
             return;
         }
         // Loose under a finger that hasn't moved yet: what it is.
-        if (_places.FirstOrDefault(p => p.IsLoose && p.Picture != null) is not { } held) return;
+        if (_places.FirstOrDefault(p => p.IsLoose && p.Picture != null && !IsDown(Array.IndexOf(_places, p))) is not { } held) return;
         string name = Caption(held) ?? (State.PlayerInventory?.FindFirst(i => i.Id == held.Item) is { } item ? NameOf(item) : "");
         float half = Ink.Width(name) / 2 + 14;
         var at = held.GetGlobalRect();
-        s.Write(name, new Vector2(Mathf.Clamp(at.GetCenter().X, half, W - half), at.Position.Y - 60), Ink.Bone, Ink.Plain, Ink.Side.Middle);
+        var foot = new Vector2(Mathf.Clamp(at.GetCenter().X, half + 6, W - half - 6), at.Position.Y - 60);
+        s.Stretch(Ink.Frame("slab"), new Rect2(foot - new Vector2(half, 33), new Vector2(2 * half, 48)), 9, 9);
+        s.Write(name, foot, Ink.Bone, Ink.Plain, Ink.Side.Middle);
     }
 
     // ── the rest ────────────────────────────────────────────────────────────────────
@@ -360,6 +390,7 @@ internal sealed partial class Corners : PlayScreen
         if (_blood.Step(delta) | _body.Step(delta)) _plate.QueueRedraw();
         // The face on the button moves when its owner does.
         if (_strike.Out && _foe != null && On.SpriteOf(_foe.Id)?.Texture is { } now && now != _strike.Picture) { _strike.Picture = now; _strike.QueueRedraw(); }
+        Hover((float)delta);
         if (!_sliding && _out.Step(delta, 24, .72f)) Rise();
         else if (_sliding) Rise();
         _hand.QueueRedraw();

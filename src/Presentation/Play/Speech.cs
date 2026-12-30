@@ -29,6 +29,8 @@ internal sealed partial class Speech : Control
     public Func<Vector2> Place { get; init; } = () => Vector2.Zero;
     public Func<Sprite2D?> His { get; init; } = () => null;
     public float Widest { get; set; } = 480;
+    /// <summary>A strip's other place, by its lower edge, for when somebody stands under the first.</summary>
+    public Func<float>? Below { get; init; }
     /// <summary>How many people a part of the glass has on it. The bubble goes where it hides the fewest.</summary>
     public Func<Rect2, int> Hides { get; init; } = _ => 0;
 
@@ -44,6 +46,7 @@ internal sealed partial class Speech : Control
     private readonly Queue<Said> _next = new();
     private readonly List<Line> _up = new();
     private int _side = 1;
+    private bool _below;
     private float _t;
 
     public Speech() { MouseFilter = MouseFilterEnum.Ignore; SetAnchorsPreset(LayoutPreset.FullRect); }
@@ -69,7 +72,14 @@ internal sealed partial class Speech : Control
     {
         var rows = Ink.Lines(said.Words, Widest - 110, Ink.Plain, Ink.Sans);
         float wide = rows.Count == 0 ? 12 : rows.Max(r => Ink.Width(r, Ink.Plain, Ink.Sans));
-        _up.Add(new Line { Said = said, Rows = rows, Size = new Vector2(wide + 102, Mathf.Max(1, rows.Count) * 36 + 30), Read = said.Laugh ? 1.5f : .9f + said.Words.Length * .042f });
+        var size = new Vector2(wide + 102, Mathf.Max(1, rows.Count) * 36 + 30);
+        // Once, before the first of them speaks. It doesn't wander about while it is read.
+        if (_up.Count == 0 && Below != null)
+        {
+            var room = new Vector2(Widest, _next.Count > 0 ? size.Y + 100 : size.Y);
+            _below = Hides(new Rect2(Place(), room)) > Hides(new Rect2(new Vector2(Place().X, Below() - room.Y), room));
+        }
+        _up.Add(new Line { Said = said, Rows = rows, Size = size, Read = said.Laugh ? 1.5f : .9f + said.Words.Length * .042f });
         foreach (var old in _up.SkipLast(2)) old.Open.To = 0;
     }
 
@@ -102,8 +112,9 @@ internal sealed partial class Speech : Control
             widest = span;
         }
         else if (Look == Shape.Bare) top -= high;
+        else if (_below) top = Below!() - high;
         // Counted from the end that stays put, or the whole of it would jump when a line goes.
-        bool up = Look == Shape.Bare || (Look == Shape.Bubble && _side > 0);
+        bool up = Look == Shape.Bare || (Look == Shape.Strip && _below) || (Look == Shape.Bubble && _side > 0);
         if (up) top += high;
         float y = up ? -high : 0;
         foreach (var l in _up)

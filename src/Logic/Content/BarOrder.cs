@@ -1,14 +1,15 @@
 namespace UnderWarden.Logic.Content;
 
 /// <summary>
-/// Where each thing lies on the bar: 7 places in the front row and up to three more rows that slide out over it. It knows things by a name (the
-/// item's type, or "boots" and "spirit") and not by the item, so that a potion that is used up and found again comes back to its place.
+/// Where each thing lies on the bar: 7 places in the front row and up to two more rows that come out below it. It knows things by a name (the
+/// item's type, or "boots" and "spirit") and not by the item, so that a potion that is used up and found again comes back to its place. What finds no place waits in the bag, and
+/// takes the first one that comes free.
 ///
 /// A place the player chose is kept from run to run. A place a thing merely fell into is kept for the run. A new thing never moves another.
 /// </summary>
 public sealed class BarOrder
 {
-    public const int Across = 7, Rows = 4, Places = Across * Rows;
+    public const int Across = 7, Rows = 3, Places = Across * Rows;
     public const string Boots = "boots", Spirit = "spirit";
 
     private readonly Dictionary<string, int> _at = new();
@@ -16,7 +17,7 @@ public sealed class BarOrder
 
     /// <summary>Which run the places are from.</summary>
     public int Run { get; private set; }
-    /// <summary>How many rows are out over the front one, as the player left them.</summary>
+    /// <summary>How many rows are out below the front one, as the player left them.</summary>
     public int Out { get; set; }
     /// <summary>The player has had the rows out at least once, and needs no telling.</summary>
     public bool Known { get; set; }
