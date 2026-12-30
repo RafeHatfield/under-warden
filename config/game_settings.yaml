@@ -26,4 +26,4 @@ show_prop_inspect: true
 
 # Which main screen is shown while playing: corners, loose, cape, or classic (the old bars). With one of the
 # first three, the menu offers all three side by side and remembers the last one picked.
-ui_look: "classic"
+ui_look: "cape"
