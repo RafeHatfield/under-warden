@@ -60,11 +60,18 @@ public sealed class TilesetConfig
     public string PlayerSprite { get; set; } = "";
 
     /// <summary>
-    /// How many of the player's pictures are for standing (they come first) and how many for walking (they follow). 0 = he has one picture
-    /// and stays still. Only the player moves: docs/ART-BIBLE-v0.md, 9.1.
+    /// How many of the player's pictures are for standing (they come first), then for walking, for the attack and for being hit. 0 = he has one picture
+    /// and stays still, or he has none of that kind. Only the player moves: docs/ART-BIBLE-v0.md, 9.1.
     /// </summary>
     public int PlayerIdleFrames { get; set; }
     public int PlayerWalkFrames { get; set; }
+    public int PlayerAttackFrames { get; set; }
+    public int PlayerHitFrames { get; set; }
+
+    /// <summary>The picture of the feather in his hat: FeatherSway's bends side by side, one row for each curl. "" = he wears none.</summary>
+    public string PlayerPlume { get; set; } = "";
+    /// <summary>How far his head is from where it is in his first picture, for each of his pictures: "x,y x,y ...", right and down, in pixels.</summary>
+    public (int X, int Y)[] PlayerHeadPoints { get; set; } = [];
 
     /// <summary>
     /// Monster type ID → sprite value. Interpretation depends on FrameStride:

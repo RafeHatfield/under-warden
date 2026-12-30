@@ -621,7 +621,7 @@ are clearer, and of four capes Rafe picked *"Black, grey lining"*. What was trie
 *Put together from the files the game loads, by the game's rules for place, shade and light. The rooms further down are the game itself.*
 
 - **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
-- **Sasha has four pictures,** `sasha_1` and `_2` for breathing, `_3` and `_4` for walking, a foot a square. The tileset says how many (`player_idle_frames`, `player_walk_frames`), `HeroGait.cs` picks one and `HeroFigure.cs` shows it with its shade.
+- **Sasha has seven pictures,** `sasha_1` and `_2` for breathing, `_3` and `_4` for walking, a foot a square, `_5` and `_6` for one cut, `_7` for being hit. The plume in his hat moves by itself and has a sheet of its own, `sasha_plume` (`FeatherSway.cs`; why: `SASHA-STANDS-OUT.md`). The tileset says how many (`player_idle_frames` and the three after it), `HeroGait.cs` picks one and `HeroFigure.cs` shows it with its shade.
 - **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
 - **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
 - **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.

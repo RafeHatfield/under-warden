@@ -36,6 +36,10 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
   *"Black, grey lining"*. Long, to the heel, near black outside, its front edges turned back so that the grey shows. It hangs and sways a
   little as he walks, there is road dirt on its hem, and it has one plain brass pin. It is what the cloak layer holds at the start (art bible
   10.3): a cloak he finds takes its place, and he never wears two. Pictures and reasons: `SASHA-STANDS-OUT.md`.
+- **Hat:** RULED (Rafe, 2026-12-29). *"Should we try a musketeers style hat to see what would look like, or is that just too much?"* Of four, from a plain worn
+  brim to a full plume, he picked the *"Full white plume"*, for *"the flamboyance of the huge white feather"*. Dark worn felt, a wide brim with one side pinned up, a thin brass band. It sits
+  back on his head so that his eyes stay free. The plume moves by itself. It is the one showy thing on him, by his choice: everything else stays useful and used.
+  By the same reasoning as the cape, the hat is what his head wears at the start, and a helmet he finds would take its place, plume and all. That part isn't built: the game draws no found gear on him yet.
 - **Colors:** RULED the same day: *"clearer colours is definitely needed"*. A cleaner red coat, browner skin, slate legs, more linen.
 - **Weapon:** [RAFE TO RULE — see questions] — well-worn grip, no jewel, no glow.
 - **The wand — Hollowmark.** Brass, at his hip, *always present in every frame.* She is a
@@ -63,14 +67,15 @@ theirs is stillness-as-menace; his is stillness-as-readiness.
 - No hero glow, rim light, or aura. No cape *flourish*: he wears one (below), and it hangs. No oversized weapon. No chosen-one
   silhouette. No "adventurer" cheer (Oryx anti-reference, §1.3). No aggression in the
   idle — no ready-stance, no bared weapon at rest.
-- The swashbuckler without the swash: if a frame looks like a poster, it's wrong.
+- The swashbuckler without the swash: if a frame looks like a poster, it's wrong. (The plume is the one exception, ruled above.)
 
 ## Rig — one-way door (§9, §10)
 - **Attachment points, from frame one:** weapon hand, off hand, hip (the wand — fixed),
-  back (pack), head (hood/hat if any). Equipment layered by silhouette class.
+  back (pack), head (the hat and its plume). Equipment layered by silhouette class.
 - **Frame budget (§9.1): idle 2, walk 2, attack 1–2, hit 1 — six to eight. That is the
   set; additions displace.** The idle pair is where the tilt and the weight-shift live.
-- **Drawn so far:** idle 2 and walk 2, on 2026-12-29. Rafe: *"Animation is good"*. Attack and hit are still to draw.
+- **Drawn:** idle 2, walk 2, attack 2 and hit 1, on 2026-12-29: seven. Rafe: *"Animation is good"*, and to the attack and the hit, *"Yes"*. The blow lands on the second attack picture.
+- **The plume** is a layer of its own, 30 small pictures moved by the game (bible 9.1, amended 2026-12-29). It displaces none of the seven.
 - Facing: [RAFE TO RULE — 4-direction or fewer; portrait top-down].
 
 ## Sequencing
@@ -81,7 +86,7 @@ rehearsal (skeleton/rotation/attachment tools proven on a body nobody's attached
 ## Questions for Rafe (rule these and the card locks)
 1. **Weapon:** sword (swashbuckler-literal), or knife/short blade (the story's "specialist"
    — a killer's tool, not a duelist's)? This decides the whole silhouette's second line.
-2. **Head:** bare, hooded, or a worn hat? Hood reads "hides"; bare reads "doesn't need to."
+2. **Head:** ANSWERED 2026-12-29: a worn hat with a full white plume (see Gear).
 3. **Expression ruling:** confirm posture-only (no drawn facial acting), or keep a small
    face budget?
 4. **Facings:** four directions, or two (mirrored) — the cheaper rig is also the more

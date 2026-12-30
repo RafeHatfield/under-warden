@@ -34,9 +34,15 @@ public sealed class SpriteMapping
     /// </summary>
     public string PlayerSprite => _config.PlayerSprite;
 
-    /// <summary>How many pictures the player has for standing, then for walking. 0 = he stays still.</summary>
+    /// <summary>How many pictures the player has for standing, for walking, for the attack and for being hit, in that order. 0 = he stays still.</summary>
     public int PlayerIdleFrames => _config.PlayerIdleFrames;
     public int PlayerWalkFrames => _config.PlayerWalkFrames;
+    public int PlayerAttackFrames => _config.PlayerAttackFrames;
+    public int PlayerHitFrames => _config.PlayerHitFrames;
+
+    /// <summary>The feather in the player's hat, or null when he wears none, and where his head is in each of his pictures.</summary>
+    public string? PlumePath => _config.PlayerPlume.Length > 0 ? $"{_config.SpritesRoot}/{_config.PlayerPlume}.png" : null;
+    public (int X, int Y)[] PlayerHeadPoints => _config.PlayerHeadPoints;
 
     /// <summary>Tileset identifier (e.g. "ultimate_fantasy"). Used by UI to reflect current selection.</summary>
     public string TilesetId => _config.Id;

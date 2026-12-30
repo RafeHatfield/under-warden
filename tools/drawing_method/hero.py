@@ -23,7 +23,7 @@ CAPES = dict(
     black=dict(out=(58, 58, 74), inn=(162, 167, 180), mud=(48, 44, 52), hem=.4, wide=10.6, worn='both', turn=7),
     pale=dict(out=(226, 214, 186), inn=(140, 128, 110), mud=(164, 146, 120), hem=.4, wide=10.6, worn='both'))       # undyed wool, the shirt's own color
 
-REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0.)
+REST = dict(hip=(0, 0), chest=(0, 0), head=(0, 0), tilt=0., handR=(0, 0, 0), handL=(0, 0, 0), kneeR=(0, 0, 0), footR=(0, 0, 0), kneeL=(0, 0, 0), footL=(0, 0, 0), hem=0., tail=0., blade=None, plume=(0., 0.))
 
 
 def sheet(f, z0, z1, w0, w1, dp, x, d, a0, a1, col, grp, thick=.55, below=99., folds=5, deep=.7, sway=0., lift=0., cut=0., **k):
@@ -58,7 +58,52 @@ def cape(f, c, p, ch):
     f.ball(ch(2.6, 21.0, -2.8) if side else ch(-2.8, 21.0, -2.6), (1.1, 1.1, .9), cols['pin'], 'pin')
 
 
-def sasha(look='clear', near=-2.5, wear=None, **pose):
+# A hat: felt, its underside, the band, how wide the brim is (sideways, front to back), how far its rim hangs at the sides, how high the crown is, whether one side is pinned up
+# (the grey underside then faces us), and the feather: where it runs, how full it is
+FELT = (50, 46, 58)
+HATS = dict(
+    plain=dict(felt=FELT, under=(40, 36, 44), band=(96, 74, 58), brim=(8.0, 5.4), droop=1.8, high=3.0),
+    cocked=dict(felt=FELT, under=(104, 104, 120), band=(150, 152, 164), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9)),
+    feather=dict(felt=FELT, under=(104, 104, 120), band=(158, 44, 44), brim=(8.6, 5.4), droop=1.4, high=3.2, up=(3.6, 2.9), plume=(178, 48, 46), quill=dict(root=(3.0, 32.2, -3.0), turn=(52, -30), long=9.4), full=(.9, 1.6, 1.5, .7)),
+    plume=dict(felt=FELT, under=(104, 104, 120), band=(255, 210, 90), brim=(9.8, 5.8), droop=1.2, high=3.4, up=(4.2, 3.4), plume=(240, 228, 204), quill=dict(root=(2.4, 32.4, -3.2), turn=(66, -66), long=15.5), full=(1.3, 2.2, 2.5, 2.2, 1.0)))
+
+
+def hat(f, c, hd, t, p):
+    """A wide felt hat, tipped back a little so that his face stays free. The brim is one sheet, bent by numbers. A side that is pinned up is a plate of its own against the crown"""
+    cols = seen(0, **{k: c[k] for k in ('felt', 'under', 'band', 'plume') if k in c}); C = hd(-.6 - t, 30.2, 1.0); (wx, wd) = c['brim']; stop = .34 * wx if 'up' in c else 99
+    def brim(lo, hi):
+        def make(at):
+            o = at(C)
+            def fn(q):
+                X, Z, D = (q[..., i] - o[i] for i in range(3)); r = np.sqrt((X / wx) ** 2 + (D / wd) ** 2); h = -c['droop'] * (X / wx) ** 2 - .10 * D
+                return np.maximum(np.maximum(np.maximum(Z - h - hi, h + lo - Z) * .7, (r - 1) * wd * .8), np.where(D < 2.5, X - stop, -9.))
+            return fn
+        return make
+    f._add(brim(-.1, .7), cols['felt'], 'brim', lift=1.1)._add(brim(-.8, -.1), seen(0, c=tuple(v * .5 for v in c['felt']))['c'], 'brimunder')
+    top = c['high']; f.rod((C[0], C[1], C[2]), (C[0], C[1] + top, C[2] + .3), (4.2, 3.7), cols['felt'], 'crown', lift=1.05).ball((C[0], C[1] + top, C[2] + .3), (3.7, 1.1, 3.5), cols['felt'], 'crown', lift=1.1)
+    f.rod((C[0], C[1] + .4, C[2]), (C[0], C[1] + 1.6, C[2]), 4.5, cols['band'], 'band')
+    if 'up' in c:
+        (ua, ub), n = c['up'], V(.55, 0, -.835); T = V(.835, 0, .55); M = V(C[0] + 3.6, C[1] + ub - .4, C[2] - 2.6)
+        def make(at):
+            o = at(M)
+            def fn(q): d = q - o; return (np.sqrt((d @ T / ua) ** 2 + (d[..., 1] / ub) ** 2 + ((d @ n - .12 * d[..., 1]) / .7) ** 2) - 1) * .7
+            return fn
+        f._add(make, cols['under'], 'up')
+    if 'plume' in c:
+        plume(f, c, hd(-t, 0), *p['plume'])
+
+
+def plume(f, c, at=(0, 0, 0), bend=0., curl=0.):
+    """One feather, pinned at the foot of the crown and drawn along a line whose heading turns evenly from root to tip. `bend` turns all of it, in degrees and most at the tip:
+    below 0 it hangs or streams out to the right, above 0 it stands up and then lies over the crown. `curl` turns the tip alone, which is what lags when it moves"""
+    q = c['quill']; (h0, h1), L, (x, z, d), n = q['turn'], q['long'], q['root'], 7; w = np.interp(np.linspace(0, 1, n + 1), np.linspace(0, 1, len(c['full'])), c['full']); col = seen(0, plume=c['plume'])['plume']
+    pt = V(x, z, d) + V(*at)
+    for i in range(n):
+        s = (i + .5) / n; h = np.radians(h0 + (h1 - h0) * s + bend * (.55 + .45 * s) + curl * s * s); to = pt + V(np.cos(h), np.sin(h), .22 * np.cos(h)) * L / n
+        f.limb(tuple(pt), tuple(to), w[i], w[i + 1], col, 'plume', deep=.7, lift=1.05); pt = to
+
+
+def sasha(look='clear', near=-2.5, wear=None, on=None, feather=True, **pose):
     p = {**REST, **pose}; cols = COLORS.get(look, CLEAR); P = seen(0, **cols); g = P.__getitem__; f = Fig(near=near, lip=1.25)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b + (0,) * (3 - len(b))))
     hip = lambda *a: add(a, p['hip']); ch = lambda *a: add(a, p['chest']); hd = lambda *a: add(a, p['head'])
@@ -77,6 +122,9 @@ def sasha(look='clear', near=-2.5, wear=None, **pose):
         f.limb(ch(*sh), e, 2.4, r, g('coat'), 'arm' + n).limb(e, w, 1.9, 1.7, g('coat'), 'arm' + n)
         if look != 'today': f.ball(((w[0] + hnd[0]) / 2, (w[1] + hnd[1]) / 2 + .2, (w[2] + hnd[2]) / 2), (1.9, 1.0, 1.7), g('linen'), 'wrist' + n)
         f.ball(hnd, (1.8, 1.8, 1.6), g('skin'), 'hand' + n, lift=1.1); f.grip('main_hand' if n == 'R' else 'off_hand', hnd)
+    if p['blade']:                                                               # what he holds, from the named point of his main hand. The game will lay the weapon he carries here
+        h = f.grips['main_hand']; u = np.asarray(p['blade'], float); L = np.linalg.norm(u); u /= L; at = lambda k: tuple(h + u * k)
+        f.limb(at(-2.6), at(1.2), 1.0, 1.0, g('strap'), 'hilt').limb(at(1.6), at(2.2), 1.7, 1.7, g('brass'), 'guard', deep=.6).limb(at(2.6), at(L), 1.35, .55, seen(0, c=(206, 214, 224))['c'], 'blade', lift=1.1)
     f.limb(hip(5.8, 12.6, -1.4), hip(8.4 + p['hem'] * .5, 6.0, 2.2), 1.1, .8, g('strap'), 'sheath')
     f.limb(hip(-3.6, 13.4, -3.6), hip(-3.1, 7.4, -3.4), 1.0, .8, g('brass'), 'wand').ball(hip(-3.7, 14.8, -3.6), (1.5, 1.5, 1.4), g('brass'), 'wand', lift=1.2)
     f.limb(ch(0, 21.4, 1), hd(-.2, 24, 1), 1.8, 1.7, g('skin'), 'neck', lift=.86)
@@ -84,6 +132,7 @@ def sasha(look='clear', near=-2.5, wear=None, **pose):
     if look == 'hat':
         f.ball(hd(-.2 - t, 26.2, 2.6), (4.3, 3.6, 2.4), g('hair'), 'hair').ball(hd(-.6 - t, 29.6, .6), (8.2, 1.15, 5.6), g('linen'), 'brim').ball(hd(-.5 - t, 31.4, 1), (4.2, 2.7, 3.6), g('linen'), 'crown').rod(hd(-.5 - t, 30.0, .9), hd(-.5 - t, 31.0, .9), 4.45, g('coat'), 'band')
     else: f.ball(hd(-.6 - t, 29.4, 1.6), (4.4, 3.0, 3.8), g('hair'), 'hair', lift=1. if look == 'today' else 1.2).ball(hd(-.2 - t, 26.8, 3.0), (4.5, 3.9, 2.6), g('hair'), 'hair')
+    if on: hat(f, HATS[on] if feather else {k: v for k, v in HATS[on].items() if k != 'plume'}, hd, t, p)
     if wear: cape(f, CAPES[wear], p, ch)
     if look.startswith('scarf'):                                                 # wound once round the neck, lying on both shoulders, the loose end over the left one
         f.limb(ch(-4.6, 21.6, .6), ch(-1.2, 20.9, -2.6), 1.7, 1.9, g('linen'), 'scarf').limb(ch(-1.2, 20.9, -2.6), ch(2.2, 20.8, -2.6), 1.9, 1.9, g('linen'), 'scarf').limb(ch(2.2, 20.8, -2.6), ch(5.2, 21.8, .8), 1.9, 1.7, g('linen'), 'scarf')
@@ -118,3 +167,13 @@ FRAMES = dict(
     idle_2=dict(chest=(0, -1), head=(0, -1), handR=(0, -.6, 0), handL=(0, -.6, 0), tail=-1.),
     walk_1=dict(hip=(0, 1), chest=(0, 1), head=(0, 1), footR=(0, 0, -.6), kneeR=(0, 1.0, -2.6), footL=(-.4, 2.4, 2), kneeL=(-.4, 1.6, 0), handR=(.6, .6, 2.2), handL=(.6, -.4, -2.2), hem=-1., tail=1.8),
     walk_2=dict(chest=(.4, 0), head=(.4, 0), footL=(-.4, .3, -2.2), kneeL=(-.3, .4, -2.6), footR=(.4, 3.2, 2.4), kneeR=(0, 2.0, 0), handR=(-.6, .6, -2.4), handL=(-.4, 1.0, 1.4), hem=1., tail=.4))
+
+# Attack: one motion, no wind-up (his card). He steps in on the good leg and the blade is already coming round; then it is past, and the cape follows. Hit: he takes it low, chin down
+# and knees bent, arms close. The blade is a stand-in until the weapon he carries is drawn on him.
+ACTS = dict(
+    attack_1=dict(hip=(-.6, -1), chest=(-1.4, -1.2), head=(-1.6, -1.4), tilt=-.4, footR=(-1.6, .2, -.6), kneeR=(-1.6, -.4, -2.6), footL=(1.6, 0, 1.4), kneeL=(1.0, -.6, .6),
+                  handR=(-3.6, 6.4, -4.6), handL=(1.2, 1.4, 1.6), hem=.8, tail=1.6, blade=(-9, 7, -3)),
+    attack_2=dict(hip=(-.4, -1.2), chest=(.2, -1.6), head=(-.2, -1.8), footR=(-1.6, .2, -.6), kneeR=(-1.6, -.4, -2.6), footL=(1.6, 0, 1.4), kneeL=(1.0, -.6, .6),
+                  handR=(8.4, 6.0, -6.4), handL=(1.6, 1.0, 2), hem=-.6, tail=-1.2, blade=(10.5, 1, -2)),
+    hit=dict(hip=(.8, -1.6), chest=(1.4, -2.4), head=(1.0, -3.4), tilt=.6, footR=(-.8, 0, 0), kneeR=(-1.0, -.8, -1.6), footL=(1.0, 0, .6), kneeL=(1.2, -.8, -.8),
+             handR=(3.6, 6.4, -4), handL=(-2.4, 3.0, -2.2), hem=.8, tail=-1.6))

@@ -2180,6 +2180,12 @@ corrected in place if wrong.
 total.** Hero-only animation at this count is a small, bounded ask. The four states above are
 measured against this bar, not against ambition.
 
+> **AMENDED (Rafe, 2026-12-29): the plume in Sasha's hat moves by itself, beside the budget.** His words: *"No matter what we choose I would like more
+> animation in the feather itself- it needs to show movement itself."* His body keeps the four states: idle 2, walk 2, attack 2, hit 1, seven pictures.
+> The plume is a layer of its own with 30 small pictures (ten bends, three curls of the tip), and two springs choose among them: it drifts while he stands, trails when he walks,
+> settles when he stops, whips on a cut and flies up when he is hit. It is part of the one figure that moves, so §9.1's rule stands: **the world stays still**, and this
+> is no licence for a second moving thing.
+
 ### 9.2 The named failure — LOCKED
 
 **Idle-flicker-everywhere.** Guttering torches, waving banners, ambient sparkle. It reads as
@@ -2199,6 +2205,8 @@ Whenever hero animation is built, **frame counts and the frame on which a hit la
 recorded in the asset's manifest row.** Sound is out of scope for this bible (§14), and this is
 the single coupling point: audio timing binds to animation frames, and reconstructing that later
 is avoidable waste.
+
+**Sasha, 2026-12-29:** idle 2, walk 2, attack 2, hit 1. **The hit lands on the change to the second attack picture.** The counts are in `config/tilesets/under_warden.yaml`.
 
 ---
 
@@ -2252,6 +2260,9 @@ so.
 Every layer is authored against the same armature, with grip and attachment points landing on
 the declared positions in **every** frame. A weapon whose grip drifts two pixels between walk
 frames looks broken in a way that is very visible and very tedious to fix.
+
+**The head is a named point too (2026-12-29).** It says where the plume sits in each of his seven pictures (`player_head_points`), and it is written out from the same
+numbers that pose him, so it can't drift from the drawing.
 
 **Layering and animation multiply each other.** This is affordable only because §9.1 restricts
 animation to one asset. Had the answer been "animate everything," §10.2 would be unaffordable.

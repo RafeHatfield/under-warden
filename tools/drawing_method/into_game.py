@@ -15,6 +15,7 @@ PICKED names the pictures that came back from the art generator and won against 
 import hashlib
 import io
 import os
+import re
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -35,7 +36,11 @@ PICKED = dict(
     potion_tar="potions/tar_s150_1338", potion_slowness="potions/slowness_s150_1337", potion_root="potions/root_s190_1338")
 # The hero moves, so he is the drawing from parts, and not the picture that came back for him (again/sasha_s190_1346): that one has no joints to move.
 # The look and the cape are Rafe's pick of 2026-12-29 (docs/SASHA-STANDS-OUT.md)
-HERO = dict(look="clear", wear="black")
+HERO = dict(look="clear", wear="black", on="plume")
+# The feather moves by itself, so his seven pictures wear the hat without it, and it has a sheet of its own: every bend side by side, a row for each curl.
+# FeatherSway.cs picks one, and has the same two lists.
+BENDS, CURLS = (-60, -40, -20, 0, 20, 40, 65, 95, 125, 155), (-45, 0, 45)
+TILESET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../config/tilesets/under_warden.yaml")
 SIDE = 64
 rgba = lambda p: np.asarray(Image.open(p).convert("RGBA"))
 
@@ -120,6 +125,17 @@ def item_pictures():
     return out
 
 
+def plume_sheet():
+    def one(bend, curl): f = Fig(near=-2.5, lip=1.25); hero.plume(f, hero.HATS[HERO["on"]], (0, 0, 0), bend, curl); return on_canvas(f.draw(56, 60))
+    return np.vstack([np.hstack([one(b, c) for b in BENDS]) for c in CURLS])
+
+
+def head_points():
+    """where his head is in each picture, from the first: right and down, in whole pixels. The game lays the feather there"""
+    p = [{**hero.REST, **pose} for pose in (*hero.FRAMES.values(), *hero.ACTS.values())]
+    return " ".join(f"{round(q['head'][0] - q['tilt'])},{round(-q['head'][1])}" for q in p)
+
+
 # ---- the files
 def made():
     """path under cast/ -> picture"""
@@ -128,8 +144,9 @@ def made():
         if n == "sasha": continue                                # he is below, with his other pictures
         fig = f(); out[f"figures/{n}_1"] = finished_figure(n) if n in PICKED else fig.draw(SIDE, SIDE); out[f"figures/{n}_1_contact"] = shade(out[f"figures/{n}_1"])
         out[f"figures/{n}_dead"] = a = dull(lying(n, f())); out[f"figures/{n}_dead_contact"] = shade(a, rows=30)
-    for i, pose in enumerate(hero.FRAMES.values(), 1):
-        out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, **pose).draw(48, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
+    for i, pose in enumerate((*hero.FRAMES.values(), *hero.ACTS.values()), 1):                                       # 1 to 4 stand and walk, 5 and 6 cut, 7 is hit
+        out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, feather=False, **pose).draw(48 if i <= len(hero.FRAMES) else SIDE, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
+    if HERO.get("on"): out["figures/sasha_plume"] = plume_sheet()
     for n, (a, flat) in item_pictures().items():
         if n in PICKED: a = finished(n, PICKED[n])
         out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)
@@ -213,5 +230,9 @@ if __name__ == "__main__":
         if not check:
             os.makedirs(os.path.dirname(p), exist_ok=True); Image.fromarray(np.asarray(a, np.uint8)).save(p, optimize=True)
             if not os.path.exists(p + ".import"): open(p + ".import", "w").write(import_file(path))
+    old = open(TILESET).read(); new = re.sub(r'(?m)^(player_head_points: )"[^"]*"', lambda m: f'{m[1]}"{head_points()}"', old)
+    if new != old:
+        wrong.append("player_head_points")
+        if not check: open(TILESET, "w").write(new)
     print(f"{len(pics)} pictures, {len(wrong)} {'differ from the drawings' if check else 'written'}" + (": " + ", ".join(wrong[:12]) if check and wrong else ""))
     sys.exit(check and bool(wrong))

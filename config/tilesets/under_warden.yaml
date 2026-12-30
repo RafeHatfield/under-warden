@@ -14,6 +14,10 @@ items_root: "res://src/Presentation/assets/cast/items"
 player_sprite: "sasha"
 player_idle_frames: 2    # sasha_1 and _2: he breathes. Only he moves
 player_walk_frames: 2    # sasha_3 and _4: one for each foot
+player_attack_frames: 2  # sasha_5 and _6: one cut. The blow lands when _6 shows (played backwards at someone on our right: then _5)
+player_hit_frames: 1     # sasha_7: for as long as he flashes red
+player_plume: "sasha_plume"   # the feather in his hat moves by itself (FeatherSway.cs), so it has pictures of its own
+player_head_points: "0,0 0,1 0,-1 0,0 -1,1 0,2 0,3"     # where his head is in each of his pictures, from the first. into_game.py writes this line
 
 # A bar between names means more than one look. Which one a monster has follows from its id (MonsterLooks.cs), and changes nothing else.
 entities:
