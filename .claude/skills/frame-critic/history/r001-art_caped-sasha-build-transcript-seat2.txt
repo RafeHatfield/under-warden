@@ -1,0 +1,46 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: In 3 the props do the work the fiction asks for. The A-frame trestle is wedged into the doorway gap at the top of the right-hand corridor (around x 505–565, y 395–450), straddling the gap between the two wall ends. It reads as a crude block put up by someone holding a line. The three X-shaped stake barricades and the banded barrel along the bottom-left wall (x 185–365, y 650–705) sit on the floor in a row against the wall face, all on one baseline. The figure has a darker, more muted palette (dull red coat, grey cloak, dark outline) that sits in the scene's value range, so it doesn't pop out like a sticker. The wall ends at x≈490 and x≈685 carry a thin lit edge line, so the wall mass has a readable boundary where it meets the corridor floor. It is still not shippable (see FLAGGED).
+
+WORST: 2
+
+WORST_WHY: The two new props are pasted on, not lit. The plank crate at top-left of the room (x 190–300, y 475–515) and the roped log bundle (x 380–500, y 595–640) are the same flat saturated orange whether they sit near the figure or in the falloff. The log is in a dimmer part of the floor than the figure and is just as bright, so it ignores the only light there is. Directly right of the stub wall block (x ≈375–500, y ≈640–705) there is a hard-edged cold blue rectangle on the floor. It has straight sides and no relation to the light, the stones or the wall, and reads as a rendering or mask error. The top-right corridor has no barrier, so the doorway at x 505–565 is just an open blue strip running into the room. The wall top right of it (x 630–750, y 100–420) jumps from mottled brown to a flat dark blue with no transition. The figure is a bright chibi with a cyan helmet and orange face, the most saturated thing in the frame. That is the opposite of dry and cold, and it looks like a free asset dropped in.
+
+FLAGGED: 1, 2, 3
+
+The same defects show up in all three:
+- **Wall tops look like a filter.** The large wall-top surfaces (the whole mass from x 200–500, y 70–420, and the slab at x 565–695) are filled with a blotchy, cloudy noise texture and big angular facets. In the unlit top-left you can see straight-edged polygon shards, as if a Voronoi or clouds filter had been run over a flat fill. They are the largest surfaces in the frame and look generated.
+- **Cracks ignore the stones.** Long thin black hairline cracks run across the floor, crossing many flagstones and the gaps between them without breaking or changing at any joint. Examples: the line from the figure's feet down-left past the post (x 300–450, y 515–640), and the long arc in the lower right (x 560–750, y 640–720). They read as vector strokes laid over a finished tile layer.
+- **Stone texture is stamped.** The floor stones carry a scribbled hatch texture that repeats from stone to stone.
+- **The post has no form.** The pale post left of centre (x 260–295, y 540–640) is a flat beige rectangle with a band, and there's nothing on it to show which way the light hits it.
+
+1 also has one fault of its own: the stub wall block at the bottom (x 310–405, y 645–710) has a slanted side face at x≈400, as if seen at an angle, in a frame that is otherwise straight top-down.
+
+SHIP: NONE
+
+FLIP 3:
+- Replace the noise and polygon fill on every wall top with a real top surface: stone courses, edge blocks or packed rubble, with value that stays even and steps down evenly with distance from the light. No cloud-filter blotches and no straight-edged shards.
+- Redraw the floor cracks so each one starts and stops at a joint or follows grout, changes direction where it meets a stone edge, and stays inside one or two stones. Delete the long strokes that cross the whole room.
+- Vary the hatch marks on each stone (direction, density, a chipped corner or worn centre) so neighbouring stones aren't the same stamp.
+- Give the post at x 260–295 a lit side facing the figure and a shadow side. Add a cast shadow on the floor away from the light.
+- Move the brightest point of the light onto the figure (x≈410, y≈490). Right now the hottest floor is to its right (x 450–560), so the figure stands at the edge of its own light.
+- Swap the plumed cavalier hat for something worn and practical. The feather is a swashbuckling note in a setting that has to stay humourless.
+- Add contact shadows under the A-frame, the barricades and the barrel so they sit on the floor.
+
+FLIP 1:
+- Every wall-top, crack, floor-hatch and post item listed under FLIP 3.
+- Redraw the stub wall block at x 310–405, y 645–710 straight from above. Remove the slanted side face at x≈400.
+- Move the A-frame (x 580–690, y 410–465) off the wall's face line and into a gap it is clearly blocking, or put it on the floor with a contact shadow. Right now it sits on the wall edge doing nothing.
+- Pull the three X barricades (x 185–310, y 650–705) up so their feet sit on the floor, not over the wall's bottom edge.
+- Replace the chibi figure with one in the scene's value and saturation range: no cyan, a muted skin tone, and an outline that matches the environment line weight.
+
+FLIP 2:
+- Every wall-top, crack, floor-hatch and post item listed under FLIP 3.
+- Remove the hard-edged blue rectangle on the floor at x ≈375–500, y ≈640–705.
+- Light the crate (x 190–300, y 475–515) and the log bundle (x 380–500, y 595–640) with the same falloff as the floor: darker and less saturated with distance, a lit side facing the figure, and a contact shadow.
+- Blend the wall top right of the corridor (x 630–750) into its neighbours. Get rid of the jump from mottled brown to flat blue.
+- Close or dress the open doorway at x 505–565 (a barrier, lashed timber, or something else that shows the gap is in use) so the open blue strip doesn't read as a missing tile.
+- Replace the chibi figure, as in FLIP 1.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

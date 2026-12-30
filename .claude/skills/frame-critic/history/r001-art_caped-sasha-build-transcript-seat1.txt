@@ -1,0 +1,52 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: The props in 2 fit the fiction and are drawn with some care. The A-frame trestle in the doorway gap (around x510–560, y395–450) and the three crossed-timber barricades along the bottom-left wall line (x185–310, y650–705) each have light and dark plank faces and dark lashing at the cross. They read as timber and rope repairs, not as generic dungeon dressing. The figure (x385–435, y440–515) has a readable silhouette: a pale hat plume, a dark cape with a lit edge on the left side and red clothing underneath. It reads as a finished character at the same detail level as those props. The light also falls off most smoothly here. The warm pool spreads from the figure across x450–650 and fades into the cold blue at the bottom without obvious hard steps, and the two light sources (the figure and the red disc at x600, y545) blend into each other.
+
+WORST: 3
+
+WORST_WHY: Two of the props in 3 are untextured primitives. The plank at x395–490, y590–630 is a flat saturated orange slab with one lighter top face and no grain, edge wear or joints. The upright at x265–297, y548–622 is the same flat orange block. Both look like stand-ins waiting for art. They are also the most saturated objects in the frame, so the eye goes straight to them. The treasure chest at x640–685, y462–505 and the small shelf beside it (x705–750) are stock adventure-game props with a lid, a hasp and red-brown wood. That breaks the "nothing here is arranged for anyone's benefit" tone; it reads as a loot room. A faint circular glow hangs on the floor around x570–640, y460–520 with no visible source. Without the red disc that sits there in the other frames, it reads as a leftover light.
+
+FLAGGED: 1, 2, 3
+
+Every frame carries these shared, at-a-glance defects:
+- **Polygon facets in the dark areas.** The solid dark masses (top-left quadrant x0–440, y0–390, and the right-hand mass x570–750, y70–390) are broken into large straight-edged polygon facets. They look like a Voronoi fill, not rock.
+- **Smeared wall tops.** The lit wall tops (x440–500, y180–420, and the strip along y390–425) are a blotchy mottled noise. It looks like a filter pass, not drawn stone.
+- **Floating crack lines.** Thin black lines wander across the floor at a single uniform width, ignoring tile joints: from about x240, y580 up to x440, y520, and the long arc at x560–750, y640–720. They read as vector strokes laid on top.
+- **Flat upright.** The tan upright at about x260–297, y540–640 (orange in 3) is an untextured box in all three frames.
+
+3 also has the orange plank. 1 has the stepped, tile-shaped highlight described in its flip list.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the faceted polygon fill in the dark wall masses (top-left quadrant, right-hand mass) with either true black or a drawn rock texture that has no straight-edged facets.
+- Repaint the wall-top surface (x440–500, y180–420 and the y390–425 strip) as hand-placed stone or packed rubble with deliberate clusters, instead of uniform noise.
+- Remove the free-floating crack lines from the floor, or redraw them so they run along joints, taper, change width and stop at tile edges.
+- Give the upright at x260–297, y540–640 real surface detail: grain or chisel marks, a dark contact shadow at its base, and edge wear on the top face.
+- Smooth the light falloff around the figure. The bright vertical strip at x365–385, y515–545 and the square-edged lit patch under the figure show per-tile stepping.
+- The figure (cyan helmet, x385–430, y462–512) is drawn at a crisper pixel density and brighter palette than the soft, smeared floor. Pull its saturation down, or bring the environment up to the same pixel discipline, so they look like one game.
+- The crate at x190–300, y478–515 is a flat orange box with two lines on it. Add plank seams, rope or pin repairs and a contact shadow.
+- The faint circular light ring around x570–620, y470–515 has no visible source. Either tie it to the red disc or remove it.
+
+FLIP 2:
+- Replace the faceted polygon fill in the dark wall masses with black or drawn rock.
+- Repaint the mottled wall tops as deliberate stone or rubble.
+- Remove the floor-crossing crack strokes, or redraw them to follow joints with varying width.
+- Texture the tan upright at x260–297, y540–640 (grain, base shadow, worn top edge). It is still a plain box next to the properly drawn barricades.
+- The three crossed barricades at x185–310, y650–705 straddle the floor/wall boundary and overlap the wall edge. Seat them fully on the floor tiles, or draw them so they clearly butt against the wall, with a contact shadow.
+- Remove or ground the dull greenish blotch on the lit floor around x370–450, y590–640. It reads as a texture error, not as staining.
+
+FLIP 3:
+- Replace the orange plank (x395–490, y590–630) and orange upright (x265–297, y548–622) with drawn assets: grain, worn edges, lashings or driven pins, contact shadows. Bring their saturation down to match the floor.
+- Remove the treasure chest (x640–685, y462–505) and the decorative shelf (x705–750). Put in salvage or repair material that fits the setting, such as stacked timber, coiled rope or a hide bundle.
+- Remove the sourceless circular glow around x570–640, y460–520, or put the light source back.
+- Replace the faceted polygon fill in the dark wall masses with black or drawn rock.
+- Repaint the mottled wall tops as deliberate stone or rubble.
+- Remove the floor-crossing crack strokes, or redraw them along the joints.
+- Fix the tile-stepped highlight around the figure (the bright strip at x365–385, y515–545) so the falloff is smooth.
+- Match the figure's (x385–430, y462–512) pixel density and saturation to the environment.
+
+I couldn't enlarge the frames because the image-crop command wasn't approved, so every judgement above comes from the frames at their native size.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
