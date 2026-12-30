@@ -235,8 +235,10 @@ public partial class Main : Node
         _dailySeeds = PersistentRunState.LoadDailySeedsFromDisk(_persistenceProvider, GD.PrintErr);
         GD.Print($"[Main] Persistence loaded — {_persistentState.RunCounter.TotalRuns} runs ever.");
 
-        _uiLook = Play.PlayLook.Read(ReadStringArg("--ui"), ReadUiLook());
-        if (_uiLook != Play.PlayLook.Classic && !ReadArtSceneCaptureFlag(out _)) Play.PlayLook.Fit(GetTree().Root);
+        // The art test rooms keep the screen they have always been judged with. A new one holds the room somewhere else and writes over it.
+        bool artRoom = ReadArtSceneFlag() || ReadArtSceneCaptureFlag(out _) || ReadReviewSceneFlag(out _) || ReviewBuildMarker.TryLoad(out _);
+        _uiLook = artRoom ? Play.PlayLook.Classic : Play.PlayLook.Read(ReadStringArg("--ui"), ReadUiLook());
+        if (_uiLook != Play.PlayLook.Classic) Play.PlayLook.Fit(GetTree().Root);
 
         InitSpriteMapping();
         // --tile-theme-config <res:// or user:// path>: Tier 0 review harness only. Points the
