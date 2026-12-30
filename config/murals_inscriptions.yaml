@@ -6,8 +6,8 @@
 # Schema:
 #   murals:
 #     - id: unique_id
-#       text: |
-#         Multi-line mural text...
+#       text: >-   # folded to one line: the panel does its own wrapping
+#         Mural text...
 #       min_depth: 1   # optional, default 1
 #       max_depth: 99  # optional, default 99
 #
@@ -21,67 +21,67 @@ murals:
   - id: mural_muster
     min_depth: 1
     max_depth: 5
-    text: |
+    text: >-
       A line of soldiers, painted shoulder to shoulder, shields up. They were
       men when the paint was wet. Someone has come back since and given each
       of them tusks.
 
   - id: mural_first_warden
     min_depth: 1
-    text: |
+    text: >-
       A woman in a plain grey robe holds out a ledger. The soldiers in front
       of her are kneeling to sign it. None of them is looking at the page.
 
   - id: mural_the_line
     min_depth: 1
     max_depth: 5
-    text: |
+    text: >-
       A single white line runs the whole length of the wall at shin height. It
       has been repainted so many times that it stands out from the stone. It
       has never once been moved.
 
   - id: mural_tally
     min_depth: 1
-    text: |
+    text: >-
       Not a mural so much as a count. Strokes in fives, floor to ceiling,
       around the corner and back. The last few are fresh.
 
   - id: mural_customs_house
     min_depth: 1
-    text: |
+    text: >-
       A relief of a customs house with a row of bells along the roof. The
       carving is southern, undercut so deep the bells have shadows of their
       own. It has no business this far down.
 
   - id: mural_market_square
     min_depth: 3
-    text: |
+    text: >-
       A market square at noon. A fountain, a dog asleep, a woman arguing over
       fish. Nobody in it is doing anything important. It is the most carefully
       painted wall on the floor.
 
   - id: mural_descent
     min_depth: 1
-    text: |
+    text: >-
       A painted staircase going down, with people on it. The ones at the top
       carry bags. Lower down they carry less. At the bottom they are only
       walking.
 
   - id: mural_scales
     min_depth: 1
-    text: |
+    text: >-
       A pair of scales, taller than you are. One pan holds a heart and the
       other holds a stack of paper. The paper is winning.
 
   - id: inscription_visitors
     min_depth: 1
-    text: |
+    text: >-
       Cut small and neat beside the door: VISITORS ARE REMINDED THAT THEY ARE
       VISITORS.
 
   - id: mural_feast
     min_depth: 1
     max_depth: 5
-    text: |
+    text: >-
       Orcs at a long table, cups raised to an empty chair. The painter has
       taken great trouble over the chair.

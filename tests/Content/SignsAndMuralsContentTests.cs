@@ -36,6 +36,16 @@ public class SignsAndMuralsContentTests
         Assert.That(murals.GetAllForDepth(3).Select(m => m.Id).Distinct().Count(), Is.EqualTo(murals.GetAllForDepth(3).Count));
     }
 
+    [Test]
+    public void MuralText_LeavesTheWrappingToThePanel()
+    {
+        // A line break in the text shows up as a broken line in the panel, which is narrower than the file.
+        var murals = MuralRegistry.FromFile(Config("murals_inscriptions.yaml"));
+        for (int depth = 1; depth <= 25; depth++)
+            foreach (var (id, text) in murals.GetAllForDepth(depth))
+                Assert.That(text, Does.Not.Contain("\n"), id);
+    }
+
     [TestCase("signpost_messages.yaml")]
     [TestCase("murals_inscriptions.yaml")]
     public void NothingIsLeftOfTheOlderStory_AndNoTypographicTells(string file)
