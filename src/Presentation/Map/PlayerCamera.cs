@@ -18,8 +18,13 @@ public static class PlayerCamera
     public static float ClearTop { get; set; } = 90f;
     public static float ClearBottom { get; set; } = 333f;
 
-    /// <summary>How hard it pulls. 12 trails a run by about two squares and is still within a third of a second.</summary>
+    /// <summary>How hard it pulls. At 13 it trails a walk by one square.</summary>
     private const float Pull = 13f, ZoomPull = 16f;
+    /// <summary>
+    /// It never trails by more than a square and a half, however fast the run is, or an exploring Sasha would run along the edge of the glass and
+    /// see nothing of what lies ahead. Beyond that it is towed along, as on a rope.
+    /// </summary>
+    private const float Rope = 48f;
 
     /// <summary>For the art test rooms alone: they are framed on a square's corner, as every picture they are judged beside was.</summary>
     public static Vector2 Aside { get; set; }
@@ -27,6 +32,9 @@ public static class PlayerCamera
     private static Vector2 _at, _speed, _pan;
     private static float _zoom = DefaultZoom, _zoomSpeed;
     private static Vector2 _panFrom;
+    private static Vector2 _was;
+    /// <summary>After a leap the rope is as long as the leap, and shortens as the picture comes near.</summary>
+    private static float _rope = Rope;
 
     /// <summary>The finger is looking elsewhere.</summary>
     public static bool Panned => _pan != Vector2.Zero;
@@ -38,6 +46,7 @@ public static class PlayerCamera
     public static void Snap(Node2D gameView, Vector2 focus, float zoom)
     {
         (_at, _speed, _pan, _zoom, _zoomSpeed) = (focus, Vector2.Zero, Vector2.Zero, zoom, 0);
+        (_was, _rope) = (focus, Rope);
         Place(gameView);
     }
 
@@ -47,20 +56,28 @@ public static class PlayerCamera
         // In steps of a frame at 120, so that a dropped frame doesn't throw the spring.
         int n = Mathf.Clamp(Mathf.CeilToInt((float)delta * 120), 1, 12);
         float d = Mathf.Min((float)delta, 0.1f) / n;
+        // Several squares in one frame are a leap or somebody else in the middle, and not a run.
+        if (_was.DistanceTo(focus) > 80) (_was, _rope) = (focus, float.MaxValue);
         for (int i = 0; i < n; i++)
         {
-            _speed += (Pull * Pull * (focus - _at) - 2 * Pull * _speed) * d;
+            var before = _at;
+            var to = _was.Lerp(focus, (i + 1f) / n);
+            _speed += (Pull * Pull * (to - _at) - 2 * Pull * _speed) * d;
             _at += _speed * d;
+            float far = to.DistanceTo(_at);
+            _rope = Mathf.Max(Rope, Mathf.Min(_rope, far));
+            if (far > _rope) (_at, _speed) = (to + (_at - to) * (_rope / far), (to + (_at - to) * (_rope / far) - before) / d);
             _zoomSpeed += (ZoomPull * ZoomPull * (zoom - _zoom) - 2 * ZoomPull * _zoomSpeed) * d;
             _zoom += _zoomSpeed * d;
         }
+        _was = focus;
         if ((focus - _at).LengthSquared() < .01f && _speed.LengthSquared() < 1) (_at, _speed) = (focus, Vector2.Zero);
         if (Mathf.Abs(zoom - _zoom) < .002f) (_zoom, _zoomSpeed) = (zoom, 0);
         Place(gameView);
     }
 
     /// <summary>Somebody moved: come back from wherever the finger was looking, from there and not in a jump.</summary>
-    public static void Return() { _at += _pan; _pan = Vector2.Zero; }
+    public static void Return() { if (Panned) _rope = float.MaxValue; _at += _pan; _pan = Vector2.Zero; }
 
     public static void BeginPan() => _panFrom = _pan;
     public static void Pan(Node2D gameView, Vector2 fingerMoved) { _pan = _panFrom - fingerMoved / _zoom; Place(gameView); }
