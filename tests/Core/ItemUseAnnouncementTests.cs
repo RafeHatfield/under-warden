@@ -172,6 +172,21 @@ public class ItemUseAnnouncementTests
         Assert.That(Announcement(result)?.Verb, Is.EqualTo("drink"));
     }
 
+    [Test]
+    public void PotionAtATarget_IsThrownAndNotDrunk()
+    {
+        var player = MakePlayer();
+        var potion = new Entity(100, "Fire Potion", 0, 0);
+        potion.Add(new Consumable(healAmount: 0, isPotion: true));
+        potion.Add(new SpellEffect { SpellId = "throw_fire", Targeting = TargetingMode.SingleTarget, Range = 10 });
+        player.Require<Inventory>().Add(potion);
+
+        var state  = MakeState(player);
+        var result = TurnController.ProcessTurn(state, PlayerAction.CastSpell(potion, targetEntityId: 999), monsterFactory: null);
+
+        Assert.That(Announcement(result)?.Verb, Is.EqualTo("throw"));
+    }
+
     // ── Ordering: the action, then what it did ───────────────────────────────
 
     [Test]

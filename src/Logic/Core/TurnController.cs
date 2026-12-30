@@ -434,7 +434,7 @@ public static class TurnController
         // The use has committed: silence didn't block it and the wand had a charge.
         // Announcing here rather than at the top means a silenced scroll or a spent wand
         // is never announced as used.
-        AnnounceItemUse(state, item, events);
+        AnnounceItemUse(state, item, events, thrown: isPotion && action.TargetEntityId.HasValue);
 
         // ── Scroll: consume one stack ─────────────────────────────────────────
         if (consumable != null)
@@ -1542,6 +1542,7 @@ public static class TurnController
     /// The verb for using this item, read off the components the factories already give it:
     ///   WandComponent                       -> "point"   (SpellItemFactory.CreateWand)
     ///   Consumable, potion or healing       -> "drink"   (ConsumableFactory)
+    ///   the same, let go at a target       -> "throw"   (AnnounceItemUse)
     ///   Consumable, neither                 -> "read"    (SpellItemFactory.CreateScroll,
     ///                                                     which builds scrolls as
     ///                                                     Consumable(healAmount: 0))
@@ -1568,13 +1569,13 @@ public static class TurnController
     /// Emitted before the effect resolves so the log reads in the order it happened:
     /// "You drink the Healing Potion." then "+40 HP from Healing Potion."
     /// </summary>
-    private static void AnnounceItemUse(GameState state, Entity item, List<TurnEvent> events)
+    private static void AnnounceItemUse(GameState state, Entity item, List<TurnEvent> events, bool thrown = false)
     {
         events.Add(new PlayerItemUseEvent
         {
             ActorId  = state.Player.Id,
             ItemName = ItemDisplay.GetDisplayName(item, state.IdentificationRegistry, state.AppearancePool),
-            Verb     = UseVerb(item),
+            Verb     = thrown ? "throw" : UseVerb(item),
         });
     }
 

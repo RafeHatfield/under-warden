@@ -42,6 +42,9 @@ public sealed partial class LongPressDetector : Node
         return looked;
     }
 
+    /// <summary>The finger that is down has been resting: it is a look.</summary>
+    public bool Looking => _looked;
+
     public override void _Input(InputEvent @event)
     {
         if (@event is not InputEventMouseMotion motion || motion.Device == InputEvent.DeviceIdEmulation) return;

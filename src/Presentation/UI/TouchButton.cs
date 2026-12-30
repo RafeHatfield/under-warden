@@ -127,18 +127,18 @@ public sealed partial class TouchButton : Control
     public override void _GuiInput(InputEvent @event)
     {
         if (_disabled) return;
-        bool? pressed = @event switch
+        var (pressed, at) = @event switch
         {
-            InputEventMouseButton { ButtonIndex: MouseButton.Left } mb => mb.Pressed,
-            InputEventScreenTouch touch => touch.Pressed,
-            _ => null,
+            InputEventMouseButton { ButtonIndex: MouseButton.Left } mb => ((bool?)mb.Pressed, mb.Position),
+            InputEventScreenTouch touch => (touch.Pressed, touch.Position),
+            _ => (null, default),
         };
         if (pressed is not { } down) return;
         AcceptEvent();
         if (down == _down) return;
         _down = down;
         Modulate = down ? new Color(0.72f, 0.72f, 0.72f) : Colors.White;
-        if (!down && new Rect2(Vector2.Zero, Size).HasPoint(GetLocalMousePosition())) Pressed?.Invoke();
+        if (!down && new Rect2(Vector2.Zero, Size).HasPoint(at)) Pressed?.Invoke();
     }
 
     // -------------------------------------------------------------------------

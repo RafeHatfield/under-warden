@@ -108,8 +108,10 @@ public sealed partial class ToastLog : Control
     public void RecordEvent(TurnEvent evt, GameState state)
     {
         var (msg, category) = FormatEvent(evt, state);
+        _about = evt;
         if (msg != null)
             SpawnToast(msg, category);
+        _about = null;
     }
 
     // -------------------------------------------------------------------------
@@ -152,14 +154,20 @@ public sealed partial class ToastLog : Control
         AddChild(_stack);
     }
 
+    /// <summary>Every line as it is written, with what it is about if it is about something. The new main screens show these themselves.</summary>
+    public event Action<string, ToastCategory, TurnEvent?>? Told;
+    private TurnEvent? _about;
+
     private void SpawnToast(string bbcode, ToastCategory category, float displayDuration = DisplayDuration)
     {
         if (_stack == null) return;
+        Told?.Invoke(bbcode, category, _about);
 
         // Record in history (strip bbcode tags for plain text history).
         _history.Add(bbcode);
         if (_history.Count > HistorySize)
             _history.RemoveAt(0);
+        if (!Visible) return;
 
         // Enforce max visible toasts — remove oldest if over limit.
         while (_stack.GetChildCount() >= MaxToasts)

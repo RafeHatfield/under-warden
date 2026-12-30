@@ -25,7 +25,7 @@ namespace UnderWarden.Presentation.UI;
 ///
 /// No .tscn file — built entirely in C#.
 /// </summary>
-public sealed partial class QuickSlotBar : Control
+public sealed partial class QuickSlotBar : Control, Play.IItemRow
 {
     // ── Fixed constants ───────────────────────────────────────────────────────
     private const int  SlotGap            = 4;    // px — gap between item slots

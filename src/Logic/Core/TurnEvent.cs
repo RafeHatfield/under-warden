@@ -617,7 +617,7 @@ public sealed class PlayerItemUseEvent : TurnEvent
     /// <summary>Display name, already resolved through identification (may be an appearance name).</summary>
     public string ItemName { get; init; } = "";
 
-    /// <summary>The action verb - "drink", "read", "point". See TurnController.UseVerb.</summary>
+    /// <summary>The action verb - "drink", "throw", "read", "point". See TurnController.UseVerb.</summary>
     public string Verb { get; init; } = "use";
 }
 
