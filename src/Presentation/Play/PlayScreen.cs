@@ -43,6 +43,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     protected Marks Marks = null!;
     protected internal Speech Speech = null!;
     protected Words? Words;
+    public readonly Board Board = new();
     private Reach _reach = null!;
 
     /// <summary>What the phone's own notch and home bar take, in screen units.</summary>
@@ -55,7 +56,9 @@ internal abstract partial class PlayScreen : Control, IItemRow
     protected abstract void Layout();
     /// <summary>What he carries, how he is and what is chosen may have changed.</summary>
     protected abstract void Fill();
-    protected abstract Vector2 WhereThingsGo();
+    /// <summary>Where on the glass a thing that is picked up flies to, and what happens when it gets there.</summary>
+    protected abstract Vector2 WhereItGoes(Entity thing);
+    protected virtual void Lands(Entity thing) => Fill();
 
     public void Open(Stage on)
     {
@@ -68,6 +71,8 @@ internal abstract partial class PlayScreen : Control, IItemRow
         Marks = new Marks { OnScreen = OnScreen };
         Build();
         AddChild(Marks);
+        AddChild(Board);
+        MoveChild(Board, Words!.GetIndex() + 1);
         AddChild(_edges = new Sketch { Paint = PaintEdges });
         MoveChild(_edges, 0);
         Resized += Place;
@@ -108,13 +113,13 @@ internal abstract partial class PlayScreen : Control, IItemRow
     /// <summary>One thing in the turn has been shown. `change` is whom it hurt or healed.</summary>
     public virtual void OnBeat(TurnEvent e, (int Id, int Change)? change)
     {
-        if (e.ActorId == State.ControlledEntity.Id) Speech.HeActs();
+        if (e.ActorId == State.ControlledEntity.Id) { Speech.HeActs(); Board.SomebodyActs(); }
         if (change is { } c && Someone(c.Id) is { } who && Seen(who))
             Marks.Hurt(Head(who), c.Change, who == State.Player, e is AttackEvent { IsCritical: true });
         else if (e is AttackEvent { Hit: false } miss && Someone(miss.TargetId) is { } spared && Seen(spared))
             Marks.Say(Head(spared), "miss", Ink.Dust, .6f);
         if (e is PickUpEvent pick && pick.ActorId == State.Player.Id && State.PlayerInventory?.FindFirst(i => i.Id == pick.ItemId) is { } got && PictureOf(got) is { } picture)
-            Marks.Fly(picture, OnScreen(Feet(State.Player)), WhereThingsGo, Fill);
+            Marks.Fly(picture, OnScreen(Feet(State.Player)), () => WhereItGoes(got), () => Lands(got));
         Fill();
     }
 
@@ -122,6 +127,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     {
         // Hers, by its color: the rules say a few of her lines themselves.
         if (text.StartsWith("[color=#b090d0]")) { Speak(Plain(text)); return; }
+        if (text.StartsWith("Sign: ")) { Board.Show("The sign says", Plain(text["Sign: ".Length..])); return; }
         // The number over his head has said it already.
         if (about is AttackEvent or HealEvent or DotDamageEvent or HotHealEvent) return;
         Words?.Add(Plain(text).Replace('_', ' '), kind switch { UI.ToastCategory.Positive => Ink.Bone, UI.ToastCategory.Danger => new Color("ff9a7c"), _ => Ink.Bone });

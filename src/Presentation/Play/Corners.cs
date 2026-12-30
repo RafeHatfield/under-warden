@@ -3,119 +3,347 @@ using UnderWarden.Logic.Combat;
 using UnderWarden.Logic.Content;
 using UnderWarden.Logic.Core;
 using UnderWarden.Logic.ECS;
+using FileAccess = Godot.FileAccess;
 
 namespace UnderWarden.Presentation.Play;
 
 /// <summary>
-/// The room runs to every edge and what he needs sits in its corners, cut from the dungeon's own stone. His picture and health top left, the way out top
-/// right, his things along the foot under the thumb. Whoever he can strike shows up as a button with that one's face on it.
+/// The room runs to every edge and what Sasha needs sits in its corners, cut from the dungeon's own stone. Picture and health top left (press the
+/// picture for the bag), the way out top right, the bar with everything usable along the foot, under the thumb. Whoever can be struck shows up as a
+/// button with that one's face on it.
+///
+/// The bar has seven places. What doesn't fit lies in rows behind it, and the tab on its upper edge says how many. Tap the tab, or stroke the bar
+/// upwards, and the rows slide out; they stay the way they were left, and the room moves up to make space. A finger resting on a thing lifts it:
+/// carry it to another place, or let it go where it is to look at it.
 ///
 /// The manners are Shattered Pixel Dungeon's: one thin bar, one toolbar, a button that is only there while there is something to press it for, and a
 /// second tap on a thing aims it by itself. The drawing and the rest is ours.
 /// </summary>
 internal sealed partial class Corners : PlayScreen
 {
-    private const int Slots = 4;
-    private Portrait _he = null!;
-    private Sketch _plate = null!, _foot = null!;
-    private Button _keys = null!, _chart = null!, _boots = null!, _spirit = null!, _satchel = null!, _strike = null!, _seen = null!;
-    private readonly Button[] _slots = new Button[Slots];
-    private readonly int?[] _what = new int?[Slots];
+    private const int Across = BarOrder.Across, Behind = BarOrder.Rows - 1;
+
+    /// <summary>One place on the bar and what lies there.</summary>
+    private sealed partial class Place : Button { public string? Name; public int? Item; }
+
+    /// <summary>The tab on the bar's edge. The arrow points where the rows will go, the number is how many things are out of sight.</summary>
+    private sealed partial class Tab : Button
+    {
+        public int Hidden; public bool Open;
+        protected override void Paint(Vector2 middle, float lift)
+        {
+            var stone = new Rect2(0, Size.Y - 60, Size.X, 72);
+            this.Stretch(Ink.Frame(Down ? "slab_down" : "slab"), stone, 9, 9);
+            var at = new Vector2(Hidden > 0 ? Size.X / 2 - 30 : Size.X / 2, Size.Y - 32 + (Down ? 3 : 0)).Snapped(new Vector2(3, 3));
+            // An arrow head seven dots across, large, with a dark one under it.
+            foreach (var (dy, c) in new[] { (6, Ink.Black), (0, Ink.Brass) })
+                for (int i = -3; i <= 3; i++)
+                {
+                    int up = Open ? 3 - Math.Abs(i) : Math.Abs(i);
+                    DrawRect(new Rect2(at + new Vector2(i * 6 - 3, up * 6 - 15 + dy), new Vector2(6, 9)), c);
+                }
+            if (Hidden > 0) this.Write($"+{Hidden}", at + new Vector2(30, 10), new Color("ffd070"), Ink.Plain);
+        }
+    }
+
+    /// <summary>The way home from somebody else's body, with its name on it.</summary>
+    private sealed partial class Home : Button
+    {
+        protected override void Paint(Vector2 middle, float lift)
+        {
+            base.Paint(middle - new Vector2(0, 12), lift);
+            this.Write("go back", new Vector2(Size.X / 2, Size.Y - 12), Ink.Sky, Ink.Plain, Ink.Side.Middle);
+        }
+    }
+
+    private Portrait _portrait = null!;
+    private Sketch _plate = null!, _foot = null!, _hand = null!;
+    private Button _keys = null!, _chart = null!, _strike = null!, _seen = null!, _home = null!;
+    private Tab _tab = null!;
+    /// <summary>The rows behind the front one: a strip of stone each, with its places on it. [0] is nearest the front.</summary>
+    private readonly Sketch[] _rows = new Sketch[Behind];
+    private readonly Place[] _places = new Place[BarOrder.Places];
     private readonly ChartSheet _sheet = new();
     private Draining _blood, _body;
     private Entity? _foe;
 
+    private string?[] _seats = new string?[BarOrder.Places];
+    /// <summary>How many rows are out, and on their way there.</summary>
+    private Spring _out = new(0);
+    private bool _sliding, _exploring;
+    private float _slideFrom, _side, _pitch, _front, _t, _nudge;
+    private int? _carried;
+    private int _outBefore;
+    private Vector2 _finger;
+
+    // The screen is made anew on every floor; this outlives it.
+    private static BarOrder? _kept;
+    private const string KeptIn = "user://bar.txt";
+    private static BarOrder Order => _kept ??= BarOrder.Read(FileAccess.FileExists(KeptIn) ? FileAccess.GetFileAsString(KeptIn) : "");
+    private static void Keep() { using var f = FileAccess.Open(KeptIn, FileAccess.ModeFlags.Write); f?.StoreString(Order.Write()); }
+    private static int _newInBag;
+
     public override float Zoom => 3;
-    protected override Vector2 WhereThingsGo() => _satchel.GetGlobalRect().GetCenter();
 
     protected override void Build()
     {
         var stone = Ink.Frame("slab");
         Button Cut(string icon, Action tapped) { var b = new Button { Picture = Ink.Icon(icon), Stone = stone, Tapped = tapped }; AddChild(b); return b; }
 
+        int run = State.Rng.Seed - State.CurrentDepth * 1_000_003;
+        if (run != Order.Run) { Order.Begin(run); _newInBag = 0; }
+
         AddChild(_plate = new Sketch { Paint = PaintPlate });
-        AddChild(_he = new Portrait { Of = () => On.SpriteOf(State.ControlledEntity.Id), Tapped = On.Bag });
+        AddChild(_portrait = new Portrait { Of = () => On.SpriteOf(State.ControlledEntity.Id), Tapped = () => { _newInBag = 0; On.Bag(); Fill(); }, New = _newInBag });
         _keys = Cut("keys", On.Menu);
         _chart = Cut("chart", () => _sheet.Unroll(State));
         _keys.Times = _chart.Times = 2;
         AddChild(_seen = new Button { Somebody = true, Stone = stone, Times = 2, CountColor = new Color("ff9a7c"), Tapped = () => { if (Foes().FirstOrDefault() is { } f) On.Game.LookAt(OnScreen(Feet(f))); } });
         Words = new Words();
         AddChild(Words);
-        AddChild(_foot = new Sketch { Paint = s => s.Stretch(Ink.Frame("slab_down"), new Rect2(Vector2.Zero, s.Size + new Vector2(0, 12)), 9, 9) });
-        _boots = Cut("boots", () => On.Game.StartAutoExplore());
-        _spirit = Cut("spirit", Spirit);
-        for (int i = 0; i < Slots; i++)
+
+        // From behind to the front: the tab is stuck on the edge of the last row, and every row comes out from behind the one before it.
+        AddChild(_tab = new Tab { Tapped = Toggle, Slid = Slide });
+        for (int r = Behind - 1; r >= 0; r--) AddChild(_rows[r] = new Sketch { Paint = Strip });
+        AddChild(_foot = new Sketch { Paint = Strip });
+        for (int i = 0; i < _places.Length; i++)
         {
             int n = i;
-            AddChild(_slots[i] = new Button { Stone = stone, Tapped = () => { if (_what[n] is { } id) Use(id); }, Held = () => { if (_what[n] is { } id) Hold(id); } });
+            var p = _places[i] = new Place { Stone = stone, Tapped = () => Press(n), Held = () => Look(n), Slid = Slide, Carried = at => Carry(n, at), Dropped = Drop };
+            (i < Across ? _foot : _rows[i / Across - 1]).AddChild(p);
         }
-        _satchel = Cut("satchel", On.Bag);
         AddChild(_strike = new Button { Somebody = true, Stone = Ink.Frame("slab_hot"), Tapped = Strike });
-        _strike.OutAtOnce(false);
-        _seen.OutAtOnce(false);
+        AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
+        foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
+        AddChild(_hand = new Sketch { Paint = PaintHand });
         AddChild(Speech = new Speech { His = () => On.SpriteOf(State.Player.Id), Look = Speech.Shape.Strip, Place = () => new Vector2(12, Top + 172) });
         AddChild(_sheet);
         _blood.Set(FullOf(State.Player), true);
+        _out = new Spring(Order.Out);
     }
+
+    private static void Strip(Sketch s) => s.Stretch(Ink.Frame("slab_down"), new Rect2(Vector2.Zero, s.Size + new Vector2(0, 12)), 9, 9);
+
+    private static void Put(Control c, float x, float y, float w, float h) => (c.Position, c.Size) = (new Vector2(x, y).Round(), new Vector2(w, h).Round());
 
     protected override void Layout()
     {
-        static void Put(Control c, float x, float y, float w, float h) => (c.Position, c.Size) = (new Vector2(x, y).Round(), new Vector2(w, h).Round());
-        Put(_he, 8, Top + 8, 144, 144);
+        Put(_portrait, 8, Top + 8, 144, 144);
         Put(_plate, 0, Top, W, 168);
         Put(_keys, W - 100, Top + 12, 88, 88);
         Put(_chart, W - 196, Top + 12, 88, 88);
         Put(_seen, W - 100, Top + 112, 88, 88);
+        Put(_hand, 0, 0, W, H);
 
-        float gap = 4, side = Mathf.Min(102, Mathf.Floor((W - 24 - 8 * gap) / 7)), foot = side + 20 + Bottom, y = H - Bottom - side - 10, x = (W - 7 * side - 8 * gap) / 2;
-        Put(_foot, 0, H - foot, W, foot);
-        foreach (var b in new[] { _boots, _spirit }.Concat(_slots).Append(_satchel))
-        {
-            if (b == _slots[0] || b == _satchel) x += gap;
-            Put(b, x, y, side, side);
-            x += side + gap;
-        }
-        Put(_strike, W - 132, H - foot - 136, 120, 120);
-        Put(Words!, 16, H - foot - 140, W - 170, 128);
+        const float gap = 4;
+        _side = Mathf.Min(102, Mathf.Floor((W - 16 - (Across - 1) * gap) / Across));
+        _pitch = _side + 8;
+        _front = H - Bottom - _side - 20;
+        float x0 = (W - Across * _side - (Across - 1) * gap) / 2;
+        Put(_foot, 0, _front, W, H - _front);
+        for (int i = 0; i < _places.Length; i++) Put(_places[i], x0 + i % Across * (_side + gap), i < Across ? 10 : 6, _side, _side);
+        foreach (var r in _rows) r.Size = new Vector2(W, _pitch + 12);
         Speech.Widest = W - 124;
         Map.PlayerCamera.ClearTop = Top + 40;
-        Map.PlayerCamera.ClearBottom = foot;
+        Rise();
     }
+
+    /// <summary>Everything that stands on the bar goes up and down with its rows.</summary>
+    private void Rise()
+    {
+        float edge = _front;
+        for (int r = 0; r < Behind; r++)
+        {
+            // Only the row that comes out last swings past its place.
+            float up = Mathf.Clamp(_out.At, 0, r + 1 + (Mathf.CeilToInt(_out.To) <= r + 1 ? .25f : 0));
+            _rows[r].Position = new Vector2(0, Mathf.Round(_front - _pitch * up));
+            _rows[r].Visible = _out.At > r + .01f || r == 0 && _out.At > .01f;
+            if (_rows[r].Visible) edge = Mathf.Min(edge, _rows[r].Position.Y);
+        }
+        Put(_tab, W / 2 - 90, edge - 51 - 30, 180, 90);
+        Put(_strike, W - 132, edge - 136, 120, 120);
+        Put(_home, _strike.Out ? W - 300 : W - 168, edge - 136, 156, 120);
+        Put(Words!, 16, edge - 54 - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
+        Board.Foot = edge - 60;
+        Map.PlayerCamera.ClearBottom = H - edge;
+    }
+
+    // ── what lies where ──────────────────────────────────────────────────────────────
 
     protected override void Fill()
     {
-        var entries = QuickSlotModel.Build(State);
-        for (int i = 0; i < Slots; i++)
+        var things = BarOrder.Name(State);
+        _seats = Order.Seat(things.Select(t => t.Name).Prepend(BarOrder.Spirit).Prepend(BarOrder.Boots));
+        for (int i = 0; i < _places.Length; i++)
         {
-            var b = _slots[i];
-            var item = i < entries.Count ? State.PlayerInventory?.FindFirst(e => e.Id == entries[i].ItemId) : null;
-            _what[i] = item?.Id;
-            b.Picture = item != null ? PictureOf(item) : null;
-            b.Stone = Ink.Frame(item != null ? "slab" : "slab_down");
-            b.Count = item != null && !entries[i].Infinite && entries[i].BadgeCount > 1 ? $"{entries[i].BadgeCount}" : "";
-            b.Wait = item != null ? entries[i].CooldownRemaining : 0;
-            b.Dim = item != null && !entries[i].Available;
-            b.Chosen = item != null && Aim?.Item.Id == item.Id;
-            b.QueueRedraw();
+            var p = _places[i];
+            (p.Name, p.Item, p.Count, p.Wait, p.Dim, p.Chosen) = (_seats[i], null, "", 0, false, false);
+            switch (p.Name)
+            {
+                case null: p.Picture = null; break;
+                case BarOrder.Boots: (p.Picture, p.Chosen) = (Ink.Icon("boots"), _exploring); break;
+                case BarOrder.Spirit: (p.Picture, p.Chosen) = (Ink.Icon("spirit"), Reaching || Possessing); break;
+                default:
+                    var e = things.First(t => t.Name == p.Name).Entry;
+                    if (State.PlayerInventory?.FindFirst(t => t.Id == e.ItemId) is not { } item) { p.Picture = null; break; }
+                    (p.Item, p.Picture, p.Wait, p.Dim, p.Chosen) = (item.Id, PictureOf(item), e.CooldownRemaining, !e.Available, Aim?.Item.Id == item.Id);
+                    p.Count = !e.Infinite && e.BadgeCount > 1 ? $"{e.BadgeCount}" : "";
+                    break;
+            }
+            p.Stone = Ink.Frame(p.Picture != null ? "slab" : "slab_down");
+            p.QueueRedraw();
         }
-        _satchel.Count = entries.Count > Slots ? $"+{entries.Count - Slots}" : "";
-        _spirit.Chosen = Reaching || Possessing;
-        _satchel.QueueRedraw();
-        _spirit.QueueRedraw();
+        Count();
+        _portrait.New = _newInBag;
 
         _blood.Set(FullOf(State.ControlledEntity));
         _body.Set(FullOf(State.Player));
         var foes = Foes().ToList();
-        // The one he has been striking stays on the button while it lives. Nobody wants the button to change its mind under the thumb.
+        // The one being struck stays on the button while it lives. Nobody wants the button to change its mind under the thumb.
         _foe = Aim != null ? foes.FirstOrDefault() : foes.Contains(_foe!) && InReach(_foe!) ? _foe : foes.FirstOrDefault(InReach);
         if (_foe != null) (_strike.Picture, _strike.Times) = (On.SpriteOf(_foe.Id)?.Texture, 3);
+        if (_foe != null) Board.Away();
         if (_foe != null != _strike.Out) _strike.Out = _foe != null;
+        if (Possessing) _home.Picture = On.SpriteOf(State.Player.Id)?.Texture;
+        if (Possessing != _home.Out) _home.Out = Possessing;
         if (foes.Count > 0) { _seen.Picture = On.SpriteOf(foes[0].Id)?.Texture; _seen.Count = $"{foes.Count}"; }
         if (foes.Count > 0 != _seen.Out) _seen.Out = foes.Count > 0;
-        _strike.QueueRedraw();
-        _seen.QueueRedraw();
+        foreach (var b in new[] { _strike, _home, _seen }) b.QueueRedraw();
         _plate.QueueRedraw();
+        Rise();
     }
+
+    /// <summary>The last row that has something in it, counted from the front (0).</summary>
+    private int Needed => Array.FindLastIndex(_seats, s => s != null) / Across;
+    /// <summary>As far as the rows go: as far as there are things, and always one, so that there is somewhere to put something away.</summary>
+    private int Furthest => Mathf.Clamp(_carried != null ? Needed + (_seats.Skip(Needed * Across).Take(Across).All(s => s != null) ? 1 : 0) : Needed, 1, Behind);
+
+    private void Count()
+    {
+        int seen = (Mathf.RoundToInt(_out.To) + 1) * Across;
+        (_tab.Hidden, _tab.Open) = (_seats.Skip(seen).Count(s => s != null), _out.To > .5f);
+        _tab.QueueRedraw();
+    }
+
+    protected override Vector2 WhereItGoes(Entity thing) => Spot(thing).GetGlobalRect().GetCenter();
+
+    /// <summary>Where a thing is to be found now: its place, or the tab if its row is in, or the bag at the portrait's rim if it isn't for the bar.</summary>
+    private Button Spot(Entity thing)
+    {
+        int at = Array.FindIndex(_places, p => p.Item == thing.Id);
+        return at < 0 ? _portrait : at / Across > Mathf.RoundToInt(_out.To) ? _tab : _places[at];
+    }
+
+    protected override void Lands(Entity thing)
+    {
+        Fill();
+        var spot = Spot(thing);
+        if (spot == _portrait) { _portrait.New = ++_newInBag; _portrait.Hop(); }
+        else spot.Jump();
+    }
+
+    private void Press(int n)
+    {
+        var p = _places[n];
+        if (p.Name == BarOrder.Boots) On.Game.StartAutoExplore();
+        else if (p.Name == BarOrder.Spirit) Spirit();
+        else if (p.Item is { } id) Use(id);
+    }
+
+    private void Look(int n)
+    {
+        var p = _places[n];
+        if (p.Item is { } id) Hold(id);
+        else if (Caption(p) is { } says) Words!.Add(says, Ink.Bone);
+    }
+
+    private static string? Caption(Place p) => p.Name switch { BarOrder.Boots => "Explore", BarOrder.Spirit => "Slip into a monster's body", _ => null };
+
+    // ── the rows ────────────────────────────────────────────────────────────────────
+
+    private void Toggle() => Set(_out.To > .5f ? 0 : Mathf.Max(1, Needed));
+
+    private void Set(int rows)
+    {
+        _out.To = rows;
+        if (rows > 0) Order.Known = true;
+        Order.Out = rows;
+        Keep();
+        Count();
+    }
+
+    /// <summary>A stroke on the bar or its tab: the rows go with the finger, and on to the next whole one when it lifts.</summary>
+    private void Slide(Vector2 far, bool over)
+    {
+        if (!_sliding) (_sliding, _slideFrom) = (true, _out.At);
+        float at = _slideFrom - far.Y / _pitch, most = Furthest;
+        // It gives a little past the end.
+        at = at > most ? most + (1 - 1 / (1 + (at - most))) * .3f : Mathf.Max(0, at);
+        (_out.At, _out.Speed) = (at, 0);
+        if (!over) { _out.To = at; return; }
+        _sliding = false;
+        Set(Mathf.Clamp(at > _slideFrom ? Mathf.CeilToInt(at - .25f) : Mathf.FloorToInt(at + .25f), 0, Furthest));
+    }
+
+    // ── putting things in order ──────────────────────────────────────────────────────
+
+    private void Carry(int n, Vector2 at)
+    {
+        if (_places[n].Picture == null) return;
+        if (_carried == null)
+        {
+            _outBefore = Mathf.RoundToInt(_out.To);
+            _carried = n;
+            _places[n].Away = true;
+            _places[n].QueueRedraw();
+            // Every row comes out, so that it can go anywhere.
+            _out.To = Furthest;
+            Count();
+        }
+        _finger = at;
+    }
+
+    private void Drop(Vector2 at)
+    {
+        if (_carried is not { } from) return;
+        int? to = Under(at);
+        _carried = null;
+        _places[from].Away = false;
+        if (to is { } t && t != from)
+        {
+            Order.Move(_seats, from, t);
+            Order.Known = true;
+        }
+        Set(_outBefore);
+        Fill();
+        _places[to ?? from].Jump();
+        if (to is { } gone && gone / Across > _outBefore) _tab.Jump();
+    }
+
+    private int? Under(Vector2 at)
+    {
+        int rows = Mathf.RoundToInt(_out.To);
+        for (int i = 0; i < (rows + 1) * Across && i < _places.Length; i++) if (_places[i].GetGlobalRect().Grow(4).HasPoint(at)) return i;
+        return null;
+    }
+
+    private void PaintHand(Sketch s)
+    {
+        if (_carried is { } n && _places[n].Picture is { } picture)
+        {
+            if (Under(_finger) is { } to) s.Stretch(Ink.Frame("bracket"), _places[to].GetGlobalRect().Grow(3 + 3 * Mathf.Sin(_t * 7)), 7, 7);
+            s.Thing(picture, _finger - new Vector2(0, 58), 4);
+            return;
+        }
+        // Loose under a finger that hasn't moved yet: what it is.
+        if (_places.FirstOrDefault(p => p.IsLoose && p.Picture != null) is not { } held) return;
+        string name = Caption(held) ?? (State.PlayerInventory?.FindFirst(i => i.Id == held.Item) is { } item ? NameOf(item) : "");
+        float half = Ink.Width(name) / 2 + 14;
+        var at = held.GetGlobalRect();
+        s.Write(name, new Vector2(Mathf.Clamp(at.GetCenter().X, half, W - half), at.Position.Y - 60), Ink.Bone, Ink.Plain, Ink.Side.Middle);
+    }
+
+    // ── the rest ────────────────────────────────────────────────────────────────────
 
     private void Strike()
     {
@@ -123,14 +351,22 @@ internal sealed partial class Corners : PlayScreen
         if (_foe != null) On.Game.TapSquare(_foe.X, _foe.Y);
     }
 
-    public override void OnExploring(bool on) => _boots.Chosen = on;
+    public override void OnExploring(bool on) { _exploring = on; Fill(); }
 
     public override void _Process(double delta)
     {
         base._Process(delta);
+        _t += (float)delta;
         if (_blood.Step(delta) | _body.Step(delta)) _plate.QueueRedraw();
         // The face on the button moves when its owner does.
         if (_strike.Out && _foe != null && On.SpriteOf(_foe.Id)?.Texture is { } now && now != _strike.Picture) { _strike.Picture = now; _strike.QueueRedraw(); }
+        if (!_sliding && _out.Step(delta, 24, .72f)) Rise();
+        else if (_sliding) Rise();
+        _hand.QueueRedraw();
+        // Until the rows have been out once, the tab draws the eye when there is something behind it that would help now.
+        if (Order.Known || _tab.Hidden == 0 || !Foes().Any(f => PossessionSystem.IsValidTarget(f, State.Player, State)) || (_nudge += (float)delta) < 1.8f) return;
+        _nudge = 0;
+        _tab.Jump();
     }
 
     private void PaintPlate(Sketch s)
@@ -141,19 +377,19 @@ internal sealed partial class Corners : PlayScreen
         s.Fill(new Rect2(bar.Position + new Vector2(12, 9), bar.Size - new Vector2(24, 18)), _blood.Is, _blood.Was);
         var who = State.ControlledEntity;
         s.Write($"{Math.Max(0, On.HealthOf(who))}/{who.Get<Fighter>()?.MaxHp}", bar.GetCenter() + new Vector2(16, 10), Ink.Bone, Ink.Plain, Ink.Side.Middle);
-        float x = 160;
+        float x = 172;
         if (Possessing)
         {
-            var body = new Rect2(150, 72, 200, 27);
+            var body = new Rect2(162, 72, 200, 27);
             s.Stretch(Ink.Frame("trough"), body, 5, 3);
             s.Fill(new Rect2(body.Position + new Vector2(12, 6), body.Size - new Vector2(24, 12)), _body.Is, _body.Was);
             s.Write("your body", new Vector2(x, 128), Ink.Sky, Ink.Plain);
             return;
         }
         s.Write($"Floor {State.CurrentDepth}", new Vector2(x, 98), Ink.Dust, Ink.Plain);
-        x = 160;
         foreach (var (word, bad) in States(who).Take(2)) { s.Write(word, new Vector2(x, 134), bad ? new Color("ff9a7c") : Ink.Leaf, Ink.Plain); x += Ink.Width(word) + 18; }
     }
 
-    public override int? GetItemIdAtGlobalPosition(Vector2 at) { for (int i = 0; i < Slots; i++) if (_slots[i].GetGlobalRect().HasPoint(at)) return _what[i]; return null; }
+    // A finger on a place is the place's own business, and a resting mouse looks at what is under it.
+    public override int? GetItemIdAtGlobalPosition(Vector2 at) => Under(at) is { } n ? _places[n].Item : null;
 }

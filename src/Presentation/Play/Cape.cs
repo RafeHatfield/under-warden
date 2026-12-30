@@ -53,7 +53,7 @@ internal sealed partial class Cape : PlayScreen
     private Spring _lift = new(0);
 
     public override float Zoom => 3;
-    protected override Vector2 WhereThingsGo() => OnScreen(Feet(State.Player) - new Vector2(0, 14));
+    protected override Vector2 WhereItGoes(Entity thing) => OnScreen(Feet(State.Player) - new Vector2(0, 14));
 
     protected override void Build()
     {
@@ -88,6 +88,7 @@ internal sealed partial class Cape : PlayScreen
         ((ShaderMaterial)_cloth.Material).SetShaderParameter("size", Size);
         _cloth.Position = new Vector2(0, -1);       // measured again in the next frame
         ((ShaderMaterial)_cloth.Material).SetShaderParameter("foot", Bottom);
+        Board.Foot = H - Bottom - 160;
         Speech.Widest = W - 60;
         Map.PlayerCamera.ClearTop = Top;
         Map.PlayerCamera.ClearBottom = Bottom + 160;

@@ -988,26 +988,6 @@ public partial class Main : Node
     }
     private Play.Stage? _stage;
 
-    /// <summary>Another main screen, at once and in the middle of a run if there is one. It is kept for the next start.</summary>
-    private void ChangePlayScreen(string key)
-    {
-        Play.PlayLook.Keep(_uiLook = key);
-        _currentZoom = Play.PlayLook.Make(key)?.Zoom ?? _renderer.DefaultZoom;
-        if (_state is not { IsGameOver: false } || _gameController == null) return;
-        if (_screen != null && _toastLog != null) _toastLog.Told -= _screen.Told;
-        if (_gameController.Aiming != null) _gameController.CancelTargeting();
-        if (_gameController.IsPossessionTargetingActive) _gameController.CancelPossessionTargeting();
-        _screenHasFinger = false;
-        OpenPlayScreen(_state);
-        if (_stage != null) _stage.Game = _gameController;
-        _gameController.Rests = _screen != null ? _screen.FingerRests : null;
-        _gameController.UseRow((Play.IItemRow?)_screen ?? _inventoryPanel);
-        _screen?.Refresh(_state);
-        // In the cape a foe's health is on the floor and not over its head.
-        if (_screen is Play.Cape) _floatingHpBars?.Clear();
-        else if (_entitySprites != null) _floatingHpBars?.Refresh(_state, _entitySprites);
-    }
-
     private void SetupPresentation(GameState state)
     {
         // Reset per-run stats
@@ -2007,7 +1987,8 @@ public partial class Main : Node
             }
             else if (evt is MuralExaminedEvent muralEvt)
             {
-                _gameController?.ShowMuralInspect(muralEvt.Text);
+                if (_screen != null) _screen.Board.Show("On the wall", muralEvt.Text);
+                else _gameController?.ShowMuralInspect(muralEvt.Text);
             }
             else if (evt is Logic.Endgame.DebtChoiceGateEvent gateEvt)
             {
@@ -2490,12 +2471,7 @@ public partial class Main : Node
         ClearMenuLayer(menuLayer);
         menuLayer.Visible = true;
 
-        var panel = new MainMenuPanel
-        {
-            RunUnderWay = _gameController != null && _state is { IsGameOver: false },
-            Screens = ReadUiLook() == Play.PlayLook.Classic ? null : Play.PlayLook.New.ToList(), Screen = _uiLook,
-        };
-        panel.ScreenPicked += key => { ChangePlayScreen(key); if (panel.RunUnderWay) menuLayer.Visible = false; };
+        var panel = new MainMenuPanel { RunUnderWay = _gameController != null && _state is { IsGameOver: false } };
         menuLayer.AddChild(panel);
 
         panel.ContinueRequested     += () => menuLayer.Visible = false;
