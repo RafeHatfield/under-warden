@@ -354,7 +354,7 @@ public partial class Main : Node
             _DoInitialCameraSnap();
         }
 
-        else if (_gameView != null && !_pendingCapture && WhereHeIs() is { } focus)
+        else if (_gameView != null && !_pendingCapture && InFocus() is { } focus)
             PlayerCamera.Follow(_gameView, delta, focus, _currentZoom);
         if (_state != null && _entitySprites != null) _floatingHpBars?.Follow(_entitySprites, delta);
 
@@ -367,7 +367,7 @@ public partial class Main : Node
         {
             // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark. It goes where the
             // picture is and not where its owner already counts as standing, or it would jump ahead at every step.
-            if (WhereHeIs() is { } at) _reviewLighting.Follow(at);
+            if (InFocus() is { } at) _reviewLighting.Follow(at);
             else _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
             _reviewLighting.SeeGlows(_state.Map);
@@ -417,7 +417,7 @@ public partial class Main : Node
     }
 
     /// <summary>Where the picture of whoever the player moves stands now, in GameView's own space. A lunge doesn't count: it comes back.</summary>
-    private Vector2? WhereHeIs()
+    private Vector2? InFocus()
         => _state != null && _entitySprites?.GetSprite(_state.ControlledEntity.Id) is { } sprite && GodotObject.IsInstanceValid(sprite)
             ? _gameController?.StandOf(_state.ControlledEntity.Id) ?? sprite.Position : null;
 
