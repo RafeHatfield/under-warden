@@ -40,6 +40,10 @@ public sealed class SpriteMapping
     public int PlayerAttackFrames => _config.PlayerAttackFrames;
     public int PlayerHitFrames => _config.PlayerHitFrames;
 
+    /// <summary>The feather in the player's hat, or null when he wears none, and where his head is in each of his pictures.</summary>
+    public string? PlumePath => _config.PlayerPlume.Length > 0 ? $"{_config.SpritesRoot}/{_config.PlayerPlume}.png" : null;
+    public (int X, int Y)[] PlayerHeadPoints => _config.PlayerHeadPoints;
+
     /// <summary>Tileset identifier (e.g. "ultimate_fantasy"). Used by UI to reflect current selection.</summary>
     public string TilesetId => _config.Id;
 

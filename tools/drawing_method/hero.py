@@ -90,7 +90,7 @@ def hat(f, c, hd, t, p):
             return fn
         f._add(make, cols['under'], 'up')
     if 'plume' in c:
-        plume(f, c, tuple(x - y for x, y in zip(hd(-t, 0), (0, 0, 0))), *p['plume'])
+        plume(f, c, hd(-t, 0), *p['plume'])
 
 
 def plume(f, c, at=(0, 0, 0), bend=0., curl=0.):
@@ -103,7 +103,7 @@ def plume(f, c, at=(0, 0, 0), bend=0., curl=0.):
         f.limb(tuple(pt), tuple(to), w[i], w[i + 1], col, 'plume', deep=.7, lift=1.05); pt = to
 
 
-def sasha(look='clear', near=-2.5, wear=None, on=None, **pose):
+def sasha(look='clear', near=-2.5, wear=None, on=None, feather=True, **pose):
     p = {**REST, **pose}; cols = COLORS.get(look, CLEAR); P = seen(0, **cols); g = P.__getitem__; f = Fig(near=near, lip=1.25)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b + (0,) * (3 - len(b))))
     hip = lambda *a: add(a, p['hip']); ch = lambda *a: add(a, p['chest']); hd = lambda *a: add(a, p['head'])
@@ -132,7 +132,7 @@ def sasha(look='clear', near=-2.5, wear=None, on=None, **pose):
     if look == 'hat':
         f.ball(hd(-.2 - t, 26.2, 2.6), (4.3, 3.6, 2.4), g('hair'), 'hair').ball(hd(-.6 - t, 29.6, .6), (8.2, 1.15, 5.6), g('linen'), 'brim').ball(hd(-.5 - t, 31.4, 1), (4.2, 2.7, 3.6), g('linen'), 'crown').rod(hd(-.5 - t, 30.0, .9), hd(-.5 - t, 31.0, .9), 4.45, g('coat'), 'band')
     else: f.ball(hd(-.6 - t, 29.4, 1.6), (4.4, 3.0, 3.8), g('hair'), 'hair', lift=1. if look == 'today' else 1.2).ball(hd(-.2 - t, 26.8, 3.0), (4.5, 3.9, 2.6), g('hair'), 'hair')
-    if on: hat(f, HATS[on], hd, t, p)
+    if on: hat(f, HATS[on] if feather else {k: v for k, v in HATS[on].items() if k != 'plume'}, hd, t, p)
     if wear: cape(f, CAPES[wear], p, ch)
     if look.startswith('scarf'):                                                 # wound once round the neck, lying on both shoulders, the loose end over the left one
         f.limb(ch(-4.6, 21.6, .6), ch(-1.2, 20.9, -2.6), 1.7, 1.9, g('linen'), 'scarf').limb(ch(-1.2, 20.9, -2.6), ch(2.2, 20.8, -2.6), 1.9, 1.9, g('linen'), 'scarf').limb(ch(2.2, 20.8, -2.6), ch(5.2, 21.8, .8), 1.9, 1.7, g('linen'), 'scarf')

@@ -1,12 +1,15 @@
 # Making Sasha stand out, and keeping him ready to move
 
-**Settled by Rafe on 2026-12-29: clearer colors, breathing and walking, and a black cape with a grey lining.**
+**Settled by Rafe on 2026-12-29: clearer colors, a black cape with a grey lining, a hat with a full white plume that moves by itself, and pictures for standing, walking, cutting and being hit.**
 
 - 2026-12-29, after playing the light-and-cast build on his phone: *"I'm concerned Sasha doesn't stand out enough. I'm not sure what the solution here is. We also had a lot of discussions around animation
   earlier, I want to make sure we're not losing any of that with our design choices"*
 - The same day, shown the four ways below: *"Animation is good, clearer colours is definitely needed. I don't love the scarf but I like the idea, what about a cape instead? He is based on Vlad Taltos who is well
   known for capes."*
 - Then, of the four capes below: *"Black, grey lining"*
+- *"Yes to add the attack & hit, but one question first… Should we try a musketeers style hat to see what would look like, or is that just too much?"*
+- Of the four hats below: *"I'm torn. I agree 3 is where I first went, but the longer I look, the more I love the flamboyance of the huge white feather. ... No matter what we choose I would like more animation in
+  the feather itself- it needs to show movement itself."* Then, with both moving side by side: *"Full white plume"*
 
 `HERO` in `tools/drawing_method/into_game.py` is the one line to change for another.
 
@@ -52,7 +55,29 @@ found cloak takes its place in its own colors. Nobody wears two. The game has no
 - The hit: picture 7, for as long as he flashes red and 0.14 s more.
 - `HeroFigure.cs` reads both off his sprite (how far the lunge has carried it, and its red), so they keep time at any animation speed. In a lunge he is drawn in front of his neighbours, or the blade would be hidden.
 - The blade in his hand is a stand-in. The game draws no worn or carried gear on him yet, so he cuts with the same blade whatever he holds. His hand is a named point (`main_hand`), and that is where the real weapon goes.
-- A hat would be added to all seven in one place, `HERO` in `into_game.py`, and written out again.
+- What he wears is one line, `HERO` in `into_game.py`.
+
+## The hats
+
+![Up close](drawing-method/sasha-hats/hats-up-close.png)
+
+![In his own room](drawing-method/sasha-hats/hats-in-your-room.png)
+
+![In three other rooms](drawing-method/sasha-hats/hats-in-other-rooms.png)
+
+- A hat is for character. It doesn't make him stand out more: his outline is as far from the floor as it was with his head bare, or a touch less (30 against 32 in the open room). The cape does that work.
+- It covers his hair and forehead, a quarter of his face. His eyes stay free. No brim is wider than his cape, so none crowds a neighbour. The plume makes him 6 px taller.
+
+## How the plume moves
+
+`hero.py` draws a feather from two numbers, how far it is bent and how its tip curls. `into_game.py` writes one sheet, `sasha_plume.png`, with ten bends side by side and a row for each of three curls. His own seven pictures wear the hat
+without it. `HeroPlume.cs` lays it on the hat at the point where his head is in the picture that shows (`player_head_points`, written by the same script). `FeatherSway.cs` chooses the picture: a stiff quill and a softer tip, two springs
+pushed by the air he moves through, with a kick when he cuts and when he is hit.
+
+- Two idle and two walking pictures with a feather drawn in would only flicker between two shapes. To trail and settle, it has to move at its own pace.
+- It costs a third of a millionth of a second a frame and one small picture more to draw.
+- It is a child of his sprite: it flashes, fades and changes floors with him. In a picture taken for a check it lies at rest.
+- Checked in the running game on floors 1, 2 and 5: four ways, doorways, under walls, narrow passages, tables and slimes, eight monsters around him, Explore, a new floor, and his death. It is never cut off and never left behind.
 
 # The first round: four ways
 

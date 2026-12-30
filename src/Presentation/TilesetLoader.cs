@@ -147,6 +147,11 @@ public static class TilesetLoader
                 case "player_walk_frames": config.PlayerWalkFrames = ParseInt(value, 0); break;
                 case "player_attack_frames": config.PlayerAttackFrames = ParseInt(value, 0); break;
                 case "player_hit_frames": config.PlayerHitFrames = ParseInt(value, 0); break;
+                case "player_plume":    config.PlayerPlume = value; break;
+                case "player_head_points":
+                    config.PlayerHeadPoints = value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(p => p.Split(','))
+                        .Select(p => (ParseInt(p[0], 0), p.Length > 1 ? ParseInt(p[1], 0) : 0)).ToArray();
+                    break;
                 case "entity_y_offset":
                     if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float yOff))
                         config.EntityYOffset = yOff;

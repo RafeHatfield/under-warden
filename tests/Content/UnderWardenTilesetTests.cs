@@ -57,9 +57,16 @@ public class UnderWardenTilesetTests
     {
         var yaml = File.ReadAllText(Path.Combine(Root, "config/tilesets/under_warden.yaml"));
         int Count(string key) => Regex.Match(yaml, $@"(?m)^{key}:\s*(\d+)") is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
-        for (int i = 1; i <= Math.Max(1, Count("player_idle_frames") + Count("player_walk_frames") + Count("player_attack_frames") + Count("player_hit_frames")); i++)
+        int all = Math.Max(1, Count("player_idle_frames") + Count("player_walk_frames") + Count("player_attack_frames") + Count("player_hit_frames"));
+        for (int i = 1; i <= all; i++)
             foreach (var part in new[] { "", "_contact" })
                 Assert.That(File.Exists(Path.Combine(Cast, $"figures/sasha_{i}{part}.png")), Is.True, $"sasha_{i}{part}");
+
+        // The feather in his hat: a sheet with a square for each way it can lie, and where his head is in each of his pictures.
+        var sheet = File.ReadAllBytes(Path.Combine(Cast, "figures", Regex.Match(yaml, @"(?m)^player_plume:\s*""(\w+)""").Groups[1].Value + ".png"));
+        int Side(int at) => sheet[at] << 24 | sheet[at + 1] << 16 | sheet[at + 2] << 8 | sheet[at + 3];
+        Assert.That((Side(16), Side(20)), Is.EqualTo((64 * FeatherSway.Bends.Length, 64 * FeatherSway.Curls.Length)));
+        Assert.That(Regex.Match(yaml, @"(?m)^player_head_points:\s*""([^""]*)""").Groups[1].Value.Split(' ').Length, Is.EqualTo(all));
     }
 
     [Test]
