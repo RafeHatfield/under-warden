@@ -247,7 +247,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     /// <summary>What ails or helps somebody, in a word and the turns left. The worst first.</summary>
     protected IEnumerable<(string Word, bool Bad)> States(Entity who) => who.GetAllComponents().OfType<IStatusEffect>()
         .Where(e => e.EffectName is not ("possessed" or "possession"))
-        .Select(e => (Word: e.IsPermanent ? e.EffectName : $"{e.EffectName} {e.RemainingTurns}", Bad: !Good.Contains(e.EffectName))).OrderByDescending(s => s.Bad);
+        .Select(e => (Word: e.EffectName.Replace('_', ' ') + (e.IsPermanent || e.RemainingTurns > 99 ? "" : $" {e.RemainingTurns}"), Bad: !Good.Contains(e.EffectName))).OrderByDescending(s => s.Bad);
 
     private static readonly HashSet<string> Good = new() { "shield", "protection", "barkskin", "regeneration", "speed", "focused", "invisibility", "heroism" };
 }
