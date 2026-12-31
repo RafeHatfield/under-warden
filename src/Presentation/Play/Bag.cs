@@ -20,7 +20,8 @@ internal sealed partial class Bag : Sheet
         {
             base.Paint(middle, lift);
             if (Picture == null && Empty != null) this.Thing(Empty, middle, Times, new Color(.28f, .27f, .27f, .55f), shade: false);
-            if (Picture == null && Word != "") this.Write(Word, middle + new Vector2(0, 9), new Color(Ink.Dust, .45f), Ink.Plain, Ink.Side.Middle, edge: false);
+            int size = Size.X < 104 ? Ink.Small : Ink.Plain;
+            if (Picture == null && Word != "") this.Write(Word, middle + new Vector2(0, size / 3), new Color(Ink.Dust, .45f), size, Ink.Side.Middle, edge: false);
             // Not looked at since it came in.
             if (New) foreach (var (r, c) in new[] { (new Rect2(12, 12, 15, 15), Ink.Black), (new Rect2(15, 15, 9, 9), new Color("ffd070")) }) DrawRect(r, c);
         }
@@ -90,8 +91,8 @@ internal sealed partial class Bag : Sheet
         const float side = 16, gap = 4;
         float place = Mathf.Floor((W - 2 * side - (Across - 1) * gap) / Across), step = place + gap;
         Put(_cross, W - side - 88, Top + 12, 88, 88);
-        // From the foot up: what is said, the bag, and Sasha gets what is left.
-        float said = 330, y = H - Bottom - 12 - said;
+        // From the foot up: what is said (room for the longest any thing has to say, on a narrow screen too), the bag, and Sasha gets what is left.
+        float said = W < 700 ? 480 : 404, y = H - Bottom - 12 - said;
         _said = new Rect2(side, y, W - 2 * side, said);
         y -= Deep * step + 12;
         _grid = new Rect2(side, y, W - 2 * side, Deep * step);
@@ -226,11 +227,13 @@ internal sealed partial class Bag : Sheet
         var f = State.PlayerFighter;
         var blade = Gear?.MainHand?.Get<Equippable>() is { IsWeapon: true } w ? (w.DamageMin, w.DamageMax) : (f.DamageMin, f.DamageMax);
         float y = Top + 68, x = 34;
-        foreach (var (word, value) in new[] { ("Health", $"{Math.Max(0, f.Hp)} of {f.MaxHp}"), ("Damage", $"{blade.Item1 + f.StrengthMod} to {blade.Item2 + f.StrengthMod}"), ("Armor", $"{f.BaseArmorClass + (Gear?.TotalArmorClassBonus ?? 0)}") })
+        var numbers = new[] { ("Health", $"{Math.Max(0, f.Hp)} of {f.MaxHp}"), ("Damage", $"{blade.Item1 + f.StrengthMod} to {blade.Item2 + f.StrengthMod}"), ("Armor", $"{f.BaseArmorClass + (Gear?.TotalArmorClassBonus ?? 0)}") };
+        float apart = Mathf.Min(48, (_cross.Position.X - 12 - x - numbers.Sum(n => Mathf.Max(Ink.Width(n.Item1), Ink.Width(n.Item2)))) / 2);
+        foreach (var (word, value) in numbers)
         {
             on.Write(word, new Vector2(x, y - 20), Ink.Dust);
             on.Write(value, new Vector2(x, y + 14), Ink.Bone);
-            x += Mathf.Max(Ink.Width(word), Ink.Width(value)) + 48;
+            x += Mathf.Max(Ink.Width(word), Ink.Width(value)) + apart;
         }
         // Changing clothes takes time, and somebody may be coming.
         if (On.Screen?.Foes().ToList() is { Count: > 0 } foes && On.SpriteOf(foes[0].Id)?.Texture is { } face)
