@@ -10,9 +10,9 @@ namespace UnderWarden.Logic.Content;
 /// always produces the same layout.
 ///
 /// Category assignments:
-///   Potions:  one of 15 texture/feel descriptors + one of 3 black bottle sprites (36/37/38), cycling
-///   Scrolls:  one of 18 NetHack-style rune labels; sprite always "rune_scroll" ("45")
-///   Wands:    one of 10 material/feel descriptors; sprite always "unknown_wand" ("50")
+///   Potions:  one of 20 texture/feel descriptors + one of 3 black bottle sprites (36/37/38), cycling
+///   Scrolls:  one of 30 NetHack-style rune labels; sprite always "rune_scroll" ("45")
+///   Wands:    one of 18 material/feel descriptors; sprite always "unknown_wand" ("50")
 ///   Rings:    one of 16 material names; sprite always "unknown_ring", a ring with a tag on it
 ///
 /// Thread safety: read-only after construction.
@@ -27,6 +27,7 @@ public sealed class AppearancePool
     [
         "Fizzy", "Thick", "Runny", "Opaque", "Smoking", "Syrupy", "Slimy", "Chunky",
         "Warm", "Ice-Cold", "Sour-Smelling", "Sweet", "Acrid", "Effervescent", "Cloudy",
+        "Gritty", "Oily", "Frothy", "Sticky", "Bitter",
     ];
 
     // NetHack-style rune labels for scrolls.
@@ -36,13 +37,18 @@ public sealed class AppearancePool
         "FNORD", "HAPAX LEGOMENON", "EIRIS SAZUN", "GHOTI", "NR 9",
         "XIXAXA XOXAXA XUXAXA", "YUM YUM", "PRATYAVAYAH", "DAIYEN FOOELS", "THARR",
         "VERR YED HORRE", "VENZAR BORGAVVE", "PRIRUTSENIE",
+        "LOREM IPSUM", "SATOR AREPO", "ABLANATHANALBA", "NIHIL OBSTAT", "IBID IBID",
+        "MIRDLE QUOP", "GNURR UMBLE", "YTTRIL HESH", "OSSA VEXILLA", "PTARMIGAN",
+        "SKREL DOMBWA", "THRIM BALOOK",
     ];
 
-    // Material/feel descriptors for wands.
+    // Material/feel descriptors for wands. No brass: that is Hollowmark.
     private static readonly string[] WandDescriptors =
     [
         "Gnarled Oak", "Smooth Birch", "Rough Pine", "Polished Ebony", "Cracked Ivory",
         "Cold Iron", "Humming", "Vibrating", "Warm Copper", "Heavy Lead",
+        "Forked Hazel", "Knotted Yew", "Split Willow", "Carved Antler", "Dull Pewter",
+        "Pitted Bronze", "Tarnished Silver", "Ticking",
     ];
 
     // Material names for rings (text is the only differentiator; the picture is the same for all).
@@ -210,7 +216,7 @@ public sealed class AppearancePool
         {
             string descriptor = i < shuffled.Length
                 ? shuffled[i]
-                : $"{fallbackPrefix} #{i - shuffled.Length + 1}";
+                : $"Unknown #{i - shuffled.Length + 1}"; // reads "Unknown #1 Potion"; AppearanceNamesTests keeps it out of the game
             _descriptors[typeIds[i]] = descriptor;
 
             // Track category membership for GetDisplayName.
