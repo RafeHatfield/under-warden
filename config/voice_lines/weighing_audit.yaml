@@ -167,7 +167,9 @@ ui.self_confirm:
 # Hollowmark notices and only jokes about it. She suspects nothing, and the Lady carries on as if nobody spoke.
 # docs/story/THE_UNDER_WARDEN_story.md, "How they got here".
 # Trim priority: the Lady's opening two pages are prime trim candidates once it pages in-game.
-# The ambiguity of Anik's voice (her or the claim wearing her) is intentional and unresolvable.
+# Whether Anik's voice is her or the claim wearing her is unclear on purpose, but only until the humming starts:
+# the Lady doesn't know the song, so it proves Anik. The humming and what follows are drafted, not here yet, in
+# docs/story/THE_UNDER_WARDEN_story.md, "The last room".
 # speaker: "debt" = the Lady; speaker: "anik" = Anik surfacing through the claim.
 debt:
   - speaker: narrator

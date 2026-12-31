@@ -67,7 +67,7 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 **Does Anik blame Sasha?** She did, for years. She had a long queue to be angry in. Then she forgave them, and she has been waiting for Sasha to catch up. It echoes the wand: Sasha forgave Hollowmark years ago too, and never told her.
 
-*Still to do:* Anik's page in the final hearing (`debt` in `config/voice_lines/weighing_audit.yaml`, "I was never worth all of this ... Go home.") was written before this was settled, and needs a rewrite. It waits for one more decision: whether it stays unclear that it's really her speaking.
+**Is it really her at the bottom?** Not at first. The song proves it (see *The last room*).
 
 **Why they're together** has three answers.
 
@@ -136,6 +136,68 @@ So, to build:
 4. Save that the memory has played but Sasha hasn't answered, so that a death or a quick exit in between doesn't lose the scene. Next time, play the memory again and then the scene.
 5. Hold the "Mind the step" exchange for the next floor, and play it once.
 6. Make sure of it before floor 21. The ending rests on this scene, so it can't be left to luck.
+
+### The last room
+
+1. **A voice says "go home."** It might be Anik. It might be the Lady wearing Anik's voice to send Sasha away.
+2. **Somebody hums the letter song.** The Lady doesn't know it and couldn't fake it, so now Sasha is sure. It is also when Hollowmark realizes whose song she used.
+3. **The real Anik speaks,** and she is a good deal less saintly.
+
+*Draft. Not in the game. It goes into the final hearing after the Lady's offer, and Hollowmark's last page and the choice follow it as they do now.*
+
+> **A voice, in the light:** Sasha. Sasha, stop. Look at you. Look at what you've spent. *(The page that is in the game today, word for word, to "Please. For me. Go home.")*
+>
+> *It is her voice. It is almost what she would say.*
+>
+> *Then somebody in the light starts to hum. It's the song children learn their letters by, and it's a little flat. The Lady turns to look. She doesn't know it.*
+>
+> **Hollowmark:** Boss.
+>
+> **Hollowmark:** At the fence's. The buzz. That was me.
+>
+> **Sasha:** You said flies.
+>
+> **Hollowmark:** I was humming that. I got it out of you. I didn't know whose it was.
+>
+> **Sasha:** I know. I worked it out years ago.
+>
+> **Hollowmark:** You never said.
+>
+> **Sasha:** I'd have picked you up anyway.
+>
+> *For once, she has nothing to say.*
+>
+> *Sasha takes up the song, and knows every word. The humming stops.*
+>
+> **Anik:** Twelve years, Sasha.
+>
+> **Sasha:** I know.
+>
+> **Anik:** A whole summer I sang you that. You couldn't sit still for one verse.
+>
+> **Sasha:** I learned it after.
+>
+> **Anik:** After. That's helpful.
+>
+> **Sasha:** I asked you to read it to me.
+>
+> **Anik:** You did. I was furious. I had a very long queue to be furious in, and I used most of it.
+>
+> **Sasha:** And now?
+>
+> **Anik:** I forgave you years ago. I filled in the form. Did nobody send it?
+>
+> **Sasha:** No.
+>
+> **Anik:** Well, I did. Do try to catch up.
+
+**When it's built:** a player can reach this room more than once, and Hollowmark can only find out once. Later visits need a shorter version, without her part.
+
+**Letting the player know the song before this (suggestions, nothing decided).** The game has no sound yet, and nothing in it mentions a song. The scene says what the song is, so it works on its own, but it lands harder if the player has met it.
+
+- *As music, at home.* When there is sound, let the tune be what plays above the vineyard after each run, slow and on one instrument. Nobody in the story hears it, so Hollowmark has nothing to give away, and by the last room the player has known it for hours.
+- *As words, once, on a wall.* Somewhere on floors 6 to 13, before Sasha tells how Anik died: "Scratched along the wall where the queue used to stand, in neat letters: ASH FOR THE HEARTH, BREAD FOR THE BOARD. A few steps on, the same again. A few steps on, the same again." Nobody comments. Later the player can work out who stood there. The two lines of the song are made up for this, A and then B.
+- *Not in anything Sasha or Hollowmark says.* She would know the tune, and have to dodge or own up.
 
 ### The clue: Instrument 313
 
