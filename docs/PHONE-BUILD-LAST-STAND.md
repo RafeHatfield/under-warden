@@ -5,16 +5,16 @@ fixed and added since. It holds main plus:
 
 | Branch | What it brings |
 |---|---|
-| `ui/delightful` (PR #239) | The screens. New since UW Together: the fallen Sasha at the end of a run, health bars in every part of a map, thrown things that fly and burst, long messages and descriptions shown whole |
+| `ui/delightful` (PR #239) | The screens. New since UW Together: the fallen Sasha at the end of a run, health bars in every part of a map, thrown things that fly and burst, long messages and descriptions shown whole. The app opens on black, floors fade up, the boots point at what they found, and the stairs have a "go down" button |
 | `voice/sasha-answers` (PR #236) | The dialogue. New: a name for every unidentified potion, scroll and wand |
-| `art/app-icon` (PR #238) | The app icon, unchanged. Rafe is choosing another, so it is only a stand-in |
-| `art/orcs-with-dignity` (PR #241) | The new orcs, as a merge of their own (`c0d12f3bd`). To leave them out: `git revert -m 1 c0d12f3bd` |
+| `art/app-icon` (PR #238) | The app icon Rafe picked on 2026-12-31: Hollowmark with the feather |
+| `art/orcs-with-dignity` (PR #241) | The new orcs, and the old shaman with a small touch-up, in three merges of their own. To take out the touch-up alone: `git revert -m 1 99427e47f`. All of it: that one, then `-m 1 35584b1ff`, then `-m 1 c0d12f3bd` |
 | `ui/no-old-pictures` | The old Oryx pictures stay out of the app |
 
 The branch has no pull request of its own and merges nothing.
 
-**It needs Rafe's yes for this one install.** On 2026-12-31 it was asked and not yet answered. Rafe's yes has to be in the Mac session, in Rafe's
-own words, before step 4. The yes given on 2026-12-30 was for UW Together only. A yes to this install is no yes to a merge or to TestFlight.
+**It needs Rafe's yes for this one install.** On 2026-12-31 Rafe held it back until the icon and the shaman were in: "Let's hold off on new build until
+these are done so I can see them all". Both are in now. Rafe's yes has to be in the Mac session, in Rafe's own words, before step 4. The yes given on 2026-12-30 was for UW Together only. A yes to this install is no yes to a merge or to TestFlight.
 
 Follow `docs/PHONE-GAME-BUILD.md`, with these differences.
 
@@ -33,7 +33,7 @@ git log -1 --oneline
 `0 differ from the drawings`.
 
 **Step 4.** The art check has to pass before the install. It judges the art test room, which this build leaves as it was in the last round
-(`docs/CRITIC-ROUND-TOGETHER-r001.md`), so expect that round's points again:
+(`docs/CRITIC-ROUND-TOGETHER-r001.md`; captured on another computer, the two are the same to the pixel), so expect that round's points again:
 
 | Point | For the entry |
 |---|---|
@@ -65,6 +65,7 @@ find . -name REVIEW_BUILD.json -not -path "./.godot/*"      # prints nothing
 tools/ios_build.sh --bundle-id com.rafehatfield.underwarden.laststand --name "UW Last Stand"
 ```
 
-Its icon is still Sasha with the hat lowered, the same as UW Together's, so go by the name.
+Its icon is a white feather round a brass wand with a light in it, on blue. If it shows Sasha in the hat, the build went in without the new picture: say so.
+The app opens on black. If the engine's gray or its logo shows first, say so too, but the install stands.
 
 If the phone or the signing refuses one more app, stop and say so. Don't remove or replace an app to make room.
