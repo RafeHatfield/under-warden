@@ -532,6 +532,12 @@ So bearing is the soldiers', and not every orc needs it. The upright one is in `
 
 ![The old shaman among the new orcs](drawing-method/orcs-with-bearing/the-old-shaman-among-them.png)
 
+Later that day: *"Little more polish on the shaman, his staff & shoulders blend a little too much with the background. Small touch up here, I don't want to overdo it, he is close."* So only those two changed, 117 pixels, no line moved.
+The staff was the brown of the floor's joints. Now it is pale old wood with a dark right side, so one of the two always stands off what is behind it. The shoulders were the floor's grey and are now dark, with their lit top edge kept.
+His body on the floor has the same two changes. The touched pixels are a file of their own (`figures/monsters/templates/orc_shaman_touch.png`); take `orc_shaman` out of `TOUCHED` in `into_game.py` to undo them.
+
+![Before and after](drawing-method/orcs-with-bearing/shaman-touch-up.png)
+
 ![In the game](drawing-method/orcs-with-bearing/in-the-game.png)
 
 **What a cold look found,** by an AI reader told nothing but where the pictures were: the elder reads as *"old, grave, dignified"* and the shield bearer as *"disciplined, guarded, weary"*. It also took a pale strap across the elder for a second

@@ -14,7 +14,9 @@ The head is to the right, the body runs along the floor, and the depths are the 
 from figure import *
 from monsters import C, c
 import orcs
+from cast import seen
 C.update({'new_' + k: v for k, v in orcs.C.items()})                       # the upright orcs have colors of their own
+C.update(seen(1.5, ash=(146, 133, 111), pelt_sh=(66, 57, 55)))                              # the shaman's staff and shoulders, as touched up on the living one
 
 
 class Low(Fig):
@@ -83,9 +85,9 @@ def orc_capped():
 
 def orc_shaman():
     f = Low(near=-18, lip=1)
-    f.limb((-22, 1.2, -15), (12, 1.2, -17), .95, .95, c('timber'), 'staff', lift=1.1).ball((14.6, 2.4, -17), (2.8, 2.6, 2.4), c('bone'), 'skull').dot((14.2, 2.8, -17), c('dark')).dot((16.2, 2.6, -17), c('dark'))
+    f.limb((-22, 1.2, -15), (12, 1.2, -17), .95, .95, c('ash'), 'staff', lift=1.1).ball((14.6, 2.4, -17), (2.8, 2.6, 2.4), c('bone'), 'skull').dot((14.2, 2.8, -17), c('dark')).dot((16.2, 2.6, -17), c('dark'))
     _man(f, 'orc', 'hide_l', 'orc_d', 'orc')
-    f.ball((7.4, 6.2, 2), (5.4, 5.2, 6.8), c('fur_d'), 'mantle'); _rope(f)
+    f.ball((7.4, 6.2, 2), (5.4, 5.2, 6.8), c('pelt_sh'), 'mantle'); _rope(f)
     for x in (-7, -10): f.limb((-4, 7, -3), (x, 4.6, -5 - (x == -7)*2), .8, .8, c('rope'), 'cord' + str(x))
     _arm_near(f, 'orc')
     f.ball((19.2, 4.4, -.6), (3.8, 4.6, 5), c('fur'), 'pelt')

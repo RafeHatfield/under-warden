@@ -155,7 +155,15 @@ def made():
     return out
 
 
-def finished_figure(n): return on_canvas(finished(n, PICKED[n]))
+# Touched up by hand after the generator: figures/monsters/templates/<name>_touch.png holds only the pixels that changed. Take a name out and the picture is as it came back.
+# The shaman's staff and shoulders were the floor's own brown and grey (Rafe, 2026-12-31: "Small touch up here, I don't want to overdo it, he is close")
+TOUCHED = {"orc_shaman"}
+
+
+def finished_figure(n):
+    a = on_canvas(finished(n, PICKED[n]))
+    if n in TOUCHED: t = rgba(os.path.join(HERE, "figures", "monsters", "templates", n + "_touch.png")); a = np.where(t[..., 3:] > 0, t, a)
+    return a
 
 
 def bundle():
