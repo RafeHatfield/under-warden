@@ -112,9 +112,9 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     private void Faces()
     {
-        const float half = 39;
+        const float half = 39, Strip = 100;      // the strip along the top, where health and the keys lie
         var seats = Seats().ToList();
-        var away = Foes().Select(f => (Foe: f, At: OnScreen((Feet(f) + Head(f)) / 2))).Where(f => f.At.Y < Top || f.At.X < 0 || f.At.X > W || Covers(f.At)).ToList();
+        var away = Foes().Select(f => (Foe: f, At: OnScreen((Feet(f) + Head(f)) / 2))).Where(f => f.At.Y < Top + Strip || f.At.X < 0 || f.At.X > W || Covers(f.At)).ToList();
         foreach (var (id, (face, _)) in _faces.ToList())
             if (away.All(f => f.Foe.Id != id)) { face.Out = false; if (!face.Visible) { _faces.Remove(id); face.SafeFree(); } }
         var taken = new HashSet<int>();
@@ -133,7 +133,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
             }
             var (button, seat) = known;
             Vector2 to;
-            if (at.X >= 0 && at.X <= W && at.Y > Top)
+            if (at.X >= 0 && at.X <= W && at.Y >= Top + Strip)
             {
                 // It keeps its seat while it has one, or it would hop about under the thumb.
                 if (seat < 0 || seat >= seats.Count || taken.Contains(seat))
