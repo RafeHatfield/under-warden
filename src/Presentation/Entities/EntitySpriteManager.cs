@@ -162,6 +162,22 @@ public sealed class EntitySpriteManager
     }
 
     /// <summary>
+    /// The square a tap means. A figure is taller than its square, so its head is drawn over the square behind. A tap on that head means the one it
+    /// belongs to and not the floor behind it, unless someone stands there too.
+    /// </summary>
+    public (int X, int Y) SquareMeant(Vector2 at, GameState state)
+    {
+        var (x, y) = _renderer.ScreenToGrid(at);
+        if (state.AliveMonsters.Any(m => m.X == x && m.Y == y)) return (x, y);
+        var front = state.AliveMonsters.Where(m => m.Y == y + 1 && Math.Abs(m.X - x) <= 1 && m != state.ControlledEntity && Covers(m, at)).MinBy(m => Math.Abs(m.X - x));
+        return front == null ? (x, y) : (front.X, front.Y);
+    }
+
+    private bool Covers(Entity who, Vector2 at)
+        => _sprites.TryGetValue(who.Id, out var sprite) && sprite is { Visible: true, Texture: { } picture }
+           && PictureBounds.Drawn(picture, (at - sprite.Position) / sprite.Scale - sprite.Offset + picture.GetSize() / 2);
+
+    /// <summary>
     /// Get the sprite for an entity, if it exists.
     /// </summary>
     public Sprite2D? GetSprite(int entityId)

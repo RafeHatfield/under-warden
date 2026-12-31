@@ -1460,7 +1460,7 @@ public partial class Main : Node
     private void SpawnTapIndicator(Vector2 localPos)
     {
         if (_gameView == null) return;
-        var (gridX, gridY) = _renderer.ScreenToGrid(localPos);
+        var (gridX, gridY) = _gameController?.SquareMeant(localPos) ?? _renderer.ScreenToGrid(localPos);
 
         // Top-left of the tile — ColorRect is not centered, so position at grid origin.
         var tileOrigin = _renderer.GridToScreen(gridX, gridY);
