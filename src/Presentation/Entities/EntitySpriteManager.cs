@@ -111,7 +111,7 @@ public sealed class EntitySpriteManager
     {
         foreach (var monster in state.Monsters)
         {
-            if (!_sprites.TryGetValue(monster.Id, out var sprite)) continue;
+            if (!_sprites.TryGetValue(monster.Id, out var sprite) || monster.Get<Fighter>()?.IsAlive != true) continue;      // the dying fade by themselves
             sprite.Modulate = ChooseStatusTint(monster);
         }
     }

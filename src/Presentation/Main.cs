@@ -55,6 +55,7 @@ public partial class Main : Node
     private CorpseSpriteManager? _corpseSprites;
     // Ground hazard overlay — persistent tile tints for burning/poison ground.
     private GroundHazardOverlay? _groundHazardOverlay;
+    private bool _groundLags;
     // Floating HP bars — small red bars above damaged enemy sprites (Phase 4).
     private FloatingHpBarManager? _floatingHpBars;
 
@@ -1223,6 +1224,7 @@ public partial class Main : Node
         _gameController.Beat += OnBeat;
         _gameController.Faded += id => { if (_state == null) return; _corpseSprites?.Uncover(id, _state); if (id == _state.Player.Id) LaySasha(); };
         _gameController.Settled += OnSettled;
+        _gameController.Landed += ShowGround;
         _gameController.ExploringChanged += on => { _menuButtonBar?.SetAutoExploreActive(on); _screen?.OnExploring(on); };
 
         // Bot driver — debug builds only. Re-initialize across floor transitions.
@@ -2098,7 +2100,9 @@ public partial class Main : Node
         if (forcedExit != null && _gameView != null && _state != null)
             PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer); // snap
         _miniMap?.Refresh(_state);
-        _groundHazardOverlay?.Refresh(_state);
+        // The ground burns once the fireball is there.
+        _groundLags = result.Events.Any(e => e is SpellEvent or ThrowEvent);
+        if (!_groundLags) _groundHazardOverlay?.Refresh(_state);
 
         // Update fog-of-war — TurnController called RecomputeFov twice this turn
         // (after player action, after monster turns). Apply the result to the renderer.
@@ -2111,7 +2115,6 @@ public partial class Main : Node
             RefreshLockedChestTints();
         }
         _entitySprites?.UpdateVisibility(_state);
-        _entitySprites?.UpdateStatusTints(_state);
         _itemSprites?.UpdateVisibility(_state);
         // Whoever died in this turn has yet to be shown falling. What is left of them shows after that (Faded).
         foreach (var death in result.Events.OfType<DeathEvent>()) _corpseSprites?.Await(death.ActorId);
@@ -2135,6 +2138,7 @@ public partial class Main : Node
         var change = _shownHealth.Apply(e);
         _screen?.OnBeat(e, change);
         _toastLog?.RecordEvent(e, _state);
+        if (e is StatusAppliedEvent) _entitySprites?.UpdateStatusTints(_state);      // nobody is singed before the potion has landed
         if (change != null)
         {
             _hud?.Refresh();
@@ -2142,14 +2146,23 @@ public partial class Main : Node
         }
     }
 
+    private void ShowGround()
+    {
+        if (!_groundLags || _state == null) return;
+        _groundLags = false;
+        _groundHazardOverlay?.Refresh(_state);
+    }
+
     /// <summary>The turn has been shown. Whatever the screen says is what is so.</summary>
     private void OnSettled()
     {
+        ShowGround();
         if (_state == null) return;
         _shownHealth.Settle(_state);
         _hud?.Refresh();
         _screen?.OnSettled();
         if (_entitySprites == null) return;
+        _entitySprites.UpdateStatusTints(_state);
         _entitySprites.RemoveTheDead(_state, id => _gameController?.IsFading(id) == true);
         _corpseSprites?.UncoverAllBut(id => _gameController?.IsFading(id) == true, _state);
         _floatingHpBars?.Refresh(_state, _entitySprites);

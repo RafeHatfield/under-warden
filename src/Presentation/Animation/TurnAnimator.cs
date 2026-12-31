@@ -65,6 +65,9 @@ public sealed class TurnAnimator
     /// <summary>A dead one has faded: what is left of it may show.</summary>
     public event Action<int>? Faded;
 
+    /// <summary>A spell or a thrown thing has arrived.</summary>
+    public event Action? Landed;
+
     public TurnAnimator(Node root, EntitySpriteManager entitySprites, IMapRenderer renderer,
         VfxOverlay? vfxOverlay = null)
     {
@@ -91,6 +94,7 @@ public sealed class TurnAnimator
         {
             if (_activeTween.IsRunning()) return;
             DropTween();
+            Landed?.Invoke();
         }
         _clock += (float)delta;
         Play();
@@ -242,7 +246,7 @@ public sealed class TurnAnimator
     /// <summary>Still being shown as dying.</summary>
     public bool IsFading(int id) => _fading.Exists(f => f.Id == id);
 
-    // ── what only an engine tween can draw: spells, throws, status signs ───────────────────
+    // ── what only an engine tween can draw: spells and throws ───────────────────
 
     private bool StartTween(TurnEvent evt)
     {
@@ -254,7 +258,6 @@ public sealed class TurnAnimator
         {
             case SpellEvent spell:          AnimateSpell(tween, spell); break;
             case ThrowEvent thrown:         AnimateThrow(tween, thrown); break;
-            case StatusAppliedEvent status: AnimateStatusApplied(tween, status); break;
         }
         _activeTween = tween;
         if (_tweenHasSteps) return true;
@@ -270,8 +273,19 @@ public sealed class TurnAnimator
         _activeTween = null;
     }
 
+    private void Fly(Tween tween, Vector2 from, Vector2 to, bool glass, Action? landed = null)
+    {
+        if (_vfxOverlay == null || Thrown is not { } picture) return;
+        _vfxOverlay.AppendThrow(tween, picture, from, to, (.12f + .035f * from.DistanceTo(to) / _renderer.TileWidth) * _speedMultiplier, glass, landed);
+        _tweenHasSteps = true;
+        Thrown = null;
+    }
+
     private void AnimateSpell(Tween tween, SpellEvent spell)
     {
+        if (spell.SpellId.StartsWith("throw_") && _entitySprites.GetSprite(spell.ActorId) is { } thrower && _entitySprites.GetSprite(spell.TargetId ?? -1) is { } hit)
+            Fly(tween, thrower.Position, hit.Position, glass: true);
+
         var config = GetSpellVfxConfig(spell.SpellId);
         if (config == null || _vfxOverlay == null)
         {
@@ -368,17 +382,6 @@ public sealed class TurnAnimator
         }
     }
 
-    private void AnimateStatusApplied(Tween tween, StatusAppliedEvent status)
-    {
-        if (_vfxOverlay == null) return;
-        var sprite = _entitySprites.GetSprite(status.TargetId);
-        if (sprite == null) return;
-
-        _tweenHasSteps = true;
-        var (glyph, color) = GetStatusGlyph(status.EffectName);
-        _vfxOverlay.AppendStatusIndicator(tween, sprite.Position, glyph, color, 0.2f * _speedMultiplier);
-    }
-
     // ──────────────────────────────────────────────────────────────────────────
     // VFX configuration — maps SpellId to visual parameters
     // ──────────────────────────────────────────────────────────────────────────
@@ -452,79 +455,25 @@ public sealed class TurnAnimator
         _ => null,
     };
 
-    private static (string Glyph, Color Color) GetStatusGlyph(string effectName) => effectName switch
-    {
-        "slowed"                    => ("~", Colors.Cyan),
-        "poisoned" or "plague"      => ("*", Colors.Green),
-        "regeneration"              => ("+", new Color(0.3f, 1f, 0.3f)),
-        "sleep" or "sleeping"       => ("z", Colors.Gray),
-        "confused" or "disoriented" => ("?", Colors.Purple),
-        "blinded"                   => ("-", Colors.DarkGray),
-        _                           => ("!", Colors.White),
-    };
+    /// <summary>The picture of what is being thrown this turn, and where to find what lies on the floor.</summary>
+    public Texture2D? Thrown { get; set; }
+    public Func<int, Sprite2D?> LyingItem { get; set; } = _ => null;
 
-    /// <summary>
-    /// Animate a throw. Creates a temporary projectile label that travels from the thrower
-    /// to the landing tile at PoC timing (50ms per tile).
-    ///
-    /// Projectile character by type:
-    ///   Weapon → "/" (blade tumbling)
-    ///   Potion → "*" (shatter on impact)
-    ///   Junk   → "o" (generic object)
-    ///
-    /// The label is added to the animation root (scene-relative) and freed when the tween
-    /// finishes its travel step. Impact flash follows for potion hits.
-    /// </summary>
+    /// <summary>The thing itself flies over. A potion bursts where it lands.</summary>
     private void AnimateThrow(Tween tween, ThrowEvent throwEvt)
     {
         var actorSprite = _entitySprites.GetSprite(throwEvt.ActorId);
         if (actorSprite == null) return;
 
-        // Determine projectile glyph
-        string glyph = throwEvt.ResultType switch
+        // A potion that hit has flown already, with its spell.
+        if (Thrown != null)
         {
-            ThrowResultType.WeaponHit  or ThrowResultType.WeaponMiss  => "/",
-            ThrowResultType.PotionShatter => "*",
-            _ => "o",
-        };
-
-        // Timing: 50ms per tile (PoC reference), scaled by SpeedMultiplier
-        var fromScreen = _renderer.GridToScreenCenter(throwEvt.ActorX, throwEvt.ActorY);
-        var toScreen   = _renderer.GridToScreenCenter(throwEvt.LandX, throwEvt.LandY);
-
-        // Approximate tile distance for timing
-        int tileDist = Math.Max(1,
-            Math.Abs(throwEvt.LandX - throwEvt.ActorX) + Math.Abs(throwEvt.LandY - throwEvt.ActorY));
-        float travelDur = 0.05f * tileDist * _speedMultiplier;
-
-        // Create projectile label in scene tree
-        var projectile = new Label
-        {
-            Text = glyph,
-            Position = fromScreen,
-            ZIndex = 10,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        _root.AddChild(projectile);
-
-        // Animate travel — InOut with linear transition = constant speed (PoC 50ms/tile)
-        tween.TweenProperty(projectile, "position", toScreen, travelDur)
-             .SetEase(Tween.EaseType.InOut)
-             .SetTrans(Tween.TransitionType.Linear);
-        _tweenHasSteps = true;
-
-        // Free projectile after travel
-        tween.TweenCallback(Callable.From(() => projectile.SafeFree()));
-
-        // Impact flash for potion hit
-        if (throwEvt.ResultType == ThrowResultType.PotionShatter && throwEvt.Hit)
-        {
-            var targetSprite = _entitySprites.GetSprite(throwEvt.TargetEntityId ?? -1);
-            if (targetSprite != null)
-            {
-                tween.TweenProperty(targetSprite, "modulate", new Color(0.2f, 0.6f, 2.0f), 0.08f * _speedMultiplier);
-                tween.TweenProperty(targetSprite, "modulate", Colors.White, 0.08f * _speedMultiplier);
-            }
+            // What lies there afterwards is on the floor already, by the rules. It shows when it has landed.
+            var lying = throwEvt.ItemLandsOnGround ? LyingItem(throwEvt.ItemId) : null;
+            bool shows = lying?.Visible == true;
+            if (shows) lying!.Visible = false;
+            Fly(tween, _renderer.GridToScreenCenter(throwEvt.ActorX, throwEvt.ActorY), _renderer.GridToScreenCenter(throwEvt.LandX, throwEvt.LandY),
+                throwEvt.ResultType == ThrowResultType.PotionShatter, () => { if (shows && GodotObject.IsInstanceValid(lying)) lying!.Visible = true; });
         }
     }
 }

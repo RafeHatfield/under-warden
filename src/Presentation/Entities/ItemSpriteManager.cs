@@ -53,6 +53,9 @@ public sealed class ItemSpriteManager
     /// <summary>Number of live item floor sprites. Useful for debug overlay.</summary>
     public int SpriteCount => _sprites.Count;
 
+    /// <summary>The picture of one that lies on the floor, or null.</summary>
+    public Sprite2D? GetSprite(int itemId) => _sprites.GetValueOrDefault(itemId);
+
     /// <summary>
     /// Create sprites for all floor items in the game state.
     /// Call once when a floor is loaded.
