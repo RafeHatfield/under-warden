@@ -100,11 +100,9 @@ public class VoiceExchangeTests
     [Test]
     public void NeitherOfThem_GivesAwayWhatTheLadyDid()
     {
-        // She put them together and neither ever finds out, so neither may bring her up. Sasha does
-        // know the job Anik died on was hers, and blames only Sasha: that is the one line let through.
-        const string job = "- The Lady only wanted a paper fetched.\nI know, Boss.\n- I'm the one who asked Anik.";
+        // She put them together and neither ever finds out, so neither may bring her up.
         // docs/story/THE_UNDER_WARDEN_story.md, "How they got here".
-        foreach (var (pool, line) in Lines(Spoken).Where(l => l.Line != job))
+        foreach (var (pool, line) in Lines(Spoken))
             Assert.That(line, Does.Not.Match(@"(?i)\bthe Lady\b|goddess|\bset (us|me|you) up\b|\b313\b"), pool);
     }
 

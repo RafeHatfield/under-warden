@@ -96,7 +96,7 @@ Floor 5 of the Boundary, mid-run. Diary entry written between floors.
 >
 > *I taught you economics.*
 >
-> Marya taught me economics. You inherited it.
+> Marya knew economics. You inherited it.
 >
 > A pause then. Not a long one. Long enough that I wished I'd said it differently.
 >
