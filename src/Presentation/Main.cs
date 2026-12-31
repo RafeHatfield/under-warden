@@ -1116,7 +1116,7 @@ public partial class Main : Node
         OpenPlayScreen(state);
 
         // Game over screen (reused across floor transitions — create once, hide/show)
-        if (_ending == null) uiLayer.AddChild(_ending = new Play.Ending { Sasha = () => _state == null ? null : _entitySprites?.GetSprite(_state.Player.Id), Again = OnReplayRequested });
+        if (_ending == null) uiLayer.AddChild(_ending = new Play.Ending { Fallen = () => _corpseSprites?.Fallen, Sasha = () => _state == null ? null : _entitySprites?.GetSprite(_state.Player.Id), Again = OnReplayRequested });
         else _ending.Close();
 
         // Memo inbox panel (created once, shown after run ends when memos are pending)
@@ -1220,7 +1220,7 @@ public partial class Main : Node
         _gameController.FloorTransitionRequested += OnFloorTransitionRequested;
         _gameController.PortalEntranceCancelled += OnPortalEntranceCancelled;
         _gameController.Beat += OnBeat;
-        _gameController.Faded += id => { if (_state != null) _corpseSprites?.Uncover(id, _state); };
+        _gameController.Faded += id => { if (_state == null) return; _corpseSprites?.Uncover(id, _state); if (id == _state.Player.Id) LaySasha(); };
         _gameController.Settled += OnSettled;
         _gameController.ExploringChanged += on => { _menuButtonBar?.SetAutoExploreActive(on); _screen?.OnExploring(on); };
 
@@ -2151,10 +2151,21 @@ public partial class Main : Node
 
     private readonly ShownHealth _shownHealth = new();
 
+    /// <summary>Once Sasha has been shown falling, they lie there. Who refused at the Weighing walked out alive.</summary>
+    private void LaySasha()
+    {
+        if (_state == null || _gameController?.IsFading(_state.Player.Id) == true) return;
+        if (_state.Player.Get<Fighter>()?.IsAlive == true || _state.PlayerDeathCause == Logic.Endgame.WeighingConstants.LossRefusedCause) return;
+        _entitySprites?.RemoveEntity(_state.Player.Id);
+        _corpseSprites?.Lay(_state.Player);
+        _ending?.QueueRedraw();
+    }
+
     private void OnGameEnded(bool playerWon)
     {
         // The room stays, and whoever lies in it. What was over it has done its work.
         if (_screen != null) _screen.Visible = false;
+        if (!playerWon) LaySasha();
         // What Hollowmark says over the body, and once Sasha is home, has its two places here: the last two arguments.
         _ending?.Show(playerWon, _currentDepth, [("turns", $"{_turnCount}"), ("killed", $"{_monstersKilled}"), ("dealt", $"{_damageDealt}"), ("taken", $"{_damageTaken}")]);
 

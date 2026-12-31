@@ -201,6 +201,26 @@ internal sealed partial class Ending : Sheet
     private string? _saidHome;
     public Action? Again;
     public Func<Sprite2D?> Sasha { get; init; } = () => null;
+    /// <summary>Sasha where they fell, or nothing. The lamp beside them is still burning, so the dark leaves a round of light there.</summary>
+    public Func<Sprite2D?> Fallen { get; init; } = () => null;
+    private const float Lit = 330;
+    private static readonly GradientTexture2D Lamp = new()
+    {
+        Width = 220, Height = 220, Fill = GradientTexture2D.FillEnum.Radial, FillFrom = new Vector2(.5f, .5f), FillTo = new Vector2(1, .5f),
+        Gradient = new Gradient { Offsets = [0, .3f, 1], Colors = [new Color(Ink.Black, 0), new Color(Ink.Black, .12f), Ink.Black] },
+    };
+
+    public override void _Draw()
+    {
+        if (Fallen() is not { } body || !IsInstanceValid(body)) { base._Draw(); return; }
+        var dark = new Color(Ink.Black, Dark * Mathf.Clamp(Shown.At, 0, 1));
+        var hole = new Rect2((body.GetGlobalTransformWithCanvas().Origin - new Vector2(Lit, Lit)).Round(), new Vector2(Lit, Lit) * 2);
+        DrawRect(new Rect2(0, 0, W, hole.Position.Y), dark);
+        DrawRect(new Rect2(0, hole.End.Y, W, H - hole.End.Y), dark);
+        DrawRect(new Rect2(0, hole.Position.Y, hole.Position.X, hole.Size.Y), dark);
+        DrawRect(new Rect2(hole.End.X, hole.Position.Y, W - hole.End.X, hole.Size.Y), dark);
+        DrawTextureRect(Lamp, hole, false, new Color(1, 1, 1, dark.A));
+    }
 
     public Ending()
     {
