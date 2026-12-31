@@ -182,12 +182,13 @@ internal abstract partial class PlayScreen : Control, IItemRow
         if ((item != null ? On.PictureOf(item) : On.StandingAt(at.X, at.Y)) is not { } picture || Foes().Any(f => f.X == at.X && f.Y == at.Y)) { _found = null; return; }
         if (_find == null)
         {
-            AddChild(_find = new Button { Stone = Ink.Frame("slab_hot"), Times = 3, Size = new Vector2(2 * half, 2 * half) });
+            AddChild(_find = new Button { Stone = Ink.Frame("slab_hot"), Size = new Vector2(2 * half, 2 * half) });
             MoveChild(_find, 0);
             _find.Tapped = () => { if (_found is { } to) On.Game.TapSquare(to.X, to.Y); };
             _find.OutAtOnce(false);
         }
-        _find.Picture = picture;
+        var part = PictureBounds.DrawnPart(picture).Size;
+        (_find.Picture, _find.Times) = (picture, Mathf.Clamp((int)(66 / Mathf.Max(part.X, part.Y)), 1, 3));
         _find.Position = (middle.Clamp(new Vector2(half + 7, Top + 210), new Vector2(W - half - 7, Edge - 130)) - new Vector2(half, half)).Round();
         if (!_find.Out) { _find.Out = true; _find.QueueRedraw(); }
     }
