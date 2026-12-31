@@ -30,7 +30,7 @@ Each character has a distinct sentence-length signature. Sasha is short with occ
 
 ### What Sasha and Hollowmark each believe
 
-Sasha says Sasha picked Hollowmark, off a fence, and believes that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. She made Sasha hold on with a tune hummed too low to hear, which Sasha felt as a buzz. She has never said so, and she doesn't know it was Anik's. When it comes up she dodges. Sasha worked out what she did years ago and has never said so; that is for the very bottom, and until then no line may show it. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it, or ever finds out**. Only the player can, from a number in two of the Under-Warden's letters (Instrument 313; see *How they got here* in the story document). Sasha does know that the job Anik died on was the Lady's, and never blames her for it, only Sasha. No line of theirs may hint at what she did with the wand, and neither may wonder about it out loud.
+Sasha says Sasha picked Hollowmark, off a fence, and believes that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. She made Sasha hold on with a tune hummed too low to hear, which Sasha felt as a buzz. She has never said so, and she doesn't know it was Anik's: the song children learn their letters by, which Sasha never sat still for. When it comes up she dodges. Sasha worked out what she did years ago, humming that song to learn to read while the wand buzzed along, and has never said so. All of that is for the very bottom. Until then no line may show it, or mention a song. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it, or ever finds out**. Only the player can, from a number in two of the Under-Warden's letters (Instrument 313; see *How they got here* in the story document). Sasha does know that the job Anik died on was the Lady's, and never blames her for it, only Sasha. No line of theirs may hint at what she did with the wand, and neither may wonder about it out loud.
 
 Anik died reading a scroll out loud, because Sasha asked her to. Sasha says so once, on floor 14 or deeper, and nothing before that may give it away. So Sasha never reads a scroll out loud, and Hollowmark never teases Sasha about it. When Sasha reads one, she is quiet and kind, and she never jokes about what a scroll does to its reader.
 
@@ -96,7 +96,7 @@ Floor 5 of the Boundary, mid-run. Diary entry written between floors.
 >
 > *I taught you economics.*
 >
-> Marya knew economics. You inherited it.
+> Marya taught me economics. You inherited it.
 >
 > A pause then. Not a long one. Long enough that I wished I'd said it differently.
 >

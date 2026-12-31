@@ -53,11 +53,17 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 **How Sasha and Hollowmark met.** Sasha had been in pain for a long time, and picked a brass wand off a fence's shelf on impulse. It beat in time with Sasha's own pulse. Under that there was a buzz in the brass, gone before Sasha could place it and easy to dismiss. Sasha took the wand partly in case it was a sign of real magic, which Sasha had long wanted and never had, and still tells it as a choice.
 
-In truth the wand did the choosing. The buzz was a tune, hummed too low to hear. Hollowmark had picked it out of Sasha's pulse, reaching for whatever would make this one hold on. It was a tune Anik knew. **Hollowmark doesn't know whose it was, and has never told Sasha what she did.** Nor could she show herself there: a wand that can think is worth too much, and the fence would never have let her go.
+In truth the wand did the choosing. The buzz was a tune, hummed too low to hear. Hollowmark had picked it out of Sasha's pulse, reaching for whatever would make this one hold on. It was Anik's song. **Hollowmark doesn't know whose it was, and has never told Sasha what she did.** Nor could she show herself there: a wand that can think is worth too much, and the fence would never have let her go.
+
+**Anik's song.** It's the one that children learn their letters by. Anik kept trying to teach Sasha to read with it, and Sasha never sat still for it. If Sasha had, Anik would never have had to come along. That is why it's the thing that hurts most, and why it was there in Sasha's pulse to be found.
+
+**How Sasha worked it out.** In the years after, Sasha learned to read by humming that song. The wand buzzed along, the same buzz as in the shop. So Sasha knew what Hollowmark had done, and said nothing.
+
+*For when sound is worked on:* the melody has to be an original one, never an existing alphabet song. No sound or music has been made for it yet.
 
 **Her tell.** In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing.
 
-**When it comes out** (floors 21 to 25, not built yet). At the very bottom, Sasha reaches Anik, and Anik is humming the tune. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
+**When it comes out** (floors 21 to 25, not built yet). At the very bottom, Sasha reaches Anik, and Anik is humming the song. This time Sasha knows every word. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
 
 **Why they're together** has three answers.
 
@@ -65,7 +71,7 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 2. *Sasha's:* Hollowmark stays because Sasha is a finisher, who never leaves a job undone.
 3. *The true one:* the Lady set it up. Neither of them knows, and neither ever finds out. **Nothing either of them says may give it away, or guess at it.**
 
-**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
+**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, by the song she had tried to teach with, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
 
 ### How the player learns how Anik died
 
@@ -197,9 +203,9 @@ Here he is, floor five, mid-run, writing in the diary he keeps because writing t
 >
 > *I taught you economics.*
 >
-> Marya knew economics. You inherited it.
+> Marya taught me economics. You inherited it.
 
-That exchange is the two of them in miniature: the dry argument that's really affection, the correction (*Marya knew*) that lands harder than it should, because Marya is who the wand used to be. The entry ends with a favor, a flask of the good stuff owed to an orc king, paid back as a piece of theater both of them will pretend is something else. "This is what passes for diplomacy down here," Sasha writes. "Two people agreeing to lie, then doing the thing."
+That exchange is the two of them in miniature: the dry argument that's really affection, the correction (*Marya taught me*) that lands harder than it should, because Marya is who the wand used to be. The entry ends with a favor, a flask of the good stuff owed to an orc king, paid back as a piece of theater both of them will pretend is something else. "This is what passes for diplomacy down here," Sasha writes. "Two people agreeing to lie, then doing the thing."
 
 ---
 

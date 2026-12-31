@@ -84,7 +84,7 @@ replaced:
   - file: config/voice_lines/hollowmark.yaml
     pool: item_identified.scroll
     text: "That's one more thing you can read, Boss. Literacy pays. Eventually."
-    now: "That's another you can read, Boss.\n- You had me spell the first one forty times.\nIt had to be right."
+    now: "That's another you can read, Boss.\n- You had me copy the first one forty times.\nIt had to be right."
   - file: config/voice_lines/hollowmark.yaml
     pool: past_sasha_encounter.looted_body
     text: "This one's the candle Sasha. He had a theory. The troll was unconvinced."
