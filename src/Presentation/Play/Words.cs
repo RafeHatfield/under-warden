@@ -19,8 +19,12 @@ internal sealed partial class Words : Control
 
     public void Add(string text, Color color)
     {
-        // The rules sometimes say the same thing twice.
-        if (_last == text && _lines.Count > 0 && _lines[^1].Age < .5f) return;
+        // Said again while it still stands there, it only stays longer: the rules sometimes say a thing twice, and so do fingers.
+        if (_last == text && _lines.Count > 0 && _lines[^1].Age < Lasts)
+        {
+            foreach (var l in _lines) if (l.Said == _said) l.Age = Mathf.Min(l.Age, .1f);
+            return;
+        }
         _last = text; _said++;
         // Two lines of about the same length, and not one with a last word under it.
         float wide = Size.X; var pieces = Ink.Lines(text, wide);

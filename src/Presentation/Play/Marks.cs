@@ -14,6 +14,8 @@ internal sealed partial class Marks : Control
     private sealed class Flight { public required Texture2D Picture; public Vector2 From; public required Func<Vector2> To; public float Age; public Action? Lands; }
 
     private readonly List<Mark> _marks = new();
+    private (Func<Vector2> At, float Half, float Age)? _round;
+    private const float RoundFor = 1.1f;
     private readonly List<Flight> _flights = new();
 
     /// <summary>A spot in the room, on the screen now.</summary>
@@ -39,9 +41,13 @@ internal sealed partial class Marks : Control
 
     public void Fly(Texture2D picture, Vector2 from, Func<Vector2> to, Action? lands = null) => _flights.Add(new Flight { Picture = picture, From = from, To = to, Lands = lands });
 
+    /// <summary>Look here: brackets come in from outside, close round the spot and breathe twice.</summary>
+    public void Round(Func<Vector2> at, float half) { _round = (at, half, 0); QueueRedraw(); }
+
     public override void _Process(double delta)
     {
-        if (_marks.Count == 0 && _flights.Count == 0) return;
+        if (_marks.Count == 0 && _flights.Count == 0 && _round == null) return;
+        if (_round is { } r) _round = r.Age + delta < RoundFor ? r with { Age = r.Age + (float)delta } : null;
         foreach (var m in _marks) m.Age += (float)delta;
         _marks.RemoveAll(m => m.Age >= m.Life);
         foreach (var f in _flights.ToArray()) if ((f.Age += (float)delta / .42f) >= 1) { _flights.Remove(f); f.Lands?.Invoke(); }
@@ -50,6 +56,12 @@ internal sealed partial class Marks : Control
 
     public override void _Draw()
     {
+        if (_round is { } r)
+        {
+            float t = r.Age / RoundFor, close = 1 - Mathf.Pow(1 - Mathf.Min(1, r.Age / .22f), 3);
+            float half = Mathf.Round((r.Half + (1 - close) * 60 + 4 * Mathf.Sin(r.Age * 12)) / Ink.Dot) * Ink.Dot;
+            this.Stretch(Ink.Frame("bracket"), new Rect2((r.At() - new Vector2(half, half)).Round(), new Vector2(2 * half, 2 * half)), 7, 7, tint: new Color(1, 1, 1, Mathf.Min(close, Mathf.Clamp((1 - t) / .25f, 0, 1))));
+        }
         foreach (var m in _marks)
         {
             // Out fast, hang, fade.

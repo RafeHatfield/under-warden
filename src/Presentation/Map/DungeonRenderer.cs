@@ -918,8 +918,8 @@ public sealed class DungeonRenderer
         {
             bool isPropOverlay = sprite.Modulate.A < 1f; // non-blocking overlays always have A=0.7
 
-            // A thing hung on a wall is seen when the floor in front of that wall is seen.
-            if (map.IsVisible(gx, gy) || (!map.IsWalkable(gx, gy) && gy + 1 < map.Height && map.IsWalkable(gx, gy + 1) && map.IsVisible(gx, gy + 1)))
+            // A thing hung on a wall is seen when the floor in front of that wall is seen. (Not one that only stands in the way: a crate would show in the dark, without its floor.)
+            if (map.IsVisible(gx, gy) || (map.IsWallTile(gx, gy) && gy + 1 < map.Height && map.IsWalkable(gx, gy + 1) && map.IsVisible(gx, gy + 1)))
             {
                 sprite.Visible = true;
                 sprite.Modulate = isPropOverlay
