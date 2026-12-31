@@ -446,7 +446,7 @@ So Sasha in the red coat, the brute, the necromancer and the slimes stand. The o
 > *"1 for all 3 but orc 2 is cool as well, perhaps we keep it for an alternate model or something? Actually for the shaman… I think it's a mix. The white thing on the
 > bottom of 1's head detracts from the look, let's get 2's face with 1's antler headdress"*, and then *"Love the idea of random orc model."*
 
-So ordinary orcs come in two looks (`orc` and `ALTERNATES['orc']`), and the shaman is the mix.
+So ordinary orcs come in two looks, and the shaman is the mix. (The orcs were drawn again on 2026-12-31. See *Orcs with bearing* below. Everything else he picked stands.)
 
 ![Sasha and the monsters in two rooms](drawing-method/figures-in-rooms.png)
 
@@ -460,7 +460,7 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
 2. **Round parts never lean.** Heads, limbs, bellies and flasks stay upright and show a little of their top, as a barrel shows its lid.
    Only flat parts slant: a chest plate, a buckle, a shield, the cut end of a scroll. (Slanting everything was tried. Everyone looked
    as if they were falling over.)
-3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 36 (42 with his topknot), a troll 44 (52 with what is stuck in him), a brute 50 with his tree trunk.
+3. **Size.** The table's scale, where a table top is 14 up. Sasha is 34 tall, an orc soldier 41 to 43 (his hair stands higher; the ones before were 36), a troll 44 (52 with what is stuck in him), a brute 47 (58 with his tree trunk).
    Heads may reach into the square above. At most about 40 wide, so that two neighbors overlap only at the elbows.
 4. **Stance.** Facing us, planted, one difference between left and right. The game shows one picture, one way round. Only Sasha has more: two to breathe, two to walk.
 5. **Few, big, calm shapes.** The first Sasha had seven small patches of color and broke up at phone size. Now he is a coat, a shirt, a head and boots, with a cape behind them.
@@ -490,6 +490,55 @@ A figure is a stack of parts, like an object, but most of them are round. Each p
 
 What the redraw taught: the first orc's head sat *between* two square shoulders, so he had no neck and no jaw. Now it hangs in front of a sloping
 back. The skeleton's ribs need a dark row between every two light ones. A spider's legs need air around each one, with the far pairs darker.
+
+### Orcs with bearing
+
+After playing with the orcs above, Rafe said on 2026-12-31: *"I do want to revisit the orc model though, now they are all shoulder & bestial. I do want the beast but also kind of like in wow, an inherent
+respect or dignity. Also the edges get a bit hard to distinguish from ground due to armour color."*
+
+![The two from before, Sasha, and three new ones](drawing-method/orcs-with-bearing/orcs-close-up.png)
+
+*1 and 2 are in the game. 3 is drawn and has its pictures, but the tileset doesn't name it. The pick is the drawing session's, not Rafe's yet.*
+
+**What was wrong.** The head was two thirds of the body and its chin touched the belt, so there was no neck and no chest. Filled in black, the capped one was a boulder. The tan pelt and pale wraps on his outside were
+as bright as the lit floor and the same color.
+
+**What gives them bearing.** The story says what they are: soldiers who have held one post for four hundred years.
+
+- **The head sits on a neck, above a chest.** It is a third smaller, and still wider at the jaw than at the brow.
+- **The brow is level, with an eye under it** that looks back at you. The slanted brow was a snarl. The mouth is still one set line, as the art bible (1.1) asks.
+- **The hands have a job:** resting on a grounded maul, holding a shield, an axe on the shoulder. Hanging arms made the ape.
+- **The beast is in the jaw, the tusks, the big hands and the wolf pelt,** not in the posture.
+- **Nothing is there for show** (art bible 7.3). The pale rope is still the mark they share.
+
+**What gives them edges.** What sits on the outside of the shape is dark and cool: wolf pelt, black iron, boots. Pale things (rope, tusks, a shield's rim) sit inside it. Nothing on the outside is tan. It is what works for Sasha's cape.
+Measured on game pictures, 18 places in three rooms, as the share of the outline that is hardly different from the floor beside it (CIE Lab distance under 14):
+
+| | Within 2 squares of the lamp | 3 squares or more |
+|---|---|---|
+| Orc 1, orc 2 before | 20%, 28% | 63%, 66% |
+| Shield | 8% | 42% |
+| On post | 10% | 53% |
+| Axe | 13% | 57% |
+
+It says where an outline is weak. It doesn't say whether an orc is good, and it gates nothing.
+
+![The same room, the same spots](drawing-method/orcs-with-bearing/same-room-same-spots.png)
+
+**The shaman and the brute straightened up too,** in a commit of their own, because beside the new soldiers the old brute was the shorter man. They keep what he picked them for: staff, antlers and white pelt; helm, iron and tree trunk.
+The skirmisher stays as he was. He crouches, and in the old design notes his kind are the deserters.
+
+![The family in one room, before and now](drawing-method/orcs-with-bearing/the-family-in-a-room.png)
+
+![In the game](drawing-method/orcs-with-bearing/in-the-game.png)
+
+**What a cold look found,** by an AI reader told nothing but where the pictures were: the elder reads as *"old, grave, dignified"* and the shield bearer as *"disciplined, guarded, weary"*. It also took a pale strap across the elder for a second
+weapon, the short blade for a stub, and all of them for one man in costumes. So the strap is gone, the blade is longer and slants away from the leg, the elder has white brows, and the shield bearer has a broken tusk. It hasn't looked again since.
+
+**What it costs.** They are taller, so they hide more of whatever lies straight behind them: 22% (shield), 40% (on post), 42% (brute) and 45% (shaman) of the middle of that square, where the old ones hid 0 to 11%. The troll hides 46%.
+**In full dark they are still faint.** These are drawings. The ones before had been finished by the art generator, and it hasn't been used here.
+
+**To bring the old ones back:** their pictures are still made and still in the game's folder. Put `orc|orc_capped`, `orc_brute` and `orc_shaman` back in `config/tilesets/under_warden.yaml`.
 
 ### Potions and scrolls
 
@@ -622,7 +671,7 @@ are clearer, and of four capes Rafe picked *"Black, grey lining"*. What was trie
 
 - **A figure is one 64 x 64 picture with its feet at the foot.** The game lifts every one of them by 16 px, so a new monster needs no number of its own.
 - **Sasha has seven pictures,** `sasha_1` and `_2` for breathing, `_3` and `_4` for walking, a foot a square, `_5` and `_6` for one cut, `_7` for being hit. The plume in his hat moves by itself and has a sheet of its own, `sasha_plume` (`FeatherSway.cs`; why: `SASHA-STANDS-OUT.md`). The tileset says how many (`player_idle_frames` and the three after it), `HeroGait.cs` picks one and `HeroFigure.cs` shows it with its shade.
-- **Two orcs.** `orc: "orc|orc_capped"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
+- **Two orcs.** `orc: "orc_shield|orc_post"` is two looks for one kind. The monster's own number decides (`MonsterLooks.cs`), so it uses up no luck and a saved game shows the same orc again.
 - **Everything that stands or lies on the floor has its soft shade,** from the file beside it (`_contact.png`), as the furniture has.
 - **A figure is lit like the furniture: by every lamp, shadowed by none.** Its head is drawn over the square behind it. If that is a wall, the wall's shadow would black the head out.
   For the same reason things hung on a wall are drawn behind the head of whoever stands below them, and a health bar sits just above what is drawn, so a troll's is higher than a spider's.
@@ -646,6 +695,6 @@ are clearer, and of four capes Rafe picked *"Black, grey lining"*. What was trie
 - **Stand-ins.** Monsters and items that are met only below floor 6 borrow the nearest picture here. They are marked STAND-INS in the tileset file. Four things that never had a picture, both bows and
   both special arrows, show as a tied bundle.
 
-The tools are `figure.py` (draws), `hero.py` (Sasha, his poses and capes), `cast.py` (the first Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
+The tools are `figure.py` (draws), `hero.py` (Sasha, his poses and capes), `cast.py` (the first Sasha, a potion, a scroll), `monsters.py` (all twelve monsters, with `ALTERNATES` and the tried ones in `TRIED`), `orcs.py` (the orcs with bearing), `items.py` (potions and scrolls), `gear.py` (weapons, armor, wands, rings, the key), `effects.py`, `generate_figures.py`, `generate_round.py`, `fallen.py` (the dead) and `into_game.py`.
 
 ![Sasha's three coats](drawing-method/tried-sasha-coats.png)
