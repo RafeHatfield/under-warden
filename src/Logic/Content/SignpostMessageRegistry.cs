@@ -70,11 +70,12 @@ public sealed class SignpostMessageRegistry
     /// <summary>
     /// Load from a YAML string. Uses YamlDotNet with underscore naming convention.
     /// </summary>
-    public static SignpostMessageRegistry FromYaml(string yaml)
+    public static SignpostMessageRegistry FromYaml(string yaml, IObjectFactory? factory = null)
     {
         var deserializer = new DeserializerBuilder()
             .WithNamingConvention(UnderscoredNamingConvention.Instance)
             .IgnoreUnmatchedProperties()
+            .WithObjectFactory(factory ?? new AotObjectFactory())
             .Build();
 
         var file = deserializer.Deserialize<SignpostMessagesFile>(yaml);
