@@ -50,19 +50,21 @@ internal sealed partial class Corners : PlayScreen
         }
     }
 
-    /// <summary>The way home from somebody else's body, with its name on it.</summary>
-    private sealed partial class Home : Button
+    /// <summary>A way out, with its name on it: home from somebody else's body, or down the stairs.</summary>
+    private sealed partial class Way : Button
     {
+        public string Word = "";
         protected override void Paint(Vector2 middle, float lift)
         {
             base.Paint(middle - new Vector2(0, 12), lift);
-            this.Write("go back", new Vector2(Size.X / 2, Size.Y - 12), Ink.Sky, Ink.Plain, Ink.Side.Middle);
+            this.Write(Word, new Vector2(Size.X / 2, Size.Y - 12), Ink.Sky, Ink.Plain, Ink.Side.Middle);
         }
     }
 
     private Portrait _portrait = null!;
     private Sketch _plate = null!, _foot = null!, _hand = null!;
-    private Button _keys = null!, _chart = null!, _strike = null!, _seen = null!, _home = null!;
+    private Button _keys = null!, _chart = null!, _strike = null!, _seen = null!;
+    private Way _home = null!, _down = null!;
     private Tab _tab = null!;
     /// <summary>Where the button to strike was a moment ago. A tap that was meant for the one who has just died is nobody's, and doesn't send Sasha walking.</summary>
     private readonly Control _guard = new() { MouseFilter = MouseFilterEnum.Stop, Visible = false };
@@ -94,12 +96,12 @@ internal sealed partial class Corners : PlayScreen
     private float _rim, _edge;
     public override float Edge => _edge;
 
-    protected override bool Covers(Vector2 at) => at.Y > _rim || new[] { _tab, _strike, _home }.Any(b => b.Out && new Rect2(b.Position + new Vector2(0, b == _tab ? 30 : 0), b.Size).HasPoint(at));
+    protected override bool Covers(Vector2 at) => at.Y > _rim || new[] { _tab, _strike, _home, _down }.Any(b => b.Out && new Rect2(b.Position + new Vector2(0, b == _tab ? 30 : 0), b.Size).HasPoint(at));
 
     /// <summary>On the bar's rim, on both sides of the tab, up to whatever stands on the right.</summary>
     protected override IEnumerable<Vector2> Seats()
     {
-        float right = _home.Out ? _home.Position.X : _strike.Out ? _strike.Position.X : W;
+        float right = _home.Out ? _home.Position.X : _down.Out ? _down.Position.X : _strike.Out ? _strike.Position.X : W;
         foreach (float x in new[] { 51f, 138, 225, W - 225, W - 138, W - 51 }) if (x + 39 < right) yield return new Vector2(x, _rim - 42);
     }
 
@@ -133,8 +135,9 @@ internal sealed partial class Corners : PlayScreen
         // Whoever goes on tapping is still fighting in their head.
         _guard.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true } or InputEventScreenTouch { Pressed: true }) _guards = .7f; };
         AddChild(_strike = new Button { Somebody = true, Stone = Ink.Frame("slab_hot"), Tapped = Strike });
-        AddChild(_home = new Home { Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
-        foreach (var b in new[] { _strike, _home, _seen }) b.OutAtOnce(false);
+        AddChild(_down = new Way { Word = "go down", Picture = Ink.Icon("steps"), Times = 3, Stone = Ink.Frame("slab_hot"), Tapped = () => On.Game.TapSquare(State.Player.X, State.Player.Y) });
+        AddChild(_home = new Way { Word = "go back", Somebody = true, Times = 2, Stone = Ink.Frame("slab_hot"), Tapped = Spirit });
+        foreach (var b in new[] { _strike, _home, _down, _seen }) b.OutAtOnce(false);
         AddChild(_hand = new Sketch { Paint = PaintHand });
         AddChild(Speech = new Speech { Sasha = () => On.SpriteOf(State.Player.Id), Place = () => new Vector2(12, Top + 172), Below = () => Words!.Position.Y - 6, Hides = Hidden });
         AddChild(_sheet);
@@ -187,7 +190,8 @@ internal sealed partial class Corners : PlayScreen
         Put(_strike, W - 132, edge - 136, 120, 120);
         Put(_guard, W - 132, edge - 136, 120, 120);
         Put(_home, _strike.Out ? W - 300 : W - 168, edge - 136, 156, 120);
-        Put(Words!, 16, edge - (_looked ? 90 : 54) - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : 170), 128);
+        Put(_down, W - 168, edge - 136, 156, 120);
+        Put(Words!, 16, edge - (_looked ? 90 : 54) - 128, W - (_home.Out ? _strike.Out ? 330 : 196 : _down.Out ? 196 : 170), 128);
         Board.Foot = _edge = edge - 60;
         _rim = edge;
     }
@@ -245,7 +249,8 @@ internal sealed partial class Corners : PlayScreen
     private void Count()
     {
         int seen = (Mathf.RoundToInt(_out.To) + 1) * Across;
-        (_tab.Hidden, _tab.Open) = (_seats.Skip(seen).Count(s => s != null), seen > Needed * Across && _out.To > .5f);
+        // Only what is carried is counted. A +1 beside empty places, on the first floor, would be a riddle.
+        (_tab.Hidden, _tab.Open) = (_seats.Skip(seen).Count(s => s is not (null or BarOrder.Spirit)), seen > Needed * Across && _out.To > .5f);
         _tab.QueueRedraw();
     }
 
@@ -400,7 +405,7 @@ internal sealed partial class Corners : PlayScreen
         if (_foe != null) On.Game.TapSquare(_foe.X, _foe.Y);
     }
 
-    public override void OnExploring(bool on) { _exploring = on; Fill(); }
+    public override void OnExploring(bool on) { base.OnExploring(on); _exploring = on; Fill(); }
 
     public override void _Process(double delta)
     {
@@ -411,11 +416,14 @@ internal sealed partial class Corners : PlayScreen
         if (_strike.Out && _foe != null && On.SpriteOf(_foe.Id)?.Texture is { } now && now != _strike.Picture) { _strike.Picture = now; _strike.QueueRedraw(); }
         Hover((float)delta);
         _guard.Visible = !_strike.Out && (_guards -= (float)delta) > 0;
+        // On the stairs, with nobody to fight, the way down is offered where the thumb is. Not at once after a fight: that thumb means the enemy.
+        bool stairs = State.PlayerOnStairDown && _foe == null && !Possessing && !_exploring && _guards <= 0;
+        if (stairs != _down.Out) { _down.Out = stairs; _down.QueueRedraw(); Rise(); }
         // The words make room for the faces on the rim.
         if (_out.Step(_sliding ? 0 : delta, 24, .72f) || _sliding || Looked != _looked) { _looked = Looked; Rise(); }
         _hand.QueueRedraw();
         // Until the rows have been out once, the tab draws the eye when there is something behind it that would help now.
-        if (Order.Known || _tab.Hidden == 0 || !Foes().Any(f => PossessionSystem.IsValidTarget(f, State.Player, State)) || (_nudge += (float)delta) < 1.8f) return;
+        if (Order.Known || _tab.Open || !Foes().Any(f => PossessionSystem.IsValidTarget(f, State.Player, State)) || (_nudge += (float)delta) < 1.8f) return;
         _nudge = 0;
         _tab.Jump();
     }

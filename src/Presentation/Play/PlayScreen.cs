@@ -28,6 +28,8 @@ internal sealed class Stage
     public required Func<Entity, int> HealthOf;
     public required Action Bag, Menu, Log;
     public required Func<string, string?> ToldOf;
+    /// <summary>The picture of what stands on a square: a chest, a sign.</summary>
+    public required Func<int, int, Texture2D?> StandingAt;
     public GameController Game = null!;
     public PlayScreen? Screen;
 
@@ -108,7 +110,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
     /// <summary>Somebody's face stands along the foot now.</summary>
     protected bool Looked { get; private set; }
 
-    public override void _Process(double delta) => Faces();
+    public override void _Process(double delta) { Faces(); Find(); }
 
     private void Faces()
     {
@@ -151,6 +153,45 @@ internal abstract partial class PlayScreen : Control, IItemRow
         Looked = taken.Count > 0;
     }
 
+    // ── what the boots stopped for ───────────────────────────────────────────────────
+
+    private (int X, int Y)? _found;
+    private Button? _find;
+
+    /// <summary>
+    /// The walk has stopped for something on this square. The words name it, this shows it: brackets close round it, and if it lies beyond the glass its
+    /// picture stands at the rim on that side. Pressing that is pressing the thing: Sasha goes there.
+    /// </summary>
+    public void Point(int x, int y) => _found = (x, y);
+
+    private void Find()
+    {
+        const float half = 39;
+        if (_found is not { } at) { if (_find is { Out: true }) _find.Out = false; return; }
+        var middle = OnScreen(On.Renderer.GridToScreenCenter(at.X, at.Y));
+        var room = new Rect2(24, Top + 100, W - 48, Edge - Top - 130);
+        if (room.HasPoint(middle))
+        {
+            // Not while the room still slides under it: the brackets go where it comes to rest.
+            Marks.Round(() => OnScreen(On.Renderer.GridToScreenCenter(at.X, at.Y)), 48);
+            _found = null;
+            return;
+        }
+        // Whoever stands beyond the glass has a face there already.
+        var item = State.FloorItems.FirstOrDefault(i => i.X == at.X && i.Y == at.Y);
+        if ((item != null ? On.PictureOf(item) : On.StandingAt(at.X, at.Y)) is not { } picture || Foes().Any(f => f.X == at.X && f.Y == at.Y)) { _found = null; return; }
+        if (_find == null)
+        {
+            AddChild(_find = new Button { Stone = Ink.Frame("slab_hot"), Times = 3, Size = new Vector2(2 * half, 2 * half) });
+            MoveChild(_find, 0);
+            _find.Tapped = () => { if (_found is { } to) On.Game.TapSquare(to.X, to.Y); };
+            _find.OutAtOnce(false);
+        }
+        _find.Picture = picture;
+        _find.Position = (middle.Clamp(new Vector2(half + 7, Top + 210), new Vector2(W - half - 7, Edge - 130)) - new Vector2(half, half)).Round();
+        if (!_find.Out) { _find.Out = true; _find.QueueRedraw(); }
+    }
+
     // ── what the game tells it ────────────────────────────────────────────────────────
 
     /// <summary>One thing in the turn has been shown. `change` is whom it hurt or healed.</summary>
@@ -176,7 +217,7 @@ internal abstract partial class PlayScreen : Control, IItemRow
 
     public void Speak(string line) => Speech.Talk(Said.Read(line));
     public virtual void OnSettled() => Fill();
-    public virtual void OnExploring(bool on) { }
+    public virtual void OnExploring(bool on) { if (on) _found = null; }
     private static string Plain(string marked) => System.Text.RegularExpressions.Regex.Replace(marked, @"\[/?[a-z]+(=[^\]]*)?\]", "");
 
     // ── what it can ask ──────────────────────────────────────────────────────────────

@@ -240,6 +240,12 @@ public partial class Main : Node
         bool artRoom = ReadArtSceneFlag() || ReadArtSceneCaptureFlag(out _) || ReadReviewSceneFlag(out _) || ReviewBuildMarker.TryLoad(out _);
         _uiLook = artRoom ? Play.PlayLook.Classic : Play.PlayLook.Read(ReadStringArg("--ui"), ReadUiLook());
         if (_uiLook != Play.PlayLook.Classic) Play.PlayLook.Fit(GetTree().Root);
+        if (!artRoom)
+        {
+            // The app opens on black, as a dark cellar should, and not on the engine's gray.
+            RenderingServer.SetDefaultClearColor(new Color("0b0a09"));
+            AddChild(_veil = new Play.Veil());
+        }
 
         InitSpriteMapping();
         // --tile-theme-config <res:// or user:// path>: Tier 0 review harness only. Points the
@@ -980,7 +986,7 @@ public partial class Main : Node
         if (_toastLog != null) _toastLog.Visible = _screen == null;
         _stage = new Play.Stage
         {
-            Screen = _screen, ToldOf = type => _told.GetValueOrDefault(type),
+            Screen = _screen, ToldOf = type => _told.GetValueOrDefault(type), StandingAt = (x, y) => _tileLayer?.FeatureOverlaySprites.GetValueOrDefault((x, y))?.Texture,
             State = state, Sprites = _spriteMapping!, GameView = _gameView!, Renderer = _renderer, SpriteOf = id => _entitySprites?.GetSprite(id), HealthOf = _shownHealth.Of,
             Bag = OnGearRequested, Menu = () => ShowMainMenu(), Log = ShowPast,
         };
@@ -1205,7 +1211,7 @@ public partial class Main : Node
             Diag.Log($"SetupPresentation: disposing old GameController, phase={_gameController.Phase}");
             _gameController.TurnCompleted -= OnTurnCompleted;
             _gameController.GameEnded -= OnGameEnded;
-            _gameController.FloorTransitionRequested -= OnFloorTransitionRequested;
+            _gameController.FloorTransitionRequested -= OnStairsTaken;
             _gameController.PortalEntranceCancelled -= OnPortalEntranceCancelled;
             _gameController.SafeFree();
         }
@@ -1218,7 +1224,7 @@ public partial class Main : Node
         _gameController.Stage = _stage;
         _gameController.TurnCompleted += OnTurnCompleted;
         _gameController.GameEnded += OnGameEnded;
-        _gameController.FloorTransitionRequested += OnFloorTransitionRequested;
+        _gameController.FloorTransitionRequested += OnStairsTaken;
         _gameController.PortalEntranceCancelled += OnPortalEntranceCancelled;
         _gameController.Beat += OnBeat;
         _gameController.Faded += id => { if (_state == null) return; _corpseSprites?.Uncover(id, _state); if (id == _state.Player.Id) LaySasha(); };
@@ -2345,6 +2351,13 @@ public partial class Main : Node
         }
     }
 
+    private Play.Veil? _veil;
+    private void OnStairsTaken(int newDepth)
+    {
+        if (_veil != null) _veil.Over(() => OnFloorTransitionRequested(newDepth));
+        else OnFloorTransitionRequested(newDepth);
+    }
+
     /// <summary>
     /// Fires after animations complete when the player descends a staircase.
     /// Builds the next floor, carrying the player's current state forward.
@@ -2546,6 +2559,7 @@ public partial class Main : Node
                     GD.Print($"[Main] Resuming mid-run save — depth {loaded.CurrentDepth}, turn {loaded.TurnCount}.");
                     _currentDepth = loaded.CurrentDepth;
                     SetupPresentation(loaded);   // reuse the floor-entry path (sprites/camera/FOV) — silent
+                    _veil?.Lift();
                 }
                 return;
 
@@ -2572,6 +2586,12 @@ public partial class Main : Node
     }
 
     private void OnNewGameRequested()
+    {
+        if (_veil != null) _veil.Over(NewGame);
+        else NewGame();
+    }
+
+    private void NewGame()
     {
         GetNode<CanvasLayer>("MenuLayer").Visible = false;
         _currentDepth = 1;

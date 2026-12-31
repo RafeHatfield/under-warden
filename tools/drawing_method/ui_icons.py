@@ -64,7 +64,19 @@ def letter():
     from items import scroll_letter
     b = scroll_letter(); a = np.zeros((32, 32, 4), np.uint8); a[2:30] = b[:, :32]; return a
 
-ICONS = dict(satchel=satchel, boots=boots, spirit=spirit, keys=keys, chart=chart, letter=letter)
+def steps():
+    """a stair going down, away from whoever stands before it, into the dark"""
+    a = np.zeros((32, 32, 4), np.uint8); S = V(152, 136, 112)
+    def put(x0, x1, y0, y1, c): a[y0:y1, x0:x1] = (*np.clip(c, 0, 255).astype(int), 255)
+    put(3, 29, 4, 30, S * .52); put(3, 29, 28, 30, S * .4); put(3, 5, 4, 28, S * .8); put(27, 29, 4, 28, S * .62); put(3, 29, 4, 6, S * .7)
+    put(5, 27, 6, 28, S * .07)
+    for i, (y, h) in enumerate(((24, 4), (19, 4), (15, 3), (11, 3), (8, 2))):
+        t = (1.12, .84, .58, .36, .2)[i]; put(5 + i, 27 - i, y, y + h, S * t); put(5 + i, 27 - i, y, y + 1, S * t * 1.28)
+        put(5 + i, 27 - i, y + h - 1, y + h, S * t * .72)
+    for x, y, i in ((11, 25, 0), (20, 26, 0), (16, 20, 1), (9, 21, 1), (19, 16, 2)): a[y, x, :3] = (a[y, x, :3] * .78).astype(int)
+    return a
+
+ICONS = dict(satchel=satchel, boots=boots, spirit=spirit, keys=keys, chart=chart, letter=letter, steps=steps)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'Presentation', 'assets', 'ui', 'icons')
 
 def draw(name):
