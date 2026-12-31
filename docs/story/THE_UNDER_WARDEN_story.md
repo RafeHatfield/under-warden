@@ -10,7 +10,7 @@ You are Sasha of Reven: forty-two, small, dark-haired, with a knee that never qu
 
 Now you live above a vineyard you can't keep up with, because the vineyard is a cover and always was. You came here to learn the way down to the dead without anybody asking what you were reading. You owe back-rent to a landlord who used to be a Watch sergeant and is patient but not infinitely, and you have a brass wand at your hip that knew what you were going to do before you did.
 
-Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago you had a small job, one paper to fetch, and you couldn't read. Anik could. There was nobody else, so you talked her into it. You came home. She didn't. Now the goddess who keeps your ledger has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
+Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago the goddess who keeps your ledger had a small job for you, one paper to fetch, and you couldn't read. Anik could. There was nobody else, so you talked her into it. You came home. She didn't. You have never blamed anybody else for it. Now the goddess has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
 
 It has to be now. The dead wait in a very long queue, and after twelve years Anik's file has just reached the top of it.
 
@@ -34,7 +34,7 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 ## How they got here
 
-*None of this is told to the player outright, and there is a part of it that neither Sasha nor Hollowmark knows.*
+*The player is told one piece of this outright: how Anik died, once, late. The rest has to be picked up along the way, and there is a part of it that neither Sasha nor Hollowmark knows.*
 
 | Sasha's age | What happens |
 |---|---|
@@ -45,7 +45,11 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 | 33 to 38 | They work together, and it takes. Sasha hears that the dead can be brought back, and gets obsessed. |
 | 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
 
-**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. She knew Sasha would live. She overlooked that Sasha couldn't read, and would have to bring somebody who could. So she overlooked that *only* Sasha would live. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them. She watched the three years that followed, and putting Hollowmark in Sasha's way was her first step towards making amends.
+**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. The paper was a scroll, and reading it would kill whoever read it. She knew Sasha would live, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would live. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
+
+**How Anik died.** She read the scroll out loud, to check that it was the right one, and reading it killed her. She died doing the exact thing Sasha had asked her to do. The player hears it from Sasha (see *How the player learns how Anik died*).
+
+**The wand was the Lady's doing too, and only the player can find that out.** She watched the three years that followed. Then, to make up for the job, she had Hollowmark moved from the ruins of Wend to a shop that Sasha would walk past. That is all she did. The fence knew nothing: a peddler had sold him a job lot. She doesn't know about the tune. She put the two of them in the same room, and they did the rest.
 
 **How Sasha and Hollowmark met.** Sasha had been in pain for a long time, and picked a brass wand off a fence's shelf on impulse. It beat in time with Sasha's own pulse. Under that there was a buzz in the brass, gone before Sasha could place it and easy to dismiss. Sasha took the wand partly in case it was a sign of real magic, which Sasha had long wanted and never had, and still tells it as a choice.
 
@@ -57,9 +61,100 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 1. *Hollowmark's:* she was desperate for any way out, and Sasha was the first steady hand. The love came later, and so did the guilt.
 2. *Sasha's:* Hollowmark stays because Sasha is a finisher, who never leaves a job undone.
-3. *The true one:* the Lady set it up. Neither of them knows. **Nothing either of them says may give it away.**
+3. *The true one:* the Lady set it up. Neither of them knows, and neither ever finds out. **Nothing either of them says may give it away, or guess at it.**
 
-**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik.
+**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
+
+### How the player learns how Anik died
+
+1. **Early, it sounds fond.** "Anik used to do the reading." / "I know, Boss. You're doing fine." In the game.
+2. **Midway, it sounds wrong.** Sasha never reads a scroll out loud, and Hollowmark, who teases Sasha about everything else, never teases Sasha about that. No line points it out.
+3. **Late, Sasha says it.** Once, plainly. After that, every scroll the player opens feels different.
+
+No other line may give it away before the third step.
+
+*Two things in the game still sound like reading out loud. Neither is changed yet.*
+
+- *Being silenced stops a scroll from working* (`TurnController.cs` calls scrolls "spoken"). Only a scroll or wand of silence does that today, and Sasha is the one holding it. If something on a deeper floor ever silences Sasha, let scrolls through and stop only wands.
+- *The Scroll of Yo Mama* says "Your devastating insult drives the target into a permanent killing frenzy". Suggested: "The target hears the worst thing anyone could say about its mother, and blames you."
+
+**Where Sasha says it.** On floor 14 or deeper, right after Hollowmark remembers how Marya died, at her bench, with her tea half finished (`mf_death` in `config/voice_lines/marya_fragments.yaml`). It ends "Give me the rest of the floor, Boss. I'm going to not talk about this", and she is silent until the stairs. For once the one who jokes isn't talking, so Sasha fills the silence. Each of them has told the worst thing they have, and neither had to ask.
+
+*Draft. Not in the game: neither the floor nor her silence is built.*
+
+> *A room or two later. Hollowmark says nothing.*
+>
+> **Sasha:** You don't have to answer.
+>
+> **Sasha:** It was a scroll, and I couldn't read.
+>
+> **Sasha:** I had to know it was the right one.
+>
+> **Sasha:** I asked her to read it to me.
+>
+> *A long gap.*
+>
+> **Sasha:** It was the right one.
+>
+> *Nothing, for the rest of the floor. Then, at the top of the next one:*
+>
+> **Hollowmark:** Mind the step, Boss.
+>
+> **Sasha:** There isn't one.
+>
+> **Hollowmark:** No. Mind it anyway.
+
+Neither of them mentions it again.
+
+**What has to be built for the two halves to stay together.** Checked in the code on Dec 31, 2026:
+
+- *The memories don't play yet.* All twelve are written, and the save file has a place to record them, but nothing loads the text or shows it. So nothing decides where one appears either. Each carries a lowest floor (14 for this one), which nothing reads.
+- *The silence is half there.* The game can mute Hollowmark for a floor, and the mute button uses it. Nothing sets it after a memory.
+- *The mute stops Sasha too*, because both of them speak through the same place. Sasha's scene has to be let through it.
+- *Sasha has never spoken alone.* An exchange is written for two, and a test forbids two turns in a row from Sasha. This scene needs an exception.
+
+So, to build:
+
+1. Show the memories, and make them respect their lowest floor.
+2. Set the mute when one plays.
+3. Tie Sasha's scene to this memory: same run, same floor, a room or two later, and never without it.
+4. Save that the memory has played but Sasha hasn't answered, so that a death or a quick exit in between doesn't lose the scene. Next time, play the memory again and then the scene.
+5. Hold the "Mind the step" exchange for the next floor, and play it once.
+6. Make sure of it before floor 21. The ending rests on this scene, so it can't be left to luck.
+
+### The clue: Instrument 313
+
+The player can learn what the Lady did, by matching a number in two of the Under-Warden's letters. Nobody in the story remarks on either one. To change the number, change it in both halves.
+
+**First half, the number.** In the game's files already: `config/under_warden/memos.yaml`, `formal_complaint.catalog_referenced`, the letter that scolds Hollowmark for putting feelings in the records. It has always called her "a registered instrument of conscience", so an office like his would give the number.
+
+> The familiar is a registered instrument of conscience, entered in this office's register as Instrument 313, and is, this office understands, operating within its binding.
+
+It arrives the first time Sasha frees a past self. No floor has one to free yet, so nobody can receive it today.
+
+**Second half, the register.** Drafted here only, because it belongs after the first final hearing, on floor 25. By then the player has met the Lady, and her name on a form means something. Any earlier and it is one more dull line. His final audit letters are addressed to the file and not to Sasha, which is why nobody in the story takes it up.
+
+> To: The file
+> Re: Extract from the register, effects of the visiting party
+>
+> **Summary:** Effects carried by the visiting party, copied from the register as it stands. Extract only. No action arises.
+>
+> The hearing required a statement of what the party brought into it. The entries follow.
+>
+> - Boots, one pair. Not registrable. Struck out.
+> - Potions, assorted. Consumed. No further movement expected.
+> - Instrument 313. Moved, 391. At the Lady's request. Reason: none given.
+> - Keys, assorted. The locks have been informed.
+>
+> An entry without a reason is irregular. This office has written to ask for one, annually.
+>
+> Copied out in the year 400.
+>
+> The Under-Warden
+
+**The date.** He counts from the year the Boundary was first held, which was four hundred years ago. So 391 is nine years back: Sasha was 33, and picked up a wand.
+
+**If it turns out too subtle,** the first things to try are, in order: use the number in more of his letters, let the player reread old letters (today a letter is gone once it's dismissed), or add "from Wend" to the entry.
 
 ---
 
@@ -101,7 +196,7 @@ That exchange is the two of them in miniature: the dry argument that's really af
 
 ## Hollowmark
 
-The wand is a conscious thing of brass, and she was a person first. Marya Hollowmark was an artificer in the town of Wend: a maker of wards and portals, a fixer of broken enchantment, one of the few people anywhere who could do the truly delicate work. Seventy years ago she died, and the terms of her own craft pulled her into the wand she'd been making. The binding she'd agreed to was a *further span of service*: she would serve the next wielder until the work was done. Nine years ago that turned out to be Sasha.
+The wand is a conscious thing of brass, and she was a person first. Marya Hollowmark was an artificer in the town of Wend: a maker of wards and portals, a fixer of broken enchantment, one of the few people anywhere who could do the truly delicate work. Seventy years ago she died at her bench, mid-work, and the terms of her own craft pulled her into the wand she'd been making. The binding she'd agreed to was a *further span of service*: she would serve the next wielder until the work was done. Nine years ago that turned out to be Sasha.
 
 She is not performing Marya. She *is* Marya, living in a different body with a different job, and the seams show in small ways: present-tense ownership of places that no longer exist, people long dead, work that was hers. Here she is identifying a ring overnight, somewhere between floors eleven and twelve:
 

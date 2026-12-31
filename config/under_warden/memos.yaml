@@ -356,6 +356,8 @@ procedural_notice.run_clean:
 
 # ── Formal Complaint (additional) ────────────────────────────────────────────
 
+# The number is half of a clue. The other half is drafted in docs/story/THE_UNDER_WARDEN_story.md,
+# "The clue: Instrument 313". Change it in both places.
 formal_complaint.catalog_referenced:
   register: direct
   subject: "Archival irregularity: familiar-authored commentary, past-self sub-archive"
@@ -371,7 +373,7 @@ formal_complaint.catalog_referenced:
 
       This office notes the following. The attrition sub-archive exists to record the fact of termination and the disposition of associated assets. It does not exist to record the familiar's assessment of the terminated party's character, disposition, manner, or the familiar's own sentiment regarding the loss. Entries of this nature complicate retrieval, exceed the allotted field length, and introduce subjective material into what is, by design, an objective record.
 
-      The familiar is a registered instrument of conscience and is, this office understands, operating within its binding. This office casts no aspersion on the instrument's function. It observes only that the instrument's commentary, however sincerely entered, is not admissible as archival fact, and requests that future entries be confined to the documented particulars.
+      The familiar is a registered instrument of conscience, entered in this office's register as Instrument 313, and is, this office understands, operating within its binding. This office casts no aspersion on the instrument's function. It observes only that the instrument's commentary, however sincerely entered, is not admissible as archival fact, and requests that future entries be confined to the documented particulars.
 
       The entry quoted above has been retained in the record, annotated as familiar-authored, and flagged for the familiar's reference. No correction to the underlying termination record is required.
 

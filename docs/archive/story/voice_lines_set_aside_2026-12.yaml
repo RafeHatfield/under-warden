@@ -84,7 +84,7 @@ replaced:
   - file: config/voice_lines/hollowmark.yaml
     pool: item_identified.scroll
     text: "That's one more thing you can read, Boss. Literacy pays. Eventually."
-    now: "That's another you can read, Boss. The first one, you held upside down.\n- It worked.\nIt worked on the ceiling."
+    now: "That's another you can read, Boss.\n- You had me spell the first one forty times.\nIt had to be right."
   - file: config/voice_lines/hollowmark.yaml
     pool: past_sasha_encounter.looted_body
     text: "This one's the candle Sasha. He had a theory. The troll was unconvinced."
@@ -520,3 +520,12 @@ gender_neutral:
     pool: the opening line of ten letters
     text: "Mr. of Reven,"
     now: "Of Reven, Sasha,"
+  # A joke about reading a scroll would hurt once the player knows how Anik died.
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "Known, Boss. Ink fades. What it did to the last reader doesn't."
+    now: "Known, Boss. That's one you won't have to wonder about again."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "- Did I say it right?\nNear enough. Something happened."
+    now: "- Did I get that right?\nYou did, Boss. Breathe."
