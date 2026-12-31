@@ -34,7 +34,9 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 ## How they got here
 
-*The player is told one piece of this outright: how Anik died, once, late. The rest has to be picked up along the way, and there is a part of it that neither Sasha nor Hollowmark knows.*
+*This is the history as Rafe settled it. How the game tells it is still to be discussed, and nothing new goes into the game from here until it has been. The scenes and clues below are marked the same way.*
+
+*Two pieces have to reach every player: why a soul is owed, and how Anik died, which Sasha says once, late. The rest can be picked up along the way, and there is a part of it that neither Sasha nor Hollowmark knows.*
 
 | Sasha's age | What happens |
 |---|---|
@@ -46,6 +48,10 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 | 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
 
 **The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. The paper was a scroll, and reading it would kill whoever read it. She knew Sasha would live, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would live. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
+
+**Why a soul is owed.** The debt is the Lady's. She isn't meant to get involved in the affairs of mortals, or something close to that, and with that job she did. Anik died because of it. The Lady put the debt in Sasha's name. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay.
+
+This one can't be subtle. It has to be plain to somebody who only came to play a dungeon crawler, or the rest doesn't make sense. The clue about the wand can stay quiet. Not settled yet: the exact rule the Lady broke, and who tells the player that the debt was never Sasha's, and when.
 
 **How Anik died.** She read the scroll out loud, to check that it was the right one, and reading it killed her. She died doing the exact thing Sasha had asked her to do. The player hears it from Sasha (see *How the player learns how Anik died*).
 
@@ -61,9 +67,9 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 *For when sound is worked on:* the melody has to be an original one, never an existing alphabet song. No sound or music has been made for it yet.
 
-**Her tell.** In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing.
+**Her tell.** *Rafe's choice. How the game shows it is still to be discussed.* In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing.
 
-**When it comes out** (floors 21 to 25, not built yet). At the very bottom, Sasha reaches Anik, and Anik is humming the song. This time Sasha knows every word. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
+**When it comes out** (floors 21 to 25, not built yet). *Rafe's choice. How the game shows it is still to be discussed.* At the very bottom, Sasha reaches Anik, and Anik is humming the song. This time Sasha knows every word. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
 
 **Does Anik blame Sasha?** She did, for years. She had a long queue to be angry in. Then she forgave them, and she has been waiting for Sasha to catch up. It echoes the wand: Sasha forgave Hollowmark years ago too, and never told her.
 
@@ -78,6 +84,8 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 **The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, by the song she had tried to teach with, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
 
 ### How the player learns how Anik died
+
+*Rafe's choice. How the game shows it is still to be discussed.*
 
 1. **Early, it sounds fond.** "Anik used to do the reading." / "I know, Boss. You're doing fine." In the game.
 2. **Midway, it sounds wrong.** Sasha never reads a scroll out loud, and Hollowmark, who teases Sasha about everything else, never teases Sasha about that. No line points it out.
@@ -138,6 +146,8 @@ So, to build:
 6. Make sure of it before floor 21. The ending rests on this scene, so it can't be left to luck.
 
 ### The last room
+
+*Rafe's choice. How the game shows it is still to be discussed.*
 
 1. **A voice says "go home."** It might be Anik. It might be the Lady wearing Anik's voice to send Sasha away.
 2. **Somebody hums the letter song.** The Lady doesn't know it and couldn't fake it, so now Sasha is sure. It is also when Hollowmark realizes whose song she used.
@@ -200,6 +210,8 @@ So, to build:
 - *Not in anything Sasha or Hollowmark says.* She would know the tune, and have to dodge or own up.
 
 ### The clue: Instrument 313
+
+*Rafe's choice. How the game shows it is still to be discussed.*
 
 The player can learn what the Lady did, by matching a number in two of the Under-Warden's letters. Nobody in the story remarks on either one. To change the number, change it in both halves.
 
