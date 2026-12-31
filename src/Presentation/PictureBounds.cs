@@ -20,6 +20,17 @@ internal static class PictureBounds
         return false;
     }
 
+    /// <summary>The strongest color in it: what a potion is, whatever its glass and cork are.</summary>
+    public static Color Brightest(Texture2D texture)
+    {
+        var best = Colors.White; float most = -1;
+        if (texture.GetImage() is not { } image) return best;
+        for (int y = 0; y < image.GetHeight(); y++)
+            for (int x = 0; x < image.GetWidth(); x++)
+                if (image.GetPixel(x, y) is { A: > .5f } c && c.S * c.V > most) (best, most) = (c, c.S * c.V);
+        return best;
+    }
+
     /// <summary>The smallest box round every pixel that isn't empty, in the picture's own pixels.</summary>
     public static Rect2 DrawnPart(Texture2D texture)
     {

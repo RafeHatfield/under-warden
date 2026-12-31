@@ -100,7 +100,9 @@ public sealed class FloatingHpBarManager
                 bar = _bars[monster.Id] = CreateBar(sprite.Position);
                 bar.Was = 1;
             }
-            bar.Above = new Vector2(-BarWidth / 2f, Mathf.Floor(top) - Gap);
+            // Sasha right behind a tall one would have it across their face. Then it lies at the feet of the one it belongs to.
+            var sasha = state.ControlledEntity;
+            bar.Above = new Vector2(-BarWidth / 2f, monster.X == sasha.X && monster.Y == sasha.Y + 1 ? _renderer.TileHeight / 2f + 1 : Mathf.Floor(top) - Gap);
             float now = Math.Clamp((float)hp / Math.Max(1, fighter.MaxHp), 0f, 1f);
             if (now < bar.Is || bar.Is == 0) bar.Wait = 0.25f;
             bar.Is = now;
@@ -148,8 +150,7 @@ public sealed class FloatingHpBarManager
         {
             // position is in entityLayer local space (from GridToScreenCenter).
             Position = position,
-            // Bars render on top of entity sprites — use a high ZIndex.
-            ZIndex = 100,
+            ZIndex = IMapRenderer.OverTheRoom,
         };
 
         var bg = new ColorRect

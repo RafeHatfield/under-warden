@@ -176,6 +176,9 @@ public sealed partial class GameController : Node
     /// <summary>A dead one has faded, and what is left of it may show.</summary>
     public event Action<int>? Faded;
 
+    /// <summary>A spell or a thrown thing has arrived, and what it did to the ground may show.</summary>
+    public event Action? Landed;
+
     /// <summary>The turn has been shown and the player may act again. Everything on the screen should say what is so by now.</summary>
     public event Action? Settled;
 
@@ -237,9 +240,11 @@ public sealed partial class GameController : Node
         _showPropInspect = showPropInspect;
         _animator = new TurnAnimator(animationRoot, entitySprites, _renderer, vfxOverlay);
         _animator.PlayerId = state.Player.Id;
+        if (_itemSprites is { } lying) _animator.LyingItem = lying.GetSprite;
         _animator.AnimationComplete += OnAnimationComplete;
         _animator.Beat += e => Beat?.Invoke(e);
         _animator.Faded += id => Faded?.Invoke(id);
+        _animator.Landed += () => Landed?.Invoke();
 
         _input.SetState(state);
         _input.SetRenderer(_renderer);
@@ -1218,6 +1223,9 @@ public sealed partial class GameController : Node
         Diag.Log($"ExecuteTurn START action={action.Kind}");
         Diag.Event("ExecuteTurn", new { action = action.Kind.ToString(), turnCount = _state!.TurnCount });
         Diag.Mem("  pre-ProcessTurn");
+
+        // By the time it is shown flying, a thrown thing has left the bag.
+        _animator!.Thrown = action is { Kind: PlayerAction.ActionKind.ThrowItem or PlayerAction.ActionKind.CastSpell, Item: { } thrown } ? Stage?.PictureOf(thrown) : null;
 
         // Snapshot what the quick-slot bar currently shows, so the post-turn comparison can
         // detect a consume the event list doesn't describe (see the inventoryChanged block below).
