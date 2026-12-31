@@ -1,0 +1,50 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: Frame 1 is the only one where a repair sits where a repair belongs. The orange A-frame trestle (around x 505–565, y 390–450) stands in the doorway gap at the top right and closes it. The three X-shaped stakes and the barrel at the bottom left (x 185–365, y 645–705) sit on the floor along the wall line, so together they read as a line someone is holding. The figure (red coat, white plume, grey cloak) has a dark outline and a contact shadow at its feet, and its pixel density is close to the floor tiles' density, so it looks like it belongs to the same tileset. That is the whole case for ranking it first. It still has the faults listed below.
+
+WORST: 2
+WORST_WHY: Three different drawing systems are mixed in one frame:
+- **Wrong projection:** the dark block next to the X-stakes (x 310–405, y 645–710) and the wall end right of the doorway (x 695–725, y 395–450) have slanted side faces drawn in oblique 3/4 view. The rest of the frame is a straight top-down plan.
+- **Barricade not grounded:** the orange A-frame (x 580–685, y 405–465) sits on top of the wall cap with stubs sticking out sideways. It isn't in the doorway, so it reads as floating on the wall rather than blocking anything.
+- **Wrong character and wrong light:** the figure is a small chibi with a cyan helmet and big round shield, in bright toy colours, at a cruder pixel scale than the floor. A hard-edged pale-yellow square sits behind it (about x 360–450, y 455–520), so the "carried light" looks like a highlighted tile, not a light source.
+
+FLAGGED: 1, 2, 3
+- **All three:**
+  - **Voronoi shards:** the void and wall tops (top left, x 0–440, y 0–390, and the right column x 570–690, y 100–380) are cut into large flat polygons. That's a generated Voronoi texture, not masonry.
+  - **Sponge texture on wall caps:** the tan wall caps (x 440–500, y 200–420) are blotchy and look like a sponge filter.
+  - **Overlay cracks:** thin black hairline "cracks" wander across the floor and straight over tile joints and wall edges (from x 300, y 600 up to x 445, y 515, and the arc at x 570–750, y 640–720). They look like an overlay, not damage to the stone.
+  - **Icon on the floor:** the red-and-yellow starburst disc (x 580–620, y 525–565) has no shadow and full saturation in shade. It reads as a game icon pasted onto the floor.
+  - **Floor past the wall:** below the bottom wall (y 710–900) the floor keeps rendering as if the room continues past its own wall.
+- **1 only:** the orange stakes at the far left (x 185–215) are as saturated as the lit ones, though they sit in darkness. They ignore the light falloff.
+- **3 only:** the plank pallet (x 190–300, y 475–515) and the log bundle (x 380–500, y 590–640) are flat orange with a single highlight band. They have no wear and no contact shadow, and they look like placeholder props.
+
+SHIP: NONE
+
+FLIP 1:
+- Redraw the void and wall-top fill (top left, and the column right of the doorway) as fitted stone or unbroken black. Remove the polygon-shard pattern.
+- Replace the sponge-noise wall caps (x 440–500) with hand-placed block edges at the floor's pixel density.
+- Delete the hairline crack overlay. Draw any cracks inside individual tiles, stopping at the joints, with a lit lip on one side.
+- Make all props (A-frame, X-stakes, barrel) take the light falloff: the far-left stakes should drop to near-black, like the floor under them.
+- Give the props material. Put lashing, rope wraps or pins at the stake crossings, and make the timber grain and colour less saturated than the current flat orange.
+- Replace the swashbuckler figure (plumed tricorn, red frock coat) with one that fits a soldier on a cold frontier, at the same pixel density and outline weight.
+- Draw the starburst disc as a physical object on the floor: shadow, light falloff, a palette shared with the floor. Or remove it.
+- Stop rendering floor tiles below the bottom wall (y 710+). Show void or another wall face there.
+- Smooth the light falloff where it steps in tile-sized squares (around x 390–450, y 540–590). Use a continuous radial falloff or pixel-level dithering.
+
+FLIP 3:
+- Every map item from FLIP 1 except the props and figure: shards, wall caps, crack overlay, disc, floor below the wall, tile-stepped light.
+- Remove the hard-edged yellow square behind the figure (x 360–450, y 455–520). Emit the light from the figure as a falloff, not as a highlighted tile.
+- Replace the chibi figure (cyan helmet, oversized round shield, toy colours) with one at the floor's pixel density and in a muted palette.
+- Redraw the plank pallet and log bundle with grain, end-checks, rope that wraps around the volume, and a contact shadow. Bring the saturation down to match the floor.
+- The bottom wall stub (x 310–375, y 645–710) is lit as brightly as the floor next to the figure, though it's further away. Apply the same falloff.
+- Remove the faint circle ghosted into the floor at x 570–620, y 470–510, or give it a reason to be there (a carved channel with depth).
+
+FLIP 2:
+- Every item in FLIP 3 except the pallet, the log and the ghosted circle.
+- Redraw the dark block next to the stakes (x 310–405, y 645–710) and the wall end at x 695–725, y 395–450 in straight top-down projection. Remove the slanted side faces.
+- Move the A-frame barricade down into the doorway gap at floor level, and drop the side stubs that hang off the wall cap.
+- Make the X-stakes follow the light falloff, and add lashing where the stakes cross.
+
+Even frame 1 doesn't pass the paid-game test. The Voronoi shards, the overlay cracks and the tile-stepped light are in all three frames, so fixing those fixes something in every frame at once.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

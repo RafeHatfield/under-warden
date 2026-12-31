@@ -1,0 +1,52 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: Image 3 is the only frame whose walls have real thickness and whose props tell the fiction's story. The doorway at top centre (x≈490–500) and the right-hand wall (x≈685–695) each have a dark vertical side edge, so the wall tops sit above the floor instead of being painted onto it. In 1 and 2 the same doorway is just a flat strip of dark texture. The props along the bottom wall (three X-shaped wooden barricades at x≈185–310, y≈650–705) and the A-frame jammed into the top doorway (x≈505–565, y≈395–450) are lashed crosspieces of salvaged timber. They read as soldiers' field repairs, not dungeon decoration. The squat banded barrel at x≈340, y≈675 is drawn at the same pixel density as the barricades. Props sit on one grid and share one palette.
+
+WORST: 2
+
+WORST_WHY: The pillar at x≈265–297, y≈548–620 and the plank at x≈393–492, y≈592–630 are flat, saturated orange boxes. They have no grain, no edge highlight, no shading and no texture, and they look like untextured placeholder blocks. Next to them, the chest and shelf at the right edge (x≈640–750, y≈460–505) and the barrel (x≈585–612, y≈593–630) are detailed pixel art with outlines and banding, so two different levels of finish sit in one room. The chest and shelf are also at nearly full brightness and saturation in a part of the floor that is clearly dimmer. They ignore the light falloff, so they look pasted on top of the scene rather than placed in it.
+
+FLAGGED: 1, 2, 3
+
+- **All three:**
+  - **Wall tops look filtered.** The tops of the walls (the column at x≈440–500, y≈200–420, and the band at y≈390–430) are a blotchy brown "clouds" noise with no stone structure.
+  - **The dark area looks generated.** The unlit area at top-left is broken into big faceted polygon shards, like a Voronoi or low-poly fill.
+  - **Cracks look laid over.** Long, uniform-width black hairlines run across the floor (e.g. x≈570–750, y≈640–720, and the diagonal from the pillar to x≈450, y≈515). They ignore tile joints, like vector lines drawn over the art.
+  - **Odd marks on the wall face.** The thin brick strip along the wall face carries ladder- or glyph-like marks (x≈295, y≈433 and x≈455, y≈433) that read as stray stamp artefacts.
+- **Image 2:** the placeholder orange pillar and plank described above.
+- **Images 1 and 3:** the red disc with a yellow star at x≈600, y≈545 reads as an icon, not an object. It has its own warm pool of light, which contradicts "the figure carries the only light". In 3 the brightest floor (x≈460–560) sits between the figure and the disc rather than on the figure.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the noise-filled wall tops with a hand-built top surface: a coursed stone or rubble cap with a 1px lit leading edge on the floor side and a darker trailing edge. Keep its value clearly below the lit floor.
+- Give every wall run a visible side or edge face the way image 3's doorway has, so walls stand above the floor instead of being printed on it.
+- Remove the full-length hairline cracks. Replace them with short, tile-bound chips and cracks that start and stop at mortar joints and vary in width.
+- Replace the faceted polygon shards in the unlit regions with the same stone masonry as the lit area, darkened by the light falloff, or with plain void black.
+- Remove the stray glyph and ladder marks from the brick strip along the wall face (x≈295 and x≈455, y≈433).
+- Redraw the red-and-yellow star disc (x≈600, y≈545) as a physical object: an iron grate, a stamped floor plate or a hide-covered drain. Remove its separate light pool so all light comes from the figure.
+- Texture the pillar (x≈262–297): add end-grain or chisel marks on top, a shaded side face, and wrap marks where the rope band (y≈625) bites.
+- Light the floor in smooth gradient steps out from the figure instead of a hard-edged square bright tile under the figure (x≈365–450, y≈465–550).
+- Make the floor tiles vary in size and joint depth. The current large flat pale rectangles right of the figure (x≈470–620, y≈460–520) look like noise blocks, not cut stone.
+
+FLIP 2:
+- Replace the flat orange pillar (x≈265–297, y≈548–620) and plank (x≈393–492, y≈592–630) with properly drawn art: an outline, a lit top face, a shaded side face, wood grain, and rope or pin lashings, at the same density as the barrel.
+- Run the chest and shelf (x≈640–750, y≈460–505) and the barrel through the same light falloff as the floor under them. They should come out darker and less saturated than props next to the figure.
+- Move the chest and shelf fully inside the frame and onto grid cells, so they aren't cropped by the right edge, or cut them.
+- Replace the noise wall tops, polygon-shard darkness, full-length hairline cracks and wall-face glyph marks, same as FLIP 1.
+- Give every wall run a visible side or edge face, same as FLIP 1.
+- Replace the hard square bright tile under the figure with a smooth falloff, same as FLIP 1.
+
+FLIP 3:
+- Replace the noise wall tops (x≈440–500, y≈200–420, and the y≈390–430 band) with a structured stone or rubble cap. Keep the side edges already present at x≈490 and x≈690.
+- Remove the full-length hairline cracks across the floor and make the damage tile-bound.
+- Replace the faceted polygon shards in the unlit top-left with masonry or void.
+- Remove the glyph and ladder marks from the brick strip along the wall face.
+- Redraw the star disc at x≈600, y≈545 as a physical object and remove its light pool. Re-centre the brightest floor on the figure at x≈410, y≈490 rather than on the floor between the figure and the disc at x≈460–560.
+- Move the leftmost barricade (x≈185–215, y≈650–705) off the corner where the wall's lower edge turns. Seat all three barricades fully on floor cells, with contact shadows at their feet.
+- Bring the A-frame in the top doorway (x≈505–565) down in saturation and brightness to match its distance from the light. It currently reads as glowing orange.
+- Texture the pillar (x≈262–297, y≈538–640) to the barricades' density: grain, a shaded side face and a lashing at the rope band.
+- The plumed, red-coated cavalier figure reads as swashbuckling and adventurous. Redraw them in the setting's palette and kit (hide, rope, dull metal) so they belong to a cold, dry place. Keep the current level of sprite detail.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

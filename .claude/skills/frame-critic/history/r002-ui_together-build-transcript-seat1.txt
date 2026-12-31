@@ -1,0 +1,52 @@
+RANK: 1 > 2 > 3
+
+BEST: 1
+
+BEST_WHY: The standing figure at about (410,480) is the only thing in any of the three frames that looks paid for. It has a clear silhouette, a dark outline, and controlled shading on the red coat, grey cloak and white plume, and it stands on the floor rather than floating over it. The sawhorse in the right doorway at about (535,420) is placed with purpose: it plugs the gap between the two wall runs as a barricade, which is the one prop in the set that tells you something about the soldiers holding this line. The barrel at about (340,680) has readable hoop bands and a lit top rim. Those are the only well-made things in it. Everything else in frame 1 has the same faults as the other two (listed below).
+
+WORST: 3
+
+WORST_WHY: Solid black slanted shapes are stuck onto the walls in a straight-down view. You can see them at the left jamb of the right doorway (about x 505–535, y 395–450), the right edge of the right wall (about x 690–725, y 395–450), and the right side of the wall stub in the floor (about x 375–405, y 645–710). They are flat black parallelograms with no texture, and they show up only on some wall ends, so they look like a rendering glitch. The orange A-frame trestle at about (580–690, 405–465) sits across the top edge of the wall instead of standing on the floor, and its spread-out feet read as crab legs. The figure is a cheerful chibi with teal hair, an orange face and a round shield, in a brighter, toy-like palette than everything around it. That breaks the "dry, cold, completely straight" tone the moment you look at it. Frame 3 also has every shared fault below.
+
+FLAGGED: 1, 2, 3
+
+Shared obvious defects in all three:
+- **Thin black lines drawn over the floor.** They are even in width and run straight across the floor stones, ignoring the joints, for example from (240,560) to (440,520), and in the long arc at the lower right from (570,720) to (750,650). They look like a vector overlay, not cracks in the stone.
+- **Large flat angular shapes in the dark area.** They are most visible top-left (0–440, 0–390) and inside the right wall top (580–690, 120–390). They read as a procedural cell pattern, not as rock or as darkness.
+- **Wall tops filled with blotchy noise.** See the left wall (120–180, 390–700) and the column above the doorway (440–500, 70–430). It is ochre-and-black speckle at one scale everywhere, which looks like a filter was run over it.
+- **The light falls off in square steps, one per floor stone.** Around the figure, at about (400–560, 460–600), whole stones jump between bright, medium and dim instead of the light fading smoothly.
+- **The orange-and-red sunburst at about (600,545)** is flat, centred and lit the same as the floor. It reads as a pasted-on sticker, not an object in the room.
+
+Defects in 2 only:
+- **The rope-tied log at about (380–500, 595–640)** has no shadow and floats over the stone pattern.
+- **The wooden crate at about (190–300, 475–515)** covers the wall's bottom edge, so it is neither against the wall nor out on the floor.
+- **A brick-faced wall stub sits in the floor** at (310–375, 645–710) with no clear reason to be there.
+- **Same chibi figure as 3.**
+
+Defects in 1 only:
+- **The three X-barricades at about (185–310, 650–705) and the barrel** sit on the line where the floor meets the dark band below. Their bottom halves hang into that band, so nothing is holding them up.
+
+SHIP: NONE
+
+FLIP 1:
+- Remove the black line overlay from the floor. If cracks are wanted, draw them inside individual stones, have them end at the joints, and give each one a lighter edge on one side so it reads as cut into the stone.
+- Replace the flat angular shapes in the dark area with either flat black or a low-contrast rock texture that has no visible cell edges.
+- Repaint the wall tops as tiled stone or rubble, with edges and highlights that face the light, instead of the uniform speckle.
+- Make the light fade smoothly within each stone, or at least split it into steps smaller than one stone, so square brightness steps no longer show around the figure.
+- Redraw the sunburst at (600,545) as a real object (a brazier or a ward stone) with a base, a shadow and falloff that matches the floor's light.
+- Move the X-barricades and barrel up about 8–12 px so they sit fully on the floor, and add a contact shadow under each.
+
+FLIP 2:
+- Every item listed under FLIP 1 except the last.
+- Replace the chibi figure with one at the same detail level and muted palette as the figure in 1, with no teal and adult proportions.
+- Give the log at (380–500, 595–640) a contact shadow, and move it so it rests against something, such as the wall stub or the wall.
+- Move the crate down until it sits entirely on the floor in front of the wall, and give it a shadow.
+- Remove the wall stub at (310–375, 645–710), or give it a reason to be there: join it to the lower wall run so it reads as a buttress.
+
+FLIP 3:
+- Every item listed under FLIP 1 except the last.
+- Delete the black slanted shapes at (505–535, 395–450), (690–725, 395–450) and (375–405, 645–710). Draw wall ends the same way as every other wall end in the frame.
+- Replace the chibi figure, as in FLIP 2.
+- Move the A-frame trestle down so its feet stand on the floor below the wall face. Draw the feet as timber ends, not splayed limbs.
+- Raise the X-barricades so they sit fully on the floor, with contact shadows.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

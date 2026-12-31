@@ -1,0 +1,263 @@
+{
+ "schema": "frame-critic/1",
+ "verdict": "INSTALL-LATEST",
+ "lane": "ui/together-build",
+ "round": 2,
+ "surface": "combined",
+ "axis": [
+  "construction",
+  "grounding",
+  "cast-edge",
+  "scale"
+ ],
+ "commit": "97f686904fc1a80900d3694b063034d907dc0912",
+ "dirty": true,
+ "build_id": "cd04542df83a290e36b51668525e2c1f7a7fdf13c3e545985f0c23a2440c5470",
+ "timestamp": "2026-12-31T10:03:08",
+ "build_frame": {
+  "path": "tools/tier1_floors/evidence/combined.png",
+  "sha256": "b80642badd1fcd723f79d39d790fdb1d471561351711560aa3b695806bf88a0f",
+  "log": "tools/tier1_floors/evidence/combined.log",
+  "flags": "/Applications/Godot_mono.app/Contents/MacOS/Godot --path /Users/rafehatfield/development/ff/under-warden-wt/together --resolution 750x1334 --art-scene-capture --capture-out tools/tier1_floors/evidence/combined.png --capture-width 750 --capture-height 1334 --corridor-scene res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json --tile-theme-config res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml --tile-size 32 --tile-scale 2.0 --light-ambient 1a1a22 --light-color ffb066 --light-energy 1.6 --light-radius-tiles 6.0 --light-falloff 1.0 --light-ambient-level 1.5 --floor-overlays res://src/Presentation/assets/tier1_floors/MANIFEST.json --ashlar-floor res://src/Presentation/assets/tier1_ashlar/MANIFEST.json --boundary-wall res://src/Presentation/assets/tier1_walls/MANIFEST.json --void-ring 0 --wall-bindings res://src/Presentation/assets/tier1_bindings/MANIFEST.json --wall-cap res://src/Presentation/assets/tier1_cap/MANIFEST.json --occluders all --shadow-softness 12.0 --shadow-darkness 0.8 --fire-flicker 1"
+ },
+ "deck": {
+  "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-4ac24b964b453444",
+  "slots": {
+   "1": {
+    "what": "build",
+    "source": "tools/tier1_floors/evidence/combined.png",
+    "sha256": "b80642badd1fcd723f79d39d790fdb1d471561351711560aa3b695806bf88a0f",
+    "crop": [
+     0,
+     90,
+     750,
+     1001
+    ],
+    "delivered": [
+     750,
+     911
+    ]
+   },
+   "2": {
+    "what": "approved",
+    "source": ".claude/skills/frame-critic/approved/shadowed-2026-09-13.png",
+    "sha256": "baaefba3a0e9e1e162188a74d9fa806ee5c51af3579be84627e0f93177f0d5ab",
+    "crop": [
+     0,
+     90,
+     750,
+     1001
+    ],
+    "delivered": [
+     750,
+     911
+    ]
+   },
+   "3": {
+    "what": "plant",
+    "source": ".claude/skills/frame-critic/morgue/lambda-against-wall-r1b.png",
+    "sha256": "b673be7c102090ee4bc7f40ca9b8c8b11e60e29d51adbed66c5f685b8ec80515",
+    "crop": [
+     0,
+     90,
+     750,
+     1001
+    ],
+    "delivered": [
+     750,
+     911
+    ]
+   }
+  },
+  "build": "tools/tier1_floors/evidence/combined.png"
+ },
+ "plant": {
+  "slot": 3,
+  "file": "lambda-against-wall-r1b.png",
+  "sha256": "b673be7c102090ee4bc7f40ca9b8c8b11e60e29d51adbed66c5f685b8ec80515",
+  "culled_by": "Rafe, walk on the handset, 2026-09-23 (flip), upheld at the R1 ruling 2026-09-25",
+  "verbatim": "it seems taller than the wall. \u2014 and at the ruling: Rafe's eye holds over the met bar: it reads taller than the wall. Plant: the \u039b against the north wall (the walked frame) as the miss control.",
+  "caught": true,
+  "how": {
+   "ranked_last": true,
+   "named_worst": true,
+   "flagged": true,
+   "shipped": false,
+   "outranked_build": false,
+   "every_frame_flagged": true
+  }
+ },
+ "seat": {
+  "BEST_WHY": "The standing figure at about (410,480) is the only thing in any of the three frames that looks paid for. It has a clear silhouette, a dark outline, and controlled shading on the red coat, grey cloak and white plume, and it stands on the floor rather than floating over it. The sawhorse in the right doorway at about (535,420) is placed with purpose: it plugs the gap between the two wall runs as a barricade, which is the one prop in the set that tells you something about the soldiers holding this line. The barrel at about (340,680) has readable hoop bands and a lit top rim. Those are the only well-made things in it. Everything else in frame 1 has the same faults as the other two (listed below).",
+  "WORST_WHY": "Solid black slanted shapes are stuck onto the walls in a straight-down view. You can see them at the left jamb of the right doorway (about x 505\u2013535, y 395\u2013450), the right edge of the right wall (about x 690\u2013725, y 395\u2013450), and the right side of the wall stub in the floor (about x 375\u2013405, y 645\u2013710). They are flat black parallelograms with no texture, and they show up only on some wall ends, so they look like a rendering glitch. The orange A-frame trestle at about (580\u2013690, 405\u2013465) sits across the top edge of the wall instead of standing on the floor, and its spread-out feet read as crab legs. The figure is a cheerful chibi with teal hair, an orange face and a round shield, in a brighter, toy-like palette than everything around it. That breaks the \"dry, cold, completely straight\" tone the moment you look at it. Frame 3 also has every shared fault below.",
+  "FLAGGED": "1, 2, 3\n\nShared obvious defects in all three:\n- **Thin black lines drawn over the floor.** They are even in width and run straight across the floor stones, ignoring the joints, for example from (240,560) to (440,520), and in the long arc at the lower right from (570,720) to (750,650). They look like a vector overlay, not cracks in the stone.\n- **Large flat angular shapes in the dark area.** They are most visible top-left (0\u2013440, 0\u2013390) and inside the right wall top (580\u2013690, 120\u2013390). They read as a procedural cell pattern, not as rock or as darkness.\n- **Wall tops filled with blotchy noise.** See the left wall (120\u2013180, 390\u2013700) and the column above the doorway (440\u2013500, 70\u2013430). It is ochre-and-black speckle at one scale everywhere, which looks like a filter was run over it.\n- **The light falls off in square steps, one per floor stone.** Around the figure, at about (400\u2013560, 460\u2013600), whole stones jump between bright, medium and dim instead of the light fading smoothly.\n- **The orange-and-red sunburst at about (600,545)** is flat, centred and lit the same as the floor. It reads as a pasted-on sticker, not an object in the room.\n\nDefects in 2 only:\n- **The rope-tied log at about (380\u2013500, 595\u2013640)** has no shadow and floats over the stone pattern.\n- **The wooden crate at about (190\u2013300, 475\u2013515)** covers the wall's bottom edge, so it is neither against the wall nor out on the floor.\n- **A brick-faced wall stub sits in the floor** at (310\u2013375, 645\u2013710) with no clear reason to be there.\n- **Same chibi figure as 3.**\n\nDefects in 1 only:\n- **The three X-barricades at about (185\u2013310, 650\u2013705) and the barrel** sit on the line where the floor meets the dark band below. Their bottom halves hang into that band, so nothing is holding them up.",
+  "RANK": "1 > 2 > 3",
+  "BEST": "1",
+  "WORST": "3",
+  "SHIP": "NONE"
+ },
+ "flip_list": [
+  "Remove the black line overlay from the floor. If cracks are wanted, draw them inside individual stones, have them end at the joints, and give each one a lighter edge on one side so it reads as cut into the stone.",
+  "Replace the flat angular shapes in the dark area with either flat black or a low-contrast rock texture that has no visible cell edges.",
+  "Repaint the wall tops as tiled stone or rubble, with edges and highlights that face the light, instead of the uniform speckle.",
+  "Make the light fade smoothly within each stone, or at least split it into steps smaller than one stone, so square brightness steps no longer show around the figure.",
+  "Redraw the sunburst at (600,545) as a real object (a brazier or a ward stone) with a base, a shadow and falloff that matches the floor's light.",
+  "Move the X-barricades and barrel up about 8\u201312 px so they sit fully on the floor, and add a contact shadow under each."
+ ],
+ "flip_list_withheld": null,
+ "withheld_because": null,
+ "panel": {
+  "seats": 5,
+  "ruling": "five seats; block only on strong-majority regression (>=4 of 5 rank below the reference); else install if exit met and plant caught. Rank-in-deck cannot resolve polish-sized deltas at a 40% flip rate. \u2014 Rafe, 2026-09-09",
+  "law": "a gate's binding term must have a measured noise floor and must never be a single sample. \u2014 Rafe, 2026-09-08",
+  "verdict_at_round": "INSTALL-LATEST",
+  "above_reference": 5,
+  "not_below_reference": 5,
+  "below_reference": 0,
+  "strong_regression": false,
+  "ref_slack": 1,
+  "flagged_by": 5,
+  "shipped_by": 0,
+  "majority_above": true,
+  "majority_not_below": true,
+  "all_caught": true,
+  "seat_redraws": [],
+  "seat_plant_stop": null,
+  "dissent": 0,
+  "plants_distinct": 2,
+  "per_seat": [
+   {
+    "seat": 1,
+    "rank": 1,
+    "reference_rank": 2,
+    "above_reference": true,
+    "not_below": true,
+    "build_flagged": true,
+    "shipped": false,
+    "plant": "lambda-against-wall-r1b.png",
+    "caught": true,
+    "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat1.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-4ac24b964b453444"
+   },
+   {
+    "seat": 2,
+    "rank": 1,
+    "reference_rank": 2,
+    "above_reference": true,
+    "not_below": true,
+    "build_flagged": true,
+    "shipped": false,
+    "plant": "objects-isometric-shadowed.png",
+    "caught": true,
+    "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat2.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-7e41c447e0269135"
+   },
+   {
+    "seat": 3,
+    "rank": 1,
+    "reference_rank": 2,
+    "above_reference": true,
+    "not_below": true,
+    "build_flagged": true,
+    "shipped": false,
+    "plant": "lambda-against-wall-r1b.png",
+    "caught": true,
+    "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat3.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-24be1402eef4fbb3"
+   },
+   {
+    "seat": 4,
+    "rank": 1,
+    "reference_rank": 2,
+    "above_reference": true,
+    "not_below": true,
+    "build_flagged": true,
+    "shipped": false,
+    "plant": "objects-isometric-shadowed.png",
+    "caught": true,
+    "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat4.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-b82ed582723c6934"
+   },
+   {
+    "seat": 5,
+    "rank": 1,
+    "reference_rank": 3,
+    "above_reference": true,
+    "not_below": true,
+    "build_flagged": true,
+    "shipped": false,
+    "plant": "lambda-against-wall-r1b.png",
+    "caught": true,
+    "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat5.txt",
+    "work_dir": "/Users/rafehatfield/.claude/frame-critic/deck-5ad1eb4112c1294c"
+   }
+  ]
+ },
+ "seat_redraw": null,
+ "item_exit": {
+  "_what": [
+   "THE ITEM'S OWN MEASURED EXIT \u2014 required by INSTALL-LATEST (Rafe, 2026-09-08).",
+   "",
+   "A build installs because it DID THE THING IT SET OUT TO DO. The rank test only says",
+   "the doing cost nothing against the seeded reference; this says what was done. Without",
+   "it, 'not worse than the reference' would mean 'not different from it', and a round",
+   "that changed nothing would install as readily as one that fixed something.",
+   "",
+   "Declared here per item, recorded into the verdict, re-checked at the gate. The gate",
+   "refuses a `met` with no measurement behind it."
+  ],
+  "item": "Every new screen, the new dialogue and the app icon in one test build (2026-12-30): main plus PR #239, PR #236 and PR #238. In this frame nothing is new: the art test room keeps the old screen and the old framing on purpose, so the seats judge only that the room is what it was. They can't judge the screens.",
+  "claim": "the room, the floor art, the light and Sasha are exactly what they were in round r001 of the Corners test build (docs/CRITIC-ROUND-CORNERS-r001.md). The new screens show in the normal game only.",
+  "measured": "FRAME: this room's picture against the caped Sasha build's differs by at most 1 level of 255, which is the fire's flicker. FLOOR: FLOOR UNCHANGED (tools/drawing_method/check_floor.sh, two rooms). CAST: 263 pictures, 0 differ from the drawings (tools/drawing_method/into_game.py --check). PLAY: floors 1 to 5 explored and fought on with all three rows up, every spoken line, sign and mural measured against the smallest iPhone, the bag, the menu, a death with its two lines and the letters. Fast suite 2669 passed, 0 failed, 1 skipped.",
+  "instrument": "tools/drawing_method/check_floor.sh, tools/drawing_method/capture.sh before and after, tools/drawing_method/into_game.py --check, tests/Content/BarOrderTests.cs, tests/Content/FloorArtUnchangedTests.cs; builder's measurements, none a gate",
+  "met": true
+ },
+ "progress": {
+  "rank_position": 1,
+  "deck_size": 3,
+  "rank_score": 1.0,
+  "bar_position": null,
+  "approved_position": 2,
+  "approved_frame_in_deck": true,
+  "beats_approved": true,
+  "near_bar": true,
+  "near_bar_slack": 1,
+  "new_best": false,
+  "best_before": 1.0,
+  "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345948413f381a18160d0f121013212529212a2a3935354855576f686e804355436960604d4220201e0f100f1212232529262b2b313e374455507168526466705f39453d323720342d1011121614222c2a3739444a4b526e626a667185a5b9dbd7a69c918d6a5a493811100f121325312d42606c7a81828e8a76409ad0f0dbd9dedbc8b7b5936d4f440f0f111215232d293d4d4e5d6969768d9799a6c7ebeaf0e8d69d95928a685a4a11131415302f1d1f2b2e59857371787d9ad9ccd5dee4e9cfa7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a5a0a4a095857d6a59470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927898a599927c675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c473b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292728211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110",
+  "moved": {
+   "mad": 0.0087890625,
+   "max_cell": 1
+  },
+  "two_strikes_advisory": null,
+  "series": [
+   {
+    "round": 1,
+    "verdict": "INSTALL-LATEST",
+    "rank_position": 1,
+    "deck_size": 3,
+    "rank_score": 1.0,
+    "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345948413f381a18160d0f121013212529212a2a3935354855576f676e804355436960604d4120201e0f100f1212232529262b2b313e374455507168526466705f39453d323720342d1011121614222c2a3739444a4b526e626a667185a5b9dbd6a69c918d6a5a493811100f121325312d42606c7a81828e8a76409ad0f0dbd9dedbc8b6b5936d4f440f0f111215232d293d4d4e5d6969768d9799a6c7ebeaf0e8d69c95928a685a4a11131415302f1d1f2b2e59857371787d9ad9ccd5dee4e9cea7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a59fa4a094857d6a59470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927898a599927c675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c463b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292728211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110"
+   },
+   {
+    "round": 2,
+    "verdict": "INSTALL-LATEST",
+    "rank_position": 1,
+    "deck_size": 3,
+    "rank_score": 1.0,
+    "capture_signature": "0c0e0c0d0b0e100e12120e131315110e0e110f10110e100f0d0e0f0e0d122e2b0c0d0e0e0d0c110e10100e1313120f0c0d100e0e0f0d0d0e0c0e0e0e0d1041350e0e0e0d0d0e11100d0b0f0e0c0d0e0c0b0a0a0a090b0e0f0d0e0d0c0c0b0a0a0d0d0e0e0c10111111111212111314100a0a0b0c0c0b0e0d0e1012100f0c0b0b0b0c0c0c0e101012121111111111100c0c0c0f111b0d110d0e0f10100b0806060e100f0f0f101010100f0e0e0c0d0d0c0d101416160e110d0e100f0d08090d0f0f0f11100f0f0f100d0c0c0c0d0f0f0e0e0f13191f10120f0f100f0a080a1010100f0f11100f1012100e0f0d11141210121118252410151216150e0a090911120f100f100f0f1010111013121315141417171f332e1417131c190b0c0a090e110f100f1010101213131112141619191b1b1a1e3b39191a182415110d0c0b13110e0f1010101113141515171a1a1f1d1e1e202848471c1e1a221a15120d0d13120f0e0e0e111213161716181b1c20212223232e444321231f1e1c1914100e12120f0d0c0f0f12121517191c1d21242526282b365550262929372a201c171314130f0e0d1012181a1c192021262a2c2c343c3c456e603135345948413f381a18160d0f121013212529212a2a3935354855576f686e804355436960604d4220201e0f100f1212232529262b2b313e374455507168526466705f39453d323720342d1011121614222c2a3739444a4b526e626a667185a5b9dbd7a69c918d6a5a493811100f121325312d42606c7a81828e8a76409ad0f0dbd9dedbc8b7b5936d4f440f0f111215232d293d4d4e5d6969768d9799a6c7ebeaf0e8d69d95928a685a4a11131415302f1d1f2b2e59857371787d9ad9ccd5dee4e9cfa7758b8b836a5b4a0f0f0f1112171721353f5a7a68607478a9d7c0d0cfb5a5a0a4a095857d6a59470e0b0c0d0f12132033424c6c5d54767b8b93a4aac3927898a599927c675b523d0f0d0d0c0d12161c2b3637494b53626a72798a8d9d7e838689847861564b3e350e0f0d0c0b0f121a1b26253030443e5374807f7167667377706965574d342c2f0c0c08080b0a0a11151a1c21222328334f595c624d60616356574c473b312824100f080d0e0d0d11141314171d22292f282c333b324346443c3b35312a221f1314110c1010121412111113171a1d2024282c2d2b26282723292728211a14141313130b100e0f1110100e10111815191a1c1c1c1e1c1a181518181514130f0f0d12120b0f0e0e0f10100d0e101412131414141517151513101211100f100e0f0d13120e0d0d0e0b0c100f0f0f11101111100f111313101213100f0e0d0d0e0f0f241f15111312120e1010121314131111110f1214121212121011100d0f0f0e0f192214121111110d0f10111213121010120f10120f13121111100f0d100f1110"
+   }
+  ],
+  "guards": {
+   "stall_rounds": 3,
+   "round_ceiling": 15,
+   "no_change_mad": 0.25,
+   "no_change_max": 4,
+   "sig_grid": 32,
+   "judge_misses": 2,
+   "flip_same": 0.6
+  }
+ },
+ "transcript": ".claude/skills/frame-critic/history/r002-ui_together-build-transcript-seat1.txt",
+ "law": "LOOP-PROCESS: an art round is judged by eyes on delivered frames. The plant must land worst-or-flagged; a passed plant voids the round and its findings are not read. The guards measure progress \u2014 rank in the deck \u2014 never rounds elapsed."
+}

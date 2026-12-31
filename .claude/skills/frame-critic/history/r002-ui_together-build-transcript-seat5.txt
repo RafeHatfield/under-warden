@@ -1,0 +1,50 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: Frame 2 is the only one whose props look like they belong to the fiction and were placed by someone. At the bottom left there are three crossed-timber X barricades and a squat banded barrel beside them (around x 320–365, y 650–705). They sit on the floor line, share one warm-lit palette, and the barrel's dark base gives it some contact with the ground. The A-frame at the corridor mouth (around x 505–565, y 395–450) sits on the floor tiles where the corridor opens, rather than straddling the wall cap. That makes it read as a barricade wedged into the gap. The figure (red coat, white plume, cape) has the most deliberate sprite of the three: a clear silhouette, a dark outline, and a separate value for the cape. This is a ranking, not a pass. Frame 2 has the shared defects below, plus one of its own.
+
+WORST: 3
+
+WORST_WHY: The two new props in frame 3 look pasted on.
+- **The crate/pallet** (upper left of the room, around x 190–300, y 475–515) and **the lashed timber bundle** (centre, around x 380–500, y 590–640) are drawn in flat, saturated orange with smooth fills and a clean outline. The floor under them is hatched and scratchy.
+- **No contact shadow.** Neither has a shadow or occlusion where it touches the floor, so both float.
+- **Wrong light.** Both are lit at the same brightness whether they are near the light or not.
+- **Off the grid.** The timber bundle lies at a diagonal across about two tiles, with no reference to the grid. The crate is wider than a tile and sits over a seam.
+- **Weaker barricade.** The X barricades are gone from the bottom left. The wall-cap stub left there (around x 310–375, y 645–710) is a lone dark block jutting into the room, with an angled face that reads as a perspective side in a straight-down view.
+- **Figure.** It is the same chibi, cyan-helmeted, big-shield sprite as frame 1. In a "dry, cold, completely straight" setting it reads as a cheerful mascot.
+
+FLAGGED: 1, 2, 3
+
+The defects shared by all three are glance-level:
+- **Filter-like wall tops.** The wall tops (the band at x 120–500, y 390–430, the vertical runs at x 440–500 and x 565–695, and the cap down the left side) are covered in a blotchy olive/brown mottle that looks like a "clouds/noise" filter. It shows no stone, course or repair structure, and the blotches run straight across tile boundaries.
+- **Polygon shards in the dark.** The unlit areas, including the top-left quadrant and the column at x 580–690, y 100–380, break into large flat polygon shards in slightly different greys, like a Voronoi or low-poly fill. They look like a placeholder, not darkness over a surface.
+- **Vector cracks.** The long hairline cracks are smooth, thin vector curves that ignore tile joints. Examples are the arc in the lower right (x 570–750, y 640–720) and the diagonal running from below the figure down to the post. They don't match the pixel art around them.
+- **Frame 2 only:** the light's hot spot is to the right of the figure (brightest around x 450–560, y 480–560), and the figure stands in comparatively dimmer light. The brief says the figure carries the only light, so the light visibly comes from the wrong place.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the noise mottle on every wall top with a hand-built cap tile: cut stone or packed rubble courses with joints and edges that line up with the grid. Vary it per tile from a small authored set, not one continuous noise texture.
+- Fill the unlit area with the real floor and wall art darkened by the light falloff, and remove the polygon shards. Darkness should hide detail, not swap in a different, faceted texture.
+- Redraw the long hairline cracks as pixel-art cracks that start and stop at tile joints. Give them a dark pixel line with a one-pixel lighter lip on one side, at the same pixel scale as the floor. Delete the smooth curves that cross several tiles.
+- Replace the chibi, cyan-helmeted figure with a sprite in proportion to a tile and in a muted palette (dark steel, hide, dull cloth). The current one is saturated, and its big head reads as comic.
+- Remove the angled face on the dark block in the corridor mouth (around x 505–535, y 395–450) and on the wall stub at the bottom (around x 310–405, y 645–710). Everything should be drawn straight down: top surface plus a flat front strip, with no slanted side planes.
+- The orange shapes along the wall line at the upper right (around x 580–690, y 420–450) blur into the A-frame. Make the A-frame rest on floor tiles, and give its lashings rope-coloured pixels distinct from the wood.
+- Give the brazier and the post a dark contact shadow of one to two pixels on the floor.
+- Take the floor's scratch hatching down a step in contrast so the props and figure separate from it. At the moment the floor has more surface noise than anything standing on it.
+
+FLIP 2:
+- Recentre the light on the figure. The brightest floor pixels should be directly under and around the sprite, not about two tiles to its right.
+- Apply the same wall-top, darkness and crack fixes listed for frame 1. All three apply unchanged.
+- Bring the plume, white cuffs and red coat into the setting's palette. It reads as a dashing cavalier, and the tone is soldiering, dry and cold. Dull the reds, drop the white plume or make it grey hide/fur, and keep the outline.
+- Give the barrel and the three X barricades a contact shadow on the floor. Add visible repair detail at their joins, such as a rope wrap or a driven pin in a darker wood value, so they read as salvage, not new stock.
+- Remove the perspective side planes on the corridor walls (the right wall's dark slanted face around x 565–600, y 100–390) so every wall reads in plan.
+
+FLIP 3:
+- Redraw the crate and the timber bundle at the floor's pixel density and in its value range. Use a darker, desaturated wood, internal grain shading and a contact shadow under each. Keep the light falloff as strong on them as on the floor.
+- Align both props to the tile grid. The crate should take up one tile, or exactly two, and the timber bundle should run along a tile axis, not at a diagonal.
+- Restore something in the bottom-left gap (the X barricades or an equivalent). Redraw the wall stub at x 310–375, y 645–710 as a flat top plus a front strip, without the angled side.
+- Apply the same wall-top, darkness, crack and figure fixes listed for frame 1.
+- Remove the faint round emblem partly visible on the floor right of the figure (around x 575–620, y 470–510), or make it a full, deliberate tile. As it stands it reads as a texture repeat bleeding through.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

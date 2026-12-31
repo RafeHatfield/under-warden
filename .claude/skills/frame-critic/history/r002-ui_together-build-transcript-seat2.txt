@@ -1,0 +1,59 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: The props are the only ones in the set that look like they belong to this place and were made by the same hand. The three X-shaped barricades along the bottom-left wall (around x 185–310, y 650–705) are each made of two crossed timbers. They have a dark shadow side and a lit edge, and they sit on the floor with a contact shadow, so they read as heavy salvaged wood propped in place rather than stickers. The rope-banded barrel beside them (about x 340, y 675) has visible bands, a top rim and a shaded side. The A-frame trestle jammed into the top doorway (about x 535, y 420) blocks the gap in the right way: it is a field repair, not decoration. This is also the only frame where the right-hand corridor wall has a proper inner edge and face (x 680–695, y 110–440), so that passage has depth instead of being a flat cut-out.
+
+WORST: 3
+
+WORST_WHY: Two of the props are plainly placeholder shapes. The standing post left of centre (x 265–297, y 550–620) is a flat, saturated orange box with only a lighter top face. It has no grain, no edges, no wear, and it seems to glow brighter than the floor it stands on, as though it isn't affected by the lighting. The plank on the floor (x 392–490, y 593–630) is the same: a smooth orange slab with no texture. Next to them, the red treasure chest and the bookshelf at the right edge (x 640–750, y 462–505) are generic adventure-game loot. They are drawn in a more detailed style than the two boxes, so the room looks like it was put together from two different asset sources. The orange of the two boxes is also the most saturated colour in the frame, so they draw the eye before the figure does.
+
+FLAGGED: 3, 1, 2
+
+- **3:** the untextured orange box-post and plank described above.
+- **1:** the standing post (x 260–297, y 537–640) is a pale tan block with a plain vertical gradient and nothing else, apart from a one-pixel rope band near its base. It sits right next to the figure, where the light is strongest, so it is the first thing you see after the figure.
+- **2:** the same untextured tan post. Also, the brightest part of the light is not on the figure. The hot spot sits right of and below them (about x 470–560, y 470–570), while the figure at x 410 and the floor right beside them are noticeably dimmer. The brief says the figure carries the only light, so the light visibly coming from somewhere else is a mistake you notice at once.
+
+SHIP: NONE
+
+The following faults appear in all three frames. They are repeated in each FLIP list below.
+
+- **Wall tops:** the large dark wall areas (top-left block, x 0–440, y 0–390, and top-right) are covered in big flat polygon shards with thin outlines. It looks like an automatically generated cracked pattern, not stone.
+- **Lit wall caps:** these strips (e.g. x 440–500, y 70–440) have a brown, blotchy, cloud-like texture that looks like a filter was run over them.
+- **Floor cracks:** long, thin black curves cross the floor regardless of where the tile joints are (e.g. from x 240, y 580 up to x 450, y 515, and the arc around x 570–750, y 640–720). They don't respond to the stones they run over.
+- **Floor brightness:** the floor's brightness changes in whole-tile squares. Directly beside the figure there is a near-white square (about x 365–385, y 520–550), and at the edge of the light there are hard rectangular brighter and darker patches. This looks like per-tile random brightness plus per-tile lighting, not cut stone.
+- **The wall's front face strip** (y 425–455) is a thin band with a few small glyph-like marks repeated at regular spacing.
+
+FLIP 2:
+- Put the centre of the light on the figure. The brightest floor pixels should be within about one tile of the figure's feet, and the figure's own sprite should get the same light as the floor beneath it.
+- Redraw the standing post at x 260–297 as real salvaged timber: a darker shadow side, visible end grain on the top face, at least two notches or splits, and the rope band at the same visual weight as the barrel's bands.
+- Redraw the floor cracks so they start and end at tile joints or tile corners, and so the gap they open widens and narrows. Remove any crack that crosses more than two tiles without changing direction at a joint.
+- Remove the per-tile random brightness squares from the floor. Vary brightness within each stone (worn centre, darker edges near the joints) instead of setting each tile to a single flat value.
+- Make the light fall off smoothly per pixel, or at least in sub-tile steps, so there are no hard rectangular steps at the edge of the light (e.g. around x 600–700, y 560–640).
+- Replace the polygon shards on the dark wall tops with stone or rubble mass that has a direction to it, such as coursed blocks or packed fill. If they are meant to be unlit, render them as near-black with a faint value change, not as outlined shapes.
+- Replace the blotchy texture on the lit wall caps with hand-placed stone edges: an edge highlight on the side facing the light, and joints where blocks meet.
+- Break up the repeated marks on the wall's front face strip. Vary how far apart they are, and add rope, driven pins and hide patches at irregular places so the front face shows the soldiers' repairs.
+- Redraw the figure at the same pixel scale and outline weight as the barricades and barrel. It currently has finer detail and softer edges than anything around it.
+
+FLIP 1:
+- Redraw the standing post at x 260–297 as real salvaged timber, as in FLIP 2: a shadow side, end grain on the top face, splits, and a rope band of real thickness.
+- Darken the orange crate (x 190–300, y 475–515) and the rope-bound log bundle (x 380–500, y 590–640) by roughly 25–30%. Right now they are brighter and more saturated than the lit floor under them. Give each a contact shadow on the floor side facing away from the figure.
+- Add an end-grain face to each log in the bundle, and draw the rope binding wrapping around the logs, with a darker strand where it goes behind them. At the moment it is a smooth orange shape with a band across it.
+- Fix the round red-and-black object on the floor (about x 600, y 545). It has no shadow and no rim, and sits on the floor like a decal. Either give it a raised rim and a shadow so it reads as an object, or redraw it as something cut into the floor, with the floor's own wear running across it.
+- Replace the chibi figure (oversized head, big eyes, cyan hair, a cheerful sword-and-shield pose) with a figure in proportion to the props and doorways. Keep a muted, darker colour set: no cyan, no saturated highlights.
+- Floor cracks: make them start and end at tile joints and change width, as in FLIP 2.
+- Floor brightness: remove the per-tile random squares (including the near-white tile beside the figure at about x 365–385, y 520–550) and vary brightness within each stone instead.
+- Wall tops and caps: replace the polygon shards and the blotchy filter texture with stone that has joints and an edge highlight on the side facing the light.
+- Wall front face: break up the evenly spaced glyph marks and add irregular repair marks.
+
+FLIP 3:
+- Replace the flat orange box-post (x 265–297, y 550–620) and the flat orange plank (x 392–490, y 593–630) with textured, shaded timber at the same level of detail as the barrel at x 598, y 610. Give them grain, split ends, a shadow side and contact shadows.
+- Take these two props off any self-lit or always-on-top rendering. Their lit faces must not be brighter than the floor tile directly beneath them.
+- Remove the treasure chest and bookshelf at x 640–750, y 462–505. Replace them with props that fit an orc frontier line: lashed timber, stacked hide, a crate held shut with driven pins.
+- Replace the chibi figure with one in proportion to the props and doorways, with no cyan and no saturated highlights.
+- Floor cracks: make them start and end at tile joints and change width, as in FLIP 2.
+- Floor brightness: remove the per-tile random squares, including the bright tile beside the figure, and vary brightness within each stone instead.
+- Wall tops and caps: replace the polygon shards and the blotchy filter texture with stone that has joints and an edge highlight.
+- Wall front face: break up the evenly spaced glyph marks and add irregular repair marks.
+- Make the light fall off smoothly per pixel, or in sub-tile steps, so there are no hard rectangular steps at the edge of the light.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
