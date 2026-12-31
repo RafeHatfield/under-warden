@@ -47,7 +47,7 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 | 33 to 38 | They work together, and it takes. Sasha hears that the dead can be brought back, and gets obsessed. |
 | 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
 
-**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. It was the Under-Warden's own handbook, and reading from it would take whoever read it straight into the Paths. She knew Sasha would come home, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would come home. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
+**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. It was the Under-Warden's own handbook, and reading from it would take whoever read it straight into the Paths. She knew it was dangerous to read, but not that it could take someone away. She knew Sasha would come home, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would come home. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
 
 **Why a soul is owed.** The debt is the Lady's. Mortals can ask the gods for things, but the gods can't ask back. She asked. Because of that, Anik was lost, and the Lady put the debt in Sasha's name. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay.
 
@@ -57,7 +57,7 @@ This one can't be subtle. It has to be plain to somebody who only came to play a
 
 **What happened to Anik.** She read from it out loud, to check that it was the right one, and it took her. She was doing the exact thing Sasha had asked her to do. The player hears it from Sasha (see *How the player learns how Anik died*).
 
-**She never properly died.** What she read opens the way into the Paths of the Dead, and it put her straight in. Everyone thinks she died, Sasha included. It is also the loophole: it's why she can be brought back at all.
+**She never properly died.** What she read opens the way into the Paths of the Dead, and it put her straight in. Everyone thinks she died, Sasha included. It is also the loophole: it's why she can be brought back at all. Apart from Sasha, who comes and goes, Anik is the only living person in the Paths.
 
 **The book.** It is more than a scroll that works once. Sasha kept it and has learned it, and slipping into another body is one of its other spells. It is the Under-Warden's staff handbook: opening the way is how his staff come and go, and possession is how a Warden takes a body. That is why his letters are so angry about possession, and why the Lady had no business touching it.
 
@@ -73,7 +73,17 @@ What would follow, not in Rafe's words:
 
 - The job was to rob the Lady's own temple.
 - Anik was needed because the book sat among other holy books, and Sasha couldn't read which one it was.
-- The Lady gave no warning because she would have had to say what the book was. That is a different reason from the one above, where it never crosses her mind, so one of the two has to give.
+- The Lady gave no warning because she would have had to say what the book was. That is a different reason from the one above, where it never crosses her mind, so one of the two has to give. Either way, losing Anik was an oversight, because she didn't know the book could do that.
+
+**The saint and the cat.** *Settled.*
+
+Rafe's idea, in Rafe's words:
+
+> "Perhaps they tried one of the other spells like possession, but couldn't reverse it so never touched it again?"
+
+Claude's addition, which Rafe took ("The cat is brilliant"): a priest went into the temple cat and couldn't get back. His body still lies in the shrine, breathing and never waking, and the others call him a saint. The cat sits by him every day, and nobody knows why.
+
+What follows from it: the book became too holy to open, so nobody ever found the page that opens the way. That is why the Lady didn't know about it either. And Sasha has what the priest didn't: Hollowmark, watching over the body Sasha leaves behind and calling Sasha back to it.
 
 *Only an idea so far:* Rafe has floated a minor spell for turning undead, which in the handbook would be a formal dismissal. Nothing is to be built for it yet.
 
@@ -309,10 +319,17 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 **Possession isn't tied to the handbook.**
 
 - This document, *What you'll remember*: "it's the kind of thing the old work made too easy".
-- Hollowmark, when Sasha strays too far from home: "That's the edge. I won't hold it past the edge." It sounds as if the wand does it.
 - The Under-Warden's letters are angry about possession, and never say that it's out of his own handbook. The nearest is "incidents of practice not enumerated in the visiting parties' descent advisories".
 
-**Gaps in the story itself.** If the priests saw what the book could do, how did they find out? The Lady wanted it fetched, and Sasha kept it: did she never ask for it? And the long queue is why it has to be now, but Anik didn't arrive the way the dead do.
+**Anik is the only living person down there, and some lines sound as if living visitors were routine.**
+
+- The Under-Warden's letters write to Sasha as one of many: "many visiting parties find them more demanding than the published rotation might suggest". It works if his visiting parties are the dead, passing through.
+- The Under-Warden, in the final hearing: "This office has processed a great many visiting parties. Most, when they die, have the decency to stay." These ones were alive when they came.
+- Hael, who fences salvage between floors: nothing says whether she is living or dead.
+
+**Fits as it is.** Hollowmark, when Sasha strays too far while wearing another body: "That's the edge. I won't hold it past the edge. Back you come." She is what the priest didn't have.
+
+**Gaps in the story itself.** The Lady wanted it fetched, and Sasha kept it: did she never ask for it? And the long queue is why it has to be now, but Anik didn't arrive the way the dead do.
 
 ---
 
