@@ -103,7 +103,7 @@ def lying(name, f):
     return settled(g.draw(SIDE + 16, SIDE + 16, foot=16))
 
 
-FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}, **orcs.SOLDIERS}
+FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}, **orcs.ALL}
 
 
 # ---- what goes where
