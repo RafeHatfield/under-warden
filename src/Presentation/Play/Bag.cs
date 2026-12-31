@@ -236,7 +236,7 @@ internal sealed partial class Bag : Sheet
         if (On.Screen?.Foes().ToList() is { Count: > 0 } foes && On.SpriteOf(foes[0].Id)?.Texture is { } face)
         {
             var by = new Vector2(W - 170, Top + 56);
-            on.Thing(face, by, 2, Ink.Lamplit);
+            on.Somebody(face, by, new Vector2(110, 92), 2, Ink.Lamplit);
             on.Write($"{foes.Count}", by + new Vector2(36, 36), new Color("ff9a7c"), Ink.Plain, Ink.Side.Middle);
         }
         var at = _said.Position + new Vector2(18, 18);
