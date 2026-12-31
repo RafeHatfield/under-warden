@@ -94,10 +94,21 @@ public sealed class TurnAnimator
         {
             if (_activeTween.IsRunning()) return;
             DropTween();
+            Arrive();
             Landed?.Invoke();
         }
         _clock += (float)delta;
         Play();
+    }
+
+    // What is in the air. It tells when it has arrived: no number jumps off someone before the dagger is there.
+    private TurnEvent? _arriving;
+
+    private void Arrive()
+    {
+        if (_arriving is not { } e) return;
+        _arriving = null;
+        Beat?.Invoke(e);
     }
 
     private void Play()
@@ -105,7 +116,7 @@ public sealed class TurnAnimator
         while (_next < _clips.Count && _clips[_next].Start <= _clock)
         {
             var clip = _clips[_next++];
-            if (clip.Show == null && _score.Events[_next - 1].Holds && StartTween(clip.Event)) { _clock = clip.Start; clip.Beaten = true; Beat?.Invoke(clip.Event); return; }
+            if (clip.Show == null && _score.Events[_next - 1].Holds && StartTween(clip.Event)) { _clock = clip.Start; clip.Beaten = true; _arriving = clip.Event; return; }
         }
         for (int i = 0; i < _next; i++)
         {
@@ -276,7 +287,7 @@ public sealed class TurnAnimator
     private void Fly(Tween tween, Vector2 from, Vector2 to, bool glass, Action? landed = null)
     {
         if (_vfxOverlay == null || Thrown is not { } picture) return;
-        _vfxOverlay.AppendThrow(tween, picture, from, to, (.12f + .035f * from.DistanceTo(to) / _renderer.TileWidth) * _speedMultiplier, glass, landed);
+        _vfxOverlay.AppendThrow(tween, picture, from, to, (.12f + .035f * from.DistanceTo(to) / _renderer.TileWidth) * _speedMultiplier, glass, () => { landed?.Invoke(); Arrive(); });
         _tweenHasSteps = true;
         Thrown = null;
     }
