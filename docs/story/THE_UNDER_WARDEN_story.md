@@ -36,24 +36,32 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 *This is the history as Rafe settled it. How the game tells it is still to be discussed, and nothing new goes into the game from here until it has been. The scenes and clues below are marked the same way.*
 
-*Two pieces have to reach every player: why a soul is owed, and how Anik died, which Sasha says once, late. The rest can be picked up along the way, and there is a part of it that neither Sasha nor Hollowmark knows.*
+*Two pieces have to reach every player: why a soul is owed, and what happened to Anik, which Sasha tells once, late, as far as Sasha knows it. The rest can be picked up along the way, and there is a part of it that neither Sasha nor Hollowmark knows.*
 
 | Sasha's age | What happens |
 |---|---|
 | 22 | Sasha meets the Lady of the Long Hour. |
-| 30 | Anik dies on a small job of the Lady's. |
+| 30 | Anik is lost on a small job of the Lady's. Everyone takes her for dead. |
 | 30 to 33 | The dark place. Sasha takes every job going, the worse the better. |
 | 33 | Hollowmark. |
 | 33 to 38 | They work together, and it takes. Sasha hears that the dead can be brought back, and gets obsessed. |
 | 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
 
-**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. The paper was a scroll, and reading it would kill whoever read it. She knew Sasha would live, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would live. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
+**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. It was the Under-Warden's own handbook, and reading from it would take whoever read it straight into the Paths. She knew Sasha would come home, because Sasha couldn't read. That is how she was so sure, and why she never thought to warn anyone. She overlooked that Sasha would have to bring somebody who could. So she overlooked that *only* Sasha would come home. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them, and there was no plan behind it. Sasha knows whose job it was, and blames only Sasha, for asking Anik along.
 
-**Why a soul is owed.** The debt is the Lady's. She isn't meant to get involved in the affairs of mortals, or something close to that, and with that job she did. Anik died because of it. The Lady put the debt in Sasha's name. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay.
+**Why a soul is owed.** The debt is the Lady's. Mortals can ask the gods for things, but the gods can't ask back. She asked. Because of that, Anik was lost, and the Lady put the debt in Sasha's name. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay.
 
-This one can't be subtle. It has to be plain to somebody who only came to play a dungeon crawler, or the rest doesn't make sense. The clue about the wand can stay quiet. Not settled yet: the exact rule the Lady broke, and who tells the player that the debt was never Sasha's, and when.
+This one can't be subtle. It has to be plain to somebody who only came to play a dungeon crawler, or the rest doesn't make sense. The clue about the wand can stay quiet.
 
-**How Anik died.** She read the scroll out loud, to check that it was the right one, and reading it killed her. She died doing the exact thing Sasha had asked her to do. The player hears it from Sasha (see *How the player learns how Anik died*).
+**Who says so.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts the debt along the way. At the hearing the Under-Warden says it aloud: it was entered under the wrong name. Sasha owes nothing and could walk away. So if Sasha stays, it's for Anik.
+
+**What happened to Anik.** She read from it out loud, to check that it was the right one, and it took her. She was doing the exact thing Sasha had asked her to do. The player hears it from Sasha (see *How the player learns how Anik died*).
+
+**She never properly died.** What she read opens the way into the Paths of the Dead, and it put her straight in. Everyone thinks she died, Sasha included. It is also the loophole: it's why she can be brought back at all.
+
+**The book.** It is more than a scroll that works once. Sasha kept it and has learned it, and slipping into another body is one of its other spells. It is the Under-Warden's staff handbook: opening the way is how his staff come and go, and possession is how a Warden takes a body. That is why his letters are so angry about possession, and why the Lady had no business touching it.
+
+*Only an idea so far:* Rafe has floated a minor spell for turning undead, which in the handbook would be a formal dismissal. Nothing is to be built for it yet.
 
 **The wand was the Lady's doing too, and only the player can find that out.** She watched the three years that followed. Then, to make up for the job, she had Hollowmark moved from the ruins of Wend to a shop that Sasha would walk past. That is all she did. The fence knew nothing: a peddler had sold him a job lot. She doesn't know about the tune. She put the two of them in the same room, and they did the rest.
 
@@ -81,11 +89,13 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 2. *Sasha's:* Hollowmark stays because Sasha is a finisher, who never leaves a job undone.
 3. *The true one:* the Lady set it up. Neither of them knows, and neither ever finds out. **Nothing either of them says may give it away, or guess at it.**
 
-**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, by the song she had tried to teach with, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
+**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik was gone, by the song she had tried to teach with, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
 
 ### How the player learns how Anik died
 
 *Rafe's choice. How the game shows it is still to be discussed.*
+
+*This is her death as Sasha believes it. She never properly died (see above), and nobody in these scenes knows that.*
 
 1. **Early, it sounds fond.** "Anik used to do the reading." / "I know, Boss. You're doing fine." In the game.
 2. **Midway, it sounds wrong.** Sasha never reads a scroll out loud, and Hollowmark, who teases Sasha about everything else, never teases Sasha about that. No line points it out.
@@ -206,7 +216,7 @@ So, to build:
 **Letting the player know the song before this (suggestions, nothing decided).** The game has no sound yet, and nothing in it mentions a song. The scene says what the song is, so it works on its own, but it lands harder if the player has met it.
 
 - *As music, at home.* When there is sound, let the tune be what plays above the vineyard after each run, slow and on one instrument. Nobody in the story hears it, so Hollowmark has nothing to give away, and by the last room the player has known it for hours.
-- *As words, once, on a wall.* Somewhere on floors 6 to 13, before Sasha tells how Anik died: "Scratched along the wall where the queue used to stand, in neat letters: ASH FOR THE HEARTH, BREAD FOR THE BOARD. A few steps on, the same again. A few steps on, the same again." Nobody comments. Later the player can work out who stood there. The two lines of the song are made up for this, A and then B.
+- *As words, once, on a wall.* Somewhere on floors 6 to 13, before Sasha tells what happened to Anik: "Scratched along the wall where the queue used to stand, in neat letters: ASH FOR THE HEARTH, BREAD FOR THE BOARD. A few steps on, the same again. A few steps on, the same again." Nobody comments. Later the player can work out who stood there. The two lines of the song are made up for this, A and then B.
 - *Not in anything Sasha or Hollowmark says.* She would know the tune, and have to dodge or own up.
 
 ### The clue: Instrument 313
@@ -248,6 +258,46 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 **If it still turns out too subtle,** use the number in more of his letters, or add "from Wend" to the entry.
 
 **"Familiar" is his office's mistake.** The letters call Hollowmark Sasha's familiar, as if Sasha were a witch. Sasha isn't. The office filed her under the nearest heading it had, and nobody has corrected it. Leave the word.
+
+### For the talk about the telling: what doesn't fit any more
+
+*Written before the book, the rule, and Anik never having properly died were settled. Nothing here has been changed.*
+
+**The handbook is called a scroll or a paper.**
+
+- Sasha's scene, drafted: "It was a scroll, and I couldn't read."
+- After it, at home, drafted: "The Lady only wanted a paper fetched."
+- In the game a scroll is used up when it's read, so a player will picture something that works once. Nothing in the game mentions a book that Sasha carries.
+
+**Anik is handled as an ordinary death.** What Sasha and Hollowmark say is what they believe, so it can stay. The office's side can't be that simple, because there was no death to file.
+
+- A sign: "Now attending to arrivals of twelve years ago. Thank you for your patience."
+- A mural: "A clerk on a ladder is lifting one down. It has been there so long that it leaves a clean shape in the dust."
+- Hollowmark, at home: "Twelve years Anik's been in that queue, and now they're in a hurry."
+- The Lady, in the final hearing: "Things only come home, in the end, the way rivers come to the sea [...] She came to me." Anik didn't come to her. She was sent.
+- The Under-Warden, in the final hearing: "when the cold took the one you owe, you went into the cold after them".
+- *The Clean Audit*, below: "Anik is released by procedure."
+- The style bible, for writers: "Anik died reading a scroll out loud, because Sasha asked her to."
+
+**The debt is Sasha's all the way through the final hearing, and nobody there says otherwise.**
+
+- The Lady: "You did read the contract, Sasha. Then you signed it."
+- The Lady: "keep your debt unpaid a little longer"
+- The Lady, in the clean ending: "the account closes itself, and there is nothing here to fight, because you have already paid me"
+- The Lady, in the swap: "the books are even, and I lose nothing"
+- The Lady, in the theft: "A debt taken by force is still a debt."
+- The narrator: "The debt is paid. They climb." and "the debt unpaid, Anik still held"
+- The button for leaving: "Turn back. Carry the debt."
+- The opening and the close of this document: "You owe a soul, and the only way to pay it is down." and "You owe a soul. You go down to pay it." Both are what Sasha believes, so they may be right as they are.
+- Hollowmark never doubts the debt anywhere in the game. The nearest she comes is "They believe in something. You just owe something."
+
+**Possession isn't tied to the handbook.**
+
+- This document, *What you'll remember*: "it's the kind of thing the old work made too easy".
+- Hollowmark, when Sasha strays too far from home: "That's the edge. I won't hold it past the edge." It sounds as if the wand does it.
+- The Under-Warden's letters are angry about possession, and never say that it's out of his own handbook. The nearest is "incidents of practice not enumerated in the visiting parties' descent advisories".
+
+**Gaps in the story itself.** How did the handbook get out of the Paths? The Lady wanted it fetched, and Sasha kept it: did she never ask for it? And the long queue is why it has to be now, but Anik didn't arrive the way the dead do.
 
 ---
 
