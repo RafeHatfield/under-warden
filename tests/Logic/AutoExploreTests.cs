@@ -156,7 +156,7 @@ public class AutoExploreTests
 
         var ae = state.Player.Get<AutoExploreState>();
         Assert.That(action, Is.Null, "GetNextAction should return null when exploration completes");
-        Assert.That(ae?.StopReason, Does.Contain("complete").IgnoreCase,
+        Assert.That(ae?.StopReason, Is.EqualTo("There is nothing left to explore here."),
             "StopReason should indicate exploration complete");
     }
 
@@ -192,7 +192,7 @@ public class AutoExploreTests
         Assert.That(stopAction, Is.Null, "Should stop when new monster enters FOV");
 
         var ae = state.Player.Get<AutoExploreState>();
-        Assert.That(ae?.StopReason, Does.Contain("Monster").IgnoreCase);
+        Assert.That(ae?.StopReason, Does.StartWith("You spot a ").And.EndsWith("."));
     }
 
     [Test]
@@ -236,7 +236,7 @@ public class AutoExploreTests
         Assert.That(action, Is.Null, "Should stop when player takes damage");
 
         var ae = state.Player.Get<AutoExploreState>();
-        Assert.That(ae?.StopReason, Does.Contain("damage").IgnoreCase);
+        Assert.That(ae?.StopReason, Is.EqualTo("You took damage."));
     }
 
     // -----------------------------------------------------------------------
@@ -319,7 +319,7 @@ public class AutoExploreTests
         // At least one of these should be null (stop at count >= 3)
         // a3 should definitely be null if stuck 3 times (the 3rd miss triggers the stop)
         Assert.That(ae.IsActive, Is.False, "Auto-explore should deactivate after 3 blocked steps");
-        Assert.That(ae.StopReason, Does.Contain("blocked").IgnoreCase);
+        Assert.That(ae.StopReason, Is.EqualTo("Something is blocking your way."));
     }
 
     // -----------------------------------------------------------------------

@@ -2001,8 +2001,9 @@ public partial class Main : Node
             }
             else if (evt is PossessionEnteredEvent possEnterEvt)
             {
-                _toastLog?.AddMessage($"You possess the {result.Events.OfType<PossessionEnteredEvent>().FirstOrDefault()?.HostSpecies ?? "creature"}.");
-                _ = possEnterEvt; // used above via linq
+                // The host's name, not its species key ("orc_grunt").
+                string host = _state?.Monsters.FirstOrDefault(m => m.Id == possEnterEvt.HostEntityId)?.Name ?? "creature";
+                _toastLog?.AddMessage($"You possess {EventWords.The(host)}.");
             }
             else if (evt is PossessionExitedEvent possExitEvt)
             {

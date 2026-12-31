@@ -1133,7 +1133,7 @@ public sealed partial class GameController : Node
 
             var reason = _state.Player.Get<AutoExploreState>()?.StopReason;
             if (reason != null)
-                _toastLog?.AddMessage($"[color=#aaaaaa]Explore: {reason}[/color]");
+                _toastLog?.AddMessage($"[color=#aaaaaa]{reason}[/color]");
 
             return;
         }
