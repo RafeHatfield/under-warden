@@ -61,6 +61,20 @@ This one can't be subtle. It has to be plain to somebody who only came to play a
 
 **The book.** It is more than a scroll that works once. Sasha kept it and has learned it, and slipping into another body is one of its other spells. It is the Under-Warden's staff handbook: opening the way is how his staff come and go, and possession is how a Warden takes a body. That is why his letters are so angry about possession, and why the Lady had no business touching it.
 
+**How the book got out.** *Rafe's ideas, still being shaped. Not settled.*
+
+In Rafe's words:
+
+> "perhaps out of curiosity she picked it up one day & took it absentmindedly intending to read it"
+>
+> "the priests did find it in the temple, saw what it could do, & decided it was their most holy relic & built a shrine to it, or put it in their existing shrine with the other holy books. She can't interfere directly so she has to get it stolen from her own priesthood?"
+
+What would follow, not in Rafe's words:
+
+- The job was to rob the Lady's own temple.
+- Anik was needed because the book sat among other holy books, and Sasha couldn't read which one it was.
+- The Lady gave no warning because she would have had to say what the book was. That is a different reason from the one above, where it never crosses her mind, so one of the two has to give.
+
 *Only an idea so far:* Rafe has floated a minor spell for turning undead, which in the handbook would be a formal dismissal. Nothing is to be built for it yet.
 
 **The wand was the Lady's doing too, and only the player can find that out.** She watched the three years that followed. Then, to make up for the job, she had Hollowmark moved from the ruins of Wend to a shop that Sasha would walk past. That is all she did. The fence knew nothing: a peddler had sold him a job lot. She doesn't know about the tune. She put the two of them in the same room, and they did the rest.
@@ -266,7 +280,8 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 **The handbook is called a scroll or a paper.**
 
 - Sasha's scene, drafted: "It was a scroll, and I couldn't read."
-- After it, at home, drafted: "The Lady only wanted a paper fetched."
+- After it, at home, drafted: "The Lady only wanted a paper fetched." If the job was robbing her own temple, "only" and "fetched" don't fit either.
+- The opening of this document: "had a small job for you, one paper to fetch". The same goes for *The job was the Lady's*, which still has it as one paper and an inconsequential thing.
 - In the game a scroll is used up when it's read, so a player will picture something that works once. Nothing in the game mentions a book that Sasha carries.
 
 **Anik is handled as an ordinary death.** What Sasha and Hollowmark say is what they believe, so it can stay. The office's side can't be that simple, because there was no death to file.
@@ -297,7 +312,7 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - Hollowmark, when Sasha strays too far from home: "That's the edge. I won't hold it past the edge." It sounds as if the wand does it.
 - The Under-Warden's letters are angry about possession, and never say that it's out of his own handbook. The nearest is "incidents of practice not enumerated in the visiting parties' descent advisories".
 
-**Gaps in the story itself.** How did the handbook get out of the Paths? The Lady wanted it fetched, and Sasha kept it: did she never ask for it? And the long queue is why it has to be now, but Anik didn't arrive the way the dead do.
+**Gaps in the story itself.** If the priests saw what the book could do, how did they find out? The Lady wanted it fetched, and Sasha kept it: did she never ask for it? And the long queue is why it has to be now, but Anik didn't arrive the way the dead do.
 
 ---
 
