@@ -27,7 +27,7 @@ entities:
   orc_grunt: "orc_shield|orc_post"
   orc_brute: "orc_brute_upright"      # before: orc_brute
   orc_skirmisher: "orc_skirmisher"
-  orc_shaman: "orc_shaman_upright"    # before: orc_shaman
+  orc_shaman: "orc_shaman"
   troll: "troll"
   skeleton: "skeleton"
   necromancer: "necromancer"
