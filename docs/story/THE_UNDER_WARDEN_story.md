@@ -51,6 +51,8 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 In truth the wand did the choosing. The buzz was a tune, hummed too low to hear. Hollowmark had picked it out of Sasha's pulse, reaching for whatever would make this one hold on. It was a tune Anik knew. **Hollowmark doesn't know whose it was, and has never told Sasha what she did.** Nor could she show herself there: a wand that can think is worth too much, and the fence would never have let her go.
 
+**When it comes out** (floors 21 to 25, not built yet). At the very bottom, Sasha reaches Anik, and Anik is humming the tune. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
+
 **Why they're together** has three answers.
 
 1. *Hollowmark's:* she was desperate for any way out, and Sasha was the first steady hand. The love came later, and so did the guilt.

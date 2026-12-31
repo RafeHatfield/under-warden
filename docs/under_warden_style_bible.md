@@ -30,7 +30,7 @@ Each character has a distinct sentence-length signature. Sasha is short with occ
 
 ### What Sasha and Hollowmark each believe
 
-Sasha believes Sasha picked Hollowmark, off a fence, and that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. She made Sasha hold on with a tune hummed too low to hear, which Sasha felt as a buzz. She has never said so, and she doesn't know it was Anik's. When it comes up she dodges. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it**. No line of theirs may hint at it, and neither may wonder about it out loud.
+Sasha says Sasha picked Hollowmark, off a fence, and believes that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. She made Sasha hold on with a tune hummed too low to hear, which Sasha felt as a buzz. She has never said so, and she doesn't know it was Anik's. When it comes up she dodges. Sasha worked out what she did years ago and has never said so; that is for the very bottom, and until then no line may show it. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it**. No line of theirs may hint at it, and neither may wonder about it out loud.
 
 ### Signature moves are encouraged, not rationed
 
