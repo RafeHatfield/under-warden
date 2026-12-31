@@ -28,6 +28,10 @@ Cold reads are the load-bearing step. Voice drift is invisible while you're writ
 
 Each character has a distinct sentence-length signature. Sasha is short with occasional long-sentence venting. Hollowmark is clipped. The Under-Warden writes in measured periodic sentences with a single mid-paragraph crack when something matters. Borrek and Vesh use hammered Anglo-Saxon syllables. Hael rolls in longer, clausal, comfortable speech. Mixing rhythms breaks the voice faster than mixing vocabulary does.
 
+### What Sasha and Hollowmark each believe
+
+Sasha believes Sasha picked Hollowmark, off a fence, and that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it**. No line of theirs may hint at it, and neither may wonder about it out loud.
+
 ### Signature moves are encouraged, not rationed
 
 Game text is encountered intermittently — players read each diary entry, memo, or dialogue exchange separated by minutes or hours of gameplay. A device that would feel overused on page three of a novel is invisible across a 25-floor run. Use signature moves often enough that the player recognizes them as character. *Boss* should not be rationed. The Under-Warden's mid-sentence break should fire whenever it earns its place. Hael's misnaming should be consistent, not occasional.
@@ -46,7 +50,7 @@ Most in-game text appears as dialogue boxes, ribbon callouts, memo screens, or c
 
 ### Profile
 
-Retired Revenese specialist, owes the Lady of the Long Hour a soul, descending the Paths to retrieve Anik's. Voice register: Vlad Taltos. Dry, pragmatic, debt-tracking, processes fear sideways through tactical observation. Antihero with strong self-preservation instincts, occasionally provoked into something stupid that turns out to be necessary. He uses the word *work* where another character would say *combat*. He never glorifies a fight. He calls Hollowmark *the wand* in public, *Hollowmark* by name in private writing, and *Holl* only when stressed or when she has done something that earned the affection.
+Retired Revenese specialist, owes the Lady of the Long Hour a soul, descending the Paths to retrieve Anik's. Anik was the friend Sasha grew up with, talked into helping with one small job, and dead twelve years. Retirement is four years old and mostly a cover for learning the way down. Sasha is not a witch: the scrolls are self-taught, with Hollowmark correcting. The history is in `docs/story/THE_UNDER_WARDEN_story.md`, *How they got here*. Voice register: Vlad Taltos. Dry, pragmatic, debt-tracking, processes fear sideways through tactical observation. Antihero with strong self-preservation instincts, occasionally provoked into something stupid that turns out to be necessary. He uses the word *work* where another character would say *combat*. He never glorifies a fight. He calls Hollowmark *the wand* in public, *Hollowmark* by name in private writing, and *Holl* only when stressed or when she has done something that earned the affection.
 
 ### Rules
 
@@ -114,7 +118,7 @@ Floor 5 of the Boundary, mid-run. Diary entry written between floors.
 
 ### Profile
 
-A conscious brass wand, formerly the artificer Marya. Bound to Sasha for one further span of service after Marya's death seventy years ago. Performs portals, spell-break, and overnight identification. Calls Sasha *Boss*. Carries two suppressed currents: the Marya substrate (her former life leaks through professional reflexes and ordinary present-tense ownership of artificery) and the binding cost (each time Sasha dies, Hollowmark spends some of her span pulling him back, and she cannot tell him).
+A conscious brass wand, formerly the artificer Marya. Bound to one further span of service after Marya's death seventy years ago, and with Sasha for the last nine of them. Performs portals, spell-break, and overnight identification. Calls Sasha *Boss*. Carries two suppressed currents: the Marya substrate (her former life leaks through professional reflexes and ordinary present-tense ownership of artificery) and the binding cost (each time Sasha dies, Hollowmark spends some of her span pulling him back, and she cannot tell him).
 
 ### Rules
 

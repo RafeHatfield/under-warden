@@ -6,11 +6,13 @@
 
 ## You owe a soul, and the only way to pay it is down.
 
-You are Sasha of Reven: forty-two, small, dark-haired, with a knee that never quite forgave a job six years ago. You used to be what the trade politely called a *specialist*. You killed people for money. You stopped, not out of conscience but because the work stopped feeling like work and started feeling like the only thing you knew how to do, and that frightened you more than anyone you'd ever met across a contract.
+You are Sasha of Reven: forty-two, small, dark-haired, with a knee that never quite forgave a job six years ago. You used to be what the trade politely called a *specialist*. You killed people for money. Four years ago you stopped. Ask, and you'll say it wasn't conscience: the work had stopped feeling like work and started feeling like the only thing you knew how to do, and that frightened you more than anyone you'd ever met across a contract. It's a good answer. It's even true. It isn't why.
 
-Now you live above a vineyard you can't keep up with, you owe back-rent to a landlord who used to be a Watch sergeant and is patient but not infinitely, and you have a brass wand at your hip that knew what you were going to do before you did.
+Now you live above a vineyard you can't keep up with, because the vineyard is a cover and always was. You came here to learn the way down to the dead without anybody asking what you were reading. You owe back-rent to a landlord who used to be a Watch sergeant and is patient but not infinitely, and you have a brass wand at your hip that knew what you were going to do before you did.
 
-Then there's the soul. Not a figurative one. A woman named Anik died because you took a contract you should have refused, and the goddess who keeps your ledger has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
+Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago you had a small job and needed help with it, and there was nobody else, so you talked her into it. You came home. She didn't. Now the goddess who keeps your ledger has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
+
+It has to be now. The dead wait in a very long queue, and after twelve years Anik's file has just reached the top of it.
 
 You know the goddess isn't telling you everything. You go anyway. That's the whole game: a professional walking into a bad situation with his eyes open, noting the details, not lying to himself about what's happening. **The Under-Warden** is a 25-floor descent into a bureaucratic underworld where every fight is a problem to be solved, every NPC's exhaustion took centuries to earn, and the wand on your hip has been paying for your second chances out of her own dwindling life. She can't tell you. She isn't allowed.
 
@@ -20,13 +22,40 @@ You will die down there. You'll come back. Why you come back is the saddest thin
 
 ## The world below the world
 
-The Lady of the Long Hour is a southern Revenese goddess, smaller than the highland pantheon, more practical: the kind of god who keeps a ledger rather than a throne. She accepts contracts. She closes them. She does not love her servants; she is *fair* to them, which down here is rarer and worth more. Sasha has known her for twenty years. This is the first time she's ever offered him a way out.
+The Lady of the Long Hour is a southern Revenese goddess, smaller than the highland pantheon, more practical: the kind of god who keeps a ledger rather than a throne. She accepts contracts. She closes them. She does not love her servants; she is *fair* to them, which down here is rarer and worth more. That, at least, is what she's known for. In practice she has a favorite, and it's Sasha, who has known her for twenty years. This is the first time she's ever offered a way out. She has a reason, and she isn't saying (see *How they got here*).
 
 Reven is south-coast country: dark-skinned, sun-cured, with its own gods, its own death-rites, and an old collective opinion that the highland afterlife doesn't technically apply to them. That opinion matters the moment Sasha steps into the Paths, which were not built for him. He's a living man with the wrong gods walking through someone else's filing system, and everyone he meets knows it.
 
 The Paths of the Dead run twenty-five floors deep, in five regions: the **Boundary** (1-5), where the Unshriven orcs hold a four-hundred-year line; the **Dimhalls** (6-10); the **Crossing** (11-15); the **Inner Court** (16-20); and the **Weighing** (21-25), where dead souls are audited before they move on. The Paths are not empty. They are *administered*. A bureaucrat in charge. Soldiers so old they've built a culture in the dark. A smuggler running a stall between floors who has filed correspondence about a structurally unsound wall. The underworld has middle management, and middle management has opinions about you.
 
 Sasha needs to reach the Weighing, find Anik, and get her out before the Under-Warden's machinery decides her case.
+
+---
+
+## How they got here
+
+*None of this is told to the player outright, and there is a part of it that neither Sasha nor Hollowmark knows.*
+
+| Sasha's age | What happens |
+|---|---|
+| 22 | Sasha meets the Lady of the Long Hour. |
+| 30 | Anik dies on a small job of the Lady's. |
+| 30 to 33 | The dark place. Sasha takes every job going, the worse the better. |
+| 33 | Hollowmark. |
+| 33 to 38 | They work together, and it takes. Sasha hears that the dead can be brought back, and gets obsessed. |
+| 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
+
+**The job was the Lady's.** She wanted something inconsequential taken care of, and she gave it to Sasha because she favors Sasha. She knew Sasha would live. She overlooked that *only* Sasha would. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them. She watched the three years that followed, and putting Hollowmark in Sasha's way was her first step towards making amends.
+
+**How Sasha and Hollowmark met.** Sasha got her away from a fence, and tells it as a choice: something about that wand stood out. In truth the wand did the choosing, and did something to make sure Sasha needed to have her.
+
+**Why they're together** has three answers.
+
+1. *Hollowmark's:* she was desperate for any way out, and Sasha was the first steady hand. The love came later, and so did the guilt.
+2. *Sasha's:* Hollowmark stays because Sasha is a finisher, who never leaves a job undone.
+3. *The true one:* the Lady set it up. Neither of them knows. **Nothing either of them says may give it away.**
+
+**The scrolls.** Sasha isn't a witch. Sasha learned to read scrolls in those years, self-taught, with Hollowmark correcting.
 
 ---
 
@@ -68,7 +97,7 @@ That exchange is the two of them in miniature: the dry argument that's really af
 
 ## Hollowmark
 
-The wand is a conscious thing of brass, and she was a person first. Marya Hollowmark was an artificer in the town of Wend: a maker of wards and portals, a fixer of broken enchantment, one of the few people anywhere who could do the truly delicate work. Seventy years ago she died, and the terms of her own craft pulled her into the wand she'd been making. The binding she'd agreed to was a *further span of service*: she would serve the next wielder until the work was done.
+The wand is a conscious thing of brass, and she was a person first. Marya Hollowmark was an artificer in the town of Wend: a maker of wards and portals, a fixer of broken enchantment, one of the few people anywhere who could do the truly delicate work. Seventy years ago she died, and the terms of her own craft pulled her into the wand she'd been making. The binding she'd agreed to was a *further span of service*: she would serve the next wielder until the work was done. Nine years ago that turned out to be Sasha.
 
 She is not performing Marya. She *is* Marya, living in a different body with a different job, and the seams show in small ways: present-tense ownership of places that no longer exist, people long dead, work that was hers. Here she is identifying a ring overnight, somewhere between floors eleven and twelve:
 
@@ -178,7 +207,7 @@ Everyone in the Paths is tired, procedural, or buried under a geas. Hael is none
 >
 > "Of course I am."
 
-Hael *notices Sasha*. Out loud, by name. Nobody else in the Paths does: to the Under-Warden he's a case number, to the orcs a useful anomaly, to the goddess a ledger entry. She watches his eyes when she mentions the Weighing and tells him so. "You came down faster today. Something pushing you." She is the closest the game comes to offering the player a friend, and she's also the one quietly seeding the route to the strangest ending in the game: a Wend-place down past the audit floor that the boys downstairs won't go near, that she's stopped asking about because the asking offends them in ways she can't predict. "I priced it fair," she says of a salvaged clasp. "I always price things fair the third time." Even her kindness keeps a ledger. That's why you trust it.
+Hael *notices Sasha*. Out loud, by name. Nobody else in the Paths does: to the Under-Warden he's a case number, to the orcs a useful anomaly, to the goddess, as far as Sasha can tell, a ledger entry. She watches his eyes when she mentions the Weighing and tells him so. "You came down faster today. Something pushing you." She is the closest the game comes to offering the player a friend, and she's also the one quietly seeding the route to the strangest ending in the game: a Wend-place down past the audit floor that the boys downstairs won't go near, that she's stopped asking about because the asking offends them in ways she can't predict. "I priced it fair," she says of a salvaged clasp. "I always price things fair the third time." Even her kindness keeps a ledger. That's why you trust it.
 
 ---
 

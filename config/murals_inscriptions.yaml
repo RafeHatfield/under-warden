@@ -73,6 +73,13 @@ murals:
       A pair of scales, taller than you are. One pan holds a heart and the
       other holds a stack of paper. The paper is winning.
 
+  - id: mural_next_file
+    min_depth: 1
+    text: >-
+      A long room of shelves, folders to the ceiling, running back until the
+      paint gives out. A clerk on a ladder is lifting one down. It has been
+      there so long that it leaves a clean shape in the dust.
+
   - id: inscription_visitors
     min_depth: 1
     text: >-

@@ -98,6 +98,15 @@ public class VoiceExchangeTests
     }
 
     [Test]
+    public void NeitherOfThem_SpeaksOfTheLady()
+    {
+        // She put them together and neither knows it, so neither may bring her up.
+        // docs/story/THE_UNDER_WARDEN_story.md, "How they got here".
+        foreach (var (pool, line) in Lines(Spoken))
+            Assert.That(line, Does.Not.Match(@"(?i)\bthe Lady\b|goddess|\bset (us|me|you) up\b"), pool);
+    }
+
+    [Test]
     public void ShutUpHollowmark_IsThere_AndRare_AndSheLaughs()
     {
         var told = Lines(Spoken).Where(l => l.Line.Contains("Shut up, Hollowmark.")).ToList();

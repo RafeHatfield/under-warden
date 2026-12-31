@@ -82,6 +82,10 @@ dropped:
 # Replaced: `text` is the old line or phrase, `now` is what is there instead.
 replaced:
   - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "That's one more thing you can read, Boss. Literacy pays. Eventually."
+    now: "That's another you can read, Boss. The first one, you held upside down.\n- It worked.\nIt worked on the ceiling."
+  - file: config/voice_lines/hollowmark.yaml
     pool: past_sasha_encounter.looted_body
     text: "This one's the candle Sasha. He had a theory. The troll was unconvinced."
     now: "Oh. That's you. That was you. I'd know those boots anywhere."
