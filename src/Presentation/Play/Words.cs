@@ -5,10 +5,13 @@ namespace UnderWarden.Presentation.Play;
 /// <summary>The last few things that happened, as bare letters over the room. New ones push the old ones up. They take no taps.</summary>
 internal sealed partial class Words : Control
 {
-    private sealed class Line { public string Text = ""; public Color Color; public float Age; public Spring Up = new(0); }
+    private sealed class Line { public string Text = ""; public Color Color; public float Age; public int Said; public Spring Up = new(0); }
 
     private readonly List<Line> _lines = new();
-    public int Most { get; init; } = 3;
+    private int _said;
+    private string _last = "";
+    /// <summary>How many lines, at most. A long message takes two of them and stays whole.</summary>
+    public int Most { get; init; } = 4;
     public bool Centered { get; init; }
     public float Lasts { get; init; } = 3.2f;
 
@@ -17,13 +20,17 @@ internal sealed partial class Words : Control
     public void Add(string text, Color color)
     {
         // The rules sometimes say the same thing twice.
-        if (_lines.Count > 0 && _lines[^1].Text == text && _lines[^1].Age < .5f) return;
-        foreach (var piece in Ink.Lines(text, Size.X))
+        if (_last == text && _lines.Count > 0 && _lines[^1].Age < .5f) return;
+        _last = text; _said++;
+        // Two lines of about the same length, and not one with a last word under it.
+        float wide = Size.X; var pieces = Ink.Lines(text, wide);
+        while (pieces.Count > 1 && wide > 120 && Ink.Lines(text, wide - 12) is var closer && closer.Count == pieces.Count) (pieces, wide) = (closer, wide - 12);
+        foreach (var piece in pieces)
         {
             foreach (var l in _lines) l.Up.At -= 1;
-            _lines.Add(new Line { Text = piece, Color = color, Up = new Spring(-.6f) { To = 0 } });
+            _lines.Add(new Line { Text = piece, Color = color, Said = _said, Up = new Spring(-.6f) { To = 0 } });
         }
-        while (_lines.Count > Most) _lines.RemoveAt(0);
+        while (_lines.Count > Most && _lines[0].Said != _said) { int oldest = _lines[0].Said; _lines.RemoveAll(l => l.Said == oldest); }
         QueueRedraw();
     }
 
@@ -41,7 +48,7 @@ internal sealed partial class Words : Control
         {
             var l = _lines[i];
             float y = Size.Y - 8 - 36 * (_lines.Count - 1 - i + l.Up.At), a = Mathf.Clamp((Lasts + .6f - l.Age) / .6f, 0, 1) * Mathf.Clamp(l.Age / .08f, 0, 1);
-            if (i < _lines.Count - 1) a *= .72f;
+            if (l.Said != _said) a *= .72f;
             this.Write(l.Text, new Vector2(Centered ? Size.X / 2 : 0, y), new Color(l.Color, a), Ink.Plain, Centered ? Ink.Side.Middle : Ink.Side.Left);
         }
     }
