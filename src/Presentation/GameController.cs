@@ -798,6 +798,15 @@ public sealed partial class GameController : Node
     /// </summary>
     public void HandleTap(Vector2 screenPos)
     {
+        var (x, y) = SquareMeant(screenPos);
+        HandleTapOn(x, y);
+    }
+
+    /// <summary>The square a spot of the room means: see EntitySpriteManager.</summary>
+    public (int X, int Y) SquareMeant(Vector2 inRoom) => _state != null && _entitySprites != null ? _entitySprites.SquareMeant(inRoom, _state) : _renderer.ScreenToGrid(inRoom);
+
+    private void HandleTapOn(int x, int y)
+    {
         _longPress?.Cancel();
 
         // A tap stops exploring.
@@ -811,7 +820,6 @@ public sealed partial class GameController : Node
         // While a turn is being shown. On a walk, a tap turns Sasha that way at the next square; a tap on Sasha or on the end of the walk stops it.
         if (_state != null && Phase is GamePhase.Processing or GamePhase.Animating)
         {
-            var (x, y) = _renderer.ScreenToGrid(screenPos);
             bool walking = _pendingPath is { Count: > 0 };
             bool stop = walking && ((x == _state.Player.X && y == _state.Player.Y) || _pendingPath!.Last() == (x, y));
             _pendingPath = null;
@@ -822,20 +830,16 @@ public sealed partial class GameController : Node
         // Possession targeting intercept — tap on a valid target possesses; anything else cancels.
         if (_possessionTargetingActive)
         {
-            HandlePossessionTargetingTap(screenPos);
+            HandlePossessionTargetingTap(x, y);
             return;
         }
 
-        _input.HandleTap(screenPos);
+        _input.HandleGridTap(x, y);
     }
 
-    private void HandlePossessionTargetingTap(Vector2 screenPos)
+    private void HandlePossessionTargetingTap(int gridX, int gridY)
     {
         if (_state == null || _gameView == null) { CancelPossessionTargeting(); return; }
-
-        // screenPos is already in local space — Main._UnhandledInput calls _gameView.ToLocal()
-        // before passing to HandleTap. Do NOT call ToLocal() again here.
-        var (gridX, gridY) = _renderer.ScreenToGrid(screenPos);
 
         // Tap on player's own tile → cancel
         if (gridX == _state.Player.X && gridY == _state.Player.Y)
@@ -864,7 +868,7 @@ public sealed partial class GameController : Node
     public TargetingState? Aiming => Phase == GamePhase.Targeting ? _input.CurrentTargeting : null;
 
     /// <summary>As if that square had been tapped: strike, walk, open, or put there what is in the hand.</summary>
-    public void TapSquare(int x, int y) => HandleTap(_renderer.GridToScreenCenter(x, y));
+    public void TapSquare(int x, int y) => HandleTapOn(x, y);
 
     /// <summary>What is in the hand goes at the nearest one it can reach.</summary>
     public void AimAtNearest()
@@ -907,7 +911,7 @@ public sealed partial class GameController : Node
         // Without this, OnLongPress was passing raw screen coordinates to ScreenToGrid, which
         // expects GameView-local coordinates — causing long-press to resolve the wrong tile.
         var localPos = _gameView != null ? _gameView.ToLocal(screenPos) : screenPos;
-        var (gridX, gridY) = _renderer.ScreenToGrid(localPos);
+        var (gridX, gridY) = SquareMeant(localPos);
 
         if (!_state.Map.InBounds(gridX, gridY))
             return;
