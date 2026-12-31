@@ -498,7 +498,7 @@ respect or dignity. Also the edges get a bit hard to distinguish from ground due
 
 ![The two from before, Sasha, and three new ones](drawing-method/orcs-with-bearing/orcs-close-up.png)
 
-*1 and 2 are in the game. 3 is drawn and has its pictures, but the tileset doesn't name it. The pick is the drawing session's, not Rafe's yet.*
+*1 and 2 are in the game. 3 is drawn and has its pictures, but the tileset doesn't name it.*
 
 **What was wrong.** The head was two thirds of the body and its chin touched the belt, so there was no neck and no chest. Filled in black, the capped one was a boulder. The tan pelt and pale wraps on his outside were
 as bright as the lit floor and the same color.
@@ -525,20 +525,22 @@ It says where an outline is weak. It doesn't say whether an orc is good, and it 
 
 ![The same room, the same spots](drawing-method/orcs-with-bearing/same-room-same-spots.png)
 
-**The shaman and the brute straightened up too,** in a commit of their own, because beside the new soldiers the old brute was the shorter man. They keep what he picked them for: staff, antlers and white pelt; helm, iron and tree trunk.
-The skirmisher stays as he was. He crouches, and in the old design notes his kind are the deserters.
+**The brute straightened up too,** in a commit of his own, because beside the new soldiers he was the shorter man. He keeps his helm, iron and tree trunk. The skirmisher stays as he was: he crouches, and in the old design notes his kind are the deserters.
 
-![The family in one room, before and now](drawing-method/orcs-with-bearing/the-family-in-a-room.png)
+**The shaman stays bent.** He was drawn upright as well, and Rafe on 2026-12-31 kept the one from before: *"The new orc is wonderful! However I want to keep the old orc shaman, I like him being a bit bent & shrivelled compared to normal orc."*
+So bearing is the soldiers', and not every orc needs it. The upright one is in `TRIED` in `orcs.py`.
+
+![The old shaman among the new orcs](drawing-method/orcs-with-bearing/the-old-shaman-among-them.png)
 
 ![In the game](drawing-method/orcs-with-bearing/in-the-game.png)
 
 **What a cold look found,** by an AI reader told nothing but where the pictures were: the elder reads as *"old, grave, dignified"* and the shield bearer as *"disciplined, guarded, weary"*. It also took a pale strap across the elder for a second
 weapon, the short blade for a stub, and all of them for one man in costumes. So the strap is gone, the blade is longer and slants away from the leg, the elder has white brows, and the shield bearer has a broken tusk. It hasn't looked again since.
 
-**What it costs.** They are taller, so they hide more of whatever lies straight behind them: 22% (shield), 40% (on post), 42% (brute) and 45% (shaman) of the middle of that square, where the old ones hid 0 to 11%. The troll hides 46%.
+**What it costs.** They are taller, so they hide more of whatever lies straight behind them: 22% (shield), 40% (on post) and 42% (brute) of the middle of that square, where the old ones hid 0 to 11%. The troll hides 46%.
 **In full dark they are still faint.** These are drawings. The ones before had been finished by the art generator, and it hasn't been used here.
 
-**To bring the old ones back:** their pictures are still made and still in the game's folder. Put `orc|orc_capped`, `orc_brute` and `orc_shaman` back in `config/tilesets/under_warden.yaml`.
+**To bring the old ones back:** their pictures are still made and still in the game's folder. Put `orc|orc_capped` and `orc_brute` back in `config/tilesets/under_warden.yaml`.
 
 ### Potions and scrolls
 

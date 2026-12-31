@@ -1,4 +1,4 @@
-"""Orcs with bearing: three soldiers, and the shaman and the brute as their kin. Rafe, 2026-12-31: "now they are all shoulder & bestial. I do want the beast but also kind of like in wow,
+"""Orcs with bearing: three soldiers, and the brute as their kin. Rafe, 2026-12-31: "now they are all shoulder & bestial. I do want the beast but also kind of like in wow,
 an inherent respect or dignity. Also the edges get a bit hard to distinguish from ground due to armour color."
 
 They are soldiers who have held one post for four hundred years, so they stand like it. Against the ones in monsters.py:
@@ -188,5 +188,7 @@ def brute():
 
 # picture name -> the figure. Which of them the game shows is one line each in config/tilesets/under_warden.yaml
 SOLDIERS = {'orc_shield': shield, 'orc_post': on_post, 'orc_axe': veteran}
-KIN = {'orc_shaman_upright': shaman, 'orc_brute_upright': brute}
+KIN = {'orc_brute_upright': brute}
 ALL = {**SOLDIERS, **KIN}
+# Not used: Rafe keeps the bent shaman of monsters.py (2026-12-31)
+TRIED = {'orc_shaman_upright': shaman}

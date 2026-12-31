@@ -225,16 +225,6 @@ def orc_axe():
     f.ball((19.4, 3.8, 1), (4.4, 4.0, 5.2), c('new_hair'), 'hair').limb((20.4, 2.4, -2), (26, 1.2, -5), 2.2, .8, c('new_hair'), 'hair'); _head(f, (15.6, 4.8, -1.6), 'new_skin'); return f
 
 
-def orc_shaman_upright():
-    f = Low(near=-18, lip=1)
-    f.limb((-22, 1.2, -15), (12, 1.2, -17), .95, .95, c('timber'), 'staff', lift=1.1).ball((14.6, 2.4, -17), (2.8, 2.6, 2.4), c('bone'), 'skull').dot((14.2, 2.8, -17), c('dark')).dot((16.2, 2.6, -17), c('dark'))
-    _man(f, 'new_skin', 'new_hide', 'new_boot', 'new_skin'); f.ball((7.4, 6.2, 2), (5.4, 5.2, 6.8), c('new_pelt'), 'mantle'); _rope(f)
-    for x in (-7, -10): f.limb((-4, 7, -3), (x, 4.6, -5 - (x == -7)*2), .8, .8, c('new_rope'), 'cord' + str(x))
-    _arm_near(f, 'new_skin', wrap='new_strap'); f.ball((19.2, 4.4, -.6), (3.8, 4.6, 5), c('new_fur'), 'hood')
-    for a, b in (((20, 6, 1), (24.4, 8.6, 2)), ((24.4, 8.6, 2), (28.6, 8.0, 2)), ((23, 8, 2), (24.6, 12, 2)), ((21, 3, -4), (25.4, 1.4, -8)), ((25.4, 1.4, -8), (29.4, 2.6, -9)), ((23.6, 2, -6.4), (27, 1.0, -4))): f.limb(a, b, 1.05, .7, c('new_bone'), 'horn')
-    _head(f, (14.8, 4.8, -1.8), 'new_skin'); return f
-
-
 def orc_brute_upright():
     f = Low(near=-20, lip=1)
     f.limb((-14, 3.4, 15), (14, 4.2, 17), 2.4, 4.0, c('new_timber'), 'log', lift=1.2).rod((8.6, 4.0, 16.6), (10.2, 4.0, 16.7), 4.3, c('new_blackiron'), 'hoop')
@@ -247,4 +237,4 @@ def orc_brute_upright():
     _head(f, (18.6, 5.2, -2), 'new_brute', (4.6, 4, 4), HEAD_BRUTE, I=i*1.2, i=i, j=i*.8, k=i*.6); return f
 
 
-ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton, orc_shield, orc_post, orc_axe, orc_shaman_upright, orc_brute_upright)}
+ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton, orc_shield, orc_post, orc_axe, orc_brute_upright)}
