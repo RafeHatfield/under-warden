@@ -21,7 +21,7 @@ namespace UnderWarden.Presentation;
 public static class TilesetLoader
 {
     private const string TilesetsDir = "res://config/tilesets/";
-    private const string FallbackId = "ultimate_fantasy";
+    private const string FallbackId = "under_warden";
 
     /// <summary>
     /// Load a tileset by ID from config/tilesets/{id}.yaml.
@@ -56,15 +56,22 @@ public static class TilesetLoader
         return config;
     }
 
+    /// <summary>Is the player's own picture there? A build packs a set whole or not at all.</summary>
+    public static bool HasPictures(TilesetConfig config) => new SpriteMapping(config) is var m && ResourceLoader.Exists(m.GetFramePath(m.PlayerSprite, 1));
+
     /// <summary>
-    /// Load a tileset by ID, falling back to ultimate_fantasy on any error.
-    /// Logs a clear error before falling back so the failure is visible.
+    /// Load a tileset by ID, falling back to the game's own set on any error.
+    /// The bought sets stay in the repo and are not packed into the app (exclude_filter in export_presets.cfg), so there one of them has no
+    /// pictures to show. Logs a clear error before falling back so the failure is visible.
     /// </summary>
     public static TilesetConfig LoadWithFallback(string tilesetId)
     {
         try
         {
-            return Load(tilesetId);
+            var config = Load(tilesetId);
+            if (tilesetId == FallbackId || HasPictures(config)) return config;
+            GD.PrintErr($"[TilesetLoader] Tileset '{tilesetId}' has no pictures in this build — falling back to '{FallbackId}'.");
+            return Load(FallbackId);
         }
         catch (System.IO.FileNotFoundException ex)
         {
