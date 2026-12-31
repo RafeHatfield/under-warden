@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
-import cast, effects, fallen, gear, hero, items, monsters
+import cast, effects, fallen, gear, hero, items, monsters, orcs
 from figure import SLIM, V, Fig, shade
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "src", "Presentation", "assets", "cast"))
@@ -103,7 +103,7 @@ def lying(name, f):
     return settled(g.draw(SIDE + 16, SIDE + 16, foot=16))
 
 
-FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}}
+FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}, **orcs.SOLDIERS}
 
 
 # ---- what goes where

@@ -12,7 +12,9 @@ What makes a body read as dead at phone size:
 The head is to the right, the body runs along the floor, and the depths are the furniture's.
 """
 from figure import *
-from monsters import c
+from monsters import C, c
+import orcs
+C.update({'new_' + k: v for k, v in orcs.C.items()})                       # the upright orcs have colors of their own
 
 
 class Low(Fig):
@@ -198,4 +200,29 @@ def skeleton(back=6):
     return f
 
 
-ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton)}
+def _soldier(torso, leg='new_hide', wrap='new_strap', mantle=None, bare=False):
+    f = Low(near=-18, lip=1); _man(f, 'new_skin', leg, 'new_boot', torso)
+    if mantle: f.ball((8, 6.4, 2), (5.4, 5.0, 6.6), c(mantle), 'mantle')
+    _rope(f); _arm_near(f, 'new_skin', wrap=wrap); return f
+
+
+def orc_shield():
+    """his cap has rolled off, and the shield has come down flat in front of him with the blade beyond his feet"""
+    f = _soldier('new_coat', 'new_hide', mantle='new_coat'); f.ball((9.4, 7.4, -3), (3.8, 3.6, 3.6), c('new_blackiron'), 'cap1', lift=1.1)
+    f.box((9, .9, -17.4), (8.4, .9, 4.0), c('new_iron'), 'rim', lift=1.05).box((9, 1.5, -17.4), (7.0, .9, 2.8), c('new_hide'), 'board', lift=1.1).ball((9, 2.4, -17.4), (2.0, 1.0, 1.8), c('new_iron'), 'boss', lift=1.15)
+    f.limb((-12, .9, -13), (-21, .9, -14.4), 1.3, 1.0, c('new_steel'), 'blade').rod((-10.8, 1, -15), (-10.8, 1, -11), .9, c('new_blackiron'), 'guard')
+    _head(f, (15.6, 4.8, -1.6), 'new_skin'); f.ball((26, 3.0, -6), (4.2, 3.2, 4.0), c('new_iron'), 'cap', lift=1.1).limb((22.4, 1.4, -9.4), (28.8, 1.4, -9), .9, .9, c('new_iron'), 'brim', lift=1.3); return f
+
+
+def orc_post():
+    """the maul went over with him"""
+    f = _soldier('new_jerkin', mantle='new_pelt'); f.limb((-6, 1.2, -18), (8, 1.4, -17), 1.2, 1.2, c('new_timber'), 'haft', lift=1.15).box((11.4, 3.0, -17), (3.4, 3.0, 3.0), c('new_blackiron'), 'maul', lift=1.1).box((11.4, 3.0, -17), (1.1, 3.2, 3.2), c('new_rope'), 'lash', lift=.9)
+    f.limb((20.4, 3.4, 1), (24.6, 1.6, -2), 1.7, .8, c('new_grey'), 'knot'); _head(f, (15.6, 4.8, -1.6), 'new_skin'); return f
+
+
+def orc_axe():
+    f = _soldier('new_skin', mantle='new_pelt'); f.limb((-8, 1.2, -18), (12, 1.2, -16.6), 1.2, 1.2, c('new_timber'), 'haft', lift=1.15).box((10, 1.3, -20), (2.8, .9, 3.4), c('new_steel'), 'axe').limb((0, 9.4, -3.2), (6.4, 9.0, -5.6), .8, .8, c('new_rope'), 'cross')
+    f.ball((19.4, 3.8, 1), (4.4, 4.0, 5.2), c('new_hair'), 'hair').limb((20.4, 2.4, -2), (26, 1.2, -5), 2.2, .8, c('new_hair'), 'hair'); _head(f, (15.6, 4.8, -1.6), 'new_skin'); return f
+
+
+ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton, orc_shield, orc_post, orc_axe)}
