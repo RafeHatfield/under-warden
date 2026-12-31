@@ -95,6 +95,27 @@ internal static class Ink
         on.DrawTextureRectRegion(picture, new Rect2(at, size), part, tint ?? Colors.White);
     }
 
+    /// <summary>Somebody in a frame of this size. Who is too tall for it shows as a portrait does, from the head down, with the hat over the edge.</summary>
+    public static void Somebody(this CanvasItem on, Texture2D picture, Vector2 middle, Vector2 frame, int times, Color? tint)
+    {
+        const int Rim = 6, Over = 12;
+        var part = PictureBounds.DrawnPart(picture);
+        var room = ((frame - new Vector2(2 * Rim, Rim - Over)) / times).Floor();
+        if (part.Size.X <= room.X && part.Size.Y <= room.Y) { on.Thing(picture, middle, times, tint); return; }
+        if (part.Size.X > room.X)
+        {
+            // Everyone stands on the middle of their picture, whatever they carry over one shoulder.
+            float left = Mathf.Clamp(Mathf.Floor(picture.GetWidth() / 2f - room.X / 2), part.Position.X, part.End.X - room.X);
+            part = new Rect2(left, part.Position.Y, room.X, part.Size.Y);
+        }
+        bool tall = part.Size.Y > room.Y;
+        if (tall) part.Size = new Vector2(part.Size.X, room.Y);
+        var size = part.Size * times;
+        var at = ((middle - size / 2) / times).Round() * times;
+        if (tall) at.Y = middle.Y + frame.Y / 2 - Rim - size.Y;
+        on.DrawTextureRectRegion(picture, new Rect2(at, size), part, tint ?? Colors.White);
+    }
+
     /// <summary>Blood in a trough: a light band on top and a dark one below. `was` is how full it was a moment ago; that part drains after.</summary>
     public static void Fill(this CanvasItem on, Rect2 r, float full, float was, int dot = Dot)
     {

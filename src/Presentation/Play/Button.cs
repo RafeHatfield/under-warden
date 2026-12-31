@@ -119,7 +119,8 @@ internal partial class Button : Control
         if (Stone != null && Down) middle.Y += Ink.Dot;
         var tint = Dim ? new Color(.38f, .38f, .42f, .9f) : Somebody ? Ink.Lamplit : Colors.White;
         if (Away) tint.A *= .22f;
-        if (Picture != null) this.Thing(Picture, middle, Times, tint);
+        if (Picture != null && Somebody) this.Somebody(Picture, middle, Size, Times, tint);
+        else if (Picture != null) this.Thing(Picture, middle, Times, tint);
         if (lift > .1f) Brackets(middle, lift);
         if (Wait > 0) this.Write($"{Wait}", middle + new Vector2(0, 14), Ink.Bone, Ink.Big, Ink.Side.Middle);
         else if (Count != "" && !Away) WriteCount(middle);
