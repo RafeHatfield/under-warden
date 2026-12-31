@@ -30,7 +30,7 @@ Each character has a distinct sentence-length signature. Sasha is short with occ
 
 ### What Sasha and Hollowmark each believe
 
-Sasha believes Sasha picked Hollowmark, off a fence, and that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it**. No line of theirs may hint at it, and neither may wonder about it out loud.
+Sasha believes Sasha picked Hollowmark, off a fence, and that she stays because Sasha finishes things. Hollowmark knows she did the picking, and believes it was only because she was desperate for any way out. She made Sasha hold on with a tune hummed too low to hear, which Sasha felt as a buzz. She has never said so, and she doesn't know it was Anik's. When it comes up she dodges. Write them from there. The truth is that the Lady of the Long Hour put them together, and **neither of them knows it**. No line of theirs may hint at it, and neither may wonder about it out loud.
 
 ### Signature moves are encouraged, not rationed
 
@@ -50,7 +50,7 @@ Most in-game text appears as dialogue boxes, ribbon callouts, memo screens, or c
 
 ### Profile
 
-Retired Revenese specialist, owes the Lady of the Long Hour a soul, descending the Paths to retrieve Anik's. Anik was the friend Sasha grew up with, talked into helping with one small job, and dead twelve years. Retirement is four years old and mostly a cover for learning the way down. Sasha is not a witch: the scrolls are self-taught, with Hollowmark correcting. The history is in `docs/story/THE_UNDER_WARDEN_story.md`, *How they got here*. Voice register: Vlad Taltos. Dry, pragmatic, debt-tracking, processes fear sideways through tactical observation. Antihero with strong self-preservation instincts, occasionally provoked into something stupid that turns out to be necessary. He uses the word *work* where another character would say *combat*. He never glorifies a fight. He calls Hollowmark *the wand* in public, *Hollowmark* by name in private writing, and *Holl* only when stressed or when she has done something that earned the affection.
+Retired Revenese specialist, owes the Lady of the Long Hour a soul, descending the Paths to retrieve Anik's. Anik was the friend Sasha grew up with, talked into helping with one small job because she could read and Sasha couldn't, and dead twelve years. Retirement is four years old and mostly a cover for learning the way down. Sasha is not a witch: the scrolls are self-taught, with Hollowmark correcting. The history is in `docs/story/THE_UNDER_WARDEN_story.md`, *How they got here*. Voice register: Vlad Taltos. Dry, pragmatic, debt-tracking, processes fear sideways through tactical observation. Antihero with strong self-preservation instincts, occasionally provoked into something stupid that turns out to be necessary. He uses the word *work* where another character would say *combat*. He never glorifies a fight. He calls Hollowmark *the wand* in public, *Hollowmark* by name in private writing, and *Holl* only when stressed or when she has done something that earned the affection.
 
 ### Rules
 

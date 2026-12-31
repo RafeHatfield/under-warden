@@ -10,7 +10,7 @@ You are Sasha of Reven: forty-two, small, dark-haired, with a knee that never qu
 
 Now you live above a vineyard you can't keep up with, because the vineyard is a cover and always was. You came here to learn the way down to the dead without anybody asking what you were reading. You owe back-rent to a landlord who used to be a Watch sergeant and is patient but not infinitely, and you have a brass wand at your hip that knew what you were going to do before you did.
 
-Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago you had a small job and needed help with it, and there was nobody else, so you talked her into it. You came home. She didn't. Now the goddess who keeps your ledger has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
+Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago you had a small job, one paper to fetch, and you couldn't read. Anik could. There was nobody else, so you talked her into it. You came home. She didn't. Now the goddess who keeps your ledger has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
 
 It has to be now. The dead wait in a very long queue, and after twelve years Anik's file has just reached the top of it.
 
@@ -45,9 +45,11 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 | 33 to 38 | They work together, and it takes. Sasha hears that the dead can be brought back, and gets obsessed. |
 | 38 to 42 | Sasha retires to the vineyard, as a cover for learning the way down. Then the Lady makes her offer. |
 
-**The job was the Lady's.** She wanted something inconsequential taken care of, and she gave it to Sasha because she favors Sasha. She knew Sasha would live. She overlooked that *only* Sasha would. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them. She watched the three years that followed, and putting Hollowmark in Sasha's way was her first step towards making amends.
+**The job was the Lady's.** She wanted one paper fetched, an inconsequential thing, and it went to Sasha because she favors Sasha. She knew Sasha would live. She overlooked that Sasha couldn't read, and would have to bring somebody who could. So she overlooked that *only* Sasha would live. It wasn't cruelty and it wasn't vanity. It was an oversight, by someone who is known for not making them. She watched the three years that followed, and putting Hollowmark in Sasha's way was her first step towards making amends.
 
-**How Sasha and Hollowmark met.** Sasha got her away from a fence, and tells it as a choice: something about that wand stood out. In truth the wand did the choosing, and did something to make sure Sasha needed to have her.
+**How Sasha and Hollowmark met.** Sasha had been in pain for a long time, and picked a brass wand off a fence's shelf on impulse. It beat in time with Sasha's own pulse. Under that there was a buzz in the brass, gone before Sasha could place it and easy to dismiss. Sasha took the wand partly in case it was a sign of real magic, which Sasha had long wanted and never had, and still tells it as a choice.
+
+In truth the wand did the choosing. The buzz was a tune, hummed too low to hear. Hollowmark had picked it out of Sasha's pulse, reaching for whatever would make this one hold on. It was a tune Anik knew. **Hollowmark doesn't know whose it was, and has never told Sasha what she did.** Nor could she show herself there: a wand that can think is worth too much, and the fence would never have let her go.
 
 **Why they're together** has three answers.
 
@@ -55,7 +57,7 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 2. *Sasha's:* Hollowmark stays because Sasha is a finisher, who never leaves a job undone.
 3. *The true one:* the Lady set it up. Neither of them knows. **Nothing either of them says may give it away.**
 
-**The scrolls.** Sasha isn't a witch. Sasha learned to read scrolls in those years, self-taught, with Hollowmark correcting.
+**The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik died, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik.
 
 ---
 

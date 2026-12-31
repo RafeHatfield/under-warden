@@ -288,7 +288,7 @@ replaced:
   - file: config/voice_lines/weighing_audit.yaml
     pool: weighing
     text: "So. Here is what is yours to choose,"
-    now: "You always did read the contract, Sasha. Then you signed it. So. Here is what is yours to choose,"
+    now: "You did read the contract, Sasha. Then you signed it. So. Here is what is yours to choose,"
   - file: config/voice_lines/weighing_audit.yaml
     pool: weighing
     text: "Sasha. (and it is her, it is exactly her, or it is exactly the shape of her) Sasha, stop."

@@ -251,6 +251,7 @@ item_identified.scroll:
   - "Known, Boss. Ink fades. What it did to the last reader doesn't."
   - "Named. The Paths run on paperwork, Boss. Now you hold some."
   - "- Did I say it right?\nNear enough. Something happened."
+  - "- Anik used to do the reading.\nI know, Boss. You're doing fine."
 
 item_identified.wand:
   - "Wand, named. Good core, lazy finish, Boss. I'd have sanded it."
@@ -464,6 +465,7 @@ between_runs:
   - "Run's filed, Boss. Rest. The Paths keep."
   - "Done for today. The account stays open. So do I."
   - "- I should see to the vines.\nFour years you've said that, Boss. I think the landlord still believes it."
+  - "- You buzzed, when I first picked you up.\nIt was a cold shop, Boss."
   - "- How long was I out?\nLong enough. Eat something.\n- You sound tired.\nI'm a wand, Boss."
   - "That's the run, Boss. No summary from me. The memo people have that covered."
   - "- Anik said no, you know. The first time I asked.\nI know, Boss. Go to sleep."
