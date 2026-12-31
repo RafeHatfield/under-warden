@@ -65,6 +65,10 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 **When it comes out** (floors 21 to 25, not built yet). At the very bottom, Sasha reaches Anik, and Anik is humming the song. This time Sasha knows every word. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
 
+**Does Anik blame Sasha?** She did, for years. She had a long queue to be angry in. Then she forgave them, and she has been waiting for Sasha to catch up. It echoes the wand: Sasha forgave Hollowmark years ago too, and never told her.
+
+*Still to do:* Anik's page in the final hearing (`debt` in `config/voice_lines/weighing_audit.yaml`, "I was never worth all of this ... Go home.") was written before this was settled, and needs a rewrite. It waits for one more decision: whether it stays unclear that it's really her speaking.
+
 **Why they're together** has three answers.
 
 1. *Hollowmark's:* she was desperate for any way out, and Sasha was the first steady hand. The love came later, and so did the guilt.
