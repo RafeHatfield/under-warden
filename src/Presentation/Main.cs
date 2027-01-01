@@ -35,9 +35,9 @@ public partial class Main : Node
     private Node2D? _gameView;
     private HUD? _hud;
     private ToastLog? _toastLog;
-    private GameOverScreen? _gameOverScreen;
+    private Play.Ending? _ending;
     private QuickSlotBar? _inventoryPanel;
-    private EquipmentPanel? _equipmentPanel;
+    private Play.Bag? _bag;
     private MenuButtonBar? _menuButtonBar;
     // Stored as field so SetupPresentation can call SetGameState after each floor build.
     private DebugOverlay? _debugOverlay;
@@ -55,6 +55,7 @@ public partial class Main : Node
     private CorpseSpriteManager? _corpseSprites;
     // Ground hazard overlay — persistent tile tints for burning/poison ground.
     private GroundHazardOverlay? _groundHazardOverlay;
+    private bool _groundLags;
     // Floating HP bars — small red bars above damaged enemy sprites (Phase 4).
     private FloatingHpBarManager? _floatingHpBars;
 
@@ -84,7 +85,6 @@ public partial class Main : Node
     private bool _isDragging;
     private bool _dragStartRecorded; // true only when _UnhandledInput saw the matching DOWN event
     private Vector2 _dragStartScreenPos;
-    private Vector2 _cameraPositionAtDragStart;
 
     // Bot mode (debug builds only) — never instantiated in release builds.
     private UnderWarden.Presentation.Bot.BotPlayerDriver? _botDriver;
@@ -114,7 +114,7 @@ public partial class Main : Node
     // Msg button — created once, anchored to bottom-left of ViewportOverlay (Phase 5).
     private MsgButton? _msgButton;
     // Message log panel — full-screen overlay opened by Msg button (Phase 6.2).
-    private MessageLogPanel? _messageLogPanel;
+    private Play.Past? _past;
     // Status effect badge row — created once, anchored to top-left of ViewportOverlay (Phase 5).
     // Hides itself when the player has no active effects, so no viewport clutter during normal play.
     private StatusEffectBar? _statusEffectBar;
@@ -203,9 +203,9 @@ public partial class Main : Node
     private MemoRegistry? _memoRegistry;
     private readonly MemoDeliveryEvaluator _memoEvaluator = new();
 
-    // Inbox panel — created once alongside _gameOverScreen; shown after run ends when
+    // Inbox panel — created once alongside _ending; shown after run ends when
     // PendingMemos is non-empty.
-    private MemoInboxPanel? _memoInboxPanel;
+    private Play.Letters? _letters;
 
     // Stats accumulation for game-over screen
     private int _turnCount;
@@ -236,6 +236,17 @@ public partial class Main : Node
         _dailySeeds = PersistentRunState.LoadDailySeedsFromDisk(_persistenceProvider, GD.PrintErr);
         GD.Print($"[Main] Persistence loaded — {_persistentState.RunCounter.TotalRuns} runs ever.");
 
+        // The art test rooms keep the screen they have always been judged with. A new one holds the room somewhere else and writes over it.
+        bool artRoom = ReadArtSceneFlag() || ReadArtSceneCaptureFlag(out _) || ReadReviewSceneFlag(out _) || ReviewBuildMarker.TryLoad(out _);
+        _uiLook = artRoom ? Play.PlayLook.Classic : Play.PlayLook.Read(ReadStringArg("--ui"), ReadUiLook());
+        if (_uiLook != Play.PlayLook.Classic) Play.PlayLook.Fit(GetTree().Root);
+        if (!artRoom)
+        {
+            // The app opens on black, as a dark cellar should, and not on the engine's gray.
+            RenderingServer.SetDefaultClearColor(new Color("0b0a09"));
+            AddChild(_veil = new Play.Veil());
+        }
+
         InitSpriteMapping();
         // --tile-theme-config <res:// or user:// path>: Tier 0 review harness only. Points the
         // theme loader at an alternate tile_root/tile_pattern/tile-ID set so candidate floor and
@@ -252,7 +263,8 @@ public partial class Main : Node
         if (_tileThemeConfig.Themes.Count == 0)
             GD.PrintErr("[Main] TileThemeConfig loaded with no themes — dungeon tiles will not render. Check config/tile_themes.yaml.");
         _renderer = CreateRenderer(ReadMapMode());
-        _currentZoom = _renderer.DefaultZoom;
+        PlayerCamera.Aside = artRoom ? -new Vector2(_renderer.TileWidth, _renderer.TileHeight) / 2 : Vector2.Zero;
+        _currentZoom = Play.PlayLook.Make(_uiLook)?.Zoom ?? _renderer.DefaultZoom;
         GD.Print($"[Main] Map renderer: {_renderer.GetType().Name} (tile={_renderer.TileWidth}x{_renderer.TileHeight}, zoom default={_renderer.DefaultZoom}, min={_renderer.MinZoom}, max={_renderer.MaxZoom})");
         InitFactories();
 
@@ -339,6 +351,7 @@ public partial class Main : Node
 
     public override void _Process(double delta)
     {
+        _gameController?.Advance(delta);
         // Re-snap camera for the first N frames after SetupPresentation. Running each frame
         // handles layout settling after the MenuLayer hides — GetVisibleRect() can report a
         // plausible but stale size on the first frame before Godot has processed the change.
@@ -348,6 +361,10 @@ public partial class Main : Node
             _DoInitialCameraSnap();
         }
 
+        else if (_gameView != null && !_pendingCapture && InFocus() is { } focus)
+            PlayerCamera.Follow(_gameView, delta, focus, _currentZoom);
+        if (_state != null && _entitySprites != null) _floatingHpBars?.Follow(_entitySprites, delta);
+
         // THE PLAYER IS THE LAMP (§6.2, and §6.5's whole derivation rests on it: "the face is
         // always one tile nearer the light than its own top"). Driven from _Process rather than
         // from a turn-completion hook because the carried light belongs to the figure, not to a
@@ -355,8 +372,10 @@ public partial class Main : Node
         // Cheap: one Vector2 assignment, no texture work.
         if (_reviewLighting != null && _state != null)
         {
-            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark.
-            _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
+            // The carried light is with whoever the player is moving, or a possessed monster would walk off into the dark. It goes where the
+            // picture is and not where its owner already counts as standing, or it would jump ahead at every step.
+            if (InFocus() is { } at) _reviewLighting.Follow(at);
+            else _reviewLighting.Follow(_state.ControlledEntity.X, _state.ControlledEntity.Y);
             _reviewLighting.Tick(delta);
             _reviewLighting.SeeGlows(_state.Map);
             if (_rigPanel != null) LogFrameTime(delta);
@@ -375,10 +394,10 @@ public partial class Main : Node
 
         // Animate and clean up tap indicators entirely in _Process — no Tween involved,
         // so no tween holds a reference to the sprite after it's freed.
-        double now = Time.GetTicksMsec() / 1000.0;
         for (int i = _tapIndicators.Count - 1; i >= 0; i--)
         {
-            var (node, spawnTime) = _tapIndicators[i];
+            var (node, age) = _tapIndicators[i];
+            _tapIndicators[i] = (node, age += delta);
 
             // Guard: node may have been freed if the floor transitioned while it was alive.
             if (!GodotObject.IsInstanceValid(node))
@@ -387,7 +406,6 @@ public partial class Main : Node
                 continue;
             }
 
-            double age = now - spawnTime;
             double fadeStart = TapFadeDelay;
             double fadeEnd   = TapFadeDelay + TapFadeDuration;
 
@@ -404,6 +422,11 @@ public partial class Main : Node
             }
         }
     }
+
+    /// <summary>Where the picture of whoever the player moves stands now, in GameView's own space. A lunge doesn't count: it comes back.</summary>
+    private Vector2? InFocus()
+        => _state != null && _entitySprites?.GetSprite(_state.ControlledEntity.Id) is { } sprite && GodotObject.IsInstanceValid(sprite)
+            ? _gameController?.StandOf(_state.ControlledEntity.Id) ?? sprite.Position : null;
 
     /// <summary>
     /// Load the active tileset config and create the SpriteMapping instance.
@@ -718,6 +741,8 @@ public partial class Main : Node
         _monsterFactory = new MonsterFactory(content.Monsters, _entityFactory, _itemFactory);
         _consumableFactory = new ConsumableFactory(content.Consumables, _entityFactory);
         _spellItemFactory = new SpellItemFactory(content.SpellItems, _entityFactory);
+        _told = content.SpellItems.Select(p => (p.Key, p.Value.Description)).Concat(content.Consumables.Select(p => (p.Key, p.Value.Description)))
+            .Where(p => p.Description != "").ToDictionary(p => p.Key, p => p.Description);
 
         try
         {
@@ -942,6 +967,45 @@ public partial class Main : Node
     /// Shared presentation setup used by both LoadAndStart and StartDungeon.
     /// Tears down any existing presentation nodes, renders the new state, and wires up GameController.
     /// </summary>
+    // ── the main screen ───────────────────────────────────────────────────────────────
+
+    private string _uiLook = Play.PlayLook.Classic;
+    private Play.PlayScreen? _screen;
+
+    private static string ReadUiLook()
+    {
+        foreach (var line in ReadGodotResource("res://config/game_settings.yaml").Split('\n'))
+            if (line.StartsWith("ui_look:")) return StripYamlInline(line["ui_look:".Length..]).Trim().Trim('"');
+        return Play.PlayLook.Classic;
+    }
+
+    /// <summary>Put the chosen main screen over the room and take the old bars away. Nothing happens when the old bars are the choice.</summary>
+    private void OpenPlayScreen(GameState state)
+    {
+        _screen?.SafeFree();
+        _screen = Play.PlayLook.Make(_uiLook);
+        var layer = GetNode<CanvasLayer>("UILayer");
+        foreach (var name in new[] { "StatusBar", "ViewportOverlay", "QuickSlotBar", "MenuButtons", "BottomSafeArea", "ToastLog" }) layer.GetNode<Control>(name).Visible = _screen == null;
+        if (_toastLog != null) _toastLog.Visible = _screen == null;
+        _stage = new Play.Stage
+        {
+            Screen = _screen, ToldOf = type => _told.GetValueOrDefault(type), StandingAt = (x, y) => _tileLayer?.FeatureOverlaySprites.GetValueOrDefault((x, y))?.Texture,
+            State = state, Sprites = _spriteMapping!, GameView = _gameView!, Renderer = _renderer, SpriteOf = id => _entitySprites?.GetSprite(id), HealthOf = _shownHealth.Of,
+            Bag = OnGearRequested, Menu = () => ShowMainMenu(), Log = ShowPast,
+        };
+        _bag?.SafeFree();
+        layer.GetNode<Control>("EquipmentPanel").AddChild(_bag = new Play.Bag { On = _stage });
+        if (_screen == null) return;
+        layer.AddChild(_screen);
+        layer.MoveChild(_screen, 0);
+        _screen.Open(_stage);
+        _screen.Speech.Laughs = FeelTheChuckle;
+        _toastLog!.Told += _screen.Told;
+    }
+    private Play.Stage? _stage;
+    /// <summary>What the books say of a type of scroll, wand or potion.</summary>
+    private IReadOnlyDictionary<string, string> _told = new Dictionary<string, string>();
+
     private void SetupPresentation(GameState state)
     {
         // Reset per-run stats
@@ -1023,7 +1087,8 @@ public partial class Main : Node
         _corpseSprites.Initialize(state);
 
         // HUD
-        _hud = new HUD();
+        _shownHealth.Settle(state);
+        _hud = new HUD { HealthOf = _shownHealth.Of };
         hudNode.AddChild(_hud);
         _hud.SetState(state);
 
@@ -1054,42 +1119,23 @@ public partial class Main : Node
         };
         _rectDebugDraw?.SetQuickSlotBar(_inventoryPanel);
 
-        // Equipment panel — full-screen overlay, starts hidden.
-        _equipmentPanel = new EquipmentPanel();
-        _equipmentPanel.SpriteMappingInstance = _spriteMapping;
-        equipmentPanelNode.AddChild(_equipmentPanel);
-        _equipmentPanel.EquipRequested     += itemId => _gameController?.HandleEquipRequest(itemId);
-        _equipmentPanel.UnequipRequested   += slot   => _gameController?.HandleUnequipRequest(slot);
-        _equipmentPanel.ItemDropRequested  += itemId => _gameController?.HandleDropRequest(itemId);
-
         // Combat log
         _toastLog = new ToastLog();
         toastLogNode.AddChild(_toastLog);
         _toastLog.SetPlayerId(state.Player.Id);
 
+        OpenPlayScreen(state);
+
         // Game over screen (reused across floor transitions — create once, hide/show)
-        if (_gameOverScreen == null)
-        {
-            _gameOverScreen = new GameOverScreen();
-            uiLayer.AddChild(_gameOverScreen);
-            _gameOverScreen.ReplayRequested += OnReplayRequested;
-        }
-        else
-        {
-            _gameOverScreen.Visible = false;
-        }
+        if (_ending == null) uiLayer.AddChild(_ending = new Play.Ending { Fallen = () => _corpseSprites?.Fallen, Sasha = () => _state == null ? null : _entitySprites?.GetSprite(_state.Player.Id), Again = OnReplayRequested });
+        else _ending.Close();
 
         // Memo inbox panel (created once, shown after run ends when memos are pending)
-        if (_memoInboxPanel == null)
-        {
-            _memoInboxPanel = new MemoInboxPanel();
-            uiLayer.AddChild(_memoInboxPanel);
-            _memoInboxPanel.InboxClosed += OnInboxClosed;
-        }
-        // Hide on EVERY setup, not just first creation (mirrors _gameOverScreen above). A modal left
+        if (_letters == null) uiLayer.AddChild(_letters = new Play.Letters { Done = OnInboxClosed });
+        // Hide on EVERY setup, not just first creation (mirrors _ending above). A modal left
         // visible from a prior run would keep IsRibbonSurfaceAvailable false for the whole next run,
         // silencing the ribbon — the device regression where voice never fired for a session.
-        _memoInboxPanel.Visible = false;
+        else _letters.Close();
 
         PlayerCamera.Update(_gameView!, state.ControlledEntity, _currentZoom, _renderer);
 
@@ -1162,26 +1208,33 @@ public partial class Main : Node
         // Clear old bars before entityLayer children are freed (child-free loop already ran above),
         // then create a fresh manager pointing at the new entityLayer.
         _floatingHpBars?.Clear();
-        _floatingHpBars = new FloatingHpBarManager(entityLayer, _renderer);
+        _floatingHpBars = new FloatingHpBarManager(entityLayer, _renderer) { HealthOf = _shownHealth.Of };
 
         if (_gameController != null)
         {
             Diag.Log($"SetupPresentation: disposing old GameController, phase={_gameController.Phase}");
             _gameController.TurnCompleted -= OnTurnCompleted;
             _gameController.GameEnded -= OnGameEnded;
-            _gameController.FloorTransitionRequested -= OnFloorTransitionRequested;
+            _gameController.FloorTransitionRequested -= OnStairsTaken;
             _gameController.PortalEntranceCancelled -= OnPortalEntranceCancelled;
             _gameController.SafeFree();
         }
         _gameController = new GameController();
         AddChild(_gameController);
-        _gameController.Initialize(state, _entitySprites!, this, _itemSprites, _inventoryPanel,
-            _equipmentPanel, _toastLog, _monsterFactory, _renderer, _gameView, _entityFactory,
+        if (_stage != null) _stage.Game = _gameController;
+        _gameController.Initialize(state, _entitySprites!, this, _itemSprites, (Play.IItemRow?)_screen ?? _inventoryPanel,
+            _toastLog, _monsterFactory, _renderer, _gameView, _entityFactory,
             _vfxOverlay, showPropInspect: ReadShowPropInspect(), corpseSprites: _corpseSprites);
+        _gameController.Stage = _stage;
         _gameController.TurnCompleted += OnTurnCompleted;
         _gameController.GameEnded += OnGameEnded;
-        _gameController.FloorTransitionRequested += OnFloorTransitionRequested;
+        _gameController.FloorTransitionRequested += OnStairsTaken;
         _gameController.PortalEntranceCancelled += OnPortalEntranceCancelled;
+        _gameController.Beat += OnBeat;
+        _gameController.Faded += id => { if (_state == null) return; _corpseSprites?.Uncover(id, _state); if (id == _state.Player.Id) LaySasha(); };
+        _gameController.Settled += OnSettled;
+        _gameController.Landed += ShowGround;
+        _gameController.ExploringChanged += on => { _menuButtonBar?.SetAutoExploreActive(on); _screen?.OnExploring(on); };
 
         // Bot driver — debug builds only. Re-initialize across floor transitions.
         // Release builds: _botDriver is never assigned (BotPlayerDriver is never instantiated).
@@ -1201,12 +1254,8 @@ public partial class Main : Node
 
         // Message log panel — Phase 6.2. Created once, lives at UILayer root (same level as
         // EquipmentPanel) so it sits above everything else when visible. Starts hidden.
-        if (_messageLogPanel == null)
-        {
-            _messageLogPanel = new MessageLogPanel();
-            GetNode<CanvasLayer>("UILayer").AddChild(_messageLogPanel);
-        }
-        _messageLogPanel.Visible = false;   // clean slate each run — see the memo-inbox note above
+        if (_past == null) GetNode<CanvasLayer>("UILayer").AddChild(_past = new Play.Past());
+        else _past.Close();   // clean slate each run — see the memo-inbox note above
 
         // Hollowmark ribbon (M1.5b) — its own Control, created once, top band clear of touch controls.
         // History anchor renders the scheduler's serialized last-20; quiet button mutes the current floor.
@@ -1221,13 +1270,13 @@ public partial class Main : Node
         }
 
         // Msg button — Phase 5. Created once and parented to the ViewportOverlay zone.
-        // The Pressed lambda captures `this` (Main), resolving _toastLog/_messageLogPanel at
+        // The Pressed lambda captures `this` (Main), resolving _toastLog/_past at
         // call time so they always refer to the current floor's objects after floor transitions.
         if (_msgButton == null)
         {
             _msgButton = new MsgButton();
             GetNode<Control>("UILayer/ViewportOverlay").AddChild(_msgButton);
-            _msgButton.Pressed += () => _messageLogPanel?.Open(_toastLog?.History ?? System.Array.Empty<string>());
+            _msgButton.Pressed += ShowPast;
         }
 
         // Status effect bar — Phase 5. Created once, lives in ViewportOverlay just below
@@ -1300,85 +1349,20 @@ public partial class Main : Node
     {
         if (_gameController == null || _gameView == null) return;
 
-        // --- Touch (mobile) ---
-        if (@event is InputEventScreenTouch touch)
+        switch (@event)
         {
-            if (touch.Pressed)
-            {
-                _dragStartScreenPos = touch.Position;
-                _cameraPositionAtDragStart = _gameView.Position;
-                _isDragging = false;
-                _dragStartRecorded = true;
-            }
-            else
-            {
-                // Only fire if _UnhandledInput saw the matching DOWN. If a UI button
-                // consumed the DOWN via AcceptEvent(), _dragStartRecorded stays false
-                // and the orphaned UP is silently ignored.
-                bool fingerMoved = (touch.Position - _dragStartScreenPos).Length() > DragThreshold;
-                if (_dragStartRecorded && !_isDragging && !fingerMoved)
-                {
-                    Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
-                    var localPos = _gameView.ToLocal(_dragStartScreenPos);
-                    SpawnTapIndicator(localPos);
-                    _gameController.HandleTap(localPos);
-                }
-                _isDragging = false;
-                _dragStartRecorded = false;
-            }
-            return;
-        }
+            case InputEventScreenTouch touch when touch.Pressed: FingerDown(touch.Index, touch.Position); return;
+            case InputEventScreenTouch touch:                    FingerUp(touch.Index, touch.Position); return;
+            case InputEventScreenDrag drag:                      FingerMoves(drag.Index, drag.Position); return;
 
-        if (@event is InputEventScreenDrag screenDrag)
-        {
-            var delta = screenDrag.Position - _dragStartScreenPos;
-            if (!_isDragging && delta.Length() > DragThreshold)
-            {
-                _isDragging = true;
-                PlayerCamera.CancelTween();
-            }
-            if (_isDragging)
-                _gameView.Position = _cameraPositionAtDragStart + delta;
-            return;
-        }
-
-        // --- Mouse (desktop) ---
-        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
-        {
-            if (mb.Pressed)
-            {
-                _dragStartScreenPos = mb.Position;
-                _cameraPositionAtDragStart = _gameView.Position;
-                _isDragging = false;
-                _dragStartRecorded = true;
-            }
-            else
-            {
-                bool fingerMoved = (mb.Position - _dragStartScreenPos).Length() > DragThreshold;
-                if (_dragStartRecorded && !_isDragging && !fingerMoved)
-                {
-                    Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
-                    var localPos = _gameView.ToLocal(_dragStartScreenPos);
-                    SpawnTapIndicator(localPos);
-                    _gameController.HandleTap(localPos);
-                }
-                _isDragging = false;
-                _dragStartRecorded = false;
-            }
-            return;
-        }
-
-        if (@event is InputEventMouseMotion motion && (motion.ButtonMask & MouseButtonMask.Left) != 0)
-        {
-            var delta = motion.Position - _dragStartScreenPos;
-            if (!_isDragging && delta.Length() > DragThreshold)
-            {
-                _isDragging = true;
-                PlayerCamera.CancelTween();
-            }
-            if (_isDragging)
-                _gameView.Position = _cameraPositionAtDragStart + delta;
-            return;
+            // A real mouse is one more finger. The engine also makes up a mouse for every touch: that one has been here already.
+            case InputEventMouse madeUp when madeUp.Device == InputEvent.DeviceIdEmulation: return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.Left } mb:
+                if (mb.Pressed) FingerDown(MouseFinger, mb.Position); else FingerUp(MouseFinger, mb.Position);
+                return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.WheelUp, Pressed: true }:   ZoomTo(_currentZoom + ZoomStep); return;
+            case InputEventMouseButton { ButtonIndex: MouseButton.WheelDown, Pressed: true }: ZoomTo(_currentZoom - ZoomStep); return;
+            case InputEventMouseMotion motion when (motion.ButtonMask & MouseButtonMask.Left) != 0: FingerMoves(MouseFinger, motion.Position); return;
         }
 
         if (OS.IsDebugBuild() && @event is InputEventKey key && key.Pressed && key.Keycode == Key.F3)
@@ -1417,13 +1401,94 @@ public partial class Main : Node
         }
     }
 
+    // ── fingers on the map ─────────────────────────────────────────────────────────────
+    // One finger taps, rests (a look) or drags the view. Two pinch it nearer or further. A finger that landed on a button never gets here.
+
+    private const int MouseFinger = -1;
+    private readonly Dictionary<int, Vector2> _fingers = new();
+    private float _pinchFrom, _zoomAtPinch;
+
+    private void FingerDown(int finger, Vector2 at)
+    {
+        _fingers[finger] = at;
+        if (_fingers.Count == 1)
+        {
+            (_dragStartScreenPos, _isDragging, _dragStartRecorded) = (at, false, true);
+            _gameController!.FingerDown(at);
+        }
+        else if (_fingers.Count == 2)
+        {
+            // From here on it is a pinch, whatever the first finger was about.
+            _dragStartRecorded = false;
+            _gameController!.FingerWanders();
+            _pinchFrom = Mathf.Max(20, Spread());
+            _zoomAtPinch = _currentZoom;
+        }
+    }
+
+    private void FingerMoves(int finger, Vector2 at)
+    {
+        if (!_fingers.ContainsKey(finger)) return;
+        _fingers[finger] = at;
+        if (_fingers.Count == 2)
+        {
+            _currentZoom = Mathf.Clamp(_zoomAtPinch * Spread() / _pinchFrom, _renderer.MinZoom, _renderer.MaxZoom);
+            PlayerCamera.HoldZoom(_currentZoom);
+            return;
+        }
+        if (!_dragStartRecorded) return;
+        var moved = at - _dragStartScreenPos;
+        if (!_isDragging && moved.Length() > DragThreshold)
+        {
+            _isDragging = true;
+            _gameController!.FingerWanders();
+            PlayerCamera.BeginPan();
+        }
+        // A finger that rested has become a look, and doesn't drag the view as well.
+        if (_isDragging && !_gameController!.Looking) PlayerCamera.Pan(_gameView!, moved);
+    }
+
+    private void FingerUp(int finger, Vector2 at)
+    {
+        if (!_fingers.Remove(finger)) return;
+        // Settle on a half step, where the pictures' dots are even.
+        if (_fingers.Count == 1) ZoomTo(Mathf.Round(_currentZoom / ZoomStep) * ZoomStep);
+        if (_fingers.Count > 0 || !_dragStartRecorded) return;
+        _dragStartRecorded = false;
+        bool looked = _gameController!.FingerUp();
+        if (_isDragging || looked) { _isDragging = false; return; }
+
+        Diag.Log($"_UnhandledInput tap at {_dragStartScreenPos}, phase={_gameController.Phase}");
+        var localPos = _gameView!.ToLocal(_dragStartScreenPos);
+        SpawnTapIndicator(localPos);
+        _gameController.HandleTap(localPos);
+    }
+
+    private float Spread() { var two = _fingers.Values.Take(2).ToArray(); return two[0].DistanceTo(two[1]); }
+
+    private void ZoomTo(float zoom) => _currentZoom = Mathf.Clamp(zoom, _renderer.MinZoom, _renderer.MaxZoom);
+
     private void SpawnTapIndicator(Vector2 localPos)
     {
         if (_gameView == null) return;
-        var (gridX, gridY) = _renderer.ScreenToGrid(localPos);
+        var (gridX, gridY) = _gameController?.SquareMeant(localPos) ?? _renderer.ScreenToGrid(localPos);
 
         // Top-left of the tile — ColorRect is not centered, so position at grid origin.
         var tileOrigin = _renderer.GridToScreen(gridX, gridY);
+
+        if (_screen != null)
+        {
+            // A brass frame snaps round the square. Nothing for a tap on the dark or on Sasha's own.
+            if (_state == null || !_state.Map.InBounds(gridX, gridY) || !_state.Map.IsExplored(gridX, gridY)) return;
+            var frame = new NinePatchRect
+            {
+                Texture = Play.Ink.Frame("bracket"), PatchMarginLeft = 7, PatchMarginRight = 7, PatchMarginTop = 7, PatchMarginBottom = 7, MouseFilter = Control.MouseFilterEnum.Ignore,
+                Position = tileOrigin - new Vector2(2, 2), Size = new Vector2(_renderer.TileWidth + 4, _renderer.TileHeight + 4), ZIndex = _renderer.GetTileSortOrder(gridX, gridY) + 1, Material = GameLook.Unlit,
+            };
+            _gameView.GetNode<Node2D>("EntityLayer").AddChild(frame);
+            _tapIndicators.Add((frame, 0));
+            return;
+        }
 
         // Programmatic colored square — no sprite asset needed. Warm yellow-white at low
         // opacity so the highlight is visible without obscuring the tile underneath.
@@ -1440,8 +1505,7 @@ public partial class Main : Node
         // No Tween — alpha is lerped in _Process. Avoids a Tween holding a reference
         // to the ColorRect after _Process SafeFree's it (use-after-free on the tween's
         // PropertyTweener when Godot later processes or frees the stopped tween).
-        double now = Time.GetTicksMsec() / 1000.0;
-        _tapIndicators.Add((rect, now));
+        _tapIndicators.Add((rect, 0));
     }
 
     private readonly Dictionary<PortalType, Texture2D> _portalTextures = new();
@@ -1777,10 +1841,10 @@ public partial class Main : Node
         if (!_state.IsDungeonMode) return "not-dungeon";
         if (_state.IsGameOver) return "game-over";
         if (GetNodeOrNull<CanvasLayer>("MenuLayer") is { Visible: true }) return "menu-layer";
-        if (_equipmentPanel?.Visible == true) return "equipment-panel";
-        if (_memoInboxPanel?.Visible == true) return "memo-inbox";
-        if (_messageLogPanel?.Visible == true) return "message-log";
-        if (_gameOverScreen?.Visible == true) return "game-over-screen";
+        if (_bag?.Up == true) return "bag";
+        if (_letters?.Up == true) return "letters";
+        if (_past?.Up == true) return "what happened";
+        if (_ending?.Up == true) return "ending";
         return null;
     }
 
@@ -1805,7 +1869,8 @@ public partial class Main : Node
                 ? _voiceScheduler.TryDeliver(families, _voiceSettings.Mode, _state.TurnCount,
                       currentRibbonTier: null, surf, out reason)
                 : null;
-            if (delivery != null)
+            if (delivery != null && _screen != null) SayOnScreen(delivery.Line);
+            else if (delivery != null)
             {
                 // The card wraps its text in Hollowmark's own colour; Sasha's turns step out of it.
                 _voiceRibbon.ShowLine(Logic.Voice.VoiceExchange.ToRibbonBbcode(delivery.Line), _voiceSettings.DurationSeconds,
@@ -1906,7 +1971,8 @@ public partial class Main : Node
             }
             else if (evt is MuralExaminedEvent muralEvt)
             {
-                _gameController?.ShowMuralInspect(muralEvt.Text);
+                if (_screen != null) _screen.Board.Show("On the wall", muralEvt.Text);
+                else _gameController?.ShowMuralInspect(muralEvt.Text);
             }
             else if (evt is Logic.Endgame.DebtChoiceGateEvent gateEvt)
             {
@@ -2013,7 +2079,8 @@ public partial class Main : Node
             else if (evt is VoiceLineEvent voiceEvt && _state != null)
             {
                 var line = _voiceLineRegistry?.GetLine(voiceEvt.TriggerId, _state.Rng, _voiceLineFiredSet);
-                if (line != null)
+                if (line != null && _screen != null) SayOnScreen(line);
+                else if (line != null)
                     _toastLog?.AddMessage(Logic.Voice.VoiceExchange.ToBbcode(line));
             }
         }
@@ -2022,10 +2089,7 @@ public partial class Main : Node
         bool isPossessing = _state != null && !ReferenceEquals(_state.ControlledEntity, _state.Player);
         bool isPossessionTargeting = _gameController?.IsPossessionTargetingActive ?? false;
 
-        if (_hud != null && _state != null)
-            _hud.OnTurnCompleted(result, _state);
         _statusEffectBar?.Refresh(_state.Player);
-        _menuButtonBar?.SetAutoExploreActive(_gameController?.IsAutoExploreActive ?? false);
         if (isPossessionTargeting)
             _menuButtonBar?.SetPossessionMode(MenuButtonBar.PossessionMode.Targeting);
         else if (isPossessing)
@@ -2037,19 +2101,17 @@ public partial class Main : Node
         else
             _menuButtonBar?.SetPossessionMode(MenuButtonBar.PossessionMode.Idle);
 
-        if (_equipmentPanel?.Visible == true && _state != null)
-            _equipmentPanel.Refresh(_state);
+        if (_state != null) _bag?.Refresh(_state);
 
-        // Camera follows the controlled entity. Forced possession exits snap; voluntary tweens.
+        // The camera follows by itself, every frame. Only a spirit thrown back into its body is there at once.
         var forcedExit = result.Events.OfType<PossessionExitedEvent>()
             .FirstOrDefault(e => e.Reason is not "voluntary" and not null);
         if (forcedExit != null && _gameView != null && _state != null)
             PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer); // snap
-        else if (_gameView != null && _state != null)
-            PlayerCamera.AnimateTo(_gameView, _state.ControlledEntity, this, zoom: _currentZoom, renderer: _renderer);
         _miniMap?.Refresh(_state);
-        _toastLog?.RecordTurn(result, _state);
-        _groundHazardOverlay?.Refresh(_state);
+        // The ground burns once the fireball is there.
+        _groundLags = result.Events.Any(e => e is SpellEvent or ThrowEvent);
+        if (!_groundLags) _groundHazardOverlay?.Refresh(_state);
 
         // Update fog-of-war — TurnController called RecomputeFov twice this turn
         // (after player action, after monster turns). Apply the result to the renderer.
@@ -2062,21 +2124,78 @@ public partial class Main : Node
             RefreshLockedChestTints();
         }
         _entitySprites?.UpdateVisibility(_state);
-        _entitySprites?.UpdateStatusTints(_state);
         _itemSprites?.UpdateVisibility(_state);
+        // Whoever died in this turn has yet to be shown falling. What is left of them shows after that (Faded).
+        foreach (var death in result.Events.OfType<DeathEvent>()) _corpseSprites?.Await(death.ActorId);
         _corpseSprites?.Sync(_state);
         _corpseSprites?.UpdateVisibility(_state);
         UpdatePortalVisibility(_state);
-        // Update floating HP bars after visibility is resolved for this turn.
-        if (_entitySprites != null)
-            _floatingHpBars?.Refresh(_state, _entitySprites);
+    }
+
+    /// <summary>The two of them say it over the room, and it can be read again on the page of what happened.</summary>
+    private void SayOnScreen(string line)
+    {
+        _screen?.Speak(line);
+        _toastLog?.Note(Logic.Voice.VoiceExchange.ToBbcode(line));
+    }
+
+    /// <summary>One thing in the turn has just been shown: now its line may be written, its number rise and the bar fall.</summary>
+    private void OnBeat(TurnEvent e)
+    {
+        if (_state == null) return;
+        if (e is MoveEvent && e.ActorId == _state.ControlledEntity.Id) PlayerCamera.Return();
+        var change = _shownHealth.Apply(e);
+        _screen?.OnBeat(e, change);
+        _toastLog?.RecordEvent(e, _state);
+        if (e is StatusAppliedEvent) _entitySprites?.UpdateStatusTints(_state);      // nobody is singed before the potion has landed
+        if (change != null)
+        {
+            _hud?.Refresh();
+            if (_entitySprites != null) _floatingHpBars?.Refresh(_state, _entitySprites);
+        }
+    }
+
+    private void ShowGround()
+    {
+        if (!_groundLags || _state == null) return;
+        _groundLags = false;
+        _groundHazardOverlay?.Refresh(_state);
+    }
+
+    /// <summary>The turn has been shown. Whatever the screen says is what is so.</summary>
+    private void OnSettled()
+    {
+        ShowGround();
+        if (_state == null) return;
+        _shownHealth.Settle(_state);
+        _hud?.Refresh();
+        _screen?.OnSettled();
+        if (_entitySprites == null) return;
+        _entitySprites.UpdateStatusTints(_state);
+        _entitySprites.RemoveTheDead(_state, id => _gameController?.IsFading(id) == true);
+        _corpseSprites?.UncoverAllBut(id => _gameController?.IsFading(id) == true, _state);
+        _floatingHpBars?.Refresh(_state, _entitySprites);
+    }
+
+    private readonly ShownHealth _shownHealth = new();
+
+    /// <summary>Once Sasha has been shown falling, they lie there. Who refused at the Weighing walked out alive.</summary>
+    private void LaySasha()
+    {
+        if (_state == null || _gameController?.IsFading(_state.Player.Id) == true) return;
+        if (_state.Player.Get<Fighter>()?.IsAlive == true || _state.PlayerDeathCause == Logic.Endgame.WeighingConstants.LossRefusedCause) return;
+        _entitySprites?.RemoveEntity(_state.Player.Id);
+        _corpseSprites?.Lay(_state.Player);
+        _ending?.QueueRedraw();
     }
 
     private void OnGameEnded(bool playerWon)
     {
-        var stats = $"Turns: {_turnCount}\nMonsters killed: {_monstersKilled}\n" +
-                    $"Damage dealt: {_damageDealt}\nDamage taken: {_damageTaken}";
-        _gameOverScreen?.Show(playerWon, WithHollowmarksLastWords(playerWon, stats));
+        // The room stays, and whoever lies in it. What was over it has done its work.
+        if (_screen != null) _screen.Visible = false;
+        if (!playerWon) LaySasha();
+        var (over, home) = HollowmarksLastWords(playerWon);
+        _ending?.Show(playerWon, _currentDepth, [("turns", $"{_turnCount}"), ("killed", $"{_monstersKilled}"), ("dealt", $"{_damageDealt}"), ("taken", $"{_damageTaken}")], over, home);
 
         if (_state != null && _persistentState != null)
         {
@@ -2174,14 +2293,13 @@ public partial class Main : Node
     }
 
     /// <summary>
-    /// The results text with what Hollowmark says over the body above it and what she says once Sasha is home
-    /// below it. Shown as plain text until the results screen has a place of its own for the two lines.
+    /// What Hollowmark says over the body, and what she says once Sasha is home. Either may be nothing.
     /// </summary>
-    private string WithHollowmarksLastWords(bool playerWon, string stats)
+    private (string? Over, string? Home) HollowmarksLastWords(bool playerWon)
     {
         if (_state is not { IsDungeonMode: true } || _persistentState == null || _voiceRibbonRegistry == null
             || _voiceSettings.Mode == Logic.Voice.VoiceMode.Silent)
-            return stats;
+            return (null, null);
 
         var run = new PostRunContext(
             Died: !playerWon,
@@ -2199,7 +2317,7 @@ public partial class Main : Node
             _persistentState.HollowmarkMeta.BetweenRunsLinesFired);
         _persistentState.MarkDirty();   // a milestone may have been said; flushed with the rest of the run below
 
-        return string.Join("\n\n", new[] { death, stats, home }.Where(t => !string.IsNullOrEmpty(t)));
+        return (death, home);
     }
 
     /// <summary>
@@ -2284,6 +2402,13 @@ public partial class Main : Node
         }
     }
 
+    private Play.Veil? _veil;
+    private void OnStairsTaken(int newDepth)
+    {
+        if (_veil != null) _veil.Over(() => OnFloorTransitionRequested(newDepth));
+        else OnFloorTransitionRequested(newDepth);
+    }
+
     /// <summary>
     /// Fires after animations complete when the player descends a staircase.
     /// Builds the next floor, carrying the player's current state forward.
@@ -2341,24 +2466,21 @@ public partial class Main : Node
 
     private void OnGearRequested()
     {
-        if (_equipmentPanel == null || _state == null) return;
-        if (_equipmentPanel.Visible)
-            _equipmentPanel.Hide();
-        else
-            _equipmentPanel.Show(_state);
+        if (_bag?.Up == true) _bag.Close();
+        else _bag?.Open();
     }
 
     private void OnReplayRequested()
     {
         // Hide the game-over screen first in all paths.
-        _gameOverScreen?.Hide();
+        _ending?.Close();
 
         // If there are pending Under-Warden memos, show the inbox before returning
         // to the main menu. OnInboxClosed handles the menu navigation.
         if (_persistentState != null && _persistentState.UnderWarden.PendingMemos.Count > 0
-            && _memoInboxPanel != null && _memoRegistry != null && _persistenceProvider != null)
+            && _letters != null && _memoRegistry != null && _persistenceProvider != null)
         {
-            _memoInboxPanel.Show(_persistentState, _persistenceProvider, _memoRegistry);
+            _letters.Open(_persistentState, _persistenceProvider);
         }
         else
         {
@@ -2373,8 +2495,6 @@ public partial class Main : Node
     /// </summary>
     private void OnInboxClosed()
     {
-        if (_memoInboxPanel != null)
-            _memoInboxPanel.Visible = false;
         _currentDepth = 1;
         ShowMainMenu();
     }
@@ -2410,28 +2530,33 @@ public partial class Main : Node
         ClearMenuLayer(menuLayer);
         menuLayer.Visible = true;
 
-        var panel = new MainMenuPanel();
-        menuLayer.AddChild(panel);
-
-        panel.NewGameRequested      += OnNewGameRequested;
-        panel.ExploreModeRequested  += OnExploreModeRequested;
-        panel.TestingModeRequested  += ShowTestMenu;
-        panel.OptionsRequested      += ShowOptions;
-
-        // Quiet one-line notice (e.g. a corrupt save was set aside). Bottom-anchored, unobtrusive.
-        if (!string.IsNullOrEmpty(notice))
+        bool under = _gameController != null && _state is { IsGameOver: false };
+        // The notice is a quiet line, such as that a corrupt save was set aside.
+        if (!string.IsNullOrEmpty(notice)) GD.Print($"[Main] menu notice: {notice}");
+        var menu = new Play.Menu("The Under-Warden", Play.Ink.Icon("keys"), notice ?? "", overRoom: under);
+        menuLayer.AddChild(menu);
+        if (under)
         {
-            GD.Print($"[Main] menu notice: {notice}");
-            var label = new Label
-            {
-                Text = notice,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                AnchorTop = 0.92f, AnchorBottom = 1f, AnchorLeft = 0f, AnchorRight = 1f,
-            };
-            label.AddThemeColorOverride("font_color", new Color(0.8f, 0.8f, 0.8f));
-            menuLayer.AddChild(label);
+            menu.Closed = () => menuLayer.Visible = false;
+            menu.Add("Go on", _ => menu.Close(), warm: true);
+            menu.Add("What happened", _ => { menu.Close(); ShowPast(); });
         }
+        bool sure = !under;
+        menu.Add("New game", key =>
+        {
+            if (sure) { OnNewGameRequested(); return; }
+            (sure, key.Grave, key.Word) = (true, true, "End this run?");
+        }, warm: !under);
+        menu.Add("Options", _ => ShowOptions());
+        if (OS.IsDebugBuild())
+        {
+            menu.Add("Explore mode", _ => OnExploreModeRequested(), quiet: true);
+            menu.Add("Testing", _ => ShowTestMenu(), quiet: true);
+        }
+        menu.Open();
     }
+
+    private void ShowPast() => _past?.Open(_toastLog?.History ?? System.Array.Empty<string>());
 
     /// <summary>
     /// Startup entry: silently RESUME a valid non-terminal mid-run save (no menu, no prompt), reusing
@@ -2478,13 +2603,14 @@ public partial class Main : Node
                     bool won = loaded.IsDungeonVictory
                         || (loaded.Ending == Logic.Endgame.EndingType.None && loaded.PlayerWon);
                     OnGameEnded(won);
-                    if (_gameOverScreen == null) ShowMainMenu();   // no game-over UI exists yet at startup
+                    if (_ending == null) ShowMainMenu();   // no game-over UI exists yet at startup
                 }
                 else
                 {
                     GD.Print($"[Main] Resuming mid-run save — depth {loaded.CurrentDepth}, turn {loaded.TurnCount}.");
                     _currentDepth = loaded.CurrentDepth;
                     SetupPresentation(loaded);   // reuse the floor-entry path (sprites/camera/FOV) — silent
+                    _veil?.Lift();
                 }
                 return;
 
@@ -2511,6 +2637,12 @@ public partial class Main : Node
     }
 
     private void OnNewGameRequested()
+    {
+        if (_veil != null) _veil.Over(NewGame);
+        else NewGame();
+    }
+
+    private void NewGame()
     {
         GetNode<CanvasLayer>("MenuLayer").Visible = false;
         _currentDepth = 1;
@@ -2543,23 +2675,40 @@ public partial class Main : Node
         var menuLayer = GetNode<CanvasLayer>("MenuLayer");
         ClearMenuLayer(menuLayer);
 
-        // Pass the loaded tileset ID so the panel can detect changes made this session.
-        var loadedId = _spriteMapping?.TilesetId ?? "ultimate_fantasy";
-        var panel = new OptionsPanel(loadedId, _debugOverlay, _voiceSettings, newSettings =>
-        {
-            _voiceSettings = newSettings;                                   // live for the next TryDeliver
-            Presentation.Persistence.VoiceSettingsStore.Save(newSettings);  // survives across runs (device store)
-        },
-        onExportSave: OS.IsDebugBuild() ? ExportSaveForDebug : null,
-        voiceDiagOn: _voiceDiag,
-        onVoiceDiagToggle: OS.IsDebugBuild() ? (on =>
-        {
-            _voiceDiag = on;
-            Diag.Log($"[voice-diag] {(on ? "ENABLED" : "disabled")} — per-turn reason codes to diag_structured.jsonl");
-        }) : null);
-        menuLayer.AddChild(panel);
+        var menu = new Play.Menu("Options", overRoom: _gameController != null && _state is { IsGameOver: false });
+        menuLayer.AddChild(menu);
 
-        panel.BackRequested += () => ShowMainMenu();
+        void Voice(Logic.Voice.VoiceSettings now)
+        {
+            _voiceSettings = now;                                   // live for the next TryDeliver
+            Presentation.Persistence.VoiceSettingsStore.Save(now);  // survives across runs (device store)
+        }
+        menu.Add("Hollowmark talks", k => { Voice(_voiceSettings with { Mode = _voiceSettings.CycleMode() }); k.Aside = Play.Menu.Says(_voiceSettings.Mode); }, aside: Play.Menu.Says(_voiceSettings.Mode));
+        // Only the old bars ask how long her card stays. The new screens keep a line until it has been read.
+        if (_uiLook == Play.PlayLook.Classic)
+        {
+            menu.Add("Her lines stay", k => { Voice(_voiceSettings with { Duration = _voiceSettings.CycleDuration() }); k.Aside = $"{_voiceSettings.Duration}"; }, aside: $"{_voiceSettings.Duration}");
+            menu.Add("Her lines go", k => { Voice(_voiceSettings with { Dismiss = _voiceSettings.CycleDismiss() }); k.Aside = $"{_voiceSettings.Dismiss}"; }, aside: $"{_voiceSettings.Dismiss}");
+        }
+        menu.Add("Back", _ => ShowMainMenu(), warm: true);
+
+        if (OS.IsDebugBuild())
+        {
+            static string OnOff(bool on) => on ? "on" : "off";
+            var tilesets = new[] { "under_warden", "ultimate_fantasy", "16bit_fantasy" };
+            int tiles = Math.Max(0, System.Array.IndexOf(tilesets, _spriteMapping?.TilesetId));
+            menu.Add($"Tiles: {tilesets[tiles]}", k => { tiles = (tiles + 1) % tilesets.Length; SettingsFile.Set("tileset", $"\"{tilesets[tiles]}\""); k.Word = $"After restart: {tilesets[tiles]}"; }, quiet: true);
+            if (_debugOverlay != null)
+                menu.Add($"Overlay {OnOff(_debugOverlay.Visible)}", k => { _debugOverlay.Visible = !_debugOverlay.Visible; SettingsFile.Set("show_debug_overlay", _debugOverlay.Visible ? "true" : "false"); k.Word = $"Overlay {OnOff(_debugOverlay.Visible)}"; }, quiet: true);
+            menu.Add("Export save", _ => ExportSaveForDebug(), quiet: true);
+            menu.Add($"Voice log {OnOff(_voiceDiag)}", k =>
+            {
+                _voiceDiag = !_voiceDiag;
+                Diag.Log($"[voice-diag] {(_voiceDiag ? "ENABLED" : "disabled")} — per-turn reason codes to diag_structured.jsonl");
+                k.Word = $"Voice log {OnOff(_voiceDiag)}";
+            }, quiet: true);
+        }
+        menu.Open();
     }
 
     /// <summary>
@@ -3470,8 +3619,8 @@ public partial class Main : Node
     private (int x0, int y0, int x1, int y1) ComputeVisibleTileRect()
     {
         var viewport = _gameView!.GetViewport().GetVisibleRect().Size;
-        var topLeftScreen = new Vector2(0, PlayerCamera.UiTopMargin);
-        var bottomRightScreen = new Vector2(viewport.X, viewport.Y - PlayerCamera.UiBottomMargin);
+        var topLeftScreen = new Vector2(0, PlayerCamera.ClearTop);
+        var bottomRightScreen = new Vector2(viewport.X, viewport.Y - PlayerCamera.ClearBottom);
 
         Vector2 ToLocal(Vector2 screen) => (screen - _gameView.Position) / _gameView.Scale;
 
@@ -3694,9 +3843,7 @@ public partial class Main : Node
         btnZoomIn.CustomMinimumSize = new Vector2(36, 36);
         btnZoomIn.Pressed += () =>
         {
-            _currentZoom = System.Math.Min(_renderer.MaxZoom, _currentZoom + ZoomStep);
-            if (_gameView != null && _state != null)
-                PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer);
+            ZoomTo(_currentZoom + ZoomStep);
         };
 
         var btnZoomOut = new Button { Text = "−" };
@@ -3704,9 +3851,7 @@ public partial class Main : Node
         btnZoomOut.CustomMinimumSize = new Vector2(36, 36);
         btnZoomOut.Pressed += () =>
         {
-            _currentZoom = System.Math.Max(_renderer.MinZoom, _currentZoom - ZoomStep);
-            if (_gameView != null && _state != null)
-                PlayerCamera.Update(_gameView, _state.ControlledEntity, _currentZoom, _renderer);
+            ZoomTo(_currentZoom - ZoomStep);
         };
 
         panel.AddChild(btnZoomIn);

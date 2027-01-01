@@ -1,192 +1,97 @@
 using UnderWarden.Logic.ECS;
-using UnderWarden.Presentation.UI;
 using Godot;
 
 namespace UnderWarden.Presentation.Map;
 
 /// <summary>
-/// Controls how the camera follows the player.
-/// HardFollow — player is always centred. Map moves every step.
-/// Deadzone   — camera stays fixed while the player is within the inner safe zone;
-///              only scrolls when the player nears the viewport edge.
-/// </summary>
-public enum CameraMode { HardFollow, Deadzone }
-
-/// <summary>
-/// Player-following camera. Positions and scales GameView so the player tile
-/// stays centered in the playable viewport area — the strip between the HUD
-/// margins at the top and bottom of the screen.
+/// The camera follows whoever the player moves, every frame, on a soft spring: it starts with them and settles just after they do. It used to
+/// wait until they were three squares off and then leap there in a tenth of a second, which on a phone is the whole room jumping.
 ///
-/// Replaces the old CenterView approach, which fit the entire map into the
-/// viewport. At 40x40 that produced ~12px tiles — illegible. A fixed zoom with
-/// a following camera is the correct model for a mobile roguelike.
+/// A drag looks elsewhere (Pan) and stays there until somebody moves again. A pinch zooms (ZoomBy) and settles on the nearest half step.
+/// It moves GameView; what it holds in the middle is the clear part of the screen, between the bars (ClearTop, ClearBottom).
 /// </summary>
 public static class PlayerCamera
 {
-    // DefaultZoom is now sourced from the renderer. This constant stays for legacy call sites
-    // that don't yet pass a renderer (e.g. tests). Will be removed when all call sites migrate.
-    // Value matches TopDownRenderer.DefaultZoom (3.0f for 24px tiles at ~10 tiles wide on 720px).
     public const float DefaultZoom = 3.0f;
 
-    // Phase 1 layout margins:
-    //   Top: 90px StatusBar
-    //   Bottom: 154px QuickSlotBar + 128px MenuButtons + 51px BottomSafeArea = 333px
-    // The camera centers the player in the clear viewport strip between these two zones.
-    public const float UiTopMargin    = 90f;
-    public const float UiBottomMargin = 333f;
+    /// <summary>How much of the top and the bottom of the screen the main screen's own things cover, in screen units. The screen sets these.</summary>
+    public static float ClearTop { get; set; } = 90f;
+    public static float ClearBottom { get; set; } = 333f;
 
+    /// <summary>How hard it pulls. At 13 it trails a walk by one square.</summary>
+    private const float Pull = 13f, ZoomPull = 16f;
     /// <summary>
-    /// Active camera mode. Defaults to Deadzone — best feel for turn-based movement.
-    /// Set to HardFollow to compare side-by-side at runtime without recompiling.
+    /// It never trails by more than a square and a half, however fast the run is, or an exploring Sasha would run along the edge of the glass and
+    /// see nothing of what lies ahead. Beyond that it is towed along, as on a rope.
     /// </summary>
-    public static CameraMode ActiveMode { get; set; } = CameraMode.Deadzone;
+    private const float Rope = 48f;
 
-    // Stored so we can Kill() before creating the next one.
-    // Godot 4 tweens are not auto-freed on completion — must kill explicitly.
-    private static Tween? _lastCameraTween;
+    /// <summary>For the art test rooms alone: they are framed on a square's corner, as every picture they are judged beside was.</summary>
+    public static Vector2 Aside { get; set; }
 
-    /// <summary>
-    /// Cancel any in-flight camera tween without repositioning the camera.
-    /// Call this when the user starts a drag so the tween doesn't fight their input.
-    /// </summary>
-    public static void CancelTween()
+    private static Vector2 _at, _speed, _pan;
+    private static float _zoom = DefaultZoom, _zoomSpeed;
+    private static Vector2 _panFrom;
+    private static Vector2 _was;
+    /// <summary>After a leap the rope is as long as the leap, and shortens as the picture comes near.</summary>
+    private static float _rope = Rope;
+
+    /// <summary>The finger is looking elsewhere.</summary>
+    public static bool Panned => _pan != Vector2.Zero;
+
+    /// <summary>Be there now: a new floor, a spirit thrown back into its body.</summary>
+    public static void Update(Node2D gameView, Entity player, float zoom = DefaultZoom, IMapRenderer? renderer = null)
+        => Snap(gameView, (renderer ?? new TopDownRenderer()).GridToScreenCenter(player.X, player.Y), zoom);
+
+    public static void Snap(Node2D gameView, Vector2 focus, float zoom)
     {
-        if (_lastCameraTween == null) return;
-        _lastCameraTween.Kill();
-        TweenTracker.Killed();
-        _lastCameraTween = null;
+        (_at, _speed, _pan, _zoom, _zoomSpeed) = (focus, Vector2.Zero, Vector2.Zero, zoom, 0);
+        (_was, _rope) = (focus, Rope);
+        Place(gameView);
     }
 
-    /// <summary>
-    /// Position and scale GameView so the player is centered in the available
-    /// viewport area (accounting for HUD margins above and below).
-    /// Instant snap — correct for floor loads and initial setup.
-    /// Always hard-follows regardless of ActiveMode; floor transitions should
-    /// always snap directly to the player position.
-    /// </summary>
-    public static void Update(Node2D gameView, Entity player, float zoom = DefaultZoom,
-        IMapRenderer? renderer = null)
+    /// <summary>Called every frame. `focus` is where the picture is now, in GameView's own space; `zoom` is where the zoom is going.</summary>
+    public static void Follow(Node2D gameView, double delta, Vector2 focus, float zoom)
     {
-        // Kill any in-flight camera tween from the previous floor before snapping.
-        // Without this, the stale tween overrides the position we set here and the
-        // new floor appears grey (camera is animating to the old floor's position).
-        if (_lastCameraTween != null) { _lastCameraTween.Kill(); TweenTracker.Killed(); _lastCameraTween = null; }
-
-        var viewport = gameView.GetViewport().GetVisibleRect().Size;
-        var r = renderer ?? (IMapRenderer)new TopDownRenderer();
-        var playerScreen = r.GridToScreen(player.X, player.Y);
-
-        float availableH = viewport.Y - UiTopMargin - UiBottomMargin;
-        float centerY = UiTopMargin + availableH / 2f;
-
-        gameView.Scale = new Vector2(zoom, zoom);
-        gameView.Position = new Vector2(
-            viewport.X / 2f - playerScreen.X * zoom,
-            centerY - playerScreen.Y * zoom
-        );
+        // In steps of a frame at 120, so that a dropped frame doesn't throw the spring.
+        int n = Mathf.Clamp(Mathf.CeilToInt((float)delta * 120), 1, 12);
+        float d = Mathf.Min((float)delta, 0.1f) / n;
+        // Several squares in one frame are a leap or somebody else in the middle, and not a run.
+        if (_was.DistanceTo(focus) > 80) (_was, _rope) = (focus, float.MaxValue);
+        for (int i = 0; i < n; i++)
+        {
+            var before = _at;
+            var to = _was.Lerp(focus, (i + 1f) / n);
+            _speed += (Pull * Pull * (to - _at) - 2 * Pull * _speed) * d;
+            _at += _speed * d;
+            float far = to.DistanceTo(_at);
+            _rope = Mathf.Max(Rope, Mathf.Min(_rope, far));
+            if (far > _rope) (_at, _speed) = (to + (_at - to) * (_rope / far), (to + (_at - to) * (_rope / far) - before) / d);
+            _zoomSpeed += (ZoomPull * ZoomPull * (zoom - _zoom) - 2 * ZoomPull * _zoomSpeed) * d;
+            _zoom += _zoomSpeed * d;
+        }
+        _was = focus;
+        if ((focus - _at).LengthSquared() < .01f && _speed.LengthSquared() < 1) (_at, _speed) = (focus, Vector2.Zero);
+        if (Mathf.Abs(zoom - _zoom) < .002f) (_zoom, _zoomSpeed) = (zoom, 0);
+        Place(gameView);
     }
 
-    /// <summary>
-    /// Smoothly animate GameView to the player's new position using a Tween.
-    /// Use this for per-turn movement. Dispatches to the active camera mode:
-    ///   Deadzone   — only scrolls when the player leaves the inner safe zone.
-    ///   HardFollow — always re-centres on the player.
-    /// animRoot is the Node that owns the Tween (typically Main).
-    /// duration: seconds for the camera to reach target position.
-    /// </summary>
-    public static void AnimateTo(Node2D gameView, Entity player, Node animRoot,
-        float duration = 0.12f, float zoom = DefaultZoom, IMapRenderer? renderer = null)
+    /// <summary>Somebody moved: come back from wherever the finger was looking, from there and not in a jump.</summary>
+    public static void Return() { if (Panned) _rope = float.MaxValue; _at += _pan; _pan = Vector2.Zero; }
+
+    public static void BeginPan() => _panFrom = _pan;
+    public static void Pan(Node2D gameView, Vector2 fingerMoved) { _pan = _panFrom - fingerMoved / _zoom; Place(gameView); }
+
+    /// <summary>Two fingers: the zoom goes with them at once.</summary>
+    public static void HoldZoom(float zoom) => (_zoom, _zoomSpeed) = (zoom, 0);
+
+    private static void Place(Node2D gameView)
     {
-        var r = renderer ?? (IMapRenderer)new TopDownRenderer();
-        if (ActiveMode == CameraMode.Deadzone)
-            AnimateToDeadzone(gameView, player, animRoot, duration, zoom, r);
-        else
-            AnimateToHardFollow(gameView, player, animRoot, duration, zoom, r);
-    }
-
-    // -------------------------------------------------------------------------
-    // Private implementations
-    // -------------------------------------------------------------------------
-
-    /// <summary>
-    /// Hard-follow: always re-centre on the player. Map moves every step.
-    /// Extracted from the original AnimateTo so it can serve as both the
-    /// HardFollow mode and the internal reference implementation.
-    /// </summary>
-    private static void AnimateToHardFollow(Node2D gameView, Entity player, Node animRoot,
-        float duration, float zoom, IMapRenderer renderer)
-    {
-        var viewport = gameView.GetViewport().GetVisibleRect().Size;
-        var playerScreen = renderer.GridToScreen(player.X, player.Y);
-
-        float availableH = viewport.Y - UiTopMargin - UiBottomMargin;
-        float centerY = UiTopMargin + availableH / 2f;
-
-        var targetPos = new Vector2(
-            viewport.X / 2f - playerScreen.X * zoom,
-            centerY - playerScreen.Y * zoom
-        );
-
-        // Scale is fixed — only position animates
-        gameView.Scale = new Vector2(zoom, zoom);
-
-        if (_lastCameraTween != null) { _lastCameraTween.Kill(); TweenTracker.Killed(); }
-        var tween = animRoot.CreateTween();
-        _lastCameraTween = tween;
-        TweenTracker.Created();
-        tween.TweenProperty(gameView, "position", targetPos, duration)
-             .SetEase(Tween.EaseType.Out)
-             .SetTrans(Tween.TransitionType.Quad);
-    }
-
-    /// <summary>
-    /// Deadzone / edge-scroll: camera stays fixed while the player is inside the
-    /// inner safe zone (the central deadzoneRatio fraction of the usable viewport).
-    /// Only re-centres when the player walks outside that zone.
-    ///
-    /// deadzoneRatio = 0.30 means 30% inset from each edge → inner 40% is safe.
-    /// Larger ratio = less scrolling; smaller ratio = closer to hard-follow.
-    /// </summary>
-    private static void AnimateToDeadzone(Node2D gameView, Entity player, Node animRoot,
-        float duration, float zoom, IMapRenderer renderer, float deadzoneRatio = 0.30f)
-    {
-        var viewport = gameView.GetViewport().GetVisibleRect().Size;
-        var playerScreen = renderer.GridToScreen(player.X, player.Y);
-
-        // Compute where the player currently appears on screen.
-        // GameView is positioned so that: screenPos = gameView.Position + worldPos * zoom
-        var playerOnScreen = gameView.Position + playerScreen * zoom;
-
-        // Deadzone bounds — inset from each edge by deadzoneRatio of the usable area.
-        float deadzoneX = viewport.X * deadzoneRatio;
-        float deadzoneY = (viewport.Y - UiTopMargin - UiBottomMargin) * deadzoneRatio;
-
-        float minX = deadzoneX;
-        float maxX = viewport.X - deadzoneX;
-        float minY = UiTopMargin + deadzoneY;
-        float maxY = viewport.Y - UiBottomMargin - deadzoneY;
-
-        bool outsideDeadzone = playerOnScreen.X < minX || playerOnScreen.X > maxX
-                            || playerOnScreen.Y < minY || playerOnScreen.Y > maxY;
-
-        // Player still in the safe zone — no scroll needed this turn.
-        if (!outsideDeadzone) return;
-
-        // Re-centre on the player.
-        float availableH = viewport.Y - UiTopMargin - UiBottomMargin;
-        float centerY = UiTopMargin + availableH / 2f;
-        var targetPos = new Vector2(
-            viewport.X / 2f - playerScreen.X * zoom,
-            centerY - playerScreen.Y * zoom
-        );
-
-        gameView.Scale = new Vector2(zoom, zoom);
-        if (_lastCameraTween != null) { _lastCameraTween.Kill(); TweenTracker.Killed(); }
-        var tween = animRoot.CreateTween();
-        _lastCameraTween = tween;
-        TweenTracker.Created();
-        tween.TweenProperty(gameView, "position", targetPos, duration)
-             .SetEase(Tween.EaseType.Out)
-             .SetTrans(Tween.TransitionType.Quad);
+        var screen = gameView.GetViewport().GetVisibleRect().Size;
+        var middle = new Vector2(screen.X / 2f, ClearTop + (screen.Y - ClearTop - ClearBottom) / 2f);
+        gameView.Scale = new Vector2(_zoom, _zoom);
+        // Whole pixels, or the floor's fine lines shimmer while it moves.
+        var to = middle - (_at + _pan + Aside) * _zoom;
+        gameView.Position = Aside == Vector2.Zero ? to.Round() : to;
     }
 }

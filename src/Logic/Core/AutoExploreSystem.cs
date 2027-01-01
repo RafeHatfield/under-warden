@@ -212,6 +212,24 @@ public static class AutoExploreSystem
         return true;
     }
 
+    /// <summary>
+    /// Where the thing is that the walk has just stopped for: the monster, the item or the feature that wasn't known when it began. Null if it stopped
+    /// for another reason. For the screen, so that it can point at what the words only name.
+    /// </summary>
+    public static (int X, int Y)? StoppedAt(GameState state)
+    {
+        if (state.Player.Get<AutoExploreState>() is not { } ae) return null;
+        bool Near(int x, int y) => state.Map.IsVisible(x, y) && state.Player.ChebyshevDistanceTo(x, y) <= AlertRadius;
+        foreach (var m in state.AliveMonsters)
+            if (Near(m.X, m.Y) && !ae.KnownMonsterIds.Contains(m.Id)) return (m.X, m.Y);
+        foreach (var item in state.FloorItems)
+            if (Near(item.X, item.Y) && IsInterestingItem(item) && !ae.KnownItemIds.Contains(item.Id)) return (item.X, item.Y);
+        foreach (var f in state.Features)
+            if (Near(f.X, f.Y) && !ae.KnownFeatureIds.Contains(f.Id)
+                && (f.Get<ChestComponent>() is { IsOpen: false } || f.Get<SignpostComponent>() != null || f.Get<MuralComponent>() != null)) return (f.X, f.Y);
+        return null;
+    }
+
     public static void Stop(AutoExploreState ae, string reason)
     {
         ae.IsActive = false;

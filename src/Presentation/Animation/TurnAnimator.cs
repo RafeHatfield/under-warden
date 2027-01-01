@@ -1,3 +1,4 @@
+using UnderWarden.Logic.Content;
 using UnderWarden.Logic.Core;
 using UnderWarden.Presentation.Entities;
 using UnderWarden.Presentation.Map;
@@ -7,14 +8,8 @@ using Godot;
 namespace UnderWarden.Presentation.Animation;
 
 /// <summary>
-/// Plays turn events as sequential animations.
-/// Each event animates in order: move tweens, attack bumps, damage numbers, death fades.
-/// Fires AnimationComplete when the full sequence is done.
-///
-/// Completion detection uses polling (CheckComplete called from GameController._Process)
-/// instead of TweenCallback + Callable.From(delegate). The delegate pattern creates a
-/// GCHandle on a non-GodotObject instance method that Godot 4.6 C# doesn't reliably
-/// release — causing catastrophic memory growth during combat.
+/// Shows a turn: steps, blows, deaths, spells. TurnTiming says when each begins; this moves the sprites.
+/// Fires Beat when a thing counts, and AnimationComplete when the player may act again.
 /// </summary>
 public sealed class TurnAnimator
 {
@@ -29,24 +24,49 @@ public sealed class TurnAnimator
     }
     private float _speedMultiplier = 1.0f;
 
-    // Base durations — scaled by SpeedMultiplier at animation time.
-    private float MoveDur => 0.15f * _speedMultiplier;
-    private float AttackBumpDur => 0.08f * _speedMultiplier;
-    private float AttackReturnDur => 0.08f * _speedMultiplier;
-    private float DeathFadeDur => 0.3f * _speedMultiplier;
-
     private readonly Node _root;
     private readonly EntitySpriteManager _entitySprites;
     private readonly IMapRenderer _renderer;
     private VfxOverlay? _vfxOverlay;
     private bool _playing;
-    // Stored so we can Kill() the previous tween before creating the next one.
+
+    // The turn being shown: what happens when (TurnTiming), how far we are, and which parts have begun.
+    private TurnTiming.Score _score;
+    private readonly List<Clip> _clips = new();
+    private int _next;
+    private float _clock, _left;
+
+    // A spell or a throw draws itself with a tween of its own. The clock waits for it.
     private Tween? _activeTween;
-    // Tracks whether any TweenProperty calls were actually made during PlayTurn.
-    // If all sprites are null, no tweeners are appended and the tween would hang forever.
     private bool _tweenHasSteps;
 
+    /// <summary>One thing on the move. `Show` gets 0 to 1.</summary>
+    private sealed record Clip(float Start, float Length, float Beat, TurnEvent Event, Action<float>? Show) { public bool Beaten; }
+
+    // Whoever is lunging, and where they stand meanwhile. The camera and the lamp stay with that.
+    private readonly Dictionary<int, Vector2> _lunging = new();
+
+    public Vector2? StandOf(int id) => _lunging.TryGetValue(id, out var home) ? home : null;
+
+    // The dead fade by themselves: the player may already act again.
+    private readonly List<(int Id, float Age, Color From)> _fading = new();
+
+    /// <summary>Another step of the same walk follows or went before, so steps run on at one speed and don't slow down at every square.</summary>
+    public bool Flowing { get; set; }
+
+    /// <summary>Whom the player is. Sasha's own death is waited for.</summary>
+    public int PlayerId { get; set; }
+
     public event Action? AnimationComplete;
+
+    /// <summary>The moment a thing counts: the blow lands, the potion is down. Numbers, bars and lines go by this.</summary>
+    public event Action<TurnEvent>? Beat;
+
+    /// <summary>A dead one has faded: what is left of it may show.</summary>
+    public event Action<int>? Faded;
+
+    /// <summary>A spell or a thrown thing has arrived.</summary>
+    public event Action? Landed;
 
     public TurnAnimator(Node root, EntitySpriteManager entitySprites, IMapRenderer renderer,
         VfxOverlay? vfxOverlay = null)
@@ -61,120 +81,222 @@ public sealed class TurnAnimator
     public void SetVfxOverlay(VfxOverlay? overlay) => _vfxOverlay = overlay;
 
     /// <summary>
-    /// Poll from GameController._Process every frame. When the active tween has
-    /// finished (IsRunning() returns false), fire AnimationComplete.
-    /// No Callable.From, no GCHandle, no delegate — just a bool check per frame.
+    /// Called every frame by GameController. The turn is played from a clock of our own and not from an engine tween, for three reasons: a
+    /// tween throws away what is left of the frame it ends in, so a walk of many steps stumbled at every square; it can only do one thing
+    /// after another; and it can't say when a blow lands without a callback, which Godot's C# leaks.
     /// </summary>
-    public void CheckComplete()
+    public void Advance(double delta)
     {
-        if (!_playing || _activeTween == null) return;
-        if (_activeTween.IsRunning()) return;
+        FadeTheDead((float)delta);
+        if (!_playing) return;
 
-        Diag.Log("TurnAnimator: tween finished, firing AnimationComplete");
-        _activeTween.Kill();
-        TweenTracker.Killed();
-        _activeTween = null;
+        if (_activeTween != null)
+        {
+            if (_activeTween.IsRunning()) return;
+            DropTween();
+            Arrive();
+            Landed?.Invoke();
+        }
+        _clock += (float)delta;
+        Play();
+    }
+
+    // What is in the air. It tells when it has arrived: no number jumps off someone before the dagger is there.
+    private TurnEvent? _arriving;
+
+    private void Arrive()
+    {
+        if (_arriving is not { } e) return;
+        _arriving = null;
+        Beat?.Invoke(e);
+    }
+
+    private void Play()
+    {
+        while (_next < _clips.Count && _clips[_next].Start <= _clock)
+        {
+            var clip = _clips[_next++];
+            if (clip.Show == null && _score.Events[_next - 1].Holds && StartTween(clip.Event)) { _clock = clip.Start; clip.Beaten = true; _arriving = clip.Event; return; }
+        }
+        for (int i = 0; i < _next; i++)
+        {
+            var clip = _clips[i];
+            if (_clock >= clip.Beat && !clip.Beaten) { clip.Beaten = true; Beat?.Invoke(clip.Event); }
+            clip.Show?.Invoke(clip.Length <= 0 ? 1 : Mathf.Clamp((_clock - clip.Start) / clip.Length, 0, 1));
+        }
+        if (_next < _clips.Count || _clock < _score.Total) return;
+
+        _left = Mathf.Min(_clock - _score.Total, 0.05f);
         _playing = false;
+        _lunging.Clear();
         AnimationComplete?.Invoke();
+        _left = 0;
     }
 
     /// <summary>
-    /// Play all events from a turn result in sequence.
-    /// If no animatable events, completes immediately without allocating a Tween.
+    /// Show a turn. Completes at once if nothing in it moves. A turn that begins in the frame another one ended in takes over what was left
+    /// of that frame, so many steps make one even walk.
     /// </summary>
     public void PlayTurn(TurnResult result)
     {
         if (_playing) return;
-
-        // First pass: check whether there is anything to animate.
-        bool hasAnimatable = false;
-        foreach (var evt in result.Events)
-        {
-            if (evt is MoveEvent or AttackEvent or HealEvent or DeathEvent or ThrowEvent
-                or SpellEvent or StatusAppliedEvent)
-            {
-                hasAnimatable = true;
-                break;
-            }
-        }
-
-        if (!hasAnimatable)
-        {
-            AnimationComplete?.Invoke();
-            return;
-        }
-
+        _score = TurnTiming.Of(result.Events, PlayerId, _speedMultiplier);
+        _clips.Clear();
+        foreach (var t in _score.Events) _clips.Add(new(t.Start, t.Length, t.Beat, t.Event, t.Holds ? null : ShowOf(t.Event)));
+        _next = 0;
+        _clock = _left;
+        _left = 0;
         _playing = true;
-
-        Diag.Log($"TurnAnimator.PlayTurn: creating tween for {result.Events.Count} events");
-        if (_activeTween != null) { _activeTween.Kill(); TweenTracker.Killed(); }
-        var tween = _root.CreateTween();
-        _activeTween = tween;
-        TweenTracker.Created();
-        tween.SetParallel(false);
-
-        _tweenHasSteps = false;
-        foreach (var evt in result.Events)
-        {
-            if (evt is MoveEvent or AttackEvent or HealEvent or DeathEvent or ThrowEvent
-                or SpellEvent or StatusAppliedEvent)
-                AppendEventAnimation(tween, evt);
-        }
-
-        // If all sprites were null (e.g., during floor transitions), no TweenProperty
-        // calls were made and the tween has zero tweeners. An empty tween never finishes
-        // and Godot logs "started with no Tweeners". Kill it and complete immediately.
-        if (!_tweenHasSteps)
-        {
-            Diag.Log("TurnAnimator: tween has no tweeners, completing immediately");
-            tween.Kill();
-            TweenTracker.Killed();
-            _activeTween = null;
-            _playing = false;
-            AnimationComplete?.Invoke();
-            return;
-        }
-
-        // No TweenCallback — completion detected by CheckComplete() polling.
+        Play();
     }
 
-    private void AppendEventAnimation(Tween tween, TurnEvent evt)
+    private Action<float>? ShowOf(TurnEvent evt)
     {
         switch (evt)
         {
-            case MoveEvent move:
-                AnimateMove(tween, move);
-                break;
-
-            case AttackEvent attack:
-                AnimateAttack(tween, attack);
-                break;
-
-            case HealEvent:
-                tween.TweenInterval(0.1f * _speedMultiplier);
-                _tweenHasSteps = true;
-                break;
-
-            case DeathEvent death:
-                AnimateDeath(tween, death);
-                break;
-
-            case ThrowEvent throwEvt:
-                AnimateThrow(tween, throwEvt);
-                break;
-
-            case SpellEvent spell:
-                AnimateSpell(tween, spell);
-                break;
-
-            case StatusAppliedEvent status:
-                AnimateStatusApplied(tween, status);
-                break;
+            case MoveEvent move:     return ShowMove(move);
+            case AttackEvent attack: return ShowAttack(attack);
+            case DeathEvent death:   return ShowDeath(death);
+            default:                 return null;
         }
+    }
+
+    private Action<float>? ShowMove(MoveEvent move)
+    {
+        if (_entitySprites.GetSprite(move.ActorId) is not { } sprite) return null;
+        var from = _renderer.GridToScreenCenter(move.FromX, move.FromY);
+        var to = _renderer.GridToScreenCenter(move.ToX, move.ToY);
+        bool begun = false, flowing = Flowing;
+        return t =>
+        {
+            if (!GodotObject.IsInstanceValid(sprite)) return;
+            if (!begun)
+            {
+                begun = true;
+                _entitySprites.HeroSteps(move.ActorId);
+                // In front of the square it leaves and of the one it goes to, for the whole step. Going up, the square it leaves is the nearer
+                // one: with the far square's depth from the start, the floor it still stands on would cover its legs. UpdatePositions settles it.
+                sprite.ZIndex = Mathf.Max(sprite.ZIndex, _renderer.GetEntitySortOrder(move.ToX, move.ToY));
+            }
+            sprite.Position = from.Lerp(to, flowing ? t : Mathf.Sin(t * Mathf.Pi / 2));
+        };
+    }
+
+    private Action<float>? ShowAttack(AttackEvent attack)
+    {
+        if (_entitySprites.GetSprite(attack.ActorId) is not { } sprite) return null;
+        var target = _entitySprites.GetSprite(attack.TargetId);
+        Vector2 home = default, way = default;
+        Color was = Colors.White;
+        bool begun = false;
+        const float lands = TurnTiming.Out / TurnTiming.Blow;
+        return t =>
+        {
+            if (!GodotObject.IsInstanceValid(sprite)) return;
+            var hurt = target != null && GodotObject.IsInstanceValid(target) ? target : null;
+            if (!begun)
+            {
+                begun = true;
+                home = _lunging[attack.ActorId] = sprite.Position;
+                if (hurt != null) { way = (hurt.Position - home).Normalized() * 10f; was = Settled(hurt.Modulate); }
+                _entitySprites.HeroLunges(attack.ActorId, hurt?.Position);
+            }
+            if (t >= 1) _lunging.Remove(attack.ActorId);
+            if (!attack.Hit)
+            {
+                // A miss: one leans in, and the other sways out of the way.
+                float sway = Mathf.Sin(t * Mathf.Pi);
+                sprite.Position = home + way * 0.5f * sway;
+                return;
+            }
+            float reach = t < lands ? Mathf.Sin(t / lands * Mathf.Pi / 2) : 1 - (t - lands) / (1 - lands);
+            sprite.Position = home + way * reach;
+            if (hurt == null) return;
+            float glow = t < lands ? 0 : 1 - (t - lands) / (1 - lands);
+            var red = attack.IsCritical ? new Color(3f, 0.1f, 0.1f) : new Color(2, 0.3f, 0.3f);
+            hurt.Modulate = was.Lerp(red, glow);
+        };
+    }
+
+    /// <summary>What a sprite's tint is when no blow is lighting it up.</summary>
+    private static Color Settled(Color c) => c.R > 1.01f ? Colors.White : c;
+
+    private Action<float>? ShowDeath(DeathEvent death)
+    {
+        if (_entitySprites.GetSprite(death.ActorId) is not { } sprite) return null;
+        bool begun = false;
+        return _ =>
+        {
+            if (begun) return;
+            begun = true;
+            if (GodotObject.IsInstanceValid(sprite)) _fading.Add((death.ActorId, 0, sprite.Modulate));
+        };
+    }
+
+    private void FadeTheDead(float delta)
+    {
+        for (int i = _fading.Count - 1; i >= 0; i--)
+        {
+            var (id, age, from) = _fading[i];
+            age += delta;
+            var sprite = _entitySprites.GetSprite(id);
+            if (sprite == null || age >= TurnTiming.Fade)
+            {
+                _fading.RemoveAt(i);
+                _entitySprites.RemoveEntity(id);
+                Faded?.Invoke(id);
+                continue;
+            }
+            float t = age / TurnTiming.Fade;
+            var c = from.Lerp(Colors.White, Mathf.Min(1, t * 3));
+            sprite.Modulate = new Color(c.R, c.G, c.B, 1 - t * t);
+            _fading[i] = (id, age, from);
+        }
+    }
+
+    /// <summary>Still being shown as dying.</summary>
+    public bool IsFading(int id) => _fading.Exists(f => f.Id == id);
+
+    // ── what only an engine tween can draw: spells and throws ───────────────────
+
+    private bool StartTween(TurnEvent evt)
+    {
+        var tween = _root.CreateTween();
+        TweenTracker.Created();
+        tween.SetParallel(false);
+        _tweenHasSteps = false;
+        switch (evt)
+        {
+            case SpellEvent spell:          AnimateSpell(tween, spell); break;
+            case ThrowEvent thrown:         AnimateThrow(tween, thrown); break;
+        }
+        _activeTween = tween;
+        if (_tweenHasSteps) return true;
+        // An empty tween never finishes.
+        DropTween();
+        return false;
+    }
+
+    private void DropTween()
+    {
+        _activeTween?.Kill();
+        TweenTracker.Killed();
+        _activeTween = null;
+    }
+
+    private void Fly(Tween tween, Vector2 from, Vector2 to, bool glass, Action? landed = null)
+    {
+        if (_vfxOverlay == null || Thrown is not { } picture) return;
+        _vfxOverlay.AppendThrow(tween, picture, from, to, (.12f + .035f * from.DistanceTo(to) / _renderer.TileWidth) * _speedMultiplier, glass, () => { landed?.Invoke(); Arrive(); });
+        _tweenHasSteps = true;
+        Thrown = null;
     }
 
     private void AnimateSpell(Tween tween, SpellEvent spell)
     {
+        if (spell.SpellId.StartsWith("throw_") && _entitySprites.GetSprite(spell.ActorId) is { } thrower && _entitySprites.GetSprite(spell.TargetId ?? -1) is { } hit)
+            Fly(tween, thrower.Position, hit.Position, glass: true);
+
         var config = GetSpellVfxConfig(spell.SpellId);
         if (config == null || _vfxOverlay == null)
         {
@@ -271,17 +393,6 @@ public sealed class TurnAnimator
         }
     }
 
-    private void AnimateStatusApplied(Tween tween, StatusAppliedEvent status)
-    {
-        if (_vfxOverlay == null) return;
-        var sprite = _entitySprites.GetSprite(status.TargetId);
-        if (sprite == null) return;
-
-        _tweenHasSteps = true;
-        var (glyph, color) = GetStatusGlyph(status.EffectName);
-        _vfxOverlay.AppendStatusIndicator(tween, sprite.Position, glyph, color, 0.2f * _speedMultiplier);
-    }
-
     // ──────────────────────────────────────────────────────────────────────────
     // VFX configuration — maps SpellId to visual parameters
     // ──────────────────────────────────────────────────────────────────────────
@@ -355,159 +466,25 @@ public sealed class TurnAnimator
         _ => null,
     };
 
-    private static (string Glyph, Color Color) GetStatusGlyph(string effectName) => effectName switch
-    {
-        "slowed"                    => ("~", Colors.Cyan),
-        "poisoned" or "plague"      => ("*", Colors.Green),
-        "regeneration"              => ("+", new Color(0.3f, 1f, 0.3f)),
-        "sleep" or "sleeping"       => ("z", Colors.Gray),
-        "confused" or "disoriented" => ("?", Colors.Purple),
-        "blinded"                   => ("-", Colors.DarkGray),
-        _                           => ("!", Colors.White),
-    };
+    /// <summary>The picture of what is being thrown this turn, and where to find what lies on the floor.</summary>
+    public Texture2D? Thrown { get; set; }
+    public Func<int, Sprite2D?> LyingItem { get; set; } = _ => null;
 
-    private void AnimateMove(Tween tween, MoveEvent move)
-    {
-        var sprite = _entitySprites.GetSprite(move.ActorId);
-        if (sprite == null) return;
-        _tweenHasSteps = true;
-        _entitySprites.HeroSteps(move.ActorId);
-
-        // In front of the square it leaves and of the one it goes to, for the whole step. Going up, the square it leaves is the nearer
-        // one: with the far square's depth from the start, the floor it still stands on would cover its legs. UpdatePositions settles it.
-        sprite.ZIndex = Mathf.Max(sprite.ZIndex, _renderer.GetEntitySortOrder(move.ToX, move.ToY));
-
-        var targetPos = _renderer.GridToScreenCenter(move.ToX, move.ToY);
-        tween.TweenProperty(sprite, "position", targetPos, MoveDur)
-             .SetEase(Tween.EaseType.Out)
-             .SetTrans(Tween.TransitionType.Quad);
-    }
-
-    private void AnimateAttack(Tween tween, AttackEvent attack)
-    {
-        var sprite = _entitySprites.GetSprite(attack.ActorId);
-        var targetSprite = _entitySprites.GetSprite(attack.TargetId);
-        if (sprite == null) return;
-        _tweenHasSteps = true;
-        _entitySprites.HeroLunges(attack.ActorId, targetSprite?.Position);
-
-        if (!attack.Hit)
-        {
-            // Miss — brief shake
-            var origPos = sprite.Position;
-            tween.TweenProperty(sprite, "position", origPos + new Vector2(4, -2), AttackBumpDur * 0.5f);
-            tween.TweenProperty(sprite, "position", origPos, AttackBumpDur * 0.5f);
-            return;
-        }
-
-        // Bump toward target
-        Vector2 bumpDir = Vector2.Zero;
-        if (targetSprite != null)
-            bumpDir = (targetSprite.Position - sprite.Position).Normalized() * 8f;
-
-        var startPos = sprite.Position;
-        var bumpPos = startPos + bumpDir;
-
-        // Step 1: bump forward
-        tween.TweenProperty(sprite, "position", bumpPos, AttackBumpDur)
-             .SetEase(Tween.EaseType.Out);
-
-        // Step 2: return to start + flash target red (in parallel)
-        tween.TweenProperty(sprite, "position", startPos, AttackReturnDur)
-             .SetEase(Tween.EaseType.In);
-
-        if (targetSprite != null)
-        {
-            if (attack.IsCritical)
-            {
-                // Brighter flash + brief scale pop for crits.
-                tween.Parallel().TweenProperty(targetSprite, "modulate", new Color(3f, 0.1f, 0.1f), 0.2f * _speedMultiplier);
-                tween.Parallel().TweenProperty(targetSprite, "scale", new Vector2(1.15f, 1.15f), 0.1f * _speedMultiplier);
-                tween.TweenProperty(targetSprite, "modulate", Colors.White, 0.1f * _speedMultiplier);
-                tween.Parallel().TweenProperty(targetSprite, "scale", Vector2.One, 0.1f * _speedMultiplier);
-            }
-            else
-            {
-                // Standard hit flash.
-                tween.Parallel().TweenProperty(targetSprite, "modulate", new Color(2, 0.3f, 0.3f), AttackReturnDur);
-                // Step 3: reset modulate back to white (sequential, after the return).
-                tween.TweenProperty(targetSprite, "modulate", Colors.White, AttackReturnDur * 0.5f);
-            }
-        }
-    }
-
-    private void AnimateDeath(Tween tween, DeathEvent death)
-    {
-        var sprite = _entitySprites.GetSprite(death.ActorId);
-        if (sprite == null) return;
-        _tweenHasSteps = true;
-
-        tween.TweenProperty(sprite, "modulate:a", 0.0f, DeathFadeDur)
-             .SetEase(Tween.EaseType.In);
-    }
-
-    /// <summary>
-    /// Animate a throw. Creates a temporary projectile label that travels from the thrower
-    /// to the landing tile at PoC timing (50ms per tile).
-    ///
-    /// Projectile character by type:
-    ///   Weapon → "/" (blade tumbling)
-    ///   Potion → "*" (shatter on impact)
-    ///   Junk   → "o" (generic object)
-    ///
-    /// The label is added to the animation root (scene-relative) and freed when the tween
-    /// finishes its travel step. Impact flash follows for potion hits.
-    /// </summary>
+    /// <summary>The thing itself flies over. A potion bursts where it lands.</summary>
     private void AnimateThrow(Tween tween, ThrowEvent throwEvt)
     {
         var actorSprite = _entitySprites.GetSprite(throwEvt.ActorId);
         if (actorSprite == null) return;
 
-        // Determine projectile glyph
-        string glyph = throwEvt.ResultType switch
+        // A potion that hit has flown already, with its spell.
+        if (Thrown != null)
         {
-            ThrowResultType.WeaponHit  or ThrowResultType.WeaponMiss  => "/",
-            ThrowResultType.PotionShatter => "*",
-            _ => "o",
-        };
-
-        // Timing: 50ms per tile (PoC reference), scaled by SpeedMultiplier
-        var fromScreen = _renderer.GridToScreenCenter(throwEvt.ActorX, throwEvt.ActorY);
-        var toScreen   = _renderer.GridToScreenCenter(throwEvt.LandX, throwEvt.LandY);
-
-        // Approximate tile distance for timing
-        int tileDist = Math.Max(1,
-            Math.Abs(throwEvt.LandX - throwEvt.ActorX) + Math.Abs(throwEvt.LandY - throwEvt.ActorY));
-        float travelDur = 0.05f * tileDist * _speedMultiplier;
-
-        // Create projectile label in scene tree
-        var projectile = new Label
-        {
-            Text = glyph,
-            Position = fromScreen,
-            ZIndex = 10,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        _root.AddChild(projectile);
-
-        // Animate travel — InOut with linear transition = constant speed (PoC 50ms/tile)
-        tween.TweenProperty(projectile, "position", toScreen, travelDur)
-             .SetEase(Tween.EaseType.InOut)
-             .SetTrans(Tween.TransitionType.Linear);
-        _tweenHasSteps = true;
-
-        // Free projectile after travel
-        tween.TweenCallback(Callable.From(() => projectile.SafeFree()));
-
-        // Impact flash for potion hit
-        if (throwEvt.ResultType == ThrowResultType.PotionShatter && throwEvt.Hit)
-        {
-            var targetSprite = _entitySprites.GetSprite(throwEvt.TargetEntityId ?? -1);
-            if (targetSprite != null)
-            {
-                tween.TweenProperty(targetSprite, "modulate", new Color(0.2f, 0.6f, 2.0f), 0.08f * _speedMultiplier);
-                tween.TweenProperty(targetSprite, "modulate", Colors.White, 0.08f * _speedMultiplier);
-            }
+            // What lies there afterwards is on the floor already, by the rules. It shows when it has landed.
+            var lying = throwEvt.ItemLandsOnGround ? LyingItem(throwEvt.ItemId) : null;
+            bool shows = lying?.Visible == true;
+            if (shows) lying!.Visible = false;
+            Fly(tween, _renderer.GridToScreenCenter(throwEvt.ActorX, throwEvt.ActorY), _renderer.GridToScreenCenter(throwEvt.LandX, throwEvt.LandY),
+                throwEvt.ResultType == ThrowResultType.PotionShatter, () => { if (shows && GodotObject.IsInstanceValid(lying)) lying!.Visible = true; });
         }
     }
 }

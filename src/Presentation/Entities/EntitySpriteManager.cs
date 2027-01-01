@@ -111,7 +111,7 @@ public sealed class EntitySpriteManager
     {
         foreach (var monster in state.Monsters)
         {
-            if (!_sprites.TryGetValue(monster.Id, out var sprite)) continue;
+            if (!_sprites.TryGetValue(monster.Id, out var sprite) || monster.Get<Fighter>()?.IsAlive != true) continue;      // the dying fade by themselves
             sprite.Modulate = ChooseStatusTint(monster);
         }
     }
@@ -153,6 +153,29 @@ public sealed class EntitySpriteManager
             _positions.Remove(entityId);
         }
     }
+
+    /// <summary>Take away the picture of everyone who died without it being shown, somewhere out of sight. `falling` are still being shown.</summary>
+    public void RemoveTheDead(GameState state, Func<int, bool> falling)
+    {
+        foreach (var m in state.Monsters)
+            if (_sprites.ContainsKey(m.Id) && m.Get<Fighter>()?.IsAlive != true && !falling(m.Id)) RemoveEntity(m.Id);
+    }
+
+    /// <summary>
+    /// The square a tap means. A figure is taller than its square, so its head is drawn over the square behind. A tap on that head means the one it
+    /// belongs to and not the floor behind it, unless someone stands there too.
+    /// </summary>
+    public (int X, int Y) SquareMeant(Vector2 at, GameState state)
+    {
+        var (x, y) = _renderer.ScreenToGrid(at);
+        if (state.AliveMonsters.Any(m => m.X == x && m.Y == y)) return (x, y);
+        var front = state.AliveMonsters.Where(m => m.Y == y + 1 && Math.Abs(m.X - x) <= 1 && m != state.ControlledEntity && Covers(m, at)).MinBy(m => Math.Abs(m.X - x));
+        return front == null ? (x, y) : (front.X, front.Y);
+    }
+
+    private bool Covers(Entity who, Vector2 at)
+        => _sprites.TryGetValue(who.Id, out var sprite) && sprite is { Visible: true, Texture: { } picture }
+           && PictureBounds.Drawn(picture, (at - sprite.Position) / sprite.Scale - sprite.Offset + picture.GetSize() / 2);
 
     /// <summary>
     /// Get the sprite for an entity, if it exists.

@@ -147,6 +147,7 @@ def made():
     for i, pose in enumerate((*hero.FRAMES.values(), *hero.ACTS.values()), 1):                                       # 1 to 4 stand and walk, 5 and 6 cut, 7 is hit
         out[f"figures/sasha_{i}"] = a = on_canvas(hero.sasha(**HERO, feather=False, **pose).draw(48 if i <= len(hero.FRAMES) else SIDE, 56)); out[f"figures/sasha_{i}_contact"] = shade(a)
     if HERO.get("on"): out["figures/sasha_plume"] = plume_sheet()
+    out["figures/sasha_dead"] = a = settled(fallen.sasha().draw(SIDE + 16, SIDE + 16, foot=16)); out["figures/sasha_dead_contact"] = shade(a, rows=30)       # the end of a run
     for n, (a, flat) in item_pictures().items():
         if n in PICKED: a = finished(n, PICKED[n])
         out["items/" + n], out[f"items/{n}_contact"] = a, shade(a, rows=30 if flat else 4)

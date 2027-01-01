@@ -115,31 +115,30 @@ public sealed partial class TouchButton : Control
         BuildLayout();
     }
 
+    private bool _down;
+
     /// <summary>
-    /// Hit-test against the button's own rect. Handles both mouse clicks
-    /// (desktop/editor) and touch events (iOS device).
+    /// Goes down with the finger and acts when the finger lifts inside it, so that sliding off takes a press back. It used to act on the way
+    /// down: the screen it opened or closed was gone by the time the finger lifted, and that lift then landed on whatever was behind it. The
+    /// first tap on New Game walked the hero a step.
     ///
-    /// InputEventMouseButton and InputEventScreenTouch both report position
-    /// in the local coordinate space when received via _GuiInput, so a simple
-    /// GetRect().HasPoint() is sufficient.
+    /// A touch comes twice, once as itself and once as the mouse that the engine makes up for it. Whichever is first counts.
     /// </summary>
     public override void _GuiInput(InputEvent @event)
     {
         if (_disabled) return;
-
-        bool tapped = false;
-
-        if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
-            tapped = true;
-        else if (@event is InputEventScreenTouch touch && touch.Pressed)
-            tapped = true;
-
-        if (tapped)
+        var (pressed, at) = @event switch
         {
-            // Always consume so clicks don't propagate to siblings or the game view.
-            AcceptEvent();
-            Pressed?.Invoke();
-        }
+            InputEventMouseButton { ButtonIndex: MouseButton.Left } mb => ((bool?)mb.Pressed, mb.Position),
+            InputEventScreenTouch touch => (touch.Pressed, touch.Position),
+            _ => (null, default),
+        };
+        if (pressed is not { } down) return;
+        AcceptEvent();
+        if (down == _down) return;
+        _down = down;
+        Modulate = down ? new Color(0.72f, 0.72f, 0.72f) : Colors.White;
+        if (!down && new Rect2(Vector2.Zero, Size).HasPoint(at)) Pressed?.Invoke();
     }
 
     // -------------------------------------------------------------------------

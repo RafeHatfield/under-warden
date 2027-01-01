@@ -14,6 +14,7 @@ The head is to the right, the body runs along the floor, and the depths are the 
 from figure import *
 from monsters import C, c
 import orcs
+import hero
 from cast import seen
 C.update({'new_' + k: v for k, v in orcs.C.items()})                       # the upright orcs have colors of their own
 C.update(seen(1.5, ash=(146, 133, 111), pelt_sh=(66, 57, 55)))                              # the shaman's staff and shoulders, as touched up on the living one
@@ -240,3 +241,47 @@ def orc_brute_upright():
 
 
 ALL = {f.__name__: f for f in (orc, orc_capped, orc_shaman, orc_skirmisher, orc_brute, troll, necromancer, skeleton, orc_shield, orc_post, orc_axe, orc_brute_upright)}
+
+
+# ---- Sasha, for the end of a run
+def _pool(f, at0, r, col, grp, high, turn, **k):
+    """Cloth lying on the floor: an oval with an uneven edge and low folds, a little higher in the middle. r: half its width and half its depth"""
+    at0 = f._at(at0)
+    def make(at):
+        o = at(at0)
+        def fn(p):
+            X, Z, D = (p[..., i] - o[i] for i in range(3)); a = np.arctan2(D / r[1], X / r[0]); w = 1 + .09 * np.cos(5 * a + turn) + .06 * np.cos(8 * a + 1)
+            q = np.sqrt((X / r[0]) ** 2 + (D / r[1]) ** 2) / w; top = high * (1 - .55 * q ** 2) + .44 * np.cos(a * 7) * np.clip(q, 0, 1)
+            return np.maximum((q - 1) * r[1] * .6, np.abs(Z - top * .5) - top * .5 - .3) * .75
+        return fn
+    return f._add(make, col, grp, **k)
+
+
+def sasha():
+    """On their back on their own spread cape, the hat come down over the face and the white feather lying out over the floor. The face is hidden on purpose: who Sasha
+    is stays the player's. No blood and nothing broken. The wand has rolled clear of the open hand. The colors are the hero's own, under their own lamp"""
+    cape, h = hero.CAPES["black"], hero.HATS["plume"]; g = seen(0, **hero.CLEAR, **{k: cape[k] for k in ("out", "inn")}, **{k: h[k] for k in ("felt", "band", "plume")}).__getitem__
+    f = Low(near=-17, lip=1, pull=.86); f.shift = 2.5
+    _pool(f, (-1, 0, .5), (24, 14.6), g("out"), "cape", .8, 2.3); _pool(f, (-1, .7, .5), (21.4, 12.4), g("inn"), "lining", .8, 2.3)
+    # legs: the near one straight, the far one with its knee still up
+    f.limb((-6, 3.4, -2.2), (-14.6, 2.8, -4.4), 2.7, 2.3, g("trouser"), "legN").limb((-14.6, 2.8, -4.4), (-21.6, 2.2, -5.6), 2.4, 2.1, g("boot"), "bootN").limb((-22, 2.4, -5.6), (-23.2, 5.4, -6.4), 1.8, 1.4, g("boot"), "bootN")
+    f.limb((-6, 3.4, 2.2), (-12.4, 7.4, 5.6), 2.7, 2.3, g("trouser"), "legF").limb((-12.6, 7.2, 5.6), (-17.6, 2.4, 6.4), 2.3, 2.0, g("boot"), "bootF").limb((-18, 2, 6.4), (-20.6, 1.8, 6.2), 1.7, 1.4, g("boot"), "bootF")
+    f.rod((-13.6, 3.0, -4.2), (-15.2, 2.8, -4.6), 2.75, g("strap"), "cuffN", lift=1.5).rod((-12.8, 6.8, 5.6), (-13.8, 5.8, 5.8), 2.75, g("strap"), "cuffF", lift=1.5)
+    f.limb((-7, 3.8, 0), (7, 4.8, 0), 4.4, 5.0, g("coat"), "coat", deep=1.1).limb((-6, 3.0, -3.4), (-10.4, 1.6, -7.8), 2.2, 2.6, g("coat"), "tail", lift=.95)
+    f.rod((-5.2, 3.8, 0), (-3.4, 3.9, 0), 4.9, g("strap"), "belt", lift=1.3).limb((0, 8.2, -2.2), (8.6, 8.8, -2.2), 1.1, 2.2, g("linen"), "shirt", deep=.8)
+    f.limb((6.6, 4.8, 4.6), (3, 3.4, 10), 2.4, 2.0, g("coat"), "armF").limb((3, 3.2, 10), (-1.6, 2.2, 11.6), 1.9, 1.7, g("coat"), "armF").ball((-3.4, 2, 12), (1.9, 1.5, 1.7), g("skin"), "handF", lift=1.1)
+    f.limb((7, 4.6, -4.8), (5.6, 2.8, -10.2), 2.5, 2.1, g("coat"), "armN").limb((5.6, 2.6, -10.2), (.6, 1.9, -13), 2.0, 1.8, g("coat"), "armN")
+    f.ball((-.4, 1.8, -13.6), (1.5, 1.3, 1.6), g("linen"), "wrist").ball((-2.8, 1.8, -14.4), (2.1, 1.5, 1.9), g("skin"), "hand", lift=1.12)
+    f.ball((14.6, 3.6, -.4), (4.6, 3.6, 4.0), g("skin"), "head").ball((17.4, 3.2, .4), (3.8, 3.6, 4.4), g("hair"), "hair", lift=1.3)
+    # the hat, leaning on the face. n: which way its crown points
+    n = V(-.22, .90, -.38); n /= np.linalg.norm(n); b = V(*f._at((13.6, 7.0, -1.0))); on = lambda k: tuple(b + n * k)
+    def brim(at):
+        o = at(b)
+        def fn(q): d = q - o; up = d @ n; r = np.sqrt(np.maximum((d * d).sum(-1) - up * up, 0)); return np.maximum(np.abs(up + .012 * r * r) - .45, r - 8.2) * .85
+        return fn
+    f._add(brim, g("felt"), "brim", lift=1.3); F = super(Low, f)
+    F.rod(on(.2), on(3.6), (3.9, 3.5), g("felt"), "crown"); F.ball(on(3.7), (3.5, 1.4, 3.3), g("felt"), "crown", lift=1.15); F.rod(on(.2), on(1.5), 4.2, g("band"), "band", lift=.95)
+    p, w = b + n * 1.5 + V(3.4, 0, -2.6), np.interp(np.linspace(0, 1, 8), np.linspace(0, 1, 5), (1.2, 2.1, 2.4, 2.0, .9)) * .9                    # the feather, turning evenly from root to tip
+    for i in range(7): a = np.radians(34 - 118 * (i + .5) / 7); q = p + V(np.cos(a), 0, np.sin(a)) * 3; F.limb(tuple(p), tuple(q), w[i], w[i + 1], g("plume"), "plume", lift=1.05); p = q
+    f.shift = 0
+    f.limb((-23.6, 1.1, -13.2), (-13.4, .8, -15.2), .85, .7, g("brass"), "wand").ball((-24.6, 1.7, -13), (1.6, 1.6, 1.5), g("brass"), "knob", lift=1.3); return f

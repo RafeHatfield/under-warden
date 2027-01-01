@@ -23,3 +23,6 @@ show_debug_overlay: false
 # Show atmospheric description panel when long-pressing props, doors, traps, and other features.
 # Set to false to disable feature inspection (monster and item inspection are unaffected).
 show_prop_inspect: true
+
+# Which main screen is shown while playing: corners, or classic (the old bars).
+ui_look: "corners"

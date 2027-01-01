@@ -12,6 +12,8 @@ config_version=5
 
 config/name="The Under-Warden"
 run/main_scene="res://src/Presentation/Main.tscn"
+boot_splash/bg_color=Color(0.043137256, 0.039215688, 0.03529412, 1)
+boot_splash/image="res://src/Presentation/assets/ui/dark.png"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.png"
 

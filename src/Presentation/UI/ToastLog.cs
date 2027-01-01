@@ -36,7 +36,7 @@ public sealed partial class ToastLog : Control
     private const float FadeDuration    = 0.8f;  // seconds to fade to zero
     private const int   MaxToasts       = 5;
     private const int   FontSize        = 24;
-    private const int   HistorySize     = 20;   // messages to keep for MessageLogPanel recall
+    private const int   HistorySize     = 200;  // messages to keep for the page of what happened
 
     // Layout insets, all relative to the ToastLog node's own rect — never to a window size.
     // The node is anchored full-width in Main.tscn and vertically bounded to the clear strip
@@ -55,6 +55,9 @@ public sealed partial class ToastLog : Control
     // Each toast records its creation time; _Process culls expired toasts.
     private readonly List<(RichTextLabel Label, double ExpireTime, double FadeEndTime)> _activeToasts = new();
 
+    // The game's own time, so that lines wait while the phone stutters or the app is away.
+    private double _now;
+
     // Circular message history for recall. Plain strings (no nodes).
     private readonly List<string> _history = new();
 
@@ -66,7 +69,7 @@ public sealed partial class ToastLog : Control
 
     public override void _Process(double delta)
     {
-        double now = Time.GetTicksMsec() / 1000.0;
+        double now = _now += delta;
         for (int i = _activeToasts.Count - 1; i >= 0; i--)
         {
             var (label, expireTime, fadeEndTime) = _activeToasts[i];
@@ -94,22 +97,29 @@ public sealed partial class ToastLog : Control
 
     /// <summary>
     /// Read-only view of the message history, oldest-first. Each entry is the raw BBCode
-    /// string that was displayed as a toast. Used by MessageLogPanel to populate the log.
+    /// string that was displayed as a toast. The page of what happened (Play.Past) shows it.
     /// </summary>
     public IReadOnlyList<string> History => _history;
 
     /// <summary>Show an arbitrary message as a toast (e.g. auto-explore stop reason).</summary>
     public void AddMessage(string text) => SpawnToast(text, ToastCategory.Neutral);
 
-    /// <summary>Add messages from a completed turn's events.</summary>
-    public void RecordTurn(TurnResult result, GameState state)
+    /// <summary>Keep a line for the page of what happened without showing it here: it is on the screen in some other way.</summary>
+    public void Note(string bbcode)
     {
-        foreach (var evt in result.Events)
-        {
-            var (msg, category) = FormatEvent(evt, state);
-            if (msg != null)
-                SpawnToast(msg, category);
-        }
+        _history.Add(bbcode);
+        if (_history.Count > HistorySize)
+            _history.RemoveAt(0);
+    }
+
+    /// <summary>One thing in the turn has been shown: write its line.</summary>
+    public void RecordEvent(TurnEvent evt, GameState state)
+    {
+        var (msg, category) = FormatEvent(evt, state);
+        _about = evt;
+        if (msg != null)
+            SpawnToast(msg, category);
+        _about = null;
     }
 
     // -------------------------------------------------------------------------
@@ -152,14 +162,18 @@ public sealed partial class ToastLog : Control
         AddChild(_stack);
     }
 
+    /// <summary>Every line as it is written, with what it is about if it is about something. The new main screens show these themselves.</summary>
+    public event Action<string, ToastCategory, TurnEvent?>? Told;
+    private TurnEvent? _about;
+
     private void SpawnToast(string bbcode, ToastCategory category, float displayDuration = DisplayDuration)
     {
         if (_stack == null) return;
+        Told?.Invoke(bbcode, category, _about);
 
         // Record in history (strip bbcode tags for plain text history).
-        _history.Add(bbcode);
-        if (_history.Count > HistorySize)
-            _history.RemoveAt(0);
+        Note(bbcode);
+        if (!Visible) return;
 
         // Enforce max visible toasts — remove oldest if over limit.
         while (_stack.GetChildCount() >= MaxToasts)
@@ -212,7 +226,7 @@ public sealed partial class ToastLog : Control
 
         _stack.AddChild(label);
 
-        double now = Time.GetTicksMsec() / 1000.0;
+        double now = _now;
         _activeToasts.Add((label, now + displayDuration, now + displayDuration + FadeDuration));
     }
 

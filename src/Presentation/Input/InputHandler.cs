@@ -83,19 +83,16 @@ public sealed class InputHandler
     }
 
     /// <summary>
-    /// Process a raw screen tap/click at the given position.
-    /// Converts to grid coords, resolves intent, fires ActionChosen.
+    /// Process a tap on a square of the map: resolves intent, fires ActionChosen.
     /// When in targeting mode, routes to TargetChosen/LocationChosen instead.
     /// </summary>
-    public void HandleTap(Vector2 screenPos)
+    public void HandleGridTap(int gridX, int gridY)
     {
         if (!_acceptingInput || _state == null || _state.IsGameOver)
         {
             Diag.Log($"HandleTap BLOCKED: accepting={_acceptingInput}, state={_state != null}, gameOver={_state?.IsGameOver}, turnCount={_state?.TurnCount}, turnLimit={_state?.TurnLimit}");
             return;
         }
-
-        var (gridX, gridY) = _renderer.ScreenToGrid(screenPos);
 
         if (!_state.Map.InBounds(gridX, gridY))
         {

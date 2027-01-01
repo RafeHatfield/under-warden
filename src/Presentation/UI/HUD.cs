@@ -1,3 +1,4 @@
+using UnderWarden.Logic.Combat;
 using UnderWarden.Logic.Core;
 using UnderWarden.Logic.ECS;
 using Godot;
@@ -31,22 +32,15 @@ public sealed partial class HUD : Control
 
     private GameState? _state;
 
+    /// <summary>What health to show for someone. It runs behind the rules by as much as the turn is still being shown.</summary>
+    public Func<Entity, int> HealthOf { get; init; } = e => e.Get<Fighter>()?.Hp ?? 0;
+
     public override void _Ready()
     {
         BuildLayout();
     }
 
     public void SetState(GameState state)
-    {
-        _state = state;
-        Refresh();
-    }
-
-    /// <summary>
-    /// Update HUD state from a completed turn result, then refresh all elements.
-    /// Enemy HP tracking removed — that's handled by FloatingHpBarManager in Phase 4.
-    /// </summary>
-    public void OnTurnCompleted(TurnResult result, GameState state)
     {
         _state = state;
         Refresh();
@@ -70,19 +64,20 @@ public sealed partial class HUD : Control
         else
         {
             var fighter = _state.PlayerFighter;
+            int hp = HealthOf(_state.Player);
 
             // HP fill bar — compute fill width from HP fraction.
             if (_hpBarFill != null && _hpBarBg != null)
             {
                 float availableWidth = _hpBarBg.Size.X > 0 ? _hpBarBg.Size.X : _hpBarBg.CustomMinimumSize.X;
-                float frac = fighter.MaxHp > 0 ? (float)fighter.Hp / fighter.MaxHp : 0f;
+                float frac = fighter.MaxHp > 0 ? (float)hp / fighter.MaxHp : 0f;
                 frac = Math.Clamp(frac, 0f, 1f);
                 _hpBarFill.Size = new Vector2(availableWidth * frac, _hpBarFill.Size.Y);
-                _hpBarFill.Color = HpColor(fighter.Hp, fighter.MaxHp);
+                _hpBarFill.Color = HpColor(hp, fighter.MaxHp);
             }
 
             if (_hpLabel != null)
-                _hpLabel.Text = $"{fighter.Hp}/{fighter.MaxHp}";
+                _hpLabel.Text = $"{hp}/{fighter.MaxHp}";
         }
 
         if (_depthLabel != null)

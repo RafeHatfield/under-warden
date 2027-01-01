@@ -13,6 +13,12 @@ namespace UnderWarden.Presentation.Map;
 /// </summary>
 public interface IMapRenderer
 {
+    /// <summary>
+    /// Z-index for what is told over the room and belongs to no row of it: health bars, a thing in the air. Every row has a higher z-index than the one
+    /// behind it, so a fixed low number is over the top of the map and under the floor further down.
+    /// </summary>
+    const int OverTheRoom = 2000;
+
     /// <summary>Screen position of tile top-left corner.</summary>
     Vector2 GridToScreen(int gridX, int gridY);
 

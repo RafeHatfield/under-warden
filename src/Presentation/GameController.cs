@@ -39,13 +39,11 @@ public sealed partial class GameController : Node
     private EntitySpriteManager? _entitySprites;
     private ItemSpriteManager? _itemSprites;
     private CorpseSpriteManager? _corpseSprites;
-    private QuickSlotBar? _inventoryPanel;
-    private EquipmentPanel? _equipmentPanel;
+    private Play.IItemRow? _inventoryPanel;
     private ToastLog? _toastLog;
     private TurnAnimator? _animator;
     private LongPressDetector? _longPress;
-    private InspectPanel? _inspectPanel;
-    private ActionSheet? _actionSheet;
+    private Play.Card? _card;
     private IMapRenderer _renderer = new TopDownRenderer(); // safe default
     private Node2D? _gameView; // needed to ToLocal() in OnLongPress
 
@@ -103,6 +101,40 @@ public sealed partial class GameController : Node
     private HeldInputKind _heldInputKind = HeldInputKind.None;
     private int           _heldInputItemId;
 
+    // A tap on the map that comes while a turn is being shown is held the same way, and for the same reason: three quick taps at an orc used to
+    // be one blow. It remembers whom it was aimed at. If they are dead by then, it is dropped and doesn't become a step onto their square.
+    private readonly record struct HeldTap(int X, int Y, int? FoeId);
+    private HeldTap? _heldTap;
+    private readonly HashSet<int> _seenAtTap = new();
+
+    private Entity? FoeAt(int x, int y) =>
+        _state?.Monsters.FirstOrDefault(m => m.X == x && m.Y == y && m.Get<Fighter>()?.IsAlive == true && _state.Map.IsVisible(x, y));
+
+    private void HoldTap(int x, int y)
+    {
+        _heldInputKind = HeldInputKind.None;
+        _heldTap = new(x, y, FoeAt(x, y)?.Id);
+        _seenAtTap.Clear();
+        foreach (var m in _state!.AliveMonsters)
+            if (_state.Map.IsVisible(m.X, m.Y)) _seenAtTap.Add(m.Id);
+    }
+
+    private void ReleaseTap(HeldTap tap)
+    {
+        if (_state == null) return;
+        if (tap.FoeId is { } id)
+        {
+            var foe = _state.Monsters.FirstOrDefault(m => m.Id == id && m.Get<Fighter>()?.IsAlive == true);
+            if (foe != null && _state.Map.IsVisible(foe.X, foe.Y)) _input.HandleGridTap(foe.X, foe.Y);
+            return;
+        }
+        // Someone came into sight since, or stepped onto that very square: the player hasn't answered that yet.
+        if (FoeAt(tap.X, tap.Y) != null) return;
+        foreach (var m in _state.AliveMonsters)
+            if (_state.Map.IsVisible(m.X, m.Y) && !_seenAtTap.Contains(m.Id)) return;
+        _input.HandleGridTap(tap.X, tap.Y);
+    }
+
     /// <summary>True while auto-explore is actively running.</summary>
     public bool IsAutoExploreActive => _autoExploreMode;
 
@@ -138,6 +170,34 @@ public sealed partial class GameController : Node
     /// <summary>Fired each time a turn completes. UI can update from this.</summary>
     public event Action<TurnResult>? TurnCompleted;
 
+    /// <summary>The moment a thing in the turn counts, while the turn is being shown: the blow lands, the potion is down.</summary>
+    public event Action<TurnEvent>? Beat;
+
+    /// <summary>A dead one has faded, and what is left of it may show.</summary>
+    public event Action<int>? Faded;
+
+    /// <summary>A spell or a thrown thing has arrived, and what it did to the ground may show.</summary>
+    public event Action? Landed;
+
+    /// <summary>The turn has been shown and the player may act again. Everything on the screen should say what is so by now.</summary>
+    public event Action? Settled;
+
+    /// <summary>Where someone who is lunging stands meanwhile, or null when they aren't.</summary>
+    public Vector2? StandOf(int id) => _animator?.StandOf(id);
+
+    /// <summary>Dead, and still being shown falling.</summary>
+    public bool IsFading(int id) => _animator?.IsFading(id) == true;
+
+    /// <summary>Exploring began or stopped.</summary>
+    public event Action<bool>? ExploringChanged;
+
+    private void SetExploring(bool on)
+    {
+        if (_autoExploreMode == on) return;
+        _autoExploreMode = on;
+        ExploringChanged?.Invoke(on);
+    }
+
     /// <summary>Fired when the game ends.</summary>
     public event Action<bool>? GameEnded; // true = player won
 
@@ -152,17 +212,12 @@ public sealed partial class GameController : Node
     /// Initialize the controller with a loaded game state and scene nodes.
     /// Call after creating GameState and setting up the scene.
     /// </summary>
-    public override void _Process(double delta)
-    {
-        // Poll tween completion instead of using TweenCallback + Callable.From.
-        // Callable.From(delegate) on a non-GodotObject creates a GCHandle that
-        // Godot 4.6 C# doesn't reliably release, causing memory explosion in combat.
-        _animator?.CheckComplete();
-    }
+    /// <summary>Main calls this first of all each frame, so that camera, lamp, rings and bars go by where everyone is now and not a frame ago.</summary>
+    public void Advance(double delta) => _animator?.Advance(delta);
 
     public void Initialize(GameState state, EntitySpriteManager entitySprites, Node animationRoot,
-        ItemSpriteManager? itemSprites = null, QuickSlotBar? inventoryPanel = null,
-        EquipmentPanel? equipmentPanel = null, ToastLog? toastLog = null,
+        ItemSpriteManager? itemSprites = null, Play.IItemRow? inventoryPanel = null,
+        ToastLog? toastLog = null,
         MonsterFactory? monsterFactory = null, IMapRenderer? renderer = null,
         Node2D? gameView = null, EntityFactory? portalEntityFactory = null,
         VfxOverlay? vfxOverlay = null, bool showPropInspect = true,
@@ -179,13 +234,17 @@ public sealed partial class GameController : Node
         _itemSprites = itemSprites;
         _corpseSprites = corpseSprites;
         _inventoryPanel = inventoryPanel;
-        _equipmentPanel = equipmentPanel;
         _toastLog = toastLog;
         _renderer = renderer ?? new TopDownRenderer();
         _gameView = gameView;
         _showPropInspect = showPropInspect;
         _animator = new TurnAnimator(animationRoot, entitySprites, _renderer, vfxOverlay);
+        _animator.PlayerId = state.Player.Id;
+        if (_itemSprites is { } lying) _animator.LyingItem = lying.GetSprite;
         _animator.AnimationComplete += OnAnimationComplete;
+        _animator.Beat += e => Beat?.Invoke(e);
+        _animator.Faded += id => Faded?.Invoke(id);
+        _animator.Landed += () => Landed?.Invoke();
 
         _input.SetState(state);
         _input.SetRenderer(_renderer);
@@ -201,34 +260,13 @@ public sealed partial class GameController : Node
         AddChild(_longPress);
         _longPress.LongPressDetected += OnLongPress;
 
-        // Both InspectPanel and ActionSheet must live in UILayer (CanvasLayer) to render
-        // on top of all game tiles and entity sprites. GameController is a plain Node —
-        // its children render in world space behind CanvasLayer UI.
-        var uiLayer = GetTree()?.CurrentScene?.GetNode<CanvasLayer>("UILayer");
-
-        _inspectPanel = new InspectPanel();
-        if (uiLayer != null)
-            uiLayer.AddChild(_inspectPanel);
-        else
-            AddChild(_inspectPanel); // fallback (editor/test context)
-
-        _actionSheet = new ActionSheet();
-        if (uiLayer != null)
-            uiLayer.AddChild(_actionSheet);
-        else
-            AddChild(_actionSheet); // fallback (editor/test context)
-        _actionSheet.ActionSelected += OnActionSheetSelected;
+        // The card lies over everything in the room, so it hangs in the UILayer and not under this node.
+        _card = new Play.Card { Foot = () => Stage?.Screen?.Edge ?? GetViewport().GetVisibleRect().Size.Y - 170 };
+        ((Node?)GetTree()?.CurrentScene?.GetNode<CanvasLayer>("UILayer") ?? this).AddChild(_card);
 
         // Wire inventory long-press
         if (_inventoryPanel != null)
             _inventoryPanel.ItemLongPressed += HandleInventoryLongPress;
-
-        // Wire equipment panel long-press events
-        if (_equipmentPanel != null)
-        {
-            _equipmentPanel.EquippedItemLongPressed += HandleEquippedSlotLongPress;
-            _equipmentPanel.PackItemLongPressed     += HandlePackItemLongPress;
-        }
 
         _pendingPath = null;
         _autoExploreMode = false;
@@ -301,6 +339,7 @@ public sealed partial class GameController : Node
     /// </summary>
     private void HoldInput(HeldInputKind kind, int itemId)
     {
+        _heldTap         = null;
         _heldInputKind   = kind;
         _heldInputItemId = itemId;
         Diag.Log($"  HELD ({kind}) itemId={itemId} until phase returns to WaitingForInput (phase={Phase})");
@@ -313,6 +352,7 @@ public sealed partial class GameController : Node
     /// </summary>
     private void ClearHeldInput()
     {
+        _heldTap = null;
         if (_heldInputKind == HeldInputKind.None) return;
         Diag.Log($"  held input ({_heldInputKind}) cleared — superseded");
         _heldInputKind = HeldInputKind.None;
@@ -332,6 +372,12 @@ public sealed partial class GameController : Node
     /// </summary>
     private void DrainHeldInput()
     {
+        if (_heldTap is { } tap)
+        {
+            _heldTap = null;
+            ReleaseTap(tap);
+            return;
+        }
         if (_heldInputKind == HeldInputKind.None) return;
         if (_state == null || Phase != GamePhase.WaitingForInput) return;
 
@@ -506,67 +552,27 @@ public sealed partial class GameController : Node
         var item = FindItemById(itemId);
         if (item == null) return;
 
-        bool isEquipped = IsItemEquipped(item);
-        _actionSheet?.Show(item, isEquipped);
+        bool worn = IsItemEquipped(item);
+        var gear = item.Get<Equippable>();
+        var facts = Play.Facts.Of(item, _state, Stage?.PictureOf(item), Stage?.Told(item), gear == null ? null : _state.Player.Get<Equipment>()?.GetSlot(gear.Slot));
+        _card?.Offer(facts, Play.Card.Deeds(item, worn).Select(d => (d.Word, (Action)(() => Do(itemId, d.Deed)))));
     }
 
-    /// <summary>Show the action sheet for a long-pressed equipped slot.</summary>
-    public void HandleEquippedSlotLongPress(EquipmentSlot slot, int itemId)
+    /// <summary>What the pictures, the books and the main screen can tell a card.</summary>
+    internal Play.Stage? Stage { get; set; }
+
+    /// <summary>Do one of the things that can be done with something Sasha carries or wears.</summary>
+    internal void Do(int itemId, Play.Deed deed)
     {
-        if (_state == null || Phase != GamePhase.WaitingForInput) return;
-        var item = FindItemById(itemId);
-        if (item == null) return;
-
-        _actionSheet?.Show(item, isEquipped: true);
-    }
-
-    /// <summary>Show the action sheet for a long-pressed pack item in the equipment panel.</summary>
-    public void HandlePackItemLongPress(int itemId)
-    {
-        if (_state == null || Phase != GamePhase.WaitingForInput) return;
-        var item = FindItemById(itemId);
-        if (item == null) return;
-
-        _actionSheet?.Show(item, isEquipped: false);
-    }
-
-    /// <summary>
-    /// Dispatch the selected action from the action sheet.
-    /// </summary>
-    private void OnActionSheetSelected(int itemId, ActionSheetAction action)
-    {
-        if (_state == null || Phase != GamePhase.WaitingForInput) return;
-        var item = FindItemById(itemId);
-        if (item == null) return;
-
-        switch (action)
+        if (_state == null || Phase != GamePhase.WaitingForInput || FindItemById(itemId) is not { } item) return;
+        switch (deed)
         {
-            case ActionSheetAction.Use:
-                // Tap-equivalent: drink potion, use scroll, etc.
-                HandleInventoryTap(itemId);
-                break;
-
-            case ActionSheetAction.Throw:
-                // Enter throw targeting mode — any tile is valid (not just monsters)
-                EnterThrowTargeting(item);
-                break;
-
-            case ActionSheetAction.Drop:
-                HandleDropRequest(itemId);
-                break;
-
-            case ActionSheetAction.Equip:
-                HandleEquipRequest(itemId);
-                break;
-
-            case ActionSheetAction.Unequip:
-            {
-                // Find the slot this item is in and unequip it
-                var equippable = item.Get<Equippable>();
-                if (equippable != null)
-                    HandleUnequipRequest(equippable.Slot);
-                break;
-            }
+            case Play.Deed.Use: HandleInventoryTap(itemId); break;
+            // Any square will do, with somebody on it or not.
+            case Play.Deed.Throw: EnterThrowTargeting(item); break;
+            case Play.Deed.Drop: HandleDropRequest(itemId); break;
+            case Play.Deed.Wear: HandleEquipRequest(itemId); break;
+            case Play.Deed.TakeOff: if (item.Get<Equippable>() is { } gear) HandleUnequipRequest(gear.Slot); break;
         }
     }
 
@@ -593,7 +599,7 @@ public sealed partial class GameController : Node
         string throwName = _state != null
             ? ItemDisplay.GetDisplayName(item, _state.IdentificationRegistry, _state.AppearancePool)
             : item.Name;
-        _toastLog?.AddMessage($"Tap a tile to throw {throwName}. Tap yourself to cancel.");
+        _toastLog?.AddMessage($"{throwName}: tap where to throw it.");
     }
 
     /// <summary>
@@ -651,7 +657,7 @@ public sealed partial class GameController : Node
             string displayName = _state != null
                 ? ItemDisplay.GetDisplayName(targeting.Item, _state.IdentificationRegistry, _state.AppearancePool)
                 : targeting.Item.Name;
-            _toastLog?.AddMessage($"Tap a target for {displayName}. Tap yourself to cancel.");
+            _toastLog?.AddMessage($"{displayName}: tap a target.");
         }
         Diag.Log($"GameController: entered targeting mode for {targeting.Item.Name}");
     }
@@ -797,37 +803,48 @@ public sealed partial class GameController : Node
     /// </summary>
     public void HandleTap(Vector2 screenPos)
     {
-        // Dismiss inspect panel on any normal tap — the player is acting, not inspecting.
-        _inspectPanel?.Hide();
+        var (x, y) = SquareMeant(screenPos);
+        HandleTapOn(x, y);
+    }
+
+    /// <summary>The square a spot of the room means: see EntitySpriteManager.</summary>
+    public (int X, int Y) SquareMeant(Vector2 inRoom) => _state != null && _entitySprites != null ? _entitySprites.SquareMeant(inRoom, _state) : _renderer.ScreenToGrid(inRoom);
+
+    private void HandleTapOn(int x, int y)
+    {
         _longPress?.Cancel();
 
-        // Any tap cancels auto-explore or path-following.
-        if (_autoExploreMode || (_pendingPath != null && _pendingPath.Count > 0))
+        // A tap stops exploring.
+        if (_autoExploreMode)
         {
-            _autoExploreMode = false;
-            _pendingPath = null;
+            SetExploring(false);
             _animator!.SpeedMultiplier = 1.0f;
-            PlayerCamera.ActiveMode = CameraMode.Deadzone;
+            return;
+        }
+
+        // While a turn is being shown. On a walk, a tap turns Sasha that way at the next square; a tap on Sasha or on the end of the walk stops it.
+        if (_state != null && Phase is GamePhase.Processing or GamePhase.Animating)
+        {
+            bool walking = _pendingPath is { Count: > 0 };
+            bool stop = walking && ((x == _state.Player.X && y == _state.Player.Y) || _pendingPath!.Last() == (x, y));
+            _pendingPath = null;
+            if (!stop) HoldTap(x, y);
             return;
         }
 
         // Possession targeting intercept — tap on a valid target possesses; anything else cancels.
         if (_possessionTargetingActive)
         {
-            HandlePossessionTargetingTap(screenPos);
+            HandlePossessionTargetingTap(x, y);
             return;
         }
 
-        _input.HandleTap(screenPos);
+        _input.HandleGridTap(x, y);
     }
 
-    private void HandlePossessionTargetingTap(Vector2 screenPos)
+    private void HandlePossessionTargetingTap(int gridX, int gridY)
     {
         if (_state == null || _gameView == null) { CancelPossessionTargeting(); return; }
-
-        // screenPos is already in local space — Main._UnhandledInput calls _gameView.ToLocal()
-        // before passing to HandleTap. Do NOT call ToLocal() again here.
-        var (gridX, gridY) = _renderer.ScreenToGrid(screenPos);
 
         // Tap on player's own tile → cancel
         if (gridX == _state.Player.X && gridY == _state.Player.Y)
@@ -849,6 +866,31 @@ public sealed partial class GameController : Node
         }
     }
 
+    /// <summary>A finger has landed on the map, wandered off, or lifted. Lifting returns true when the finger was only looking.</summary>
+    // ── what the main screen asks for ──────────────────────────────────────────────────
+
+    /// <summary>What is in the hand and waits for a target, or null.</summary>
+    public TargetingState? Aiming => Phase == GamePhase.Targeting ? _input.CurrentTargeting : null;
+
+    /// <summary>As if that square had been tapped: strike, walk, open, or put there what is in the hand.</summary>
+    public void TapSquare(int x, int y) => HandleTapOn(x, y);
+
+    /// <summary>What is in the hand goes at the nearest one it can reach.</summary>
+    public void AimAtNearest()
+    {
+        if (Aiming is not { } aim) return;
+        if (FindClosestVisibleEnemy(aim.Range) is { } foe) _input.HandleGridTap(foe.X, foe.Y);
+        else _toastLog?.AddMessage("Nobody in reach.");
+    }
+
+    /// <summary>Look at what is on that spot of the screen.</summary>
+    public void LookAt(Vector2 onScreen) => OnLongPress(onScreen);
+
+    public void FingerDown(Vector2 at) => _longPress?.Begin(at);
+    public void FingerWanders() => _longPress?.End();
+    public bool FingerUp() => _longPress?.Lift() == true;
+    public bool Looking => _longPress?.Looking == true;
+
     /// <summary>
     /// Handle a long-press or stationary hover at the given screen position.
     /// Checks for a monster or floor item at that tile and shows the inspect panel.
@@ -865,8 +907,7 @@ public sealed partial class GameController : Node
             var invItem = _state.PlayerInventory?.Items.FirstOrDefault(i => i.Id == hoveredItemId.Value);
             if (invItem != null)
             {
-                _inspectPanel?.ShowItem(ItemInspectView.From(invItem, _state.IdentificationRegistry, _state.AppearancePool));
-                _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+                _card?.Tell(Play.Facts.Of(invItem, _state, Stage?.PictureOf(invItem), Stage?.Told(invItem)), screenPos);
                 return;
             }
         }
@@ -875,7 +916,7 @@ public sealed partial class GameController : Node
         // Without this, OnLongPress was passing raw screen coordinates to ScreenToGrid, which
         // expects GameView-local coordinates — causing long-press to resolve the wrong tile.
         var localPos = _gameView != null ? _gameView.ToLocal(screenPos) : screenPos;
-        var (gridX, gridY) = _renderer.ScreenToGrid(localPos);
+        var (gridX, gridY) = SquareMeant(localPos);
 
         if (!_state.Map.InBounds(gridX, gridY))
             return;
@@ -892,8 +933,7 @@ public sealed partial class GameController : Node
                 if (_monsterFactory != null && _monsterFactory.TryGetDefinition(speciesTag.TypeId, out var def) && def != null)
                 {
                     var info = _state.Knowledge.GetInfoView(speciesTag.TypeId, def);
-                    _inspectPanel?.ShowMonster(info);
-                    _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+                    _card?.Tell(Play.Facts.Of(info, _entitySprites?.GetSprite(monster.Id)?.Texture), screenPos);
                     return;
                 }
             }
@@ -913,8 +953,7 @@ public sealed partial class GameController : Node
             string desc = cc != null && cc.CanBeRaised
                 ? "The fresh corpse of a slain foe — the dead here can still be raised."
                 : "The spent remains of a slain foe.";
-            _inspectPanel?.ShowFeature(remainsName, desc, screenPos);
-            _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+            _card?.Tell(Play.Facts.Of(remainsName, desc), screenPos);
             return;
         }
 
@@ -922,9 +961,7 @@ public sealed partial class GameController : Node
         var floorItem = _state.FloorItems.FirstOrDefault(i => i.X == gridX && i.Y == gridY);
         if (floorItem != null)
         {
-            var itemInfo = ItemInspectView.From(floorItem, _state.IdentificationRegistry, _state.AppearancePool);
-            _inspectPanel?.ShowItem(itemInfo);
-            _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+            _card?.Tell(Play.Facts.Of(floorItem, _state, Stage?.PictureOf(floorItem), Stage?.Told(floorItem)), screenPos);
             return;
         }
 
@@ -941,8 +978,7 @@ public sealed partial class GameController : Node
                     var entry = UnderWarden.Logic.Content.PropDescriptionRegistry.Get(propId);
                     if (entry.HasValue)
                     {
-                        _inspectPanel?.ShowFeature(entry.Value.Name, entry.Value.Description, screenPos);
-                        _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+                        _card?.Tell(Play.Facts.Of(entry.Value.Name, entry.Value.Description), screenPos);
                         return;
                     }
                 }
@@ -956,30 +992,16 @@ public sealed partial class GameController : Node
                 var entry = UnderWarden.Logic.Content.PropDescriptionRegistry.Get(tileKey);
                 if (entry.HasValue)
                 {
-                    _inspectPanel?.ShowFeature(entry.Value.Name, entry.Value.Description, screenPos);
-                    _inspectPanel?.PositionNear(screenPos, GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854));
+                    _card?.Tell(Play.Facts.Of(entry.Value.Name, entry.Value.Description), screenPos);
                     return;
                 }
             }
         }
 
-        // Nothing of interest at this tile — hide any existing panel
-        _inspectPanel?.Hide();
     }
 
-    /// <summary>
-    /// Show a mural's full inscription text in the inspect panel.
-    /// Called from Main.cs when a MuralExaminedEvent fires.
-    /// Using the inspect panel (which supports autowrap) instead of the toast log prevents
-    /// multi-line mural text from being dumped as a run-on message.
-    /// </summary>
-    public void ShowMuralInspect(string muralText)
-    {
-        if (_inspectPanel == null) return;
-        var viewport = GetViewport()?.GetVisibleRect().Size ?? new Vector2(480, 854);
-        _inspectPanel.ShowFeature("Ancient Inscription", muralText, viewport / 2);
-        _inspectPanel.PositionNear(viewport / 2, viewport);
-    }
+    /// <summary>What is on a wall Sasha looked at.</summary>
+    public void ShowMuralInspect(string muralText) => _card?.Tell(Play.Facts.Of("On the wall", muralText), null);
 
     /// <summary>
     /// Determine the PropDescriptionRegistry key for a feature entity.
@@ -1069,7 +1091,7 @@ public sealed partial class GameController : Node
         _possessionTargetingActive = true;
         // Fire the free action so TurnController sees it (updates state if needed).
         ExecuteTurn(PlayerAction.EnterPossessionTargeting());
-        _toastLog?.AddMessage("Tap a monster to possess. Tap Cancel to abort.");
+        _toastLog?.AddMessage("Tap whoever to slip into.");
         Diag.Log("GameController: entered possession targeting mode");
     }
 
@@ -1078,7 +1100,7 @@ public sealed partial class GameController : Node
     {
         if (!_possessionTargetingActive) return;
         _possessionTargetingActive = false;
-        _toastLog?.AddMessage("Possession cancelled.");
+        _toastLog?.AddMessage("You stay yourself.");
         Diag.Log("GameController: cancelled possession targeting");
     }
 
@@ -1100,9 +1122,8 @@ public sealed partial class GameController : Node
         if (_state == null || Phase != GamePhase.WaitingForInput) return;
         Diag.Log("StartAutoExplore");
         _pendingPath = null;
-        _autoExploreMode = true;
+        SetExploring(true);
         _animator!.SpeedMultiplier = AutoExploreSpeedMultiplier;
-        PlayerCamera.ActiveMode = CameraMode.HardFollow;
         AutoExploreSystem.Activate(_state);
         AdvanceAutoExplore();
     }
@@ -1113,13 +1134,13 @@ public sealed partial class GameController : Node
         var action = AutoExploreSystem.GetNextAction(_state);
         if (action == null)
         {
-            _autoExploreMode = false;
+            SetExploring(false);
             _animator!.SpeedMultiplier = 1.0f;
-            PlayerCamera.ActiveMode = CameraMode.Deadzone;
             Phase = GamePhase.WaitingForInput;
             _input.SetAcceptingInput(true);
             DrainHeldInput();
 
+            if (AutoExploreSystem.StoppedAt(_state) is { } spot) Stage?.Screen?.Point(spot.X, spot.Y);
             var reason = _state.Player.Get<AutoExploreState>()?.StopReason;
             if (reason != null)
                 _toastLog?.AddMessage($"[color=#aaaaaa]{reason}[/color]");
@@ -1136,9 +1157,8 @@ public sealed partial class GameController : Node
         // Any manual tap cancels auto-explore.
         if (_autoExploreMode)
             Diag.Log($"OnActionChosen: action={action.Kind}, cancelled auto-explore");
-        _autoExploreMode = false;
+        SetExploring(false);
         if (_animator != null) _animator.SpeedMultiplier = 1.0f;
-        PlayerCamera.ActiveMode = CameraMode.Deadzone;
         if (_state != null)
             if (_state.Player.Get<AutoExploreState>() is { } ae) ae.IsActive = false;
 
@@ -1205,6 +1225,9 @@ public sealed partial class GameController : Node
         Diag.Event("ExecuteTurn", new { action = action.Kind.ToString(), turnCount = _state!.TurnCount });
         Diag.Mem("  pre-ProcessTurn");
 
+        // By the time it is shown flying, a thrown thing has left the bag.
+        _animator!.Thrown = action is { Kind: PlayerAction.ActionKind.ThrowItem or PlayerAction.ActionKind.CastSpell, Item: { } thrown } ? Stage?.PictureOf(thrown) : null;
+
         // Snapshot what the quick-slot bar currently shows, so the post-turn comparison can
         // detect a consume the event list doesn't describe (see the inventoryChanged block below).
         var slotsBefore    = QuickSlotModel.Build(_state!);
@@ -1223,14 +1246,12 @@ public sealed partial class GameController : Node
 
         // Single pass over events — avoids 5 separate LINQ allocations per turn.
         bool inventoryChanged = false;
-        bool equipmentChanged = false;
         bool identificationChanged = false;
         _pendingDescend = null;
         foreach (var evt in result.Events)
         {
-            if (evt is DeathEvent dead)
-                _entitySprites?.RemoveEntity(dead.ActorId);
-            else if (evt is IdentificationEvent)
+            // A dead one keeps its picture until it has faded: TurnAnimator takes it away.
+            if (evt is IdentificationEvent)
                 { inventoryChanged = true; identificationChanged = true; }
             else if (evt is PickUpEvent pick)
                 { _itemSprites?.RemoveItem(pick.ItemId); inventoryChanged = true; }
@@ -1253,7 +1274,7 @@ public sealed partial class GameController : Node
                 }
             }
             else if (evt is EquipEvent or UnequipEvent)
-                { inventoryChanged = true; equipmentChanged = true; }
+                inventoryChanged = true;
             else if (evt is DescendEvent desc)
                 _pendingDescend = desc;
         }
@@ -1298,7 +1319,6 @@ public sealed partial class GameController : Node
                     : 100;
                 _toastLog?.AddMessage(
                     $"[color=#ff8800]The {corrEvt.MonsterName} corrodes your {corrEvt.WeaponName}! [{pct}%][/color]");
-                equipmentChanged = true; // weapon stats changed — refresh equipment panel
             }
         }
 
@@ -1319,10 +1339,9 @@ public sealed partial class GameController : Node
             _itemSprites?.RefreshIdentifiedSprites(_state!);
         if (inventoryChanged)
             _inventoryPanel?.Refresh(_state!);
-        if (equipmentChanged && _equipmentPanel?.Visible == true)
-            _equipmentPanel?.Refresh(_state!);
 
         Diag.Log($"  -> PlayTurn (gameOver={result.GameOver})");
+        if (_animator != null) _animator.Flowing = _autoExploreMode || _pendingPath != null;
         if (result.GameOver)
         {
             Phase = GamePhase.GameOver;
@@ -1345,6 +1364,7 @@ public sealed partial class GameController : Node
 
         Diag.Log("  OAC: UpdatePositions");
         _entitySprites?.UpdatePositions(_state);
+        Settled?.Invoke();
 
         if (Phase == GamePhase.GameOver)
         {

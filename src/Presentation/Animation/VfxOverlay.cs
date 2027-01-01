@@ -5,7 +5,7 @@ using Godot;
 namespace UnderWarden.Presentation.Animation;
 
 /// <summary>
-/// Renders visual effects (area flashes, path trails, projectile travel, status indicators)
+/// Renders visual effects (area flashes, path trails, projectile travel)
 /// on top of the game world using two pre-allocated node pools.
 ///
 /// Design constraints:
@@ -16,7 +16,7 @@ namespace UnderWarden.Presentation.Animation;
 ///   Avoids per-cast allocation and GCHandle leaks from Callable.From lambdas.
 /// - Speed multiplier is passed at each call site — VfxOverlay never stores it.
 /// - Cleanup uses TweenProperty to set Visible=false — NOT Callable.From lambdas.
-/// - Label nodes (status indicators, glyph projectiles) are single-use, freed via
+/// - Label nodes (glyph projectiles) are single-use, freed via
 ///   TweenCallback(Callable.From(static)) — acceptable since no closure capture.
 ///
 /// ZIndex per pooled node: renderer.GetTileSortOrder(x,y) + 5 (above tiles, below UI).
@@ -205,6 +205,7 @@ public sealed class VfxOverlay
         var sprite = BorrowSprite(from.X, from.Y);
         LoadTextureOrFallback(sprite, spritePath);
         sprite.Position = fromScreen;
+        sprite.ZIndex = IMapRenderer.OverTheRoom;
 
         // Reveal when the travel step is reached (not before), then move, then hide.
         tween.TweenProperty(sprite, "visible", true, 0.0f);
@@ -212,6 +213,48 @@ public sealed class VfxOverlay
              .SetEase(Tween.EaseType.InOut)
              .SetTrans(Tween.TransitionType.Linear);
         tween.TweenProperty(sprite, "visible", false, 0.0f);
+    }
+
+    /// <summary>
+    /// A thrown thing: its own picture goes over in an arc, turning once. What is glass bursts where it lands, in the color it had; for the rest
+    /// `landed` puts it on the floor.
+    /// </summary>
+    public void AppendThrow(Tween tween, Texture2D picture, Vector2 from, Vector2 to, float seconds, bool glass, Action? landed = null)
+    {
+        var sprite = BorrowSprite(0, 0);
+        var a = from + new Vector2(0, -12);
+        float high = Mathf.Min(26, 10 + a.DistanceTo(to) * .12f);
+        (sprite.Texture, sprite.ZIndex, sprite.Position) = (picture, IMapRenderer.OverTheRoom, a);
+        tween.TweenMethod(Callable.From<float>(t =>
+        {
+            if (!GodotObject.IsInstanceValid(sprite)) return;
+            sprite.Visible = t < 1;
+            sprite.Position = a.Lerp(to, t) + new Vector2(0, -high * 4 * t * (1 - t));
+            sprite.Rotation = t * Mathf.Tau * (to.X < a.X ? -1 : 1);
+        }), 0f, 1f, seconds);
+        tween.TweenCallback(Callable.From(() => { sprite.Rotation = 0; landed?.Invoke(); }));
+        if (glass) AppendShards(tween, to, PictureBounds.Brightest(picture));
+    }
+
+    private void AppendShards(Tween tween, Vector2 at, Color color)
+    {
+        const int Many = 9;
+        var shards = new ColorRect[Many];
+        for (int i = 0; i < Many; i++)
+        {
+            shards[i] = BorrowRect(0, 0, color);
+            (shards[i].Size, shards[i].ZIndex, shards[i].Modulate) = (new Vector2(2, 2) * (1 + i % 2), IMapRenderer.OverTheRoom, i % 3 == 2 ? Colors.White : color);
+        }
+        tween.TweenMethod(Callable.From<float>(t =>
+        {
+            for (int i = 0; i < Many; i++)
+            {
+                if (!GodotObject.IsInstanceValid(shards[i])) continue;
+                float way = i * 2.4f, far = (9 + i * 5 % 11) * (1 - (1 - t) * (1 - t));
+                shards[i].Visible = t < 1;
+                shards[i].Position = (at + new Vector2(Mathf.Cos(way) * far, Mathf.Sin(way) * far * .6f - 14 * t * (1 - t) + 6 * t)).Round();
+            }
+        }), 0f, 1f, .26f);
     }
 
     /// <summary>
@@ -233,7 +276,7 @@ public sealed class VfxOverlay
             Text = glyph,
             Modulate = color,
             Position = fromScreen,
-            ZIndex = 10,
+            ZIndex = IMapRenderer.OverTheRoom,
             ZAsRelative = false,
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
@@ -346,35 +389,6 @@ public sealed class VfxOverlay
 
             first = false;
         }
-    }
-
-    /// <summary>
-    /// Display a floating glyph indicator at <paramref name="screenPos"/>,
-    /// drifting upward and fading over <paramref name="durationSecs"/>.
-    /// Used for per-entity status effect notifications (e.g. "z" for sleep).
-    /// </summary>
-    public void AppendStatusIndicator(Tween tween, Vector2 screenPos, string glyph,
-        Color color, float durationSecs)
-    {
-        var label = new Label
-        {
-            Text = glyph,
-            Modulate = color,
-            Position = screenPos,
-            ZIndex = 12,
-            ZAsRelative = false,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        _layer.AddChild(label);
-
-        var endPos = screenPos + new Vector2(0, -8f);
-
-        tween.TweenProperty(label, "position", endPos, durationSecs)
-             .SetEase(Tween.EaseType.Out);
-        tween.Parallel().TweenProperty(label, "modulate:a", 0.0f, durationSecs)
-             .SetEase(Tween.EaseType.In);
-
-        tween.TweenCallback(Callable.From(() => label.SafeFree()));
     }
 
     /// <summary>

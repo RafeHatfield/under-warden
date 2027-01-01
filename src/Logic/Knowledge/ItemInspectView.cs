@@ -121,6 +121,8 @@ public sealed record ItemInspectView(
         if (item.Get<ItemTag>()?.TypeId == "wand_of_spell_break") return "Keepsake";
 
         if (wand != null && spellEffect != null) return "Wand";
+        // A potion with an effect carries a spell too.
+        if (consumable?.IsPotion == true) return "Potion";
         if (spellEffect != null && consumable != null) return "Scroll";
         if (consumable != null) return "Potion";
 

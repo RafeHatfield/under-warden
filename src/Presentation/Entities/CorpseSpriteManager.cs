@@ -106,8 +106,25 @@ public sealed class CorpseSpriteManager
         foreach (var (entityId, sprite) in _sprites)
         {
             var corpse = state.Corpses.FirstOrDefault(c => c.Id == entityId);
-            sprite.Visible = corpse != null && state.Map.IsVisible(corpse.X, corpse.Y);
+            sprite.Visible = corpse != null && !_waiting.Contains(entityId) && state.Map.IsVisible(corpse.X, corpse.Y);
         }
+    }
+
+    // Killed this turn and still being shown falling: the remains wait for that.
+    private readonly HashSet<int> _waiting = new();
+
+    public void Await(int entityId) => _waiting.Add(entityId);
+
+    /// <summary>It has fallen: show what is left of it.</summary>
+    public void Uncover(int entityId, GameState state)
+    {
+        if (_waiting.Remove(entityId)) UpdateVisibility(state);
+    }
+
+    /// <summary>The turn is over. Whoever isn't still falling lies there.</summary>
+    public void UncoverAllBut(Func<int, bool> falling, GameState state)
+    {
+        if (_waiting.RemoveWhere(id => !falling(id)) > 0) UpdateVisibility(state);
     }
 
     /// <summary>Free the sprite for a corpse that left the world (e.g. raised into a monster).</summary>
@@ -117,15 +134,35 @@ public sealed class CorpseSpriteManager
             sprite.SafeFree();
     }
 
+    /// <summary>Sasha, once they have fallen. Null while they live.</summary>
+    public Sprite2D? Fallen { get; private set; }
+
+    /// <summary>
+    /// Sasha has fallen and the run is over: they lie where they stood, under their own lamp and not dimmed as other remains are.
+    /// They are no corpse of the game's own, so nothing here takes them away; the next run clears the room. Only for a tileset that has such a picture.
+    /// </summary>
+    public void Lay(Entity sasha)
+    {
+        if (Fallen != null || _spriteMapping is not { } sprites || sprites.GetRemainsPath(sprites.PlayerSprite) == null) return;
+        if (Picture(sasha, sprites.PlayerSprite) is not { } body) return;
+        (body.Modulate, body.Visible) = (Colors.White, true);
+        Fallen = body;
+    }
+
     private void CreateSprite(Entity corpse)
+    {
+        if (Picture(corpse) is { } sprite) _sprites[corpse.Id] = sprite;
+    }
+
+    private Sprite2D? Picture(Entity corpse, string? named = null)
     {
         if (_spriteMapping == null)
         {
             GD.PrintErr($"[CorpseSpriteManager] No SpriteMapping — cannot create corpse sprite for '{corpse.Name}'");
-            return;
+            return null;
         }
 
-        string spriteBase = InferSpriteBase(corpse);
+        string spriteBase = named ?? InferSpriteBase(corpse);
         string? remainsPath = _spriteMapping.GetRemainsPath(spriteBase);
         bool drawnLying = remainsPath != null;
         string framePath = remainsPath ?? _spriteMapping.GetFramePath(spriteBase, 1); // Frame 1 = idle
@@ -133,7 +170,7 @@ public sealed class CorpseSpriteManager
         if (texture == null)
         {
             GD.PrintErr($"[CorpseSpriteManager] Missing sprite: {framePath}");
-            return;
+            return null;
         }
 
         var screenPos = _renderer.GridToScreenCenter(corpse.X, corpse.Y);
@@ -158,7 +195,7 @@ public sealed class CorpseSpriteManager
 
         ContactShade.Attach(sprite);
         _parent.AddChild(sprite);
-        _sprites[corpse.Id] = sprite;
+        return sprite;
     }
 
     /// <summary>

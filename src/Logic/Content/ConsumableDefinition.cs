@@ -11,6 +11,10 @@ public sealed class ConsumableDefinition
     [YamlMember(Alias = "name")]
     public string? Name { get; set; }
 
+    /// <summary>What it does, for whoever holds a finger on it.</summary>
+    [YamlMember(Alias = "description")]
+    public string Description { get; set; } = "";
+
     [YamlMember(Alias = "heal_amount")]
     public int HealAmount { get; set; }
 
