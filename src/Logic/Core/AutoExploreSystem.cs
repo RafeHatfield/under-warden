@@ -79,7 +79,7 @@ public static class AutoExploreSystem
 
         if (ae.CurrentPath.Count == 0 && !FindAndSetPath(state, ae))
         {
-            Stop(ae, "Exploration complete");
+            Stop(ae, "There is nothing left to explore here.");
             return null;
         }
 
@@ -110,7 +110,7 @@ public static class AutoExploreSystem
             if (state.Map.IsVisible(m.X, m.Y)
                 && state.Player.ChebyshevDistanceTo(m.X, m.Y) <= AlertRadius
                 && !ae.KnownMonsterIds.Contains(m.Id))
-                return $"Monster spotted: {m.Name}";
+                return $"You spot {EventWords.AMonster(m.Name)}.";
 
         // 2. Interesting floor items visible and in range — skip ones known at activation
         foreach (var item in state.FloorItems)
@@ -119,7 +119,7 @@ public static class AutoExploreSystem
             if (ae.KnownItemIds.Contains(item.Id)) continue;
             if (state.Map.IsVisible(item.X, item.Y)
                 && state.Player.ChebyshevDistanceTo(item.X, item.Y) <= AlertRadius)
-                return $"Found: {ItemDisplay.GetDisplayName(item, state.IdentificationRegistry, state.AppearancePool)}";
+                return $"You spot {EventWords.AnItem(ItemDisplay.GetDisplayName(item, state.IdentificationRegistry, state.AppearancePool))}.";
         }
 
         // 3. Interactive features (chests, signs, murals) visible and in range
@@ -130,10 +130,10 @@ public static class AutoExploreSystem
             if (state.Player.ChebyshevDistanceTo(feature.X, feature.Y) > AlertRadius) continue;
 
             var chest = feature.Get<ChestComponent>();
-            if (chest != null && !chest.IsOpen) return "Found: chest";
+            if (chest != null && !chest.IsOpen) return "You spot a chest.";
 
-            if (feature.Get<SignpostComponent>() != null) return "Found: sign";
-            if (feature.Get<MuralComponent>() != null) return "Found: mural";
+            if (feature.Get<SignpostComponent>() != null) return "You spot a sign.";
+            if (feature.Get<MuralComponent>() != null) return "You spot a mural.";
         }
 
         // 3. (Stairs found interrupt removed — auto-explore runs until every tile is uncovered.
@@ -141,7 +141,7 @@ public static class AutoExploreSystem
 
         // 4. Damage taken
         if (state.PlayerFighter.Hp < ae.LastHp)
-            return "Took damage";
+            return "You took damage.";
 
         // 5. Stuck — didn't reach expected position
         if (ae.LastExpectedPosition.HasValue)
@@ -150,7 +150,7 @@ public static class AutoExploreSystem
             if (state.Player.X != ex || state.Player.Y != ey)
             {
                 ae.StuckCounter++;
-                if (ae.StuckCounter >= 3) return "Movement blocked";
+                if (ae.StuckCounter >= 3) return "Something is blocking your way.";
             }
             else
             {
@@ -160,7 +160,7 @@ public static class AutoExploreSystem
 
         // 6. Oscillation detection
         ae.RecordPosition(state.Player.X, state.Player.Y);
-        if (ae.IsOscillating()) return "Movement oscillation detected";
+        if (ae.IsOscillating()) return "You are going in circles.";
 
         // Update tracking state for next call
         ae.LastHp = state.PlayerFighter.Hp;

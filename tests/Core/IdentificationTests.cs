@@ -83,8 +83,8 @@ public class IdentificationTests
     [Test]
     public void AppearancePool_DescriptorPoolExhausted_FallsBackGracefully()
     {
-        // 16+ potions exceed the 15-descriptor pool.
-        var tooManyPotions = Enumerable.Range(0, 16)
+        // Far more potions than there are descriptors.
+        var tooManyPotions = Enumerable.Range(0, 60)
             .Select(i => ($"overflow_potion_{i}", ItemCategory.Potion))
             .ToList();
 

@@ -11,189 +11,139 @@
 #         max_depth: 99  # optional, default 99
 #
 # Types: lore, warning, humor, hint, directional
+#
+# The signs belong to the Under-Warden's office, or to whoever has been scratching on them. Every type
+# needs at least one message at every depth from 1 to 25 (tests/Content/SignsAndMuralsContentTests.cs).
+# The older set is in docs/archive/story/signpost_messages_set_aside_2026-12.yaml.
 
 version: "1.0"
 
 messages:
-  # ==========================================================================
-  # LORE — Backstory and world-building
-  # ==========================================================================
+  # LORE: What the place says about itself
   lore:
-    - text: "These catacombs were once a sacred burial ground."
+    - text: "Visitors are asked not to thank the Unshriven. It upsets them."
       min_depth: 1
 
-    - text: "Something ancient dreams beneath these stones."
+    - text: "The Boundary. Held four hundred years. Please wipe your feet."
       min_depth: 1
-      max_depth: 10
+      max_depth: 5
 
-    - text: "Long ago, these halls echoed with the chants of the faithful."
-      min_depth: 1
-
-    - text: "Many have sought the amulet. Few have returned."
+    - text: "This floor was last swept in the reign of somebody. The record is on file."
       min_depth: 1
 
-    - text: "The deeper you descend, the older the stones become."
-      min_depth: 3
-
-    - text: "Ancient runes mark this place as cursed ground."
-      min_depth: 4
-
-    - text: "The Crimson Order built these catacombs centuries ago. Few remember why."
-      min_depth: 2
-      max_depth: 10
-
-    - text: "These halls grew silent long ago. Now only whispers remain."
+    - text: "Carved, in hard square letters: WE HOLD. Under it, smaller: still."
       min_depth: 1
-      max_depth: 8
+      max_depth: 5
 
-    - text: "Treasure hunters came here seeking glory. They found only death."
+    - text: "The Paths were not built for the living. The living are asked to bear this in mind."
       min_depth: 1
 
-    - text: "The dungeon shifts and changes, but its hunger remains constant."
-      min_depth: 5
+    - text: "Lost property is held for ninety years. After that it is held for somebody else."
+      min_depth: 1
 
-    - text: "Every stone here is stained with the blood of failed heroes."
-      min_depth: 5
+    - text: "Revenese visitors: see the other form. There is no other form."
+      min_depth: 1
 
-    - text: "The air here tastes of ancient magic and forgotten prayers."
-      min_depth: 6
+    - text: "Now attending to arrivals of twelve years ago. Thank you for your patience."
+      min_depth: 1
+      max_depth: 24
 
-    - text: "How many adventurers have walked these halls? It remembers every one."
-      min_depth: 5
-      max_depth: 10
-
-    - text: "This level was sealed for centuries. You are the first to breach it."
-      min_depth: 8
-
-  # ==========================================================================
-  # WARNING — Alerts about dangers
-  # ==========================================================================
+  # WARNING: True ones, in the office's manner
   warning:
-    - text: "Beware: Dangerous creatures ahead!"
-      min_depth: 1
-
-    - text: "Warning: The path beyond is treacherous."
-      min_depth: 1
-
-    - text: "Caution: Traps have been reported in this area."
+    - text: "Caution. Slimes. They are not a stain. Do not attempt to clean them."
       min_depth: 2
 
-    - text: "Turn back now, or face certain doom!"
-      min_depth: 1
-
-    - text: "Those who proceed beyond this point rarely return."
+    - text: "Trolls mend. Allow extra time."
       min_depth: 4
 
-    - text: "The air grows thick with malice. Proceed with care."
+    - text: "Dying is not an excuse for absence."
+      min_depth: 1
+      max_depth: 5
+
+    - text: "A necromancer has been reported on this floor. Please do not leave anyone lying about."
       min_depth: 5
 
-    - text: "Strong monsters guard the treasure within."
+    - text: "Unattended bodies will be logged."
+      min_depth: 1
+
+    - text: "Beetles are warm. This is not an invitation."
+      min_depth: 2
+
+    - text: "The management accepts no liability for visitors who have already died."
+      min_depth: 1
+
+    - text: "Scratched at knee height: WEBS AHEAD. Then, lower down: too late"
       min_depth: 3
 
-    - text: "Danger! Elite guardians patrol this area."
-      min_depth: 6
-
-    - text: "The walls have teeth. Watch your step."
-      min_depth: 7
-
-    - text: "Something terrible nests below. You can smell it from here."
-      min_depth: 5
-
-  # ==========================================================================
-  # HUMOR — Jokes and meta-commentary
-  # ==========================================================================
+  # HUMOR: Office notices, and whoever has been scratching on them
   humor:
-    - text: "Free treasure! (Just kidding. There's a troll.)"
+    - text: "Mind the step. (Scratched below: what step?)"
       min_depth: 1
 
-    - text: "If you can read this, you're standing too close to danger."
+    - text: "The lamps on this floor are inspected every fifty years. Next inspection: eleven years."
       min_depth: 1
 
-    - text: "Achievement unlocked: Reading Signs."
+    - text: "Complaints may be left in the box. The box is on floor twenty-five."
+      min_depth: 1
+      max_depth: 24
+
+    - text: "Please die tidily."
       min_depth: 1
 
-    - text: "The dungeon put this sign here just to mess with you."
+    - text: "Queue here. (There is no queue. There is a groove in the floor where one has been.)"
       min_depth: 1
 
-    - text: "Welcome to the dungeon! Please die quietly."
+    - text: "Days since last death on this floor: (the number has been worn away by correcting)"
       min_depth: 1
 
-    - text: "Exit: That way. (Spoiler: There is no exit.)"
-      min_depth: 1
-
-    - text: "This sign was placed by the previous adventurer. Rest in peace."
-      min_depth: 1
-
-    - text: "You look tired. Have you tried using healing potions?"
+    - text: "SASHA WAS HERE. Under it: again."
       min_depth: 3
 
-    - text: "Congratulations! You're lost."
-      min_depth: 4
-
-    - text: "Pro tip: Don't die."
-      min_depth: 1
-
-    - text: "Fun fact: Most adventurers don't make it past depth five."
-      min_depth: 5
-
-    - text: "If you die here, can I have your stuff?"
-      min_depth: 2
-
-  # ==========================================================================
-  # HINT — Clues about nearby features
-  # ==========================================================================
+  # HINT: Every one of these is true in the rules. Keep it that way
   hint:
-    - text: "Check the walls for hidden passages."
+    - text: "Skeletons: stabbing them achieves very little. Bring something heavy."
       min_depth: 2
 
-    - text: "Not all chests are what they seem."
-      min_depth: 3
-
-    - text: "Some secrets reveal themselves to the patient."
-      min_depth: 2
-
-    - text: "Look for cracks in the stonework."
-      min_depth: 3
-
-    - text: "The vault is protected, but not impenetrable."
-      min_depth: 4
-
-    - text: "Elite monsters carry elite rewards."
-      min_depth: 5
-
-    - text: "Some doors aren't really doors. Some walls aren't really walls."
-      min_depth: 5
-
-    - text: "Trapped chests can be opened safely... if you're lucky."
-      min_depth: 3
-
-    - text: "Dead-end passages often hide the best loot."
+    - text: "A wall that feels a draught is thinking about being a door."
       min_depth: 1
 
-    - text: "Keys are rare. Use them wisely."
+    - text: "Trolls dislike fire and acid. Everything else they get over."
       min_depth: 4
 
-  # ==========================================================================
-  # DIRECTIONAL — Navigation help
-  # ==========================================================================
+    - text: "Slimes eat metal. Carry something you don't love."
+      min_depth: 2
+
+    - text: "Not sure what's in the bottle? Drink it. Either way you'll know."
+      min_depth: 1
+
+    - text: "A big slime is only several small ones being polite."
+      min_depth: 3
+
+    - text: "Start with the shaman. The others are only loud because of him."
+      min_depth: 2
+
+    - text: "Coloured locks want the same coloured key."
+      min_depth: 1
+
+  # DIRECTIONAL: Which way, more or less
   directional:
-    - text: "Stairs down: somewhere below."
+    - text: "Down: that way. Up: by appointment."
+      min_depth: 1
+      max_depth: 24
+
+    - text: "You are here. (Scratched below: why?)"
       min_depth: 1
 
-    - text: "Exit: Probably not this way."
+    - text: "Stairs. Keep left. The Unshriven keep right."
       min_depth: 1
 
-    - text: "Treasury: North. Danger: Everywhere else."
-      min_depth: 3
+    - text: "All visitors report to floor twenty-five. Bring your file. We have your file."
+      min_depth: 1
+      max_depth: 24
 
-    - text: "Point of no return: Beyond this point."
-      min_depth: 10
+    - text: "No exit. (Somebody has added: I asked.)"
+      min_depth: 1
 
-    - text: "Vault entrance: Behind the secret door."
-      min_depth: 4
-
-    - text: "Safe room: Follow the light. (There is no light.)"
-      min_depth: 5
-
-    - text: "The stairs are closer than you think. Unless they're not."
-      min_depth: 2
+    - text: "The Weighing: straight down. Allow a lifetime."
+      min_depth: 1
+      max_depth: 24

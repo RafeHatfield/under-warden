@@ -12,11 +12,11 @@ fragments:
     meta: { tier: common, min_depth: 1 }
 
   mf_wend_bells:
-    text: "A market square. Not Wend's, but close enough to sting. Wend's had a fountain the founders bought secondhand and swore was new. The bells rang flat on cold mornings and nobody fixed them, because that's how you knew you were home. Marya could hear them from the workshop. Enough, Boss. Give me the floor in quiet."
+    text: "A market square. Not Wend's, but close enough to sting. Wend's had a fountain the founders bought secondhand and swore was new. The bells rang flat on cold mornings and nobody fixed them, because that's how you knew you were home. Marya could hear them from the workshop."
     meta: { tier: common, min_depth: 3 }
 
   mf_folds:
-    text: "Whoever painted this understood doors. Look, the arch opens onto somewhere the wall can't hold. That was Marya's trade. Portals, folds, the polite bending of distance. The best in the south, and the south said so out loud. I still do the work, Boss. Smaller now. Every portal I open is her hand. Quiet now, please. Walk."
+    text: "Whoever painted this understood doors. Look, the arch opens onto somewhere the wall can't hold. That was Marya's trade. Portals, folds, the polite bending of distance. The best in the south, and the south said so out loud. I still do the work, Boss. Smaller now. Every portal I open is her hand."
     meta: { tier: common, min_depth: 6 }
 
   mf_erasure:
@@ -24,7 +24,7 @@ fragments:
     meta: { tier: mid, min_depth: 8 }
 
   mf_ana_north:
-    text: "Two sisters on the road, see. The painter got the pack straps right. Ana carried the tools north when it ended. Marya stayed. Somebody had to finish the orders, she said. There were no orders. There was a wand, half-made, and quiet. Ana would be old now. Her grandchildren wouldn't know the name Hollowmark. It's fine, Boss. Walk on. I'll be quiet a while."
+    text: "Two sisters on the road, see. The painter got the pack straps right. Ana carried the tools north when it ended. Marya stayed. Somebody had to finish the orders, she said. There were no orders. There was a wand, half-made, and quiet. Ana would be old now. No. Ana would be long dead by now. I always get that sum wrong. Walk on, Boss. Give me a minute."
     meta: { tier: mid, min_depth: 8 }
 
   mf_stayed:
@@ -35,6 +35,8 @@ fragments:
     text: "A maker at a bench. Close enough. The last work was a wand of conscience, commissioned by nobody, started the winter the orders finally ran out. You build one to hold a person, Boss. That's the whole craft of it. Marya built well. Take that as a warning or a comfort. She never decided which. Walk on. I'm done for this floor."
     meta: { tier: late, min_depth: 12 }
 
+  # Sasha answers this one, in the silence after it: "How the player learns how Anik died" in
+  # docs/story/THE_UNDER_WARDEN_story.md.
   mf_death:
     text: "Marya died at the bench on a morning with frost on the window. Mid-work. The binding doesn't wait for you to finish your tea. The terms came due, and the wand was right there, open, the way a door is open. That's all it takes. Craft and timing. Give me the rest of the floor, Boss. I'm going to not talk about this."
     meta: { tier: late, min_depth: 14 }
@@ -44,11 +46,11 @@ fragments:
     meta: { tier: late, min_depth: 14 }
 
   mf_suspects:
-    text: "Ana's line went north, past the maps Marya kept. There would be grandchildren now. A workshop somewhere, maybe, if the trade held. Marya doesn't know. Didn't. Marya didn't know. She died not knowing, and the not-knowing died with her, and what's left is me, suspecting. If you ever walk the highland kingdoms, Boss, listen for flat bells. Go on now. Quiet."
+    text: "Ana's line went north, past the maps Marya kept. There would be grandchildren now. A workshop somewhere, maybe, if the trade held. Marya doesn't know. Didn't. Marya didn't know. She died not knowing, and the not-knowing died with her, and what's left is me, suspecting. If you ever walk the highland kingdoms, Boss, listen for flat bells."
     meta: { tier: rare, min_depth: 16 }
 
   mf_name:
-    text: "Hollowmark was the family name. The mark of the hollow, some joke about the valley Wend sat in. Marya signed it on every ward she ever sold. Now it's what the Boss calls a wand. He shortens it when he's bleeding. Holl. Like a name you'd give a person. I let him. It's the closest either of us comes to saying it out loud. Walk, Boss. I'll be quiet."
+    text: "Hollowmark was the family name. The mark of the hollow, some joke about the valley Wend sat in. Marya signed it on every ward she ever sold. Now it's what you call a wand. You shorten it when you're bleeding. Holl. Like a name you'd give a person. I let you. It's the closest either of us comes to saying it out loud. Walk, Boss. I'll be quiet."
     meta: { tier: rare, min_depth: 16 }
 
   mf_span:

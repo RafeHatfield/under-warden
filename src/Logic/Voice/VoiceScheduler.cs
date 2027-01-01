@@ -172,7 +172,9 @@ public sealed class VoiceScheduler
     private string DrawFromBag(string poolKey)
     {
         var pool = _registry.GetPool(poolKey)!;    // guaranteed non-empty by the eligibility filter
-        if (!_bags.TryGetValue(poolKey, out var bag) || bag.Count == 0)
+        _bags.TryGetValue(poolKey, out var bag);
+        bag?.RemoveAll(i => i >= pool.Count);      // a run saved before its pool got shorter
+        if (bag == null || bag.Count == 0)
         {
             bag = ShuffledIndices(pool.Count);     // reshuffle only on exhaustion
             _bags[poolKey] = bag;

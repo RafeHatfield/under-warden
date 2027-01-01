@@ -156,5 +156,5 @@ public static class CatalogEntryRenderer
     }
 
     private static string FallbackTemplate(PastSashaRecord record) =>
-        $"#{record.DiedRun}. Floor {record.DiedFloor}. He had ambitions on this one. The {{gear_item}} is yours now.";
+        $"#{record.DiedRun}. Floor {record.DiedFloor}. There were ambitions on this one. The {{gear_item}} is yours now.";
 }

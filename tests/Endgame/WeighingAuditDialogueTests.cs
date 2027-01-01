@@ -240,18 +240,35 @@ public class WeighingAuditDialogueTests
     // ── The Debt — terms and resolutions ─────────────────────────────────────
 
     [Test]
-    public void Debt_HasSixPages_ThreeSpeakers()
+    public void Debt_HasSevenPages_FourSpeakers()
     {
         var reg = LoadLiveRegistry();
         var pages = reg.GetDebt();
-        Assert.That(pages, Has.Count.EqualTo(6),
-            "narrator scene-set + 3 Lady pages + Anik + Hollowmark threshold");
+        Assert.That(pages, Has.Count.EqualTo(7),
+            "narrator scene-set + 3 Lady pages, with Hollowmark's joke after the first + Anik + Hollowmark threshold");
         Assert.That(pages[0].Speaker, Is.EqualTo("narrator"));
         Assert.That(pages[1].Speaker, Is.EqualTo("debt"),  "Lady opens (first trim target)");
-        Assert.That(pages[2].Speaker, Is.EqualTo("debt"),  "Lady sees Anik (first trim target)");
-        Assert.That(pages[3].Speaker, Is.EqualTo("debt"),  "Lady: the choice offer (anchor — keep last)");
-        Assert.That(pages[4].Speaker, Is.EqualTo("anik"),  "Anik surfaces through the claim");
-        Assert.That(pages[5].Speaker, Is.EqualTo("hollowmark"), "Hollowmark threshold: refuses to choose");
+        Assert.That(pages[2].Speaker, Is.EqualTo("hollowmark"), "Hollowmark jokes that she got no hello");
+        Assert.That(pages[3].Speaker, Is.EqualTo("debt"),  "Lady sees Anik (first trim target)");
+        Assert.That(pages[4].Speaker, Is.EqualTo("debt"),  "Lady: the choice offer (anchor — keep last)");
+        Assert.That(pages[5].Speaker, Is.EqualTo("anik"),  "Anik surfaces through the claim");
+        Assert.That(pages[6].Speaker, Is.EqualTo("hollowmark"), "Hollowmark threshold: refuses to choose");
+    }
+
+    [Test]
+    public void TheLady_NeverMentionsTheWand()
+    {
+        // Her tell: she greets Sasha, talks of Anik, and never once acknowledges Hollowmark.
+        var reg = LoadLiveRegistry();
+        var pages = reg.GetDebt().ToList();
+        foreach (var ending in Enum.GetValues<EndingType>())
+            if (ending != EndingType.None)
+                pages.AddRange(reg.GetResolution(ending));
+
+        var hers = pages.Where(p => p.Speaker == "debt").ToList();
+        Assert.That(hers, Has.Count.GreaterThanOrEqualTo(8), "three pages of terms and five endings");
+        foreach (var page in hers)
+            Assert.That(page.Text, Does.Not.Match(@"(?i)\b(wand|holl|hollowmark|marya|brass|familiar|instrument|companion)\b"));
     }
 
     [Test]
@@ -269,7 +286,7 @@ public class WeighingAuditDialogueTests
     public void DebtLady_ChoiceOfferPage_ContainsAllThreeBranches()
     {
         var reg = LoadLiveRegistry();
-        var choiceOffer = reg.GetDebt()[3].Text; // "So. Here is what is yours to choose..."
+        var choiceOffer = reg.GetDebt()[4].Text; // "So. Here is what is yours to choose..."
         Assert.That(choiceOffer, Does.Contain("by force"),  "Force / Theft branch present");
         Assert.That(choiceOffer, Does.Contain("stay"),      "Self / Swap branch present");
         Assert.That(choiceOffer, Does.Contain("turn from"), "Refuse branch present");
@@ -279,7 +296,7 @@ public class WeighingAuditDialogueTests
     public void HollowmarkThreshold_RefusesToChoose_ForEitherSide()
     {
         var reg = LoadLiveRegistry();
-        var holl = reg.GetDebt()[5].Text;
+        var holl = reg.GetDebt()[6].Text;
         // She won't argue for Force OR Swap — the line is "pick it because it's yours to pick."
         Assert.That(holl, Does.Contain("yours to pick"),
             "Hollowmark refuses to put her thumb on the scale even though Swap would free her");
@@ -325,11 +342,11 @@ public class WeighingAuditDialogueTests
     [Test]
     public void Resolution_Theft_LadyDoesNotRage()
     {
-        // "she is patient, and that is worse" — she is unhurried even as the claim is torn.
+        // "she is patient, and that is worse" — she is glad of the visit even as the claim is torn.
         var reg = LoadLiveRegistry();
         var pages = reg.GetResolution(EndingType.Theft);
         string ladyText = pages[0].Text;
-        Assert.That(ladyText, Does.Contain("unhurried"),
+        Assert.That(ladyText, Does.Contain("always, always glad to see you"),
             "Lady in Theft is patient, not raging — serenity is the horror");
         Assert.That(ladyText, Does.Contain("still a debt"),
             "the theft is acknowledged as incomplete: 'A debt taken by force is still a debt'");
@@ -414,6 +431,22 @@ public class WeighingAuditDialogueTests
         // Narrator holds Anik nearby — that nearness is the ache.
         Assert.That(lossDebt[1].Text, Does.Contain("beside the one you came for"),
             "narrator: you are held near Anik but not yet free");
+    }
+
+    [Test]
+    public void NoPage_PrintsAnAuthorsNote()
+    {
+        // Pages go to the screen as written, so a stage direction in brackets would be read out to the
+        // player. Two things in brackets are meant: the crowd's voices, written (- like this -), and the
+        // Under-Warden's two grief pages, which wait for a decision about that scene before the floor is built.
+        var yaml = File.ReadAllText(Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory,
+            "..", "..", "..", "..", "config", "voice_lines", "weighing_audit.yaml")));
+        var notes = yaml.Split('\n')
+            .Where(l => l.TrimStart().StartsWith("text:", System.StringComparison.Ordinal))
+            .Where(l => !l.Contains("the procedure thins"))
+            .SelectMany(l => System.Text.RegularExpressions.Regex.Matches(l, @"\([^)]*\)").Select(m => m.Value))
+            .Where(n => !(n.StartsWith("(- ", System.StringComparison.Ordinal) && n.EndsWith(" -)", System.StringComparison.Ordinal)));
+        Assert.That(notes, Is.Empty);
     }
 
     // ── Ally-fallback lines ───────────────────────────────────────────────────

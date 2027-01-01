@@ -1847,7 +1847,7 @@ scrolls:
 
   scroll_of_yo_mama:
     name: "Scroll of Yo Mama"
-    description: "Your devastating insult drives the target into a permanent killing frenzy — against you."
+    description: "The target hears the worst thing anyone could say about its mother, and blames you."
     spell_id: "yo_mama"
     targeting: "single_target"
     range: 10
@@ -2034,7 +2034,7 @@ wands:
     # Entity KEY kept: renaming would edit the run-start grant (DungeonFloorBuilder) the ruling
     # protects, for no player-facing benefit (the key is internal; player never sees it).
     name: "Sasha's Sunder"
-    description: "A bent tin clasp from the workshop shelf. Sasha took it on the way out. He doesn't remember deciding to."
+    description: "A bent tin clasp from the workshop shelf. Sasha took it on the way out, and doesn't remember deciding to."
     spell_id: "dispel"
     targeting: "single_target"
     range: 5
