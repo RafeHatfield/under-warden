@@ -659,7 +659,7 @@ A long quiet line of ghosts, heading down. They don't fight or look up, and nobo
 
 - It is seen first on floor 6, when an orc blunders into the line and the Wardens take him away.
 - Sasha can walk through the line. Only a real attack or a spell counts.
-- They chase until you leave the floor. Rafe: "Stop at the stairs".
+- The chase ends at the stairs, or when Sasha turns invisible. A corner doesn't end it. Rafe: "Stop at the stairs", then "Or stop at sight? Perhaps invisibility is a foil?", and on the stairs or invisibility and nothing else, "Yes, those two".
 
 ### Floor 10: the song on the wall
 
