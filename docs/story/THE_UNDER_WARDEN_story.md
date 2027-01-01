@@ -338,7 +338,7 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - *Scrolls.* "Anik used to do the reading." can come on floor 1, and then again on floor 2.
 - *The first death.* Her line for the end of the first run ("So that's the shape of it, Boss. Again tomorrow.") would come just before the scene. A line for other nights ("How long was I out?" / "Long enough. Eat something." / "You sound tired." / "I'm a wand, Boss.") is nearly the scene itself.
 - *The first letter.* The one in the game files Sasha as a unit with a replacement on the way: "This office assumes, on the basis of consistent prior pattern, that one will." The settled one says "You were not expected" and asks for an answer. A death on floors 1 to 3 also sends a second letter the same day.
-- *Who the orcs were.* A mural has them as men who were given tusks. No mural shows in the game yet. "Unshriven" means people who died without the rites, and it is all over the signs, the letters and her lines. *Open:* whether the name stays.
+- *Who the orcs were.* A mural has them as men who were given tusks. No mural shows in the game yet. "Unshriven" means people who died without the rites, and on these floors it is in four of Hollowmark's lines, two signs and five phrases the letters use. *Open:* whether the name stays.
 
 **Sasha as a man, in quoted scenes.** The document's own words have been changed, and the quotes haven't.
 
