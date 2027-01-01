@@ -892,6 +892,10 @@ public partial class Main : Node
             GD.PrintErr($"[Main] Voice line registry load failed (non-fatal): {ex.Message}");
         }
 
+        // The scenes of the story. Without them the game simply starts.
+        try { _scenes = Logic.Story.StoryScene.LoadFromYaml(ReadGodotResource("res://config/story/scenes.yaml")); }
+        catch (System.Exception ex) { GD.PrintErr($"[Main] Story scenes load failed (non-fatal, none will be shown): {ex.Message}"); }
+
         // Under-Warden memo registry — loaded once at boot alongside voice lines.
         // Non-fatal: inbox UI silently stays disabled if files are missing.
         try
@@ -2638,8 +2642,35 @@ public partial class Main : Node
 
     private void OnNewGameRequested()
     {
-        if (_veil != null) _veil.Over(NewGame);
-        else NewGame();
+        if (_veil == null) NewGame();
+        else if (_persistentState?.Story.WasTold(Logic.Story.StoryScene.Opening) == false && _scenes.TryGetValue(Logic.Story.StoryScene.Opening, out var opening))
+            _veil.Over(() => TellFirst(opening, NewGame));
+        else _veil.Over(NewGame);
+    }
+
+    private IReadOnlyDictionary<string, Logic.Story.StoryScene> _scenes = new Dictionary<string, Logic.Story.StoryScene>();
+
+    /// <summary>
+    /// Show a scene of the story where the menu was, and go on behind the veil when it is over. Only then does it count as told and is that saved:
+    /// closing the app halfway means hearing it again.
+    /// </summary>
+    private void TellFirst(Logic.Story.StoryScene scene, System.Action then)
+    {
+        var menuLayer = GetNode<CanvasLayer>("MenuLayer");
+        ClearMenuLayer(menuLayer);
+        menuLayer.Visible = true;
+        var telling = new Play.Scene
+        {
+            Done = () =>
+            {
+                _persistentState!.Story.MarkTold(scene.Id);
+                _persistentState.MarkDirty();
+                if (_persistenceProvider != null) _persistentState.Flush(_persistenceProvider, GD.PrintErr);
+                _veil!.Over(() => { ClearMenuLayer(menuLayer); then(); });
+            },
+        };
+        menuLayer.AddChild(telling);
+        telling.Play(scene);
     }
 
     private void NewGame()
@@ -2701,6 +2732,14 @@ public partial class Main : Node
             if (_debugOverlay != null)
                 menu.Add($"Overlay {OnOff(_debugOverlay.Visible)}", k => { _debugOverlay.Visible = !_debugOverlay.Visible; SettingsFile.Set("show_debug_overlay", _debugOverlay.Visible ? "true" : "false"); k.Word = $"Overlay {OnOff(_debugOverlay.Visible)}"; }, quiet: true);
             menu.Add("Export save", _ => ExportSaveForDebug(), quiet: true);
+            menu.Add("Story from the start", k =>
+            {
+                if (_persistentState == null || _persistenceProvider == null) return;
+                _persistentState.Story.Forget();
+                _persistentState.MarkDirty();
+                _persistentState.Flush(_persistenceProvider, GD.PrintErr);
+                k.Word = "Story: next new game";
+            }, quiet: true);
             menu.Add($"Voice log {OnOff(_voiceDiag)}", k =>
             {
                 _voiceDiag = !_voiceDiag;

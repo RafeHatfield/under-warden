@@ -1,0 +1,91 @@
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+using UnderWarden.Logic.Persistence;
+using UnderWarden.Logic.Story;
+using UnderWarden.Tests.Persistence;
+
+namespace UnderWarden.Tests.Story;
+
+/// <summary>The scenes the game ships, and the part of the save that remembers which have been told.</summary>
+[TestFixture]
+public class StorySceneTests
+{
+    private static IReadOnlyDictionary<string, StoryScene> Shipped() => StoryScene.LoadFromYaml(File.ReadAllText(
+        Path.Combine(TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", "config", "story", "scenes.yaml")));
+
+    [Test]
+    public void TheOpening_IsFiveTaps_WordForWord()
+    {
+        // Settled by Rafe on January 1, 2027. A change here is a change to what was settled.
+        var said = Shipped()[StoryScene.Opening].Screens.Select(s => string.Join(" / ", s.Select(t => $"{t.By}: {t.Words}")));
+        Assert.That(said, Is.EqualTo(new[]
+        {
+            "Lady: No more procrastination, dearest. You owe me a soul, and time is now officially running short.",
+            "Sasha: I'm not ready. / Lady: Four years among the vines, learning the way down to the dead. You were never here for the grapes.",
+            "Lady: You took Anik with you on a small job of mine, and you came home alone. They've nearly finished with her. Bring her home and we're even.",
+            "Wand: She didn't say please. / Sasha: She said dearest. That's worse.",
+            "Wand: So we're going, then. / Sasha: Get your coat. / Wand: I'm a wand.",
+        }));
+    }
+
+    [Test]
+    public void TheLady_NeverAcknowledgesTheWand()
+    {
+        // Her tell, in every scene there will ever be: they never share a screen, and she never says a word about her.
+        foreach (var (id, scene) in Shipped())
+            foreach (var screen in scene.Screens.Where(s => s.Any(t => t.By == StorySpeaker.Lady)))
+            {
+                Assert.That(screen.Any(t => t.By == StorySpeaker.Wand), Is.False, id);
+                Assert.That(screen.Where(t => t.By == StorySpeaker.Lady).Any(t => Regex.IsMatch(t.Words, "wand|Hollowmark|brass", RegexOptions.IgnoreCase)), Is.False, id);
+            }
+    }
+
+    [Test]
+    public void Scenes_HaveNoTypographicTells()
+    {
+        foreach (var (id, scene) in Shipped())
+            foreach (var turn in scene.Screens.SelectMany(s => s))
+                Assert.That(Regex.IsMatch(turn.Words, "[\u2014\u2013\u2026*`_#]"), Is.False, $"{id}: {turn.Words}");
+    }
+
+    [TestCase("x:\n  - \"Anik: Twelve years.\"")]
+    [TestCase("x:\n  - \"Twelve years.\"")]
+    [TestCase("x:\n  - \"\"")]
+    public void ARowThatNobodySays_IsAMistake(string yaml) => Assert.That(() => StoryScene.LoadFromYaml(yaml), Throws.TypeOf<FormatException>());
+
+    // ── remembering ──────────────────────────────────────────────────────────────────
+
+    private string _dir = "";
+    [SetUp] public void SetUp() => Directory.CreateDirectory(_dir = Path.Combine(Path.GetTempPath(), "uw_story_" + Guid.NewGuid()));
+    [TearDown] public void TearDown() => Directory.Delete(_dir, recursive: true);
+
+    [Test]
+    public void WhatWasTold_IsRemembered_AndToldOnlyOnce()
+    {
+        var where = new FakePersistencePathProvider(_dir);
+        var state = PersistentRunState.LoadFromDisk(where);
+        Assert.That(state.Story.WasTold(StoryScene.Opening), Is.False);
+        Assert.That(state.Story.MarkTold(StoryScene.Opening), Is.True);
+        Assert.That(state.Story.MarkTold(StoryScene.Opening), Is.False);
+        state.Flush(where);
+
+        var again = PersistentRunState.LoadFromDisk(where);
+        Assert.That(again.Story.WasTold(StoryScene.Opening), Is.True);
+        again.Story.Forget();
+        again.Flush(where);
+        Assert.That(PersistentRunState.LoadFromDisk(where).Story.WasTold(StoryScene.Opening), Is.False);
+    }
+
+    [Test]
+    public void ASaveFromBeforeTheStory_KeepsItsRuns_AndHasBeenToldNothing()
+    {
+        var where = new FakePersistencePathProvider(_dir);
+        File.WriteAllText(where.GetMainSaveFilePath(),
+            """{"schema_version":1,"saved_at":"2026-12-31T00:00:00+00:00","namespaces":{"run_counter":{"schema_version":1,"data":{"total_runs":7}}}}""");
+        var complaints = new List<string>();
+        var state = PersistentRunState.LoadFromDisk(where, complaints.Add);
+        Assert.That(complaints, Is.Empty);
+        Assert.That(state.RunCounter.TotalRuns, Is.EqualTo(7));
+        Assert.That(state.Story.Told, Is.Empty);
+    }
+}

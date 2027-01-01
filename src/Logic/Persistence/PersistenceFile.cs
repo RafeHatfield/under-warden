@@ -20,7 +20,7 @@ public sealed class PersistenceFile
 }
 
 /// <summary>
-/// All 15 namespace envelopes. Each carries its own schema_version for fine-grained migration.
+/// All 16 namespace envelopes. Each carries its own schema_version for fine-grained migration.
 /// </summary>
 public sealed class NamespacesDto
 {
@@ -68,6 +68,9 @@ public sealed class NamespacesDto
 
     [JsonPropertyName("under_warden")]
     public NamespaceEnvelope<UnderWardenData> UnderWarden { get; set; } = new();
+
+    [JsonPropertyName("story")]
+    public NamespaceEnvelope<StoryData> Story { get; set; } = new();
 }
 
 /// <summary>
