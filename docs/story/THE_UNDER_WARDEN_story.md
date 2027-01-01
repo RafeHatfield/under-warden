@@ -17,7 +17,7 @@ So anything new has to do one of two things: help "I lost my friend down there, 
 | Part | State |
 |---|---|
 | The history, from the handbook to the last room | Settled |
-| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. Nothing of it is built yet |
+| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are being built. The first death and the diary are not |
 | How floor 6 and below tell it | Still to be discussed |
 | The orcs | Settled: just orcs |
 | Hael | Open. Rafe hasn't ruled on her |
@@ -455,31 +455,37 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 
 ### The opening
 
-*First run only, can be skipped, about six taps. It shows the vineyard and the Lady, and never Sasha. Rafe picked it ("The vineyard scene"), and said of the final version: "That's her."*
+*Before the first game only. Five taps, and no Skip. It shows the vineyard and the Lady, and never Sasha. Rafe picked it ("The vineyard scene"), and said of this version: "Yes, build it first". Until the picture is there it plays on a plain dark screen.*
+
+It opens on the hook. Rafe, on a Skip button: "Hmm I don't know about that. If we skip it, do we have a hook that's going to make someone play it?"
 
 Going down is already Sasha's plan, four years in the making. The Lady only brings the deadline. Rafe, on a draft that had her sending Sasha on a quest: "I think it needs to be more of a push - no more procrastination dearest, time is now officially running short".
 
 **The Lady's voice.** Rafe: "The Lady is who I compared to Deionarra from planescape torment. For voice, intonation etc". Warm, yearning and serene, never cold and never in a hurry. Take the tone only, and no lines from that game. Under the warmth, balance still comes first. The jokes belong to Sasha and the wand.
 
+**The Lady's look.** The feeling comes from the same place: someone who loves you, and it's terrifying. The look is our own, and nothing drawn of her copies the other game's character. Rafe, on this description: "That's her".
+
+- *Her shadow:* far too long, like late evening, whatever the time of day. It is the Lady of the Long Hour made visible. At the bottom, it reaches the room before she does.
+- *Her face:* a calm, tender smile, as if you've just come home. She never looks surprised.
+- *Her people:* dark-skinned and sun-warmed, like the folk of Reven who pray to her. Tall.
+- *Her dress:* plain and long, the gold of the last light on the vines.
+- *The wrong note:* everything in the vineyard moves in the wind except her.
+
 *Evening at the vineyard. The vines are a mess, and a tall woman is standing in them.*
 
-> **The Lady:** Four years among the vines, dearest, and still they won't grow for you.
->
-> **Sasha:** It's a slow trade.
->
-> **The Lady:** You were never here for the grapes. You've been learning the way down to the dead, to bring Anik home.
+> **The Lady:** No more procrastination, dearest. You owe me a soul, and time is now officially running short.
 >
 > **Sasha:** I'm not ready.
 >
-> **The Lady:** You took her with you on a job, and you came home alone. Twelve years I have waited for you to be ready.
+> **The Lady:** Four years among the vines, learning the way down to the dead. You were never here for the grapes.
 >
-> **The Lady:** No more procrastination, dearest. You owe me a soul, and time is now officially running short. They've nearly finished with her. Bring her home and we're even.
+> **The Lady:** You took Anik with you on a small job of mine, and you came home alone. They've nearly finished with her. Bring her home and we're even.
 >
 > *She's gone.*
 >
-> **Hollowmark:** It was her job, Boss.
+> **Hollowmark:** She didn't say please.
 >
-> **Sasha:** It was my friend.
+> **Sasha:** She said dearest. That's worse.
 >
 > **Hollowmark:** So we're going, then.
 >
@@ -488,7 +494,7 @@ Going down is already Sasha's plan, four years in the making. The Lady only brin
 > **Hollowmark:** I'm a wand.
 
 - The Lady never acknowledges the wand. That is her tell (see *How they got here*).
-- Anyone who skips it still has to get the deal somewhere. *Open:* where. The diary's first page has it.
+- "A small job of mine" is a slip. It sets up floor 1, where gods don't ask, and floor 5, where the wand wonders why it's Sasha's debt.
 - *Only an idea so far:* the same picture comes back as home after a death.
 
 ### The first death
@@ -534,7 +540,7 @@ The floor number comes from the run. "I'm a wand" is a joke in the opening. Here
 Rafe: "If we're not going to repeat the pieces then we will need a log or diary for the player, won't we?" It is Sasha's own diary, with Hollowmark arguing in it. Sasha couldn't read or write until after Anik, so it only exists because of her.
 
 - Each floor's piece is written in afterwards, in Sasha's words.
-- The first page is the deal in the vineyard, so it also catches up anyone who skipped the opening.
+- The first page is the deal in the vineyard, for anyone who wants to read it again.
 - The Under-Warden's letters are in it. Sasha burns them, and Hollowmark remembers every word and insists that they're copied in.
 - It opens any time, and is never forced on anyone.
 
@@ -613,6 +619,40 @@ Rafe, on these six pages: "Ok great." Hollowmark's interruptions are in italics.
 > *I didn't say anything.*
 >
 > You said it very loudly.
+
+---
+
+## How the game tells it: floors 6 to 10
+
+*The battle. Only what is settled so far; the rest is still being talked about.*
+
+Rafe: "I think floors 6 - 10 are the battle floors between orcs & undead trying to leave. 1-5 is orcs, maybe the odd undead. 6 is the rear lines of battle, fewer torches, all the way to 10 which is the rear lines for undead & almost completely dark."
+
+So the player walks through what floor 3 only said: this is who the orcs are guarding against.
+
+### The way in
+
+Settled with no new lines ("Yes to both.").
+
+- **Floor 4:** the first undead who slipped past the orcs.
+- **Floor 5:** two or three more, and torches starting to go out.
+- **The stairs down to 6:** the sound of fighting below.
+
+### Floor 10: the song on the wall
+
+The fighting is behind them and it is nearly black. The last torch lights up a bit of wall, with careful letters scratched into it. Rafe: "Yes floor 10."
+
+> ASH FOR THE HEARTH, BREAD FOR THE BOARD
+>
+> **Hollowmark:** Somebody was teaching the dead their letters.
+>
+> **Sasha:** Anik.
+>
+> **Hollowmark:** You're sure?
+>
+> **Sasha:** She never could leave anyone alone who couldn't read. Mind the step.
+
+Hollowmark sees only the words. She must not connect them with the tune she hums. That waits for the bottom.
 
 ---
 

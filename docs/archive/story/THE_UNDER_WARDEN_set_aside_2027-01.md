@@ -14,6 +14,7 @@ Contents
 4. The three old endings
 5. Smaller passages
 6. Ideas that were turned down
+7. The first version of the opening
 
 ---
 
@@ -147,3 +148,47 @@ The player who's pieced this together (the present-tense slips, the re-anchored 
 - **A story piece per run.** Rafe: "I'm not sure a piece per run can be trusted."
 - **The Lady sends Sasha on a quest in the opening.** Rafe: "This sounds like you're just being sent on the quest. I think it needs to be more of a push".
 - **Also turned down, with no words kept:** a second living person in the Paths, and Hael having sold the book.
+- **A Skip button on the opening.** Rafe: "If we skip it, do we have a hook that's going to make someone play it?"
+- **"It was her job, Boss." / "It was my friend."** in the opening. Rafe: "Point 4 doesn't mesh though."
+
+---
+
+# 7. The first version of the opening
+
+*Replaced on January 1, 2027, by one that opens on the hook. Rafe had said of this one: "That's her."*
+
+*First run only, can be skipped, about six taps. It shows the vineyard and the Lady, and never Sasha. Rafe picked it ("The vineyard scene"), and said of the final version: "That's her."*
+
+Going down is already Sasha's plan, four years in the making. The Lady only brings the deadline. Rafe, on a draft that had her sending Sasha on a quest: "I think it needs to be more of a push - no more procrastination dearest, time is now officially running short".
+
+**The Lady's voice.** Rafe: "The Lady is who I compared to Deionarra from planescape torment. For voice, intonation etc". Warm, yearning and serene, never cold and never in a hurry. Take the tone only, and no lines from that game. Under the warmth, balance still comes first. The jokes belong to Sasha and the wand.
+
+*Evening at the vineyard. The vines are a mess, and a tall woman is standing in them.*
+
+> **The Lady:** Four years among the vines, dearest, and still they won't grow for you.
+>
+> **Sasha:** It's a slow trade.
+>
+> **The Lady:** You were never here for the grapes. You've been learning the way down to the dead, to bring Anik home.
+>
+> **Sasha:** I'm not ready.
+>
+> **The Lady:** You took her with you on a job, and you came home alone. Twelve years I have waited for you to be ready.
+>
+> **The Lady:** No more procrastination, dearest. You owe me a soul, and time is now officially running short. They've nearly finished with her. Bring her home and we're even.
+>
+> *She's gone.*
+>
+> **Hollowmark:** It was her job, Boss.
+>
+> **Sasha:** It was my friend.
+>
+> **Hollowmark:** So we're going, then.
+>
+> **Sasha:** Get your coat.
+>
+> **Hollowmark:** I'm a wand.
+
+- The Lady never acknowledges the wand. That is her tell (see *How they got here*).
+- Anyone who skips it still has to get the deal somewhere. *Open:* where. The diary's first page has it.
+- *Only an idea so far:* the same picture comes back as home after a death.
