@@ -577,7 +577,7 @@ public sealed class DungeonRenderer
                     TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
                     Modulate = chestTint,
                 };
-                // A mural still comes from the old, smaller sheet: grown to fill its square.
+                // The old sheet's pictures are smaller: grown to fill the square.
                 if (tex.GetWidth() < renderer.TileWidth) sprite.Scale = Vector2.One * (renderer.TileWidth / (float)tex.GetWidth());
                 AddSideAndShade(sprite, texPath);
                 parent.AddChild(sprite);
@@ -622,7 +622,8 @@ public sealed class DungeonRenderer
         if (sign != null) return themeConfig.GetSign(theme);
 
         var mural = feature.Get<MuralComponent>();
-        if (mural != null) return mural.TileId;
+        // On the lamplit floors a wall painting has no picture of its own yet (#26). The variants its component names were never drawn.
+        if (mural != null) return themeConfig.OldBelow > 0 ? 0 : mural.TileId;
 
         return 0;
     }

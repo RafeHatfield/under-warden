@@ -430,7 +430,7 @@ public partial class Main : Node
 
     /// <summary>
     /// Load the active tileset config and create the SpriteMapping instance.
-    /// Priority: --tileset CLI arg → game_settings.yaml → default "ultimate_fantasy".
+    /// Priority: --tileset CLI arg → game_settings.yaml → default "under_warden".
     /// Called once from _Ready before InitFactories.
     /// </summary>
     private void InitSpriteMapping()
@@ -444,7 +444,7 @@ public partial class Main : Node
 
     /// <summary>
     /// Determine which tileset ID to load.
-    /// Checks CLI args first (--tileset &lt;id&gt;), then game_settings.yaml, then defaults to ultimate_fantasy.
+    /// Checks CLI args first (--tileset &lt;id&gt;), then game_settings.yaml, then defaults to under_warden.
     /// </summary>
     private static string ReadTilesetId()
     {
@@ -486,7 +486,7 @@ public partial class Main : Node
         }
 
         // 3. Default
-        return "ultimate_fantasy";
+        return "under_warden";
     }
 
     /// <summary>
@@ -2695,7 +2695,7 @@ public partial class Main : Node
         if (OS.IsDebugBuild())
         {
             static string OnOff(bool on) => on ? "on" : "off";
-            var tilesets = new[] { "under_warden", "ultimate_fantasy", "16bit_fantasy" };
+            var tilesets = new[] { "under_warden", "ultimate_fantasy", "16bit_fantasy" }.Where(t => TilesetLoader.HasPictures(TilesetLoader.Load(t))).ToArray();
             int tiles = Math.Max(0, System.Array.IndexOf(tilesets, _spriteMapping?.TilesetId));
             menu.Add($"Tiles: {tilesets[tiles]}", k => { tiles = (tiles + 1) % tilesets.Length; SettingsFile.Set("tileset", $"\"{tilesets[tiles]}\""); k.Word = $"After restart: {tilesets[tiles]}"; }, quiet: true);
             if (_debugOverlay != null)
