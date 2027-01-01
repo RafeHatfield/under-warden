@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
-import cast, effects, fallen, gear, hero, items, monsters
+import cast, effects, fallen, gear, hero, items, monsters, orcs
 from figure import SLIM, V, Fig, shade
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "src", "Presentation", "assets", "cast"))
@@ -103,7 +103,7 @@ def lying(name, f):
     return settled(g.draw(SIDE + 16, SIDE + 16, foot=16))
 
 
-FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}}
+FIGURES = {"sasha": cast.sasha, **{n: f for n, f, _ in monsters.ALL}, **{f"{n}_capped": f for n, f in monsters.ALTERNATES.items()}, **orcs.ALL}
 
 
 # ---- what goes where
@@ -155,7 +155,15 @@ def made():
     return out
 
 
-def finished_figure(n): return on_canvas(finished(n, PICKED[n]))
+# Touched up by hand after the generator: figures/monsters/templates/<name>_touch.png holds only the pixels that changed. Take a name out and the picture is as it came back.
+# The shaman's staff and shoulders were the floor's own brown and grey (Rafe, 2026-12-31: "Small touch up here, I don't want to overdo it, he is close")
+TOUCHED = {"orc_shaman"}
+
+
+def finished_figure(n):
+    a = on_canvas(finished(n, PICKED[n]))
+    if n in TOUCHED: t = rgba(os.path.join(HERE, "figures", "monsters", "templates", n + "_touch.png")); a = np.where(t[..., 3:] > 0, t, a)
+    return a
 
 
 def bundle():

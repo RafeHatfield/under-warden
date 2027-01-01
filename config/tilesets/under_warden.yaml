@@ -22,9 +22,10 @@ player_head_points: "0,0 0,1 0,-1 0,0 -1,1 0,2 0,3"     # where his head is in e
 # A bar between names means more than one look. Which one a monster has follows from its id (MonsterLooks.cs), and changes nothing else.
 entities:
   # People and creatures on floors 1 to 6
-  orc: "orc|orc_capped"
-  orc_grunt: "orc|orc_capped"
-  orc_brute: "orc_brute"
+  # Orcs with bearing (docs/DRAWING-METHOD.md 12, 2026-12-31). The ones before them: "orc|orc_capped" on these four lines. A third look, not used: orc_axe
+  orc: "orc_shield|orc_post"
+  orc_grunt: "orc_shield|orc_post"
+  orc_brute: "orc_brute_upright"      # before: orc_brute
   orc_skirmisher: "orc_skirmisher"
   orc_shaman: "orc_shaman"
   troll: "troll"
@@ -37,9 +38,9 @@ entities:
   large_slime: "large_slime"
 
   # STAND-INS. Met only deeper, or not placed at all: these have no picture of their own yet and borrow the nearest one.
-  orc_scout: "orc|orc_capped"
-  orc_veteran: "orc|orc_capped"
-  orc_chieftain: "orc_brute"
+  orc_scout: "orc_shield|orc_post"
+  orc_veteran: "orc_shield|orc_post"
+  orc_chieftain: "orc_brute_upright"
   troll_ancient: "troll"
   greater_slime: "large_slime"
   giant_spider: "web_spider"
