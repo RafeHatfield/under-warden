@@ -1,0 +1,49 @@
+RANK: 1 > 3 > 2
+
+BEST: 1
+BEST_WHY: The props in 1 fit the fiction and sit correctly in a top-down view. The three X-shaped cheval barricades along the bottom-left wall (about x190–300, y650–705) are lashed crossed timbers with a darker binding at each crossing. They are set in a row against the wall, like a line someone is holding. The barrel next to them (about x340, y675) has hoops and a round lid seen straight from above, and it is shaded to match. The post left of centre (about x278, y540–640) has a lashing band at its foot. In this frame, every object is flat-on and none has a perspective side face. 1 ranks first because it has the fewest defects, not because it is clean. See FLAGGED.
+
+WORST: 2
+WORST_WHY: 2 mixes projections. Three pieces of geometry have slanted dark side faces, as if they were extruded in 3/4 perspective, inside a frame that is otherwise straight from above:
+- the left jamb of the top doorway (about x505–535, y395–450)
+- the block at the bottom of the room (about x310–405, y645–710), whose right side slopes out to x405
+- the right wall stub (about x695–725, y390–450)
+
+These slanted faces do not agree with each other or with the camera. The A-frame at the top right (about x580–690, y405–465) has its planks laid across the wall's face strip instead of on the floor. The figure is a bright turquoise-helmeted chibi with a big round shield. It is the most saturated thing in the frame and reads as cheerful-adventure, against a tone that is meant to be dry and cold.
+
+FLAGGED: 1, 2, 3
+
+All three share the same surface defects:
+- **Filtered wall tops:** every wall top (for example the vertical run at x440–500, y100–400 and the large slab at x570–690, y80–400) is a mottled brown noise. It looks like a photo-grunge overlay, not drawn stone. There are no edges, courses or pixel clusters, and it is at a different resolution from the pixel-art floor tiles beside it.
+- **Generated-looking void:** the dark area (upper-left quadrant, x0–440, y0–390) is broken into large faceted Voronoi-style polygons with straight seams.
+- **Hairline cracks:** thin black vector-like lines (for example from about x240,y590 to x470,y515, and the long curve at x570–750, y640–720) run unbroken across dozens of floor tiles. They ignore the tile joints and are drawn at a finer line weight than any pixel in the tiles.
+- **Icon-like brazier:** the fire object (about x598, y545) is a red-and-black star glyph on an orange disc. It reads as a status icon, not an object in the room.
+
+Defects specific to each frame:
+- **1:** The pool of light peaks at about x480–560, y500–560, roughly 80–150px right of the figure (about x410, y490). The light is not centred on the only figure carrying one. The A-frame at the top doorway (about x510–565, y390–450) straddles the wall's face strip and cap edge, half on the wall and half on the floor. The figure (a feathered hat, red coat and detailed shading) is drawn at a noticeably higher detail level than the chunky props around it.
+- **2:** The perspective-extruded side faces described under WORST_WHY.
+- **3:** The bound log (about x380–500, y595–640) and the crate or bench (about x190–300, y475–515) are flat saturated orange blocks with one darker tone for the bindings. Their outline is flat, with almost no value range, and they look like placeholder prop art. They are also the brightest, most saturated things in a room that should be cold. The faint circular ring in the floor (about x570–620, y470–520) is half-visible and unexplained, like a leftover stamp.
+
+SHIP: NONE
+
+FLIP 1:
+- Re-centre the light falloff on the figure's position (about x410, y490) so the brightest floor tiles surround the carrier, not the area 80–150px to the right.
+- Move the A-frame at the top doorway fully onto the floor tiles below the wall's face strip (below y455), or fully into the corridor gap. Don't let it overlap the wall cap.
+- Repaint the wall-top surfaces as pixel art at the floor tiles' pixel density, with cut-stone courses or rubble fill and hard edges. Remove the grunge-noise overlay entirely.
+- Replace the Voronoi polygon shading in the void areas with flat near-black, or a dithered falloff that has no straight polygon seams.
+- Redraw the floor cracks as pixel clusters at tile resolution that follow or break at tile joints. Cut the long cross-room curves down to short, local fractures.
+- Redraw the brazier as an object seen from above (a bowl rim with coals, or an iron grate) instead of a star glyph on a disc.
+- Bring the figure's detail level (outline weight, number of shading steps) into line with the barricades and barrel, or raise those props to the figure's level.
+
+FLIP 2:
+- Remove the slanted side faces on the top doorway's left jamb (x505–535, y395–450), on the bottom block (x310–405, y645–710) and on the right wall stub (x695–725, y390–450). Draw them as flat tops with the same straight face strip every other wall uses.
+- Move the A-frame's planks off the wall's face strip and onto the floor (below y455), or into the doorway gap.
+- Replace the figure with one drawn at the room's value range. Drop the bright turquoise helmet to a muted metal, and reduce the oversized shield and chibi proportions to match the props' scale.
+- Apply every shared fix from FLIP 1: repaint the wall tops without the noise overlay, remove the Voronoi void shading, redraw the cracks at tile resolution, and redraw the brazier as an object seen from above.
+
+FLIP 3:
+- Redraw the bound log (x380–500, y595–640) and the crate (x190–300, y475–515) with at least four value steps of desaturated brown. Add end-grain rings on the log, plank seams and pin heads on the crate, and rope texture on the bindings. Lower their saturation to below that of the lit floor.
+- Either finish the floor ring (x570–620, y470–520) as a deliberate carved or inlaid feature with a full, crisp edge, or remove it.
+- Replace the chibi figure as in FLIP 2.
+- Apply every shared fix from FLIP 1: repaint the wall tops without the noise overlay, remove the Voronoi void shading, redraw the cracks at tile resolution, and redraw the brazier as an object seen from above.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

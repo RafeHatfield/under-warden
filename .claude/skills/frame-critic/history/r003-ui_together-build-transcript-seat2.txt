@@ -1,0 +1,42 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: 3 is the only frame where the props show the fiction and have a consistent level of detail. The A-frame sawhorse wedged across the north doorway (about x 505–565, y 390–450) straddles the wall line, so it reads as a barricade jammed into the gap rather than a sprite dropped on the floor. Along the south wall, the three X-trestles plus the drum (x 185–365, y 650–705) form a spaced repair line. The trestles share one outline weight and one highlight direction (top-left edge lit, lower-right dark), so they read as one set. The figure (x 385–440, y 440–515) has a clean dark outline and a limited palette that matches the props' rendering. But the floor, walls and crack overlays are the same as in the other two frames and carry the same faults (see FLIP 3). It ranks first only because the other two are worse.
+
+WORST: 2
+
+WORST_WHY: The pillar (x 265–297, y 548–622) and bench (x 392–492, y 590–632) are flat, fully saturated orange blocks. Each has one lighter face and no grain, wear, joins, rope or pins. They look like untextured placeholder geometry. Next to them, the chest and shelf (x 640–750, y 460–505) and the barrel (x 585–615, y 592–630) are finished pixel art with outlines and internal detail, at a different level of detail. Two asset standards in one room is the clearest "unfinished" signal in the set. The orange blocks also ignore the light: the bench is as saturated as if it were fully lit, though it sits where the floor is already falling off. On top of that there is a hard-edged bright rectangle on the floor around the figure (about x 260–495, y 460–635). The tile-shaped lit box sits on top of the smooth radial falloff, and its straight bottom and right edges stand out.
+
+FLAGGED: 1, 2, 3
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the pillar at x 262–297, y 538–640: it's a flat peach block with one shaded side. Give it drawn timber or stone, with a split, lashing or a driven pin, and an outline matching the figure's.
+- Remove the hard rectangular light box around the figure (straight edges at about y 460, y 640 and x 260). Use the radial falloff alone, or dither/feather the tile-visibility edge so no straight light boundary shows.
+- The red disc with a yellow star (x 580–618, y 528–565) reads as a UI icon, not an object. It also throws its own orange halo, which contradicts the single carried light. Either draw it as a physical fixture with a rim, a base and a contact shadow, and drop its light, or remove it.
+- Redraw the wall-top fill (the mottled brown noise in the strip at x 440–500, y 80–400 and the block at x 570–630, y 80–400). It reads as a clouds/noise filter. Replace it with hand-placed pixel clusters at the tile's pixel scale.
+- Remove the large faint polygon facets across the dark areas (e.g. the diagonal seams at top-left around (200,160) and (370,70), and the faceting in the right block). They read as a Voronoi overlay.
+- Redraw the black crack lines (e.g. (240,580)→(440,520), and the arc (570,720)→(750,650)). They are uniform-width vector-looking strokes that cross many tiles with no regard for joints. Make them pixel-aligned, broken and varied in width, and have them follow or stop at tile joints.
+- The crate and bench (x 190–300, y 475–515) and the log bundle (x 380–500, y 595–640) are saturated orange that doesn't respond to the light. Shade them by distance from the figure, and add rope or pin detail so they read as repairs rather than primitives.
+- On the wall face (y 420–455), the small "≡"-shaped marks (near x 300 and x 460) are identical stamps. Vary them or remove them.
+
+FLIP 2:
+- Replace the flat orange pillar (x 265–297, y 548–622) and bench (x 392–492, y 590–632) with finished sprites at the same detail level and outline weight as the chest and barrel.
+- Alternatively, bring the chest, shelf and barrel down to a level of detail that matches a reworked bench and pillar. Either way, the room needs one asset standard.
+- Apply the light falloff to every prop. The bench and pillar should darken and desaturate with distance, as the floor around them does.
+- Remove the hard-edged lit rectangle around the figure (x 260–495, y 460–635). Use the radial falloff alone, or feather the tile-visibility boundary.
+- Fix the shared background faults, the same as in FLIP 1: the noise-filter wall tops, the Voronoi facets in the dark areas, the vector crack strokes that ignore tile joints, and the repeated "≡" stamps on the wall face.
+- The orange-red chest and shelf at the far right are bright, domestic props; nothing about them suggests improvised repair. Swap them for lashed or pinned salvage, or darken them so they are not the most saturated things on screen.
+
+FLIP 3:
+- Re-centre the light on the figure. At the moment the brightest floor is about x 450–560, y 470–600, to the right of the figure at (410,490). The figure stands in the dimmer band at the wall line, which contradicts it carrying the only light.
+- Replace the pillar (x 262–297, y 538–640), the same flat peach block as in 1. Match the trestles' rendering: outline, highlight direction, grain.
+- Rework or remove the red disc with a yellow star (x 580–618, y 528–565). It reads as an icon, and its glow adds a second light source.
+- Redraw the wall tops (strip at x 440–500, y 80–400; block at x 570–690, y 80–400) as hand-placed pixels instead of noise fill.
+- Remove the polygon facets in the dark areas. The large diagonal shard in the right block (about x 570–690, y 100–380) is the most visible one.
+- Redraw the black crack strokes on the floor so they are pixel-aligned and follow or stop at tile joints. The worst are the long arc at right, (570,720)→(750,650), and the line from (240,580) to (440,520).
+- Fix the new right-hand wall column (x 690–750, y 100–450). Its bright inner edge line reads as an outline stroke rather than a lit stone edge. Match it to the treatment of the other wall edges.
+- Vary or remove the repeated "≡" stamps on the wall face (y 420–455).
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

@@ -1,0 +1,48 @@
+RANK: 3 > 1 > 2
+
+BEST: 3
+
+BEST_WHY: The props in 3 are the only ones that look like they belong to the fiction and were placed by hand. At the doorway gap in the top wall (around x≈535, y≈420) an A-frame of salvaged timber straddles the opening, so the gap reads as blocked and repaired, not as an empty door tile. Along the bottom-left (x≈185–310, y≈650–705) the three X-braced barricades are spaced unevenly and lean slightly differently, so they read as built one at a time, not stamped. The wall edges in 3 also have a dark line where the top surface meets the face: down the right side of the upper corridor (x≈495, y≈100–440) and on the right wall (x≈690, y≈110–440). That gives the walls a readable thickness that 1 and 2 don't have. The figure has a clean dark outline and holds its silhouette against the lit floor.
+
+WORST: 2
+
+WORST_WHY: Two of its props look like placeholders. The upright post left of centre (x≈265–295, y≈548–622) and the plank below the figure (x≈392–490, y≈592–630) are flat, single-value orange blocks with one darker side, with no grain, wear or binding. They look like blockout geometry left in by mistake. They also sit at a different finish level from the chest and shelf on the right (x≈640–750, y≈462–505), which have outlines and interior detail. So the frame has two art standards side by side. The red-lidded treasure chest at x≈640–685 is the stock "loot here" prop and reads as adventure-game furniture, not a filing system nobody looks after. The barrel (x≈585–612, y≈592–628) sits alone in the middle of the floor with no reason to be there. The room reads as props scattered across a floor rather than a place someone has been repairing for 400 years.
+
+FLAGGED: 1, 2, 3
+
+- All three: the warm light pool is not centred on the figure. In 1 and 3 the brightest warm area sits about two tiles to the figure's right, around the red-and-black floor disc (x≈598, y≈545). In 2 it sits in the same place with no disc at all. The figure is supposed to be the only light, but it is standing at the cold edge of a glow that comes from somewhere else.
+- All three: the light steps in tile-sized blocks. There is a hard vertical seam at x≈468 from y≈460 to y≈640 in 1 and 2. The tile under the figure (x≈360–450, y≈462–520) is a flat pale square, and there is a second hard-edged bright block around the post base (x≈258–380, y≈590–640) in 1 and 2. A player sees a grid of lit squares, not falloff.
+- All three: the dark wall mass is broken into large flat polygons. Top-left (x≈0–440, y≈0–390) and the upper-right block (x≈570–750, y≈100–390) are made of big straight-edged facets of slightly different grey. It looks like a Voronoi fill, not rock or masonry.
+- All three: thin dark crack lines run straight across tile boundaries, across wall faces and out into the dark wall mass. One long curve runs from x≈240, y≈575 up through x≈445, y≈515. Another runs from x≈570, y≈720 to x≈750, y≈650 and keeps going into unlit stone. The lines are the same weight and darkness whether lit or unlit, so they sit on top of the picture rather than in the stone.
+- 2 additionally has the flat untextured post and plank described under WORST_WHY.
+
+SHIP: NONE
+
+FLIP 1:
+- Move the light centre onto the figure (x≈405, y≈490) and make falloff radial from there. Remove the separate warm pool around x≈600, y≈545, or, if the floor disc is meant to glow, drop its contribution to a small red local glow within one tile of it.
+- Replace the per-tile light steps with smooth falloff. Remove the hard seam at x≈468 (y≈460–640), the flat pale square under the figure, and the bright rectangle around the post base at x≈258–380, y≈590–640.
+- Repaint the dark wall mass (top-left x≈0–440, y≈0–390, and the upper-right block) so it has no large flat polygon facets. Use coursed stone or rough-cut rock whose value changes along the joints, not in straight-edged patches.
+- Stop the crack lines at tile edges, or make them branch and end within a tile or two. Stop any crack from crossing onto wall faces or into the dark wall mass. Fade crack darkness with the light, so cracks in unlit stone nearly vanish instead of staying a crisp black line.
+- Give the crate (x≈190–300, y≈475–515) an outline and grain to match the lashed timber (x≈380–500, y≈592–640). Right now the crate is a flat orange box with two stripes, one finish level below the timber beside it.
+- Bring the figure's pixel density in line with the floor tile detail. The sprite (x≈388–430, y≈463–512) is drawn at a coarser, cartoonier scale than the stone around it and reads as pasted on.
+- Replace the random lighter rectangles scattered across the floor (for example x≈620–700, y≈500–560) with worn or replaced stones that follow the tile grid. Right now they are noise blocks laid over the tiles.
+
+FLIP 2:
+- Replace the flat orange post (x≈265–295, y≈548–622) and plank (x≈392–490, y≈592–630) with finished art: grain, end-grain, splits, rope or driven-pin bindings, and an outline weight that matches the chest and shelf.
+- Replace the red-lidded treasure chest (x≈640–685, y≈462–505) with a prop that fits an underworld filing system, such as a ledger box, a sealed case or a stack of records. Remove the loot-chest lid.
+- Give the lone barrel (x≈585–612, y≈592–628) a reason to be there, such as against a wall, with other stores, or used in a repair, or remove it.
+- Centre the light on the figure (x≈405, y≈490) and remove the unexplained warm pool to its right (x≈520–640, y≈480–600).
+- Replace the tile-stepped lighting with smooth falloff. That means the seam at x≈468, the flat pale tile under the figure, and the bright block around the post base.
+- Remove the flat polygon facets from the dark wall mass (x≈0–440, y≈0–390, and x≈570–750, y≈100–390) and paint real stone there.
+- Limit the crack lines to within a tile or two and keep them off wall faces and the dark wall mass. Fade their darkness with distance from the light.
+- Bring the figure's pixel density in line with the tiles.
+
+FLIP 3:
+- Centre the light on the figure (x≈408, y≈485). At the moment the brightest floor is at x≈470–560, y≈470–560, right of the figure, and the figure's own tile is darker than the floor beside it.
+- Pull the three X-barricades (x≈185–310, y≈650–705) fully onto the floor, or onto a correct wall-base row. Right now their lower halves overlap the dark wall band starting at y≈680, so they look half-sunk into the wall.
+- Keep the A-frame at the doorway (x≈510–565, y≈392–450) inside the opening. Its top and left edge overlap the wall top and wall face of the left block at x≈495. Either fit it between the jambs or give it a shadow so it reads as standing in front of them.
+- Remove the flat polygon facets from the dark wall mass. They are clearest top-left (x≈0–440, y≈0–390) and on the upper-right block (x≈570–690, y≈100–390).
+- Limit the crack lines to within a tile or two and stop them crossing onto wall faces and the dark wall mass. Fade their darkness with the light. The curve from x≈570, y≈720 to x≈750, y≈650 is the most visible offender.
+- Remove the noise-block patches on the wall tops (x≈440–500, y≈200–420, and x≈575–690, y≈180–420) and give the wall tops a consistent stone surface.
+- Either light the red-and-black floor disc (x≈598, y≈545) from the figure's light like everything else, or reduce its self-glow. At present it is the most saturated and brightest object in the frame and pulls the eye away from the figure.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

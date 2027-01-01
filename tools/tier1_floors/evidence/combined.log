@@ -6,7 +6,7 @@ Metal 4.0 - Forward Mobile - Using Device #0: Apple - Apple M1 Pro (Apple7)
 The Under-Warden — loading...
 [DIAG] Logging to: /Users/rafehatfield/Library/Application Support/Godot/app_userdata/The Under-Warden/diag.log
 [DIAG] Structured log: /Users/rafehatfield/Library/Application Support/Godot/app_userdata/The Under-Warden/diag_structured.jsonl
-[DIAG 00000 F0 T0.612] === Session started ===
+[DIAG 00000 F0 T0.508] === Session started ===
 [Main] Persistence loaded — 0 runs ever.
 [Main] Loading tileset: under_warden
 [Main] Tileset loaded: Under Warden (48px, 1 frames)
@@ -114,23 +114,23 @@ empt
 # Substituted 
 [Main] Memo registry loaded.
 [Tier1] rig:start: radius=6 falloff=1 ambient=1.5 (272733) energy=1.6 shadows=on(none) softness=0 darkness=1 fire_lights=0 fire_energy=0 fire_radius=0 fire_tint=- flicker=off
-[DIAG 00001 F0 T1.106] [Tier1] rig:start: radius=6 falloff=1 ambient=1.5 (272733) energy=1.6 shadows=on(none) softness=0 darkness=1 fire_lights=0 fire_energy=0 fire_radius=0 fire_tint=- flicker=off
+[DIAG 00001 F0 T0.949] [Tier1] rig:start: radius=6 falloff=1 ambient=1.5 (272733) energy=1.6 shadows=on(none) softness=0 darkness=1 fire_lights=0 fire_energy=0 fire_radius=0 fire_tint=- flicker=off
 [Tier1] BUILD IDENTITY: commit=UNSTAMPED built=UNSTAMPED review=GATED app=The Under-Warden
-[DIAG 00002 F0 T1.109] [Tier1] BUILD IDENTITY: commit=UNSTAMPED built=UNSTAMPED review=GATED app=The Under-Warden
+[DIAG 00002 F0 T0.952] [Tier1] BUILD IDENTITY: commit=UNSTAMPED built=UNSTAMPED review=GATED app=The Under-Warden
 [Tier0] corridor scene: tier1_props_review (res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json)
-[DIAG 00003 F0 T1.109] [Tier0] corridor scene: tier1_props_review (res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json)
+[DIAG 00003 F0 T0.952] [Tier0] corridor scene: tier1_props_review (res://src/Presentation/assets/tier0_harness/scenes/tier1_props_review.json)
 [Tier0] map=17x21 player=(6,12) carve_rects=9
-[DIAG 00004 F0 T1.109] [Tier0] map=17x21 player=(6,12) carve_rects=9
+[DIAG 00004 F0 T0.952] [Tier0] map=17x21 player=(6,12) carve_rects=9
 [Tier0] junction=NO
-[DIAG 00005 F0 T1.109] [Tier0] junction=NO
+[DIAG 00005 F0 T0.952] [Tier0] junction=NO
 [Tier0] tile_theme_config=res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml
-[DIAG 00006 F0 T1.109] [Tier0] tile_theme_config=res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml
+[DIAG 00006 F0 T0.952] [Tier0] tile_theme_config=res://src/Presentation/assets/tier1_ashlar/tile_themes_tier1_ashlar.yaml
 [Tier0] light rig: ambient=1a1a22@1.5 (effective 272733) light=ffb066 energy=1.6 radius_tiles=6 falloff=1 tile=32x32 tex=384px (light: RULED for the Boundary — §6.2.1 Ruling 56; other regions PLACEHOLDER. tile: RULED value, §4.3 derivation outstanding)
-[DIAG 00007 F0 T1.110] [Tier0] light rig: ambient=1a1a22@1.5 (effective 272733) light=ffb066 energy=1.6 radius_tiles=6 falloff=1 tile=32x32 tex=384px (light: RULED for the Boundary — §6.2.1 Ruling 56; other regions PLACEHOLDER. tile: RULED value, §4.3 derivation outstanding)
+[DIAG 00007 F0 T0.953] [Tier0] light rig: ambient=1a1a22@1.5 (effective 272733) light=ffb066 energy=1.6 radius_tiles=6 falloff=1 tile=32x32 tex=384px (light: RULED for the Boundary — §6.2.1 Ruling 56; other regions PLACEHOLDER. tile: RULED value, §4.3 derivation outstanding)
 [Tier0] grid map: centre00=(23,-190.5) pitch=(64,64) view=(0,90)...(750,1001)
-[DIAG 00008 F0 T1.110] [Tier0] grid map: centre00=(23,-190.5) pitch=(64,64) view=(0,90)...(750,1001)
+[DIAG 00008 F0 T0.953] [Tier0] grid map: centre00=(23,-190.5) pitch=(64,64) view=(0,90)...(750,1001)
 [Tier1] variant census: cells=151 distinct=1 max_multiplicity=151  step_top2: row=1.000(125/125) col=1.000(124/124) diag=1.000(105/105) anti=1.000(105/105)  worst_top2=1.000  chance_mode~1.000  pool_implied>=1
-[DIAG 00009 F0 T1.112] [Tier1] variant census: cells=151 distinct=1 max_multiplicity=151  step_top2: row=1.000(125/125) col=1.000(124/124) diag=1.000(105/105) anti=1.000(105/105)  worst_top2=1.000  chance_mode~1.000  pool_implied>=1
+[DIAG 00009 F0 T0.955] [Tier1] variant census: cells=151 distinct=1 max_multiplicity=151  step_top2: row=1.000(125/125) col=1.000(124/124) diag=1.000(105/105) anti=1.000(105/105)  worst_top2=1.000  chance_mode~1.000  pool_implied>=1
 [Tier1] floor overlays: cells=151 channel=34 neglected=51 drawn(grit=0 event=0 channel=0 occlusion=0/stacked=64@anchor2 BAKED-BY-FLOOR) cell_shadow_suppressed=85 missing_texture=0 seed=1337 manifest=res://src/Presentation/assets/tier1_floors/MANIFEST.json
 [Tier1] channel map (L/M/R channel, F trodden chokepoint, x neglected, . floor, # solid)
 [Tier1]   #################
@@ -154,7 +154,7 @@ empt
 [Tier1]   ###xxxxxxxxxxx###
 [Tier1]   ###xxxxxxxxxxx###
 [Tier1]   #################
-[DIAG 00010 F0 T1.128] [Tier1] floor overlays: cells=151 channel=34 neglected=51 drawn(grit=0 event=0 channel=0 occlusion=0/stacked=64@anchor2 BAKED-BY-FLOOR) cell_shadow_suppressed=85 missing_texture=0 seed=1337 manifest=res://src/Presentation/assets/tier1_floors/MANIFEST.json
+[DIAG 00010 F0 T0.969] [Tier1] floor overlays: cells=151 channel=34 neglected=51 drawn(grit=0 event=0 channel=0 occlusion=0/stacked=64@anchor2 BAKED-BY-FLOOR) cell_shadow_suppressed=85 missing_texture=0 seed=1337 manifest=res://src/Presentation/assets/tier1_floors/MANIFEST.json
 [Tier1] channel map (L/M/R channel, F trodden chokepoint, x neglected, . floor, # solid)
 [Tier1]   #################
 [Tier1]   #################
@@ -178,7 +178,7 @@ empt
 [Tier1]   ###xxxxxxxxxxx###
 [Tier1]   #################
 [Tier1] wang floor: none declared (no --wang-floor, no marker wangFloor)
-[DIAG 00011 F0 T1.128] [Tier1] wang floor: none declared (no --wang-floor, no marker wangFloor)
+[DIAG 00011 F0 T0.969] [Tier1] wang floor: none declared (no --wang-floor, no marker wangFloor)
 [Tier1] ashlar floor: laid=157 channel_cells=34 missing=0 open_floor=77:a33f376c8f04889c families=5 seed=1337 atlases=162 edge_check=128/OK stone_check=144/OK paint_check=96/OK occlusion=baked:74/check:48/OK lines=1 mouths=14 polished=157 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_ashlar/MANIFEST.json
 [Tier1] traffic field (space=unwalked .. @=busiest)
 [Tier1]   #################
@@ -247,7 +247,7 @@ empt
 [Tier1]   ###           ###
 [Tier1]   #################
 [Tier1] axis coherence: 64 of 82 adjacent on-route pairs agree (78%) - round 21 measured 34% on the per-tile field
-[DIAG 00012 F0 T1.498] [Tier1] ashlar floor: laid=157 channel_cells=34 missing=0 open_floor=77:a33f376c8f04889c families=5 seed=1337 atlases=162 edge_check=128/OK stone_check=144/OK paint_check=96/OK occlusion=baked:74/check:48/OK lines=1 mouths=14 polished=157 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_ashlar/MANIFEST.json
+[DIAG 00012 F0 T1.328] [Tier1] ashlar floor: laid=157 channel_cells=34 missing=0 open_floor=77:a33f376c8f04889c families=5 seed=1337 atlases=162 edge_check=128/OK stone_check=144/OK paint_check=96/OK occlusion=baked:74/check:48/OK lines=1 mouths=14 polished=157 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_ashlar/MANIFEST.json
 [Tier1] traffic field (space=unwalked .. @=busiest)
 [Tier1]   #################
 [Tier1]   #################
@@ -337,7 +337,7 @@ empt
 [Tier1]   .................
 [Tier1]   .................
 [Tier1]   .................
-[DIAG 00013 F0 T1.656] [Tier1] wall age map (. not a reveal, 0=sharp/sealed .. 3=on the spine)
+[DIAG 00013 F0 T1.476] [Tier1] wall age map (. not a reveal, 0=sharp/sealed .. 3=on the spine)
 [Tier1]   .................
 [Tier1]   ...12222222211...
 [Tier1]   .................
@@ -360,27 +360,27 @@ empt
 [Tier1]   .................
 [Tier1]   .................
 [Tier1] boundary wall: family=boundary_wall_material_v1 face=22 top=177 void=0(choice=0,ring>0,OVERRIDE manifest=1) missing=0 face_suppressed=177 planes(top=114.7 face=61.79) edge_check=46/OK bindings=14(cramp:3,lash:3,patch:3,pin:4,strap:1) cap=199+0void lightmask(first_surface=90,occluded_mass=109) sides=24 columns=1 age0..3=1/7/10/4 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_walls/MANIFEST.json
-[DIAG 00014 F0 T1.658] [Tier1] boundary wall: family=boundary_wall_material_v1 face=22 top=177 void=0(choice=0,ring>0,OVERRIDE manifest=1) missing=0 face_suppressed=177 planes(top=114.7 face=61.79) edge_check=46/OK bindings=14(cramp:3,lash:3,patch:3,pin:4,strap:1) cap=199+0void lightmask(first_surface=90,occluded_mass=109) sides=24 columns=1 age0..3=1/7/10/4 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_walls/MANIFEST.json
+[DIAG 00014 F0 T1.478] [Tier1] boundary wall: family=boundary_wall_material_v1 face=22 top=177 void=0(choice=0,ring>0,OVERRIDE manifest=1) missing=0 face_suppressed=177 planes(top=114.7 face=61.79) edge_check=46/OK bindings=14(cramp:3,lash:3,patch:3,pin:4,strap:1) cap=199+0void lightmask(first_surface=90,occluded_mass=109) sides=24 columns=1 age0..3=1/7/10/4 traffic=spine:25/routes:29 manifest=res://src/Presentation/assets/tier1_walls/MANIFEST.json
 [Tier1] shadows: mode=all wall_occluders=200 prop_occluders=3 fire_lights=1 softness=12 flicker=on (§12.1a occlusion; §3.2 footprints; #205 the fire emits; flicker RULED ON — Rafe, 2026-09-13)
-[DIAG 00015 F0 T1.669] [Tier1] shadows: mode=all wall_occluders=200 prop_occluders=3 fire_lights=1 softness=12 flicker=on (§12.1a occlusion; §3.2 footprints; #205 the fire emits; flicker RULED ON — Rafe, 2026-09-13)
+[DIAG 00015 F0 T1.489] [Tier1] shadows: mode=all wall_occluders=200 prop_occluders=3 fire_lights=1 softness=12 flicker=on (§12.1a occlusion; §3.2 footprints; #205 the fire emits; flicker RULED ON — Rafe, 2026-09-13)
 [Tier0] review_build_marker=none (CLI flags)
-[DIAG 00016 F0 T1.672] [Tier0] review_build_marker=none (CLI flags)
+[DIAG 00016 F0 T1.491] [Tier0] review_build_marker=none (CLI flags)
 [Tier0] losable-state check: turn_limit=2147483647 monsters=0 ending=None alive=True game_over=False
-[DIAG 00017 F0 T1.673] [Tier0] losable-state check: turn_limit=2147483647 monsters=0 ending=None alive=True game_over=False
+[DIAG 00017 F0 T1.492] [Tier0] losable-state check: turn_limit=2147483647 monsters=0 ending=None alive=True game_over=False
 [Main] Visible tile rect: (0,4)-(11,19)
 [Main] floor_worn (3001) tiles: 1 rendered in the authored room, 1 in frame: (11,15)
-[Tier1] legibility(5,12) expect=lit  lum=0.5263 at px(343,578) bound=0.1004 OK  (ratio=0.6609, informational)  - floor beside the station, well inside the radius
-[DIAG 00018 F5 T1.747] [Tier1] legibility(5,12) expect=lit  lum=0.5263 at px(343,578) bound=0.1004 OK  (ratio=0.6609, informational)  - floor beside the station, well inside the radius
-[Tier1] legibility(3,14) expect=lit  lum=0.2416 at px(215,706) bound=0.1004 OK  (ratio=0.3034, informational)  - the near corner of the room, still lit — and clear of every prop footprint
-[DIAG 00019 F5 T1.747] [Tier1] legibility(3,14) expect=lit  lum=0.2416 at px(215,706) bound=0.1004 OK  (ratio=0.3034, informational)  - the near corner of the room, still lit — and clear of every prop footprint
-[Tier1] legibility(9,15) expect=lit  lum=0.3729 at px(599,770) bound=0.1004 OK  (ratio=0.4683, informational)  - the route ahead, where the floor's traffic systems show. ⚠ MOVED from (6,15) in the cast-shadows round, bound UNTOUCHED: (6,15) sits directly south of the crossed barricade at (6,14)-(7,14) with the lamp north of it, and with cast shadows live it is in that barricade's shadow — delivered 0.0686 against the 0.1004 bound, at every shadow darkness. A legibility point standing in a prop's shadow measures the shadow, not the floor, exactly as the (4,14) point once measured a sprite. The bound is a property of the rig, not of the cell; whether a barricade may shadow the route is Rafe's at the walk, not this probe's.
-[DIAG 00020 F5 T1.747] [Tier1] legibility(9,15) expect=lit  lum=0.3729 at px(599,770) bound=0.1004 OK  (ratio=0.4683, informational)  - the route ahead, where the floor's traffic systems show. ⚠ MOVED from (6,15) in the cast-shadows round, bound UNTOUCHED: (6,15) sits directly south of the crossed barricade at (6,14)-(7,14) with the lamp north of it, and with cast shadows live it is in that barricade's shadow — delivered 0.0686 against the 0.1004 bound, at every shadow darkness. A legibility point standing in a prop's shadow measures the shadow, not the floor, exactly as the (4,14) point once measured a sprite. The bound is a property of the rig, not of the cell; whether a barricade may shadow the route is Rafe's at the walk, not this probe's.
-[Tier1] legibility(3,18) expect=dark lum=0.0644 at px(215,962) bound=0.0837 OK  (ratio=0.0808, informational)  - past BOTH lights' reach; the room must have an outside. ⚠ MOVED from (11,14) at the shadow walk's flip 3 (Rafe, 2026-09-13: the fire needs real radius and energy), bound UNTOUCHED: (11,14) is 2.2 tiles from the orc fire at (9,13), and a fire with reach lights it — 0.2016 delivered. A 'dark' point written for a one-lamp room measures the second lamp once there is one. (3,18) is 6.7 tiles from the carried lamp and 7.8 from the fire, and inside the view (12,19 was not).
-[DIAG 00021 F5 T1.747] [Tier1] legibility(3,18) expect=dark lum=0.0644 at px(215,962) bound=0.0837 OK  (ratio=0.0808, informational)  - past BOTH lights' reach; the room must have an outside. ⚠ MOVED from (11,14) at the shadow walk's flip 3 (Rafe, 2026-09-13: the fire needs real radius and energy), bound UNTOUCHED: (11,14) is 2.2 tiles from the orc fire at (9,13), and a fire with reach lights it — 0.2016 delivered. A 'dark' point written for a one-lamp room measures the second lamp once there is one. (3,18) is 6.7 tiles from the carried lamp and 7.8 from the fire, and inside the view (12,19 was not).
+[Tier1] legibility(5,12) expect=lit  lum=0.5263 at px(343,578) bound=0.1004 OK  (ratio=0.6615, informational)  - floor beside the station, well inside the radius
+[DIAG 00018 F5 T1.615] [Tier1] legibility(5,12) expect=lit  lum=0.5263 at px(343,578) bound=0.1004 OK  (ratio=0.6615, informational)  - floor beside the station, well inside the radius
+[Tier1] legibility(3,14) expect=lit  lum=0.2416 at px(215,706) bound=0.1004 OK  (ratio=0.3037, informational)  - the near corner of the room, still lit — and clear of every prop footprint
+[DIAG 00019 F5 T1.616] [Tier1] legibility(3,14) expect=lit  lum=0.2416 at px(215,706) bound=0.1004 OK  (ratio=0.3037, informational)  - the near corner of the room, still lit — and clear of every prop footprint
+[Tier1] legibility(9,15) expect=lit  lum=0.3705 at px(599,770) bound=0.1004 OK  (ratio=0.4656, informational)  - the route ahead, where the floor's traffic systems show. ⚠ MOVED from (6,15) in the cast-shadows round, bound UNTOUCHED: (6,15) sits directly south of the crossed barricade at (6,14)-(7,14) with the lamp north of it, and with cast shadows live it is in that barricade's shadow — delivered 0.0686 against the 0.1004 bound, at every shadow darkness. A legibility point standing in a prop's shadow measures the shadow, not the floor, exactly as the (4,14) point once measured a sprite. The bound is a property of the rig, not of the cell; whether a barricade may shadow the route is Rafe's at the walk, not this probe's.
+[DIAG 00020 F5 T1.616] [Tier1] legibility(9,15) expect=lit  lum=0.3705 at px(599,770) bound=0.1004 OK  (ratio=0.4656, informational)  - the route ahead, where the floor's traffic systems show. ⚠ MOVED from (6,15) in the cast-shadows round, bound UNTOUCHED: (6,15) sits directly south of the crossed barricade at (6,14)-(7,14) with the lamp north of it, and with cast shadows live it is in that barricade's shadow — delivered 0.0686 against the 0.1004 bound, at every shadow darkness. A legibility point standing in a prop's shadow measures the shadow, not the floor, exactly as the (4,14) point once measured a sprite. The bound is a property of the rig, not of the cell; whether a barricade may shadow the route is Rafe's at the walk, not this probe's.
+[Tier1] legibility(3,18) expect=dark lum=0.0644 at px(215,962) bound=0.0837 OK  (ratio=0.0809, informational)  - past BOTH lights' reach; the room must have an outside. ⚠ MOVED from (11,14) at the shadow walk's flip 3 (Rafe, 2026-09-13: the fire needs real radius and energy), bound UNTOUCHED: (11,14) is 2.2 tiles from the orc fire at (9,13), and a fire with reach lights it — 0.2016 delivered. A 'dark' point written for a one-lamp room measures the second lamp once there is one. (3,18) is 6.7 tiles from the carried lamp and 7.8 from the fire, and inside the view (12,19 was not).
+[DIAG 00021 F5 T1.616] [Tier1] legibility(3,18) expect=dark lum=0.0644 at px(215,962) bound=0.0837 OK  (ratio=0.0809, informational)  - past BOTH lights' reach; the room must have an outside. ⚠ MOVED from (11,14) at the shadow walk's flip 3 (Rafe, 2026-09-13: the fire needs real radius and energy), bound UNTOUCHED: (11,14) is 2.2 tiles from the orc fire at (9,13), and a fire with reach lights it — 0.2016 delivered. A 'dark' point written for a one-lamp room measures the second lamp once there is one. (3,18) is 6.7 tiles from the carried lamp and 7.8 from the fire, and inside the view (12,19 was not).
 [Tier1] legibility(8,7) expect=dark lum=0.0653 at px(535,258) bound=0.0837 OK  (ratio=0.0820, informational)  - up the corridor, beyond the radius
-[DIAG 00022 F5 T1.747] [Tier1] legibility(8,7) expect=dark lum=0.0653 at px(535,258) bound=0.0837 OK  (ratio=0.0820, informational)  - up the corridor, beyond the radius
-[Tier1] floor-legibility probe: 5 declared points, reference lum=0.7963 (informational — bounds are ABSOLUTE since 2026-09-07), verdict=PASS
-[DIAG 00023 F5 T1.747] [Tier1] floor-legibility probe: 5 declared points, reference lum=0.7963 (informational — bounds are ABSOLUTE since 2026-09-07), verdict=PASS
+[DIAG 00022 F5 T1.616] [Tier1] legibility(8,7) expect=dark lum=0.0653 at px(535,258) bound=0.0837 OK  (ratio=0.0820, informational)  - up the corridor, beyond the radius
+[Tier1] floor-legibility probe: 5 declared points, reference lum=0.7956 (informational — bounds are ABSOLUTE since 2026-09-07), verdict=PASS
+[DIAG 00023 F5 T1.616] [Tier1] floor-legibility probe: 5 declared points, reference lum=0.7956 (informational — bounds are ABSOLUTE since 2026-09-07), verdict=PASS
 [Main] Capture written: tools/tier1_floors/evidence/combined.png
 [TileThemeConfig] Theme 'sandstone' not found — falling back to 'boundary'.
 [TileThemeConfig] Theme 'sandstone' not found — falling back to 'boundary'.
@@ -833,8 +833,8 @@ If you want to set size, change the anchors or consider using set_deferred().
          [21] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
          [22] void Godot.NativeCalls.godot_icall_3_912(nint, nint, nint, Godot.NativeInterop.godot_bool, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8061)
          [23] void Godot.Node.AddChild(Godot.Node, bool, Godot.Node+InternalMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:848)
-         [24] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1089)
-         [25] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2959)
+         [24] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1092)
+         [25] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2962)
          [26] void UnderWarden.Presentation.Main._Ready() (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:294)
          [27] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
          [28] bool UnderWarden.Presentation.Main.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/Users/rafehatfield/development/ff/under-warden-wt/together/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/UnderWarden.Presentation.Main_ScriptMethods.generated.cs:760)
@@ -867,8 +867,8 @@ If you want to set size, change the anchors or consider using set_deferred().
          [21] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
          [22] void Godot.NativeCalls.godot_icall_3_912(nint, nint, nint, Godot.NativeInterop.godot_bool, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8061)
          [23] void Godot.Node.AddChild(Godot.Node, bool, Godot.Node+InternalMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:848)
-         [24] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1089)
-         [25] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2959)
+         [24] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1092)
+         [25] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2962)
          [26] void UnderWarden.Presentation.Main._Ready() (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:294)
          [27] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
          [28] bool UnderWarden.Presentation.Main.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/Users/rafehatfield/development/ff/under-warden-wt/together/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/UnderWarden.Presentation.Main_ScriptMethods.generated.cs:760)
@@ -890,8 +890,8 @@ If you want to set size, change the anchors or consider using set_deferred().
          [10] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
          [11] void Godot.NativeCalls.godot_icall_3_912(nint, nint, nint, Godot.NativeInterop.godot_bool, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8061)
          [12] void Godot.Node.AddChild(Godot.Node, bool, Godot.Node+InternalMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:848)
-         [13] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1089)
-         [14] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2959)
+         [13] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1092)
+         [14] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2962)
          [15] void UnderWarden.Presentation.Main._Ready() (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:294)
          [16] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
          [17] bool UnderWarden.Presentation.Main.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/Users/rafehatfield/development/ff/under-warden-wt/together/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/UnderWarden.Presentation.Main_ScriptMethods.generated.cs:760)
@@ -905,8 +905,8 @@ If you want to set size, change the anchors or consider using set_deferred().
          [2] void Godot.Control.set_Size(Godot.Vector2) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Control.cs:691)
          [3] void UnderWarden.Presentation.UI.HUD.Refresh() (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/UI/HUD.cs:75)
          [4] void UnderWarden.Presentation.UI.HUD.SetState(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/UI/HUD.cs:46)
-         [5] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1090)
-         [6] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2959)
+         [5] void UnderWarden.Presentation.Main.SetupPresentation(UnderWarden.Logic.Core.GameState) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:1093)
+         [6] void UnderWarden.Presentation.Main.LaunchCorridorScene(string, UnderWarden.Presentation.Map.ReviewBuildMarker) (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:2962)
          [7] void UnderWarden.Presentation.Main._Ready() (/Users/rafehatfield/development/ff/under-warden-wt/together/src/Presentation/Main.cs:294)
          [8] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
          [9] bool UnderWarden.Presentation.Main.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/Users/rafehatfield/development/ff/under-warden-wt/together/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/UnderWarden.Presentation.Main_ScriptMethods.generated.cs:760)

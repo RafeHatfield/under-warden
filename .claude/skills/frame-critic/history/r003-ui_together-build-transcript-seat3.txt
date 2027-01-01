@@ -1,0 +1,47 @@
+RANK: 2 > 3 > 1
+
+BEST: 2
+BEST_WHY: The props in 2 follow the fiction and are drawn to one standard. The three X-frame barricades along the bottom-left wall edge (about x185–310, y650–705) each have two crossed timbers with a darker lashing band where they cross, and they cast a shadow down onto the floor. They look like salvaged wood tied together by people who didn't care how it looked. The A-frame sawhorse wedged into the top doorway gap (about x510–565, y390–450) sits on the floor tiles, not on the wall, and it blocks the opening the way a held line would. The barrel beside the barricades has top-down ring banding and a shaded rim. The figure is at the same pixel density as the props, with a readable outline against the floor. Among the three frames, 2 is the only one where every placed object sits in the same projection and on the floor plane.
+
+WORST: 1
+WORST_WHY: The props in 1 look like programmer art.
+- The crate at top left (x190–300, y475–515) is a flat, saturated orange box. Its "plank" lines are drawn on its face, and the lamp right next to it makes no light gradient across it.
+- The lashed log bundle (x380–500, y590–640) is two orange tubes with a lighter band for the rope. They have the same flat saturation as the crate and no contact shadow, so they float above the floor.
+- The pale pink post (x262–295, y540–640) has the same flat value from top to bottom, even though the light falls off sharply across it. It reads as a rectangle pasted on, not an object standing in the lamplight.
+- The square wall stub jutting into the dark at bottom centre (x310–375, y645–710) has no reason to be there and doesn't connect to anything.
+- On top of that, 1 has every fault the three frames share (below).
+
+FLAGGED: 1, 2, 3
+The faults shared by all three are obvious at a glance:
+- **Dark fill:** in the unlit mass (top-left quadrant x0–440, y0–390, and the right wall block x570–690, y70–390), the fill is large flat low-poly shards with thin grey seam lines. That's a Voronoi/noise generator showing through. It looks like nothing built, cut or worn.
+- **Wall tops:** in the lit band (x440–500, y200–420 and x570–630, y280–420), the wall tops are a blotchy mottled-brown texture with the same grain at every scale. It reads as a filter run over a fill, not as stone.
+- **Cracks:** the floor cracks (the long curve from x560,y720 to x750,y650, and the diagonal from x300,y600 to x440,y520) are one-pixel lines of even width. They run straight across tile joints and never change depth or width. They are an overlay on the floor, not damage to it.
+
+3 also has a projection error: the wall ends at x375–405, y650–710 and x690–720, y395–450 have a sheared dark side face in oblique projection. Nothing else in any frame is drawn that way. Its A-frame (x580–690, y405–465) straddles the wall top instead of standing on floor.
+
+SHIP: NONE
+
+FLIP 1:
+- Replace the crate and the log bundle with sprites that have at least three value steps. Give the side nearest the lamp the highlight and the far side the shadow, and drop saturation by about a third so they sit in the same material range as the floor.
+- Add a 1–2px contact shadow under every prop on the floor (crate, logs, post, brazier).
+- Let the lamp's light falloff act on props as well as floor. The post at x262–295 must darken toward its lower, far end, like the floor tiles beside it.
+- Remove the wall stub at x310–375, y645–710, or join it into the south wall run so it reads as a buttress.
+- Plus every item under "All frames" below.
+
+FLIP 2:
+- The lamp's light should centre on the figure. Right now the brightest floor is around x470–530, y480–530, well to the right of the figure at x410, so the figure stands at the edge of its own pool. Move the hotspot onto the figure, or treat the brazier as the visible source and keep its glow falloff in the same shape.
+- Plus every item under "All frames" below.
+
+FLIP 3:
+- Redraw the wall ends at x375–405, y650–710 and x690–720, y395–450 flat top-down: a top surface and an edge line, no sheared side face.
+- Move the A-frame off the wall top at x580–690, y405–465 and onto the floor cells below it, or into the doorway gap like in 2.
+- Plus every item under "All frames" below.
+
+All frames (applies to FLIP 1, 2 and 3):
+- Replace the low-poly shard fill in the unlit mass with solid rock: a dark value with low-contrast coursing or a flat near-black, and no visible polygon seams.
+- Replace the mottled wall-top texture with stone block tops. Use the same joint logic as the floor, joints that vary in width and depth along a run, and a lit edge facing the lamp.
+- Redraw the floor cracks so they run through the tiles, not over them. Vary the width, make them jog at tile joints, add a lighter lip on one side and a dark core, and break them into segments instead of one continuous curve.
+- Vary the hatching on the floor tiles between neighbouring tiles. At the moment the same scratch pattern repeats every few tiles across the lit floor (clearly visible at x430–560, y460–600).
+
+I couldn't crop or zoom the images (the commands to do it were blocked), so every coordinate above is read off the full-size frames and is approximate.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.

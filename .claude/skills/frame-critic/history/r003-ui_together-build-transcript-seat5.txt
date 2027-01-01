@@ -1,0 +1,52 @@
+RANK: 2 > 1 > 3
+
+BEST: 2
+
+BEST_WHY: 2 is the only frame whose props belong to the fiction and sit correctly on the grid. The three crossed-timber barricades along the bottom-left wall (about x185–310, y650–705) each sit in their own floor cell. Each has a dark lashing at the crossing, and the pieces are slightly uneven in angle from one to the next, so they look assembled by hand, not stamped. The barrel next to them (about x320–365) has visible hoops and a darker top rim, so it reads as a cylinder seen from above. The sawhorse barricade in the upper corridor mouth (about x505–565, y390–450) fills the gap between the two wall ends. It reads as a deliberate repair in the one place a soldier would put one. The props are also shaded at roughly the same pixel size as the floor bricks. Being first does not make it good. It shares the environment defects listed under FLIP 2 and would not ship.
+
+WORST: 3
+
+WORST_WHY: 3 breaks its own projection. Two wall ends carry slanted dark side faces, as if extruded in 3D, while every other wall in the frame is drawn flat from straight above:
+- a wedge at the lower-left wall stub (about x375–405, y650–710)
+- a second wedge at the left side of the upper corridor mouth (about x505–535, y395–450)
+
+The large A-frame at the top right (about x580–690, y405–465) sits on top of the wall cap and trim strip, not on the floor, so it reads as stuck onto the wall. The three crossed barricades at the bottom left overlap the bottom wall line instead of resting on floor cells. On top of that, the figure is a big-headed cartoon sprite: teal cap, round face, holding a round loaf or shield. That is adventurous and cute, the opposite of dry and cold.
+
+FLAGGED: 1, 2, 3
+
+- 3: the projection wedges and the A-frame stuck on the wall, described above.
+- 1: the crate at the top left (about x190–305, y475–515) and the roped log bundle at the bottom centre (about x380–500, y590–640) are smooth, saturated orange, evenly gradient-shaded and have no pixel texture. They look like placeholder vector assets dropped onto a pixel-art floor. The crate also has no contact shadow and seems to float.
+- All three share the same environment defects:
+  - The wall tops (the big ochre fields at about x440–500, y70–420, and x570–690, y70–390) are a flat mottled noise texture with large polygon "shard" shapes on top, most visible as the dark diagonal wedge in the right block. It looks like a filter, not drawn stone.
+  - The floor has single-pixel black hairline cracks that run in long smooth curves straight across brick joints and ignore the tile grid: one from about (240,580) up to (440,520), another sweeping from (570,720) to (750,650). They are a different resolution from the bricks and look like vector strokes laid over the art.
+  - The pillar (about x262–295, y540–640) is an untextured beige rectangle with a soft gradient: placeholder-grade.
+
+SHIP: NONE
+
+FLIP 1:
+- Redraw the crate and the log bundle at the floor's pixel density. Use the same palette steps (at most 3–4 shades per material), add wood grain and end-grain rings in pixels, and drop the smooth gradient.
+- Cut the orange saturation on both props so they sit in the same value and saturation range as the lit floor. Right now they are the most saturated thing in the frame apart from the fire token.
+- Give the crate and the logs a one-cell contact shadow on the floor so they rest on the ground.
+- Replace the big-headed cartoon figure with a sprite drawn to the same proportions and seriousness as the setting: a soldier, not a mascot.
+- Replace the wall-top noise fill and polygon shards with a drawn top surface: hand-placed stone, rubble or capping courses at tile scale, with value variation tied to the structure, not to noise.
+- Remove the vector hairline cracks. Redraw the cracks inside the floor bricks as pixel cracks that follow or break at joints, 1–2 px wide, with a lit edge.
+- Texture the pillar: stone courses or chisel marks, and a darker shaded side.
+- The corridor mouth at the top (about x505–565, y390–450) is an open gap. Given the fiction, put the repair there: a lashed timber barricade like the one in 2.
+
+FLIP 2:
+- Move the lighting hotspot onto the figure. The brightest floor sits to the right of and below the figure (about x440–540, y480–580), and the figure stands in a dimmer band, so the light does not read as carried by the figure.
+- Replace the wall-top noise fill and polygon shards (right wall block x570–690, y70–390, and the upper-left block) with hand-drawn top surfaces at tile scale.
+- Remove the smooth vector hairline cracks across the floor. Redraw them as pixel cracks that respect the brick joints.
+- Texture the pillar at x262–295, y540–640 so it is not a flat gradient block.
+- Bring the figure's pixel density down to match the tiles. The red-coated figure with a white plume is drawn at a finer density than the floor bricks and the barricades, so it looks pasted in. Keep the silhouette but redraw it on the same pixel grid.
+- The wall trim strip (y425–455) repeats the same small ladder-glyph stamp at regular intervals (for example, x300 and x460). Vary or remove the stamps so the run does not read as a tiled texture.
+
+FLIP 3:
+- Delete the two slanted extrusion faces, at the lower-left wall stub (x375–405, y650–710) and the upper corridor mouth (x505–535, y395–450), so every wall follows the same straight-down projection.
+- Move the A-frame at x580–690, y405–465 off the wall cap and trim strip and onto a floor cell, or into the corridor mouth where it would actually block passage.
+- Pull the three crossed barricades at the bottom left up off the wall line so each sits fully on a floor cell with a contact shadow.
+- Replace the cartoon figure with a sprite matching the setting's proportions and tone.
+- Replace the noise-filled wall tops and polygon shards with hand-drawn top surfaces.
+- Remove the vector hairline cracks and redraw them as pixel cracks that respect the joints.
+- Texture the pillar.
+Warning: this sign-in can end at any time from now until 2027-01-01. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
