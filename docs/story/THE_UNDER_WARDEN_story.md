@@ -18,7 +18,7 @@ So anything new has to do one of two things: help "I lost my friend down there, 
 |---|---|
 | The history, from the handbook to the last room | Settled |
 | How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are being built. The first death and the diary are not |
-| How floors 6 to 10 tell it: the battle, and the song on floor 10 | The idea, the way in and floor 10's words are settled. The rest is being discussed |
+| How floors 6 to 10 tell it: the battle, the line of the dead, and the song on floor 10 | Settled, apart from two suggestions marked there. Nothing of it is built yet |
 | How floor 11 and below tell it | Still to be discussed |
 | The orcs | Settled: just orcs |
 | Hael | Open. Rafe hasn't ruled on her |
@@ -625,7 +625,7 @@ Rafe, on these six pages: "Ok great." Hollowmark's interruptions are in italics.
 
 ## How the game tells it: floors 6 to 10
 
-*The battle. Only what is settled so far; the rest is still being talked about.*
+*The battle. Settled on January 1, 2027, apart from the two suggestions at the end. Nothing of it is built yet.*
 
 Rafe: "I think floors 6 - 10 are the battle floors between orcs & undead trying to leave. 1-5 is orcs, maybe the odd undead. 6 is the rear lines of battle, fewer torches, all the way to 10 which is the rear lines for undead & almost completely dark."
 
@@ -633,15 +633,37 @@ So the player walks through what floor 3 only said: this is who the orcs are gua
 
 ### The way in
 
-Settled with no new lines ("Yes to both.").
+On the floors above, with no new lines ("Yes to both.").
 
 - **Floor 4:** the first undead who slipped past the orcs.
 - **Floor 5:** two or three more, and torches starting to go out.
 - **The stairs down to 6:** the sound of fighting below.
 
+### The five floors
+
+- **Floor 6:** the orcs' rear. Supplies, the wounded, fewer torches. The line of the dead is first seen here.
+- **Floor 7:** orcs holding, undead getting through.
+- **Floor 8:** the front line, both sides at full strength. The line walks straight through it.
+- **Floor 9:** undead ground, with a few orcs who pushed too far.
+- **Floor 10:** the undead's rear, nearly black and quiet. The line barely moves. Anik's wall.
+
+The dark is fewer and smaller pools of light, easy to see inside them, because people play in daylight.
+
+### The line of the dead
+
+Rafe: "I think we also need to start seeing the lines of the dead going down for accountability around now too, don't we?"
+
+A long quiet line of ghosts, heading down. They don't fight or look up, and nobody in the battle touches them. The undead who fight are the ones who got tired of waiting.
+
+**One rule: whoever hits the line, the Wardens come for them.** Sasha, orc or undead. Rafe: "Perhaps it calls up uw minions to defend them or something? It could give us another hook - cast frenzy on an orc near one so it hits one, then minions come to deal with them?"
+
+- It is seen first on floor 6, when an orc blunders into the line and the Wardens take him away.
+- Sasha can walk through the line. Only a real attack or a spell counts.
+- They chase until you leave the floor. Rafe: "Stop at the stairs".
+
 ### Floor 10: the song on the wall
 
-The fighting is behind them and it is nearly black. The last torch lights up a bit of wall, with careful letters scratched into it. Rafe: "Yes floor 10."
+The last torch lights up a bit of wall, with careful letters scratched into it. Rafe: "Yes floor 10."
 
 > ASH FOR THE HEARTH, BREAD FOR THE BOARD
 >
@@ -654,6 +676,21 @@ The fighting is behind them and it is nearly black. The last torch lights up a b
 > **Sasha:** She never could leave anyone alone who couldn't read. Mind the step.
 
 Hollowmark sees only the words. She must not connect them with the tune she hums. That waits for the bottom.
+
+### Only suggested
+
+*Claude's. Rafe hasn't objected, and hasn't said yes to them in words.*
+
+- Hitting the line also counts as needless killing.
+- There is no line on floors 1 to 5, because the dead come in by the front door and Sasha broke in round the back:
+
+> **Sasha:** There's a front door.
+>
+> **Hollowmark:** There's a front door.
+>
+> **Sasha:** Five floors of orcs, Holl.
+>
+> **Hollowmark:** You said you knew a way in.
 
 ---
 
