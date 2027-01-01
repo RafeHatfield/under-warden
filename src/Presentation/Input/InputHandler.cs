@@ -53,6 +53,9 @@ public sealed class InputHandler
     /// <summary>Set the active map renderer. Call before HandleTap is first used.</summary>
     public void SetRenderer(IMapRenderer renderer) => _renderer = renderer;
 
+    /// <summary>True while the way down has to wait: somebody is saying something that is only said once.</summary>
+    public Func<bool>? StairsWait { get; set; }
+
     /// <summary>Block input during animations/processing.</summary>
     public void SetAcceptingInput(bool accepting) => _acceptingInput = accepting;
 
@@ -134,6 +137,7 @@ public sealed class InputHandler
             if (gridX == player.X && gridY == player.Y
                 && _state.PlayerOnStairDown)
             {
+                if (StairsWait?.Invoke() == true) return;
                 Diag.Log($"HandleTap DESCEND at ({gridX},{gridY})");
                 ActionChosen?.Invoke(PlayerAction.Descend);
                 return;

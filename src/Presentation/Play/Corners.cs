@@ -417,7 +417,7 @@ internal sealed partial class Corners : PlayScreen
         Hover((float)delta);
         _guard.Visible = !_strike.Out && (_guards -= (float)delta) > 0;
         // On the stairs, with nobody to fight, the way down is offered where the thumb is. Not at once after a fight: that thumb means the enemy.
-        bool stairs = State.PlayerOnStairDown && _foe == null && !Possessing && !_exploring && _guards <= 0;
+        bool stairs = State.PlayerOnStairDown && _foe == null && !Possessing && !_exploring && _guards <= 0 && !Tells;
         if (stairs != _down.Out) { _down.Out = stairs; _down.QueueRedraw(); Rise(); }
         // The words make room for the faces on the rim.
         if (_out.Step(_sliding ? 0 : delta, 24, .72f) || _sliding || Looked != _looked) { _looked = Looked; Rise(); }

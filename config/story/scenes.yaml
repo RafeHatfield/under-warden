@@ -1,7 +1,7 @@
 # What is said where the story is told, word for word as Rafe settled it. Don't reword anything here without asking.
 #
 # A scene is a list of screens, and one tap goes from each to the next. One row of a screen is one turn, and
-# starts with who says it: "Lady: ", "Sasha: " or "Wand: ". Read by src/Logic/Story/StoryScene.cs.
+# starts with who says it: "Lady: ", "Sasha: " or "Wand: ", or "Notice: " for what is written up. Read by src/Logic/Story/StoryScene.cs.
 #
 # These are not voice lines. config/voice_lines is what the two of them say in play, where neither may bring the
 # Lady up.
@@ -23,3 +23,35 @@ opening:
     Wand: So we're going, then.
     Sasha: Get your coat.
     Wand: I'm a wand.
+
+# One piece on each of the first five floors, the first time a player ever reaches it and never again (Rafe,
+# December 31, 2026: tied to depth, not to runs). What sets each of them off is in src/Logic/Story/FloorStory.cs.
+
+# The rule she broke.
+floor_1:
+  - |
+    Wand: Gods don't ask, Boss. People ask them.
+    Sasha: She seemed to manage.
+
+# Anik. There is a scroll on this floor in every run (config/level_templates.yaml).
+floor_2:
+  - |
+    Sasha: Anik used to do the reading.
+    Wand: I know, Boss. You're doing fine.
+
+# The orcs.
+floor_3:
+  - |
+    Sasha: Who are they guarding this from? Us?
+    Wand: Everything underneath us, Boss.
+
+# The extra soul. It stands by the stairs down.
+floor_4:
+  - |
+    Notice: To all staff: our count is one higher than it should be. Kindly check your floors.
+
+# The doubt.
+floor_5:
+  - |
+    Wand: If it was her job, why is it your debt?
+    Sasha: Because I came home.

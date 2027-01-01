@@ -217,6 +217,9 @@ internal abstract partial class PlayScreen : Control, IItemRow
     }
 
     public void Speak(string line) => Speech.Talk(Said.Read(line));
+    /// <summary>A piece of the story, said to its end.</summary>
+    public void Tell(string line, Action told) => Speech.Tell(Said.Read(line), told);
+    public bool Tells => Speech.Tells;
     public virtual void OnSettled() => Fill();
     public virtual void OnExploring(bool on) { if (on) _found = null; }
     private static string Plain(string marked) => System.Text.RegularExpressions.Regex.Replace(marked, @"\[/?[a-z]+(=[^\]]*)?\]", "");

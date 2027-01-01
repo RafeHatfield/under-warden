@@ -245,7 +245,8 @@ item_identified.potion:
 
 # Sasha never reads a scroll out loud, and Hollowmark never teases Sasha about it. No jokes about what
 # a scroll does to its reader, and nothing that says why: Sasha tells it once, floor 14 or deeper.
-# docs/story/THE_UNDER_WARDEN_story.md, "How the player learns how Anik died".
+# docs/story/THE_UNDER_WARDEN_story.md, "How the player learns how Anik died". "Anik used to do the reading."
+# is floor 2's story piece and is said only there (config/story/scenes.yaml).
 item_identified.scroll:
   - "Scroll, named, Boss. The words were always there. Now they're yours."
   - "Sorted. Whoever scribed that had a steady hand, Boss. Respect the penmanship."
@@ -254,7 +255,6 @@ item_identified.scroll:
   - "Known, Boss. That's one you won't have to wonder about again."
   - "Named. The Paths run on paperwork, Boss. Now you hold some."
   - "- Did I get that right?\nYou did, Boss. Breathe."
-  - "- Anik used to do the reading.\nI know, Boss. You're doing fine."
 
 item_identified.wand:
   - "Wand, named. Good core, lazy finish, Boss. I'd have sanded it."

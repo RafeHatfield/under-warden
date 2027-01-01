@@ -851,12 +851,19 @@ public partial class Main : Node
             GD.PrintErr($"Loot policy load failed (non-fatal — falling back to flat pool): {ex.Message}");
         }
 
+        // The scenes of the story. Without them the game simply starts.
+        try { _scenes = Logic.Story.StoryScene.LoadFromYaml(ReadGodotResource("res://config/story/scenes.yaml")); }
+        catch (System.Exception ex) { GD.PrintErr($"[Main] Story scenes load failed (non-fatal, none will be shown): {ex.Message}"); }
+
         _floorBuilder = new DungeonFloorBuilder(
             _levelTemplates, _monsterFactory, _itemFactory, _consumableFactory,
             content.FloorItemPool, spellItemFactory: _spellItemFactory,
             boonTable: boonTable, propRegistry: propRegistry,
             signpostRegistry: signpostRegistry, muralRegistry: muralRegistry,
-            lootTagRegistry: lootTagRegistry, lootPolicy: lootPolicy);
+            lootTagRegistry: lootTagRegistry, lootPolicy: lootPolicy,
+            notices: Enumerable.Range(1, Logic.Story.FloorStory.LastFloor)
+                .Where(depth => _scenes.GetValueOrDefault(Logic.Story.FloorStory.IdFor(depth))?.Notice != null)
+                .ToDictionary(depth => depth, depth => _scenes[Logic.Story.FloorStory.IdFor(depth)].Notice!));
 
         // Voice line registries — merged into a single registry at boot.
         try
@@ -891,10 +898,6 @@ public partial class Main : Node
         {
             GD.PrintErr($"[Main] Voice line registry load failed (non-fatal): {ex.Message}");
         }
-
-        // The scenes of the story. Without them the game simply starts.
-        try { _scenes = Logic.Story.StoryScene.LoadFromYaml(ReadGodotResource("res://config/story/scenes.yaml")); }
-        catch (System.Exception ex) { GD.PrintErr($"[Main] Story scenes load failed (non-fatal, none will be shown): {ex.Message}"); }
 
         // Under-Warden memo registry — loaded once at boot alongside voice lines.
         // Non-fatal: inbox UI silently stays disabled if files are missing.
@@ -947,6 +950,9 @@ public partial class Main : Node
             _persistentState.MarkDirty();
             _persistentState.Flush(_persistenceProvider, GD.PrintErr);
         }
+
+        if (depth == 1) _floorStory.Reset();
+        _inRun = !explorationMode;
 
         // Reset per-run voice line first-fire set on every new run (depth 1).
         if (depth == 1)
@@ -1849,12 +1855,16 @@ public partial class Main : Node
         if (_letters?.Up == true) return "letters";
         if (_past?.Up == true) return "what happened";
         if (_ending?.Up == true) return "ending";
+        if (_screen?.Tells == true) return "story";
         return null;
     }
 
     private void OnTurnCompleted(TurnResult result)
     {
         if (_state == null) return;
+
+        // Before the voice: a piece of the story goes ahead of anything else there is to say.
+        TellFloorPiece(result);
 
         // Hollowmark ribbon (M1.5b): derive trigger families from this committed turn and offer them to
         // the scheduler with REAL probes — the ribbon's current tier (strict supersede) and whether the
@@ -2600,6 +2610,8 @@ public partial class Main : Node
                         : null);
                 loaded.VoiceScheduler = _voiceScheduler;
                 _voiceTriggerReader.Reset(_persistentState?.RunCounter.TotalRuns ?? 0, resumedFrom: loaded);
+                _floorStory.Reset();
+                _inRun = true;
                 if (loaded.IsGameOver)
                 {
                     // Load-time terminal net: never resume into play. Route to the death/victory flow,
@@ -2650,6 +2662,40 @@ public partial class Main : Node
 
     private IReadOnlyDictionary<string, Logic.Story.StoryScene> _scenes = new Dictionary<string, Logic.Story.StoryScene>();
 
+    private readonly Logic.Story.FloorStory _floorStory = new();
+    /// <summary>A run that counts: not looking round an empty floor, and not a test room.</summary>
+    private bool _inRun;
+
+    /// <summary>It is saved at once, so that nothing is told twice.</summary>
+    private void WasTold(string id)
+    {
+        if (_persistentState == null) return;
+        _persistentState.Story.MarkTold(id);
+        _persistentState.MarkDirty();
+        if (_persistenceProvider != null) _persistentState.Flush(_persistenceProvider, GD.PrintErr);
+    }
+
+    /// <summary>
+    /// The story piece of this floor, if this is its moment and the player has never had it. With Hollowmark set never to talk, what they say
+    /// waits, untold, until she may. The old bars have no place for one.
+    /// </summary>
+    private void TellFloorPiece(TurnResult result)
+    {
+        if (!_inRun || _testScenarioBuilder != null || _state == null || _persistentState == null || _screen == null) return;
+        var id = _floorStory.Read(result, _state, _persistentState.Story);
+        if (id == null || RibbonSurfaceBlocker() != null || !_scenes.TryGetValue(id, out var piece)) return;
+        if (piece.Notice is { } written)
+        {
+            _screen.Board.Show("The sign says", written);
+            WasTold(id);
+            return;
+        }
+        if (_voiceSettings.Mode == Logic.Voice.VoiceMode.Silent) return;
+        string line = piece.AsVoiceLine();
+        _screen.Tell(line, () => WasTold(id));
+        _toastLog?.Note(Logic.Voice.VoiceExchange.ToBbcode(line));
+    }
+
     /// <summary>
     /// Show a scene of the story where the menu was, and go on behind the veil when it is over. Only then does it count as told and is that saved:
     /// closing the app halfway means hearing it again.
@@ -2663,9 +2709,7 @@ public partial class Main : Node
         {
             Done = () =>
             {
-                _persistentState!.Story.MarkTold(scene.Id);
-                _persistentState.MarkDirty();
-                if (_persistenceProvider != null) _persistentState.Flush(_persistenceProvider, GD.PrintErr);
+                WasTold(scene.Id);
                 _veil!.Over(() => { ClearMenuLayer(menuLayer); then(); });
             },
         };
