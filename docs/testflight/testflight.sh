@@ -6,13 +6,13 @@
 #   docs/testflight/testflight.sh upload FOLDER      part 2: sends it to Apple. Only on Rafe's yes to the upload
 #
 # It lives in docs/ on purpose: the art check's verdict covers every file outside docs/, and testers get exactly
-# what was judged and played. It changes no tracked file: the name, the ID and the numbers go in while packing.
+# what was judged. It changes no tracked file: the name, the ID and the numbers go in while packing.
 #
 # It prints no key. If this Mac uploads with a key file and not with Xcode's own sign-in, set these three first,
 # and don't print them:  ASC_KEY_PATH  ASC_KEY_ID  ASC_ISSUER_ID
 set -euo pipefail
 
-PLAYED="97f686904fc1a80900d3694b063034d907dc0912"      # the commit Rafe played as UW Last Stand
+GAME="44137759625ca056a709b81bf95df0c11d16e310"        # what Rafe played as UW Last Stand (97f686904), plus the signs
 APP_ID="com.rafehatfield.underwarden"
 APP_NAME="Under-Warden"                                # under the icon. "The Under-Warden" gets cut off there
 VERSION="${VERSION:-0.1.0}"
@@ -86,13 +86,13 @@ build() {
 	case "$("$GODOT" --version 2>/dev/null | tail -1)" in *mono*) ;; *) fail "$GODOT isn't the .NET build of Godot" ;; esac
 	[ -d .godot/imported ] || fail "nothing is imported yet: do step 3 of docs/PHONE-GAME-BUILD.md first"
 
-	echo "== is this what Rafe played?"
+	echo "== is this the game Rafe chose?"
 	[ -z "$(git status --porcelain)" ] || fail "the folder has changes that aren't committed: $(git status --porcelain | head -5)"
 	# The same files the art check leaves out: words about the build, none of which change the game
-	changed="$(git diff --name-only "$PLAYED" HEAD -- . ':!docs' ':!.claude' ':!CRITIC-VERDICT.json' ':!tools/tier1_floors/evidence')"
-	[ -z "$changed" ] || fail "these differ from the build Rafe played: $changed"
+	changed="$(git diff --name-only "$GAME" HEAD -- . ':!docs' ':!.claude' ':!CRITIC-VERDICT.json' ':!tools/tier1_floors/evidence')"
+	[ -z "$changed" ] || fail "these differ from the build Rafe chose: $changed"
 	[ ! -e src/Presentation/assets/tier0_harness/REVIEW_BUILD.json ] || fail "a review marker is here: this would open a test room"
-	python3 .claude/skills/frame-critic/critic_gate.py > /dev/null || fail "the art check has no verdict for this build: run critic_gate.py to see why"
+	python3 .claude/skills/frame-critic/critic_gate.py > /dev/null || fail "the art check has no verdict for this build: do the art check in docs/TESTFLIGHT.md first"
 	ok "the same game, and the art check's verdict covers it"
 
 	num="$(date -u +%Y%m%d%H%M)"                    # goes up by itself with every build
@@ -120,7 +120,7 @@ build() {
 		|| { grep -E "error:|ARCHIVE FAILED" "$out/archive.log" | sort -u | head -10 >&2; fail "packing failed: $out/archive.log"; }
 
 	check "$out"
-	{ echo "version $VERSION ($num)"; echo "commit $(git rev-parse HEAD)"; echo "played $PLAYED"; } > "$out/CHECKED"
+	{ echo "version $VERSION ($num)"; echo "commit $(git rev-parse HEAD)"; echo "game $GAME"; } > "$out/CHECKED"
 	echo
 	echo "PART 1 IS DONE. Version $VERSION ($num) is packed and checked. Nothing has left this Mac."
 	echo "STOP HERE. Part 2 needs Rafe's own yes to the upload:"

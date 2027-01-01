@@ -1,14 +1,14 @@
 # The Under-Warden on TestFlight
 
-For a Claude Code session on Rafe's Mac that knows nothing else. It takes the build Rafe played as UW Last Stand to a small
-group of testers. Rafe on 2026-12-31: "it's ready to put in front of a small closed test flight group for look & feel feedback".
+For a Claude Code session on Rafe's Mac that knows nothing else. It takes the build Rafe played as UW Last Stand, plus the signs,
+to a small group of testers. Rafe on 2026-12-31: "it's ready to put in front of a small closed test flight group for look & feel feedback".
 The testers are the friends already on the account from Gemfall, so they are **internal** testers: no review by Apple.
 
 Two parts, with a stop between them:
 
 | Part | What it does | What it needs |
 |---|---|---|
-| 1. Build and check | Packs the tester build on this Mac and checks it. Nothing leaves the Mac, nothing goes on the phone | Rafe's word to start |
+| 1. Build and check | The art check, then packs the tester build on this Mac and checks it. Nothing leaves the Mac, nothing goes on the phone | Rafe's word to start. Given on 2026-12-31: "Add signs and build" |
 | 2. Upload | Sends that same packed build to Apple | **Rafe's own yes to the upload, in this session, after part 1**, and the app record below |
 
 A yes to part 1 is no yes to part 2. Neither is a yes to a merge or an install. Never print or copy a password, a key or a key's file name.
@@ -22,9 +22,12 @@ A yes to part 1 is no yes to part 2. Neither is a yes to a merge or an install. 
 | Version | 0.1.0, and a build number made of the date and time, so it always goes up |
 | Kind | Release: no Explore mode, no Testing, no debug options |
 
-The game is the one Rafe played, commit `97f686904`: the script stops if any file outside `docs/`, `.claude/` and the art check's own records
-differs. That is why it lives in `docs/`, and why the art check's verdict still covers this build. Only the name, the ID and
-the numbers differ, and they go in while packing.
+The game is the one Rafe played, commit `97f686904`, plus the signs (branch `fix/signs-on-the-phone`): commit `441377596`. Signs never loaded on a phone
+before. Wall paintings stay out: they have no picture yet, and one without a picture is an unseen square that blocks the way (#26). Nothing
+else changed. **Don't merge `main` into this branch before this build**: what was merged there on 2026-12-31 stays out of it.
+
+The script stops if any file outside `docs/`, `.claude/` and the art check's own records differs from that commit. The name, the ID and the
+numbers go in while packing.
 
 ## Before part 1: how does Gemfall do it?
 
@@ -51,6 +54,20 @@ git status --short                                   # prints nothing; if it doe
 git pull --ff-only origin ui/together-build
 export GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH"      # if .NET is in the home folder
+dotnet build UnderWarden.Presentation.csproj
+"$GODOT" --headless --path . --import
+tools/drawing_method/check_floor.sh                  # FLOOR UNCHANGED
+git status --short                                   # still prints nothing
+```
+
+**The art check comes first.** The signs are code that goes into the game, so the last verdict no longer counts. Run a round as step 4 of
+`docs/PHONE-BUILD-LAST-STAND.md` says, with the same table of repeated points: the art test room is the same to the pixel as in the last
+two rounds. Two points, the wall tops and Sasha's pixel size, can only be closed by Rafe's own message given for THIS build. If it isn't in
+the session, stop and say so. Commit the verdict and its evidence, and push.
+
+Then pack:
+
+```bash
 docs/testflight/testflight.sh build
 ```
 
@@ -90,4 +107,4 @@ If it says `STOP`, report what it printed. Don't raise the version, change the I
 ## Tried out
 
 2026-12-31, on a Linux computer: the script with stand-ins for Apple's tools, every stop included, and the game itself packed as a release
-build with its code compiled ahead, as iOS needs it. That one opens, plays, saves and goes on. The packing and the upload themselves have not run yet.
+build with its code compiled ahead, as iOS needs it. That one opens, plays, saves, goes on, and shows its signs. The packing and the upload themselves have not run yet.
