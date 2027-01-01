@@ -29,22 +29,11 @@ else changed. **Don't merge `main` into this branch before this build**: what wa
 The script stops if any file outside `docs/`, `.claude/` and the art check's own records differs from that commit. The name, the ID and the
 numbers go in while packing.
 
-## Before part 1: how does Gemfall do it?
+## How Gemfall does it
 
-Gemfall already goes to TestFlight from this Mac. Look at how, **read only**. Change nothing in its repo, run none of its scripts, and
-open no key file (`.p8`, `.p12`, `.env` and the like).
-
-```bash
-cd ~/development/deathmatch
-git grep -lE "exportArchive|altool|iTMSTransporter|fastlane|authenticationKey|testflight" -- . | head -20      # names only
-```
-
-Read the script it names, and say in a line which of these it is:
-
-- **Xcode's own sign-in** (`-exportArchive` with no key): part 2 works as it stands.
-- **A key file** (`-authenticationKeyPath`, or `altool --apiKey`): set `ASC_KEY_PATH`, `ASC_KEY_ID` and `ASC_ISSUER_ID` in the terminal the way
-  Gemfall's script gets them, without printing them. Part 2 picks them up.
-- **Something else**, such as fastlane: stop after part 1 and say what it is.
+Gemfall already goes to TestFlight from this Mac. Its repo is `~/development/ff/gemfall`, and it uploads **with a key file**, through
+`tools/testflight_upload.sh` (looked up on the Mac on 2026-12-31). Part 2 uses the same key. Read that script, no more: change nothing in
+the repo, run none of its scripts, and open no key file (`.p8`, `.p12`, `.env` and the like).
 
 ## Part 1: build and check
 
@@ -84,18 +73,31 @@ ask Rafe first, then run `SIGNING_UPDATES=1 docs/testflight/testflight.sh build`
 
 The app record has to be there before part 2. Rafe makes it: App Store Connect, Apps, **+**, New App, with the bundle ID above.
 
-On this Mac Rafe has to be signed in to Xcode (Settings, Apple Accounts) with the account that holds the membership, unless Gemfall's
-way uses a key. Signing in is Rafe's to do.
-
 ## Part 2: upload
 
-Only after Rafe's yes. Use the line that part 1 printed:
+Only after Rafe's yes. Nobody has to be signed in to Xcode for it, because it uses Gemfall's key. In the same terminal, set these three the
+way `tools/testflight_upload.sh` in Gemfall's repo gets them, and print none of them:
+
+| Set | To |
+|---|---|
+| `ASC_KEY_PATH` | the full path of the key file |
+| `ASC_KEY_ID` | the key's ID |
+| `ASC_ISSUER_ID` | the issuer's ID |
 
 ```bash
+for v in ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID; do [ -n "$(eval echo \$$v)" ] && echo "$v is set" || echo "$v is MISSING"; done
+[ -r "$ASC_KEY_PATH" ] && echo "the key file is there"
+```
+
+Then `export` them and use the line that part 1 printed:
+
+```bash
+export ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID
 docs/testflight/testflight.sh upload .ios-build/testflight-NUMBER
 ```
 
-It checks the same package again, signs it for TestFlight and sends it. The first time, Xcode may make a distribution certificate or
+It checks the same package again, signs it for TestFlight and sends it. If Apple says the key may not make or use a
+distribution certificate, stop and report it: that is a setting of the key, and Rafe's to change. The first time, Xcode may make a distribution certificate or
 profile on the account by itself. The build is marked for internal testers only, so it can't reach outside testers or the
 App Store by mistake.
 
@@ -107,4 +109,5 @@ If it says `STOP`, report what it printed. Don't raise the version, change the I
 ## Tried out
 
 2026-12-31, on a Linux computer: the script with stand-ins for Apple's tools, every stop included, and the game itself packed as a release
-build with its code compiled ahead, as iOS needs it. That one opens, plays, saves, goes on, and shows its signs. The packing and the upload themselves have not run yet.
+build with its code compiled ahead, as iOS needs it. That one opens, plays, saves, goes on, and shows its signs. Part 1 has since run on the Mac:
+version 0.1.0, build 202701010207, every check passed (verdict commit `26a8e540`). The upload has not run yet.
