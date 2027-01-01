@@ -47,11 +47,12 @@ public sealed class MuralRegistry
     /// <summary>
     /// Load from a YAML string.
     /// </summary>
-    public static MuralRegistry FromYaml(string yaml)
+    public static MuralRegistry FromYaml(string yaml, IObjectFactory? factory = null)
     {
         var deserializer = new DeserializerBuilder()
             .WithNamingConvention(UnderscoredNamingConvention.Instance)
             .IgnoreUnmatchedProperties()
+            .WithObjectFactory(factory ?? new AotObjectFactory())
             .Build();
 
         var file = deserializer.Deserialize<MuralsFile>(yaml);

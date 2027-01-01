@@ -152,6 +152,19 @@ public sealed class AotObjectFactory : IObjectFactory
         // Under-Warden memos (memos.yaml): key → MemoDtoEntry
         [typeof(MemoRegistry.MemoDtoEntry)] = () => new MemoRegistry.MemoDtoEntry(),
         [typeof(Dictionary<string, MemoRegistry.MemoDtoEntry>)] = () => new Dictionary<string, MemoRegistry.MemoDtoEntry>(),
+
+        // Signs, wall paintings and the Weighing's pages. Without these all three failed to load on a
+        // phone and only there, so no floor on a phone ever had a sign or a painting.
+        [typeof(SignpostMessagesFile)] = () => new SignpostMessagesFile(),
+        [typeof(SignpostMessagesByType)] = () => new SignpostMessagesByType(),
+        [typeof(SignpostMessageEntry)] = () => new SignpostMessageEntry(),
+        [typeof(List<SignpostMessageEntry>)] = () => new List<SignpostMessageEntry>(),
+        [typeof(MuralsFile)] = () => new MuralsFile(),
+        [typeof(MuralEntry)] = () => new MuralEntry(),
+        [typeof(List<MuralEntry>)] = () => new List<MuralEntry>(),
+        [typeof(WeighingAuditRegistry.RawPage)] = () => new WeighingAuditRegistry.RawPage(),
+        [typeof(List<WeighingAuditRegistry.RawPage>)] = () => new List<WeighingAuditRegistry.RawPage>(),
+        [typeof(Dictionary<string, List<WeighingAuditRegistry.RawPage>>)] = () => new Dictionary<string, List<WeighingAuditRegistry.RawPage>>(),
     };
 
     public object Create(Type type)
