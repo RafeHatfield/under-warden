@@ -2020,7 +2020,7 @@ wands:
     # Entity KEY kept: renaming would edit the run-start grant (DungeonFloorBuilder) the ruling
     # protects, for no player-facing benefit (the key is internal; player never sees it).
     name: "Sasha's Sunder"
-    description: "A bent tin clasp from the workshop shelf. Sasha took it on the way out. He doesn't remember deciding to."
+    description: "A bent tin clasp from the workshop shelf. Sasha took it on the way out, and doesn't remember deciding to."
     spell_id: "dispel"
     targeting: "single_target"
     range: 5

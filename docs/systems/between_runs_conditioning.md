@@ -127,3 +127,18 @@ three lines good enough to be nobody's consolation prize.
 - Q3: Resolved immediately per close-as-we-go rule. PR-A adds
   PostRunContext.Ending (EndingType) and populates all four construction
   sites; survived conditioning splits clean_audit / theft / swap.
+
+## 8. As built (2026-12-30)
+
+`src/Logic/Voice/RunEndVoice.cs`, called when a run ends. It follows section 4, with three choices the spec
+left open or that play made better:
+
+- **Three turns, not two.** Cause, depth and the unconditioned pool take turns by RunNumber % 3. With two,
+  the unconditioned lines would only ever be heard when nothing else fitted, which is almost never.
+- **Freshness without a bag.** A pool is walked in order as the run counter climbs, so nothing repeats until
+  the pool has been round. No random numbers are drawn.
+- **Trolls are not Unshriven.** They share the orc faction in entities.yaml, but the lines are about soldiers
+  holding a line, so a troll falls through to the depth pool.
+
+The death line (on_death.*) is chosen beside it and shown above the run's numbers; the homecoming line is
+shown below them.

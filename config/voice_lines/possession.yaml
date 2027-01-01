@@ -13,6 +13,7 @@ possession_enter:
   - "The drain's started. You can't feel it yet. You will."
   - "Boss. Don't get comfortable. We never get comfortable."
   - "In. Good. Make it quick and make it count."
+  - "- It itches.\nDon't scratch. It isn't yours."
 
 possession_enter.orc:
   - "An orc. Big hands, small patience. Use the hands."
@@ -20,6 +21,7 @@ possession_enter.orc:
   - "Orc body. It'll hold more punishment than yours. Spend it, don't save it."
   - "You're wearing one of theirs, Boss. The others won't look twice. That's the whole trick."
   - "Heavier than you're used to. Lead with the shoulder. The shoulder knows."
+  - "- He's got better boots than me.\nYou can't keep them, Boss."
 
 possession_enter.undead:
   - "This one was already dead. You're the second tenant. Mind the wiring."
@@ -27,6 +29,7 @@ possession_enter.undead:
   - "It doesn't bleed. That's an advantage until it isn't."
   - "Something's still in here with you. Old. Quiet. Don't wake it."
   - "Wearing the dead. Marya had opinions about this. I'll spare you. Mostly."
+  - "- I can't feel my feet.\nThey aren't your feet. He can't either."
 
 possession_enter.hall_warden:
   - "A Hall Warden. Boss. You understand what you're doing. The altar guards will wave you right through, and the Under-Warden will write it down."
@@ -43,6 +46,7 @@ possession_enter.king_bat:
   - "Boss. You're a bat. An enormous, ridiculous bat. I want it noted that this was your idea."
   - "The wings work. The poison works. You work, technically. Go be terrible at altitude."
   - "I have followed you into many bad decisions. This is the one with wings. Fly carefully."
+  - "- I can hear everything.\nGood. Then you'll hear me laughing."
 
 possession_enter.troll:
   - "A troll. It heals faster than it thinks, which is to say at all. Let the body soak; it'll mend."
@@ -64,12 +68,13 @@ possession_enter.hollow_orc:
 possession_drain_warning_25:
   - "Drain's at a quarter, Boss. Still fine. Still watching."
   - "You're thinning. Slowly. I'll tell you when slowly becomes quickly."
-  - "A quarter gone from the home body. Noted. Keep working."
+  - "That's a quarter of you gone, Boss, and you've barely left the room."
 
 possession_drain_warning_50:
   - "Half, Boss. Half. Start thinking about the door."
   - "Home body's at half. This is the part where clever people leave. Are we clever today?"
-  - "Halfway thinned. I'd like you back in your own skin before the math turns on us."
+  - "Half of you's gone, Boss, and you're out wearing somebody else. Come home."
+  - "Half, Boss.\n- A minute more.\nYou've had the minute."
 
 possession_drain_warning_75:
   - "Boss. Three-quarters. Out. Now. I'm not asking."
@@ -80,6 +85,7 @@ possession_exit_voluntary:
   - "And we're back. Good. Shake it off."
   - "Out clean. Own skin. Don't make a habit of how long that took."
   - "There you are. The real one. I prefer this one, for the record."
+  - "There you are. The real one. I prefer this one, for the record.\n- Noted.\nDon't let it go to your head. You only just got it back."
 
 possession_exit_host_death:
   - "The host's gone. You're out. That was closer than the clock made it look."
@@ -90,6 +96,7 @@ possession_exit_out_of_range:
   - "Too far, Boss. Coming out. You know the rule."
   - "Lost the thread. Snapping you back. Keep the body close next time or don't bother."
   - "That's the edge. I won't hold it past the edge. Back you come."
+  - "That's too far, Boss.\n- I nearly had it.\nI nearly lost you."
 
 possession_home_body_threatened:
   - "Boss. Your body. Something's found it. Get back or get over there."
@@ -100,3 +107,4 @@ possession_wand_kicked:
   - "Kicked me. Boss, your hands are elsewhere and someone kicked me."
   - "I'm on the floor. Again. The indignity of this work."
   - "Get me back, Boss. I'm no use to you under a table."
+  - "- Where are you?\nUnder something. Don't ask. Just come and get me, Boss."

@@ -35,6 +35,11 @@ troll: "engagement with a regional native"
 bat_swarm: "contact with an aerial cohort"
 king_bat: "contact with the largest specimen of an aerial cohort"
 
+# The two causes the engine reports today (GameState.PlayerDeathCause), until it names finer ones.
+
+monster: "a disagreement with a resident"
+hazard: "an incident involving the floor"
+
 # ── Special ──────────────────────────────────────────────────────────────────
 
 under_warden_directly: "administrative action by this office"

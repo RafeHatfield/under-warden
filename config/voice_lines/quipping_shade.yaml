@@ -9,18 +9,18 @@ possession_neglect:
   - "I left mine breathing in a doorway. Doorways are where the dungeon looks first. I know that now. I knew it then, too."
 
 own_poison:
-  - "The poison was for the Hall Warden. I forgot which way the wind was going. The wind never forgets."
+  - "The poison was for somebody else. I'd like that on record. The wind was behind me when I started."
   - "I bottled it myself. The bottle had a flaw. I could have spotted the flaw. I didn't, but you could."
   - "I coated the blade myself. Even edge, good work. Then I held it the way you hold a thing you forgot was wet. The poison did not care whose hand it was."
 
 own_trap:
-  - "I set the trap on Tuesday. I stepped on the trap on Wednesday. The trap does not keep a calendar."
+  - "I set the trap on Tuesday. I stepped on the trap on Wednesday. In my defence, it was very well hidden."
   - "I armed it in the dark so nobody would see me arm it. Nobody did. Least of all me, later, in the same dark."
   - "I built it to catch something clever. It waited. I am, on my worse days, something clever. It did not check."
 
 fall_damage:
   - "The chasm was shorter than I thought. I was wrong about the chasm in a permanent way."
-  - "I jumped. The jumping was correct. The landing was, on review, optional."
+  - "I jumped. The jump was good. The landing needed work."
   - "I tested the ledge with one foot. The ledge tested back with all of me. It had the better instrument."
 
 acid:
@@ -34,6 +34,6 @@ possessed_wrong_host:
   - "I wore the plague-carrier because it was the nearest thing still standing. Nearest is not safest. I had the difference explained from the inside."
 
 hollowmark_out_of_range:
-  - "I walked too far. She called. I didn't hear. I never not-hear her. Don't."
+  - "I walked too far. She called. I didn't hear her. I always hear her."
   - "There is a distance past which she cannot reach me. I found it. I found it from the far side."
   - "She keeps a hold on me, the way you keep a hand on a child in a crowd. I let go of the hand. Down here that is a decision you only get to make once."

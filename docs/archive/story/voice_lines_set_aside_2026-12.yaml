@@ -1,0 +1,518 @@
+# SET ASIDE 2026-12-30. Not loaded by the game. Lines that were dropped or replaced in the dialogue
+# pass, word for word, so any of them can come back: copy the text into the pool it names.
+
+# Dropped: these left their pools and nothing took their place.
+dropped:
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.potion
+    text: "Named, Boss. Knowledge is cheap when it isn't urgent. Stock up."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.potion
+    text: "Another potion off the mystery shelf, Boss. The shelf stays full down here."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.potion
+    text: "Known, Boss. Now it's equipment. Before, it was a bet."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "Named, Boss. Paper keeps its secrets badly. Everything else down here keeps them better."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "Scroll's sorted. File the wording away, Boss. Wording matters down here."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "That one's yours now, Boss. Knowledge signed for is knowledge owed."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.scroll
+    text: "Identified, Boss. Read it like you mean it. The scroll can tell."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.wand
+    text: "Sorted. A wand's a promise with a handle, Boss. Now you know what it promised."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.wand
+    text: "Sorted, Boss. Hold it like you mean it. Tools can tell."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.ring
+    text: "Ring's named, Boss. Small weight, long lever."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: item_identified.ring
+    text: "Known, Boss. Put it on or pocket it. Either way it's done being a question."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: overnight_identified
+    text: "Sorted it while you slept. Slow work, Boss, done right. The best kind."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: overnight_identified
+    text: "Overnight work, Boss. No rush jobs. The dead don't buy, but they judge."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: overnight_identified
+    text: "Solved, Boss. It's honest work if you can get it. I got it."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: overnight_identified
+    text: "Morning. Your mystery's a tool now, Boss. Best trade there is."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "There. It never fit him anyway."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "It's mine now. It's nothing now."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Off. Like a bad label."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Broken. Some knots want to be found."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Unpicked. Slow hands somewhere are ashamed."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Broken, Boss. Point me at the next lie."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Unmade. Nothing holds if I say so."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: between_runs.died.band_1
+    text: "Shallow end, Boss. Everyone drowns somewhere before they swim. Again tomorrow."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: between_runs.died.band_2
+    text: "Middle-shallow, Boss. Far enough to cost, close enough to sting. Both fade."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: between_runs.died.band_3
+    text: "Deep enough that the maps get honest, Boss. So does the danger. Fair trade. Mostly."
+
+# Replaced: `text` is the old line or phrase, `now` is what is there instead.
+replaced:
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body
+    text: "This one's the candle Sasha. He had a theory. The troll was unconvinced."
+    now: "Oh. That's you. That was you. I'd know those boots anywhere."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body.on_loot
+    text: "Boss. The dagger. He carried it for nine floors. It deserves to come back up."
+    now: "Take it, Boss. It's been carried all this way. It deserves to come back up."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: hp_threshold.25
+    text: "A quarter left, Boss. I'm counting even if you're not."
+    now: "That's most of you on the floor, Boss. Get the rest behind a door."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: hp_threshold.10
+    text: "Ten percent, Boss. That's a number I don't say twice."
+    now: "I can hear your heart, Boss. It's not supposed to do that."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: hp_threshold.10
+    text: "Don't make me do the pull, Boss. Drink."
+    now: "Don't make me come and get you. Please."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.fire_trap
+    text: "Flame trap, Boss. Thermal trigger. I've built cleaner, but it works."
+    now: "I built one of those for a bakery once. Mine only lit the oven. Are you all right?"
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.fire_trap
+    text: "Fire, Boss. Mind the reagents on your belt. They mind you back."
+    now: "You're on fire.\n- I'd noticed.\nYou're being very calm about it.\n- I'm being very busy about it."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.acid_trap
+    text: "Acid pool, Boss. It doesn't want you. It just doesn't move for anyone."
+    now: "Acid. Well. You've been meaning to replace those boots."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.web_trap
+    text: "Webbing. It won't stop you, Boss. It makes you late."
+    now: "Web. You'll be wading for a bit, Boss. Try to look as if you meant to."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.alarm_plate
+    text: "Alarm plate. Nothing's hurt but your anonymity, Boss. Expect company."
+    now: "That was an alarm, Boss. So that's everyone awake."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.root_trap
+    text: "Root trap. The floor's holding your ankle, Boss. It doesn't want anything. It was told to."
+    now: "Roots have your ankle, Boss. Pull, don't kick. You always kick."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: trap_first.hole_trap
+    text: "A hole. Gravity's honest work, Boss. Everything else down here should take notes."
+    now: "Well, that's one way to find the stairs.\n- I meant to do that.\nI know. I heard you meaning it the whole way down."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: kill_streak_clean
+    text: "Clean work. I saw. Don't ask me to say it twice."
+    now: "That was beautiful. Don't look so pleased, you'll trip."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: kill_streak_clean
+    text: "That's a streak, Boss. Streaks end. Plan for the ending."
+    now: "Five of them and not a mark on you. Who are you trying to impress, Boss? There's only me."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: species_first_sight.skeleton
+    text: "Skeleton. Whoever it was is long gone. What's left still bites."
+    now: "Skeleton. Nothing in there to stab, Boss. Hit it with something blunt. An opinion, if that's all you've got."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: on_death.orc_brute
+    text: "The brute, Boss. I said don't trade hits. You traded."
+    now: "The brute, Boss. I said don't reopen it. You reopened it."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: spell_break_used
+    text: "Broken. Give me a moment. Joke. Go."
+    now: "Got it. Give me a second. No, I'm fine. Go."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: between_runs.died.band_1
+    text: "Early exit, Boss. The Paths see everyone twice. They've seen worse twice too."
+    now: "Early night, Boss. You'll hate me for saying it, but you needed one."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: between_runs.survived.swap
+    text: "You offered instead, Boss. Nobody offers. Almost nobody. Now there are two of you."
+    now: "You offered instead, Boss. Nobody offers. Almost nobody. That makes two of us."
+  - file: config/voice_lines/possession.yaml
+    pool: possession_drain_warning_25
+    text: "A quarter gone from the home body. Noted. Keep working."
+    now: "That's a quarter of you gone, Boss, and you've barely left the room."
+  - file: config/voice_lines/possession.yaml
+    pool: possession_drain_warning_50
+    text: "Halfway thinned. I'd like you back in your own skin before the math turns on us."
+    now: "Half of you's gone, Boss, and you're out wearing somebody else. Come home."
+  - file: config/voice_lines/quipping_shade.yaml
+    pool: own_poison
+    text: "The poison was for the Hall Warden. I forgot which way the wind was going. The wind never forgets."
+    now: "The poison was for somebody else. I'd like that on record. The wind was behind me when I started."
+  - file: config/voice_lines/quipping_shade.yaml
+    pool: own_trap
+    text: "I set the trap on Tuesday. I stepped on the trap on Wednesday. The trap does not keep a calendar."
+    now: "I set the trap on Tuesday. I stepped on the trap on Wednesday. In my defence, it was very well hidden."
+  - file: config/voice_lines/quipping_shade.yaml
+    pool: fall_damage
+    text: "I jumped. The jumping was correct. The landing was, on review, optional."
+    now: "I jumped. The jump was good. The landing needed work."
+  - file: config/voice_lines/quipping_shade.yaml
+    pool: hollowmark_out_of_range
+    text: "I walked too far. She called. I didn't hear. I never not-hear her. Don't."
+    now: "I walked too far. She called. I didn't hear her. I always hear her."
+  - file: config/voice_lines/marya_fragments.yaml
+    pool: fragments
+    text: "Marya could hear them from the workshop. Enough, Boss. Give me the floor in quiet."
+    now: "Marya could hear them from the workshop."
+  - file: config/voice_lines/marya_fragments.yaml
+    pool: fragments
+    text: "Every portal I open is her hand. Quiet now, please. Walk."
+    now: "Every portal I open is her hand."
+  - file: config/voice_lines/marya_fragments.yaml
+    pool: fragments
+    text: "Ana would be old now. Her grandchildren wouldn't know the name Hollowmark. It's fine, Boss. Walk on. I'll be quiet a while."
+    now: "Ana would be old now. No. Ana would be long dead by now. I always get that sum wrong. Walk on, Boss. Give me a minute."
+  - file: config/voice_lines/marya_fragments.yaml
+    pool: fragments
+    text: "listen for flat bells. Go on now. Quiet."
+    now: "listen for flat bells."
+  - file: config/voice_lines/marya_fragments.yaml
+    pool: fragments
+    text: "Now it's what the Boss calls a wand. He shortens it when he's bleeding. Holl. Like a name you'd give a person. I let him."
+    now: "Now it's what you call a wand. You shorten it when you're bleeding. Holl. Like a name you'd give a person. I let you."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_almost
+    text: "Two more floors and he'd"
+    now: "A few more floors and he'd"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "You wore the office on occasion -- twice by this office's count, early, before the correspondence grew firm."
+    now: "You wore the office on occasion: a small number of times by this office's count, and early, before the correspondence grew firm."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "How very... necessary. (a small sound, not quite a sigh) I came"
+    now: "How very... necessary. I came"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "you and I. (it is already turning away) Pity."
+    now: "you and I. Pity."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "strictly need. (a low, pleased hiss, then it pulls back, unsure) I keep"
+    now: "strictly need. Mm. I keep"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "GUILTY about them. (the warmth curdles slightly) Guilt."
+    now: "GUILTY about them. Guilt."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Look at thessse - (it savors it) - the ones on their knees."
+    now: "Look at thessse. The ones on their knees."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "FAMOUSLY. (a giggle, abrupt, wrong) Don't"
+    now: "FAMOUSLY. Don't"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "THERE. (the word swells, far too large, and the hall feels it) There you are"
+    now: "THERE. There you are"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "hands like THESE - (it is laughing, and the laugh keeps almost becoming something else) - hundreds. HUNDREDS."
+    now: "hands like THESE. Hundreds. HUNDREDS."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Say it. (softer, sibilant, unbearably intimate) No - no, you don't"
+    now: "Say it. No - no, you don't"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "written all through me. (and here the performance starts to come apart - the friendliness was the cage, and the cage is failing) And I"
+    now: "written all through me. And I"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "make me be polite - (the word distorts) - and you, you came down"
+    now: "make me be polite - and you, you came down"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "and I am so - I am so - (it is no longer making sentences; the beast is at the surface and the friend is gone) - I am so HUNGRY"
+    now: "and I am so - I am so - I am so HUNGRY"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "earn the having. (softer) She is still"
+    now: "earn the having. She is still"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Not this. (a beat, hammered) Stand."
+    now: "Not this. Stand."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "came with you. (dry, and it costs something) But"
+    now: "came with you. But"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "what changes it. (a beat) Go on. We'll"
+    now: "what changes it. Go on. We'll"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "There's nothing in there for me -- she doesn't deal in the kind of thing I eat. (a yawn, almost) Go and be tedious with the tall pale woman."
+    now: "There's nothing in there for me. She doesn't deal in the kind of thing I eat. Go and be tedious with her."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "(and within the light, held, there is a shape, and the shape is hers)\\n\\nDo you see what I keep? I keep her so gently."
+    now: "Look, there, in the light. Do you see what I keep? I keep her so gently. Her own face. Her own voice, or near enough."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "So. Here is what is yours to choose,"
+    now: "You always did read the contract, Sasha. Then you signed it. So. Here is what is yours to choose,"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Sasha. (and it is her, it is exactly her, or it is exactly the shape of her) Sasha, stop."
+    now: "Sasha. Sasha, stop."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Let me go. (softer) I would"
+    now: "Let me go. I would"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Not because I am. (a beat) I've"
+    now: "Not because I am. I've"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Oh. (a pause, and something like pleasant surprise) You come"
+    now: "Oh. You come"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Go up. (the faintest wistfulness) You will"
+    now: "Go up. You will"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "(she is not disappointed; she is tender) Yes. Oh, yes."
+    now: "Yes. Oh, yes."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "...There it is. (a long beat) You stubborn, stupid, good man. (she does not say the rest) Then I'll"
+    now: "...There it is. I always knew, Boss. I never minded. You stubborn, stupid, good soul. Then I'll"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "(unhurried, even as the claim is torn) There. You have"
+    now: "There. You have"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "But take her. Go. (the terrible serenity holds) You have"
+    now: "But take her. Go. You have"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "(no anger, only patience) Going?"
+    now: "Going?"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "and you have only died a dozen times; some come"
+    now: "and you have died so few times, as I count it; some come"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "a while longer. (the warmth is unbearable) I will"
+    now: "a while longer. I will"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "There aren't many of us. (a dry beat) We'd"
+    now: "There aren't many of us. We'd"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Two, Boss. You've been careful. (a beat) Keep it that way."
+    now: "Hardly any, Boss. You've been careful. Keep it that way."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "They're all short. (dry) You'd"
+    now: "They're all short. You'd"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Five. (a beat - quieter than usual, and she doesn't say why) I remember all five. Doesn't matter. Go."
+    now: "I remember all of them. Doesn't matter. Go."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "for the same person. (dry, but it costs something) You'd"
+    now: "for the same person. You'd"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "been enough. (a beat) Don't stop"
+    now: "been enough. Don't stop"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Eight, Boss. (she's not bantering now) Eight times I went into the cold and got you. I'm not going to tell you what it costs. You'd start rationing me. (a beat) Don't."
+    now: "I stopped saying the number out loud a while ago, Boss. I still have it. I'm not going to tell you what it costs. You'd start rationing me. Don't."
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "Look how many of us. (no deflection left, or only the husk of it) (- I lost"
+    now: "Look how many of us. (- I lost"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "if that helps -) (it doesn't) We are"
+    now: "if that helps -) It doesn't. We are"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "to do it. (and here the Assembly says the thing Sasha never lets himself think) She would"
+    now: "to do it. She would"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "a long time ago. (dry, and devastating) But"
+    now: "a long time ago. But"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "telling you the number. (a beat) Binding's"
+    now: "telling you the number. Binding's"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "This part's me. (the Marya substrate surfaces, but sideways, clipped) I couldn't"
+    now: "This part's me. I couldn't"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: weighing
+    text: "I can reach. (a beat) So"
+    now: "I can reach. So"
+  - file: config/under_warden/memos.yaml
+    pool: polite.cause_acid
+    text: "a deposit of the corrosive substance commonly catalogued as \"{cause_of_death}.\" This substance, in its natural"
+    now: "a deposit of the corrosive substance native to the lower halls. This substance, in its natural"
+  - file: config/under_warden/memos.yaml
+    pool: polite.hall_warden_possession
+    text: "we are pleased that the Boundary continues to be navigable"
+    now: "we are pleased that the Crossing continues to be navigable"
+  - file: config/under_warden/memos.yaml
+    pool: formal_complaint.hall_warden_possession
+    text: "\"Continued irregularities on the Floors of the Boundary, with specific reference"
+    now: "\"Continued irregularities below the Boundary, with specific reference"
+  - file: config/under_warden/memos.yaml
+    pool: formal_complaint.hall_warden_possession
+    text: "The matter previously raised in correspondence dated the visit prior, and the visit before, and on three occasions before that, has now reached"
+    now: "The matter previously raised in correspondence has now reached"
+
+# Reworded so that nothing settles Sasha's gender (see docs/under_warden_style_bible.md).
+gender_neutral:
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body
+    text: "The dungeon was not gentle with him on the way down."
+    now: "The dungeon was not gentle on the way down."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body
+    text: "The corridor Sasha. He thought it was clear."
+    now: "The corridor Sasha. Thought it was clear."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body.on_loot
+    text: "Take what's left. He won't mind. He didn't mind anything, by the end."
+    now: "Take what's left. You won't mind. You didn't mind anything, by the end."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.looted_body.on_loot
+    text: "Take it, Boss. He carried it all this way. It deserves"
+    now: "Take it, Boss. It's been carried all this way. It deserves"
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.before
+    text: "Boss. Look. He stayed."
+    now: "Boss. Look. That one stayed."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.before
+    text: "He's been waiting. Don't ask"
+    now: "This one's been waiting. Don't ask"
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.before
+    text: "Boss. Careful. He has something to say."
+    now: "Boss. Careful. This one has something to say."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.after
+    text: "He always was the funny one. We both were."
+    now: "You always were the funny one. We both were."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.after
+    text: "He remembered. So did I."
+    now: "Sasha remembered. So did I."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.quipping_shade.after
+    text: "Don't dwell, Boss. He didn't."
+    now: "Don't dwell, Boss. That one didn't."
+  - file: config/voice_lines/hollowmark.yaml
+    pool: past_sasha_encounter.possessed_corpse.post_spell_break
+    text: "Done. He's at rest. Take what's his. Yours. His."
+    now: "Done. At rest. Take what's Sasha's. Yours. Sasha's."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.early_disaster
+    text: "He had ambitions on this one. Floor {floor} did not respect his ambitions. The {gear_item} is yours now. He'd want you to disappoint a different floor."
+    now: "There were ambitions on this one. Floor {floor} did not respect them. The {gear_item} is yours now. Go and disappoint a different floor."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_almost
+    text: "A few more floors and he'd have been standing in front of him. The Warden caught him before that, of course."
+    now: "A few more floors and you'd have been standing in front of him. The Warden caught you before that, of course."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_almost
+    text: "Freed. He carried the {gear_item} all the way down."
+    now: "Freed. You carried the {gear_item} all the way down."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_patient_one
+    text: "He was being careful that run. He'd stopped to identify three things he didn't need to identify"
+    now: "You were being careful that run. You'd stopped to identify three things you didn't need to identify"
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_patient_one
+    text: "The Warden caught him during a dialogue I keep replaying. Freed. He'd appreciate the irony. He liked irony. They all do."
+    now: "The Warden caught you during a dialogue I keep replaying. Freed. You'd appreciate the irony. You like irony. You all do."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.good_gear
+    text: "The {gear_item} was on him when he fell."
+    now: "The {gear_item} was still in hand at the end."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.good_gear
+    text: "It's yours, Boss. He'd want it walked further down than he got it."
+    now: "It's yours, Boss. It wants walking further down than it got."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_stupid_one
+    text: "I mentioned it. He acknowledged. He then walked into it the way men walk into things they have decided to walk into. The Warden was, professionally, embarrassed for him."
+    now: "I mentioned it. You acknowledged. You then walked into it the way people walk into things they have decided to walk into. The Warden was, professionally, embarrassed for you."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_one_we_kept
+    text: "That was a good run, Boss. He was careful and we were funny"
+    now: "That was a good run, Boss. You were careful and we were funny"
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_one_we_kept
+    text: "The Warden caught him in the {region_name}."
+    now: "The Warden caught that one in the {region_name}."
+  - file: config/voice_lines/catalog_past_selves.yaml
+    pool: entry_templates.the_recent_one
+    text: "You remember. He had the {gear_item}"
+    now: "You remember. You had the {gear_item}"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: auditor.allied
+    text: "For a careful little man with a careful little ledger"
+    now: "For a careful little soul with a careful little ledger"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: ally_fallback.auditor
+    text: "I don't follow careful little men into rooms"
+    now: "I don't follow careful little souls into rooms"
+  - file: config/voice_lines/weighing_audit.yaml
+    pool: resolution.swap
+    text: "You stubborn, stupid, good man."
+    now: "You stubborn, stupid, good soul."
+  - file: config/entities.yaml
+    pool: wand_of_spell_break
+    text: "Sasha took it on the way out. He doesn't remember deciding to."
+    now: "Sasha took it on the way out, and doesn't remember deciding to."
+  - file: config/under_warden/memos.yaml
+    pool: the opening line of ten letters
+    text: "Mr. of Reven,"
+    now: "Of Reven, Sasha,"

@@ -1,10 +1,10 @@
 using UnderWarden.Logic.Combat;
+using UnderWarden.Logic.Content;
 using UnderWarden.Logic.Core;
 using UnderWarden.Logic.ECS;
 using Godot;
 
 using UnderWarden.Presentation;
-using System.Globalization;
 
 namespace UnderWarden.Presentation.UI;
 
@@ -225,8 +225,10 @@ public sealed partial class ToastLog : Control
     private (string? text, ToastCategory category) FormatEvent(TurnEvent evt, GameState state)
     {
         bool isPlayer = evt.ActorId == _playerId;
-        string actorName = isPlayer ? "You" : GetEntityName(evt.ActorId, state);
-        string targetName(int id) => id == _playerId ? "you" : GetEntityName(id, state).ToLower();
+        string actorName = isPlayer ? "You" : EventWords.TheCapital(GetEntityName(evt.ActorId, state));
+        string targetName(int id) => id == _playerId ? "you" : EventWords.The(GetEntityName(id, state));
+        // Who a status message is about: null is the player, which EventWords tells as "you".
+        string? who(int id) => id == _playerId ? null : GetEntityName(id, state);
 
         return evt switch
         {
@@ -265,25 +267,25 @@ public sealed partial class ToastLog : Control
 
             // Monster death is a positive outcome.
             DeathEvent =>
-                ($"[color=green]{GetEntityName(evt.ActorId, state)} dies![/color]",
+                ($"[color=green]{EventWords.TheCapital(GetEntityName(evt.ActorId, state))} dies![/color]",
                  ToastCategory.Positive),
 
             SplitEvent split when split.ChildIds.Count > 0 =>
-                ($"[color=yellow]The {GetEntityName(split.OriginalId, state)} splits into " +
+                ($"[color=yellow]{EventWords.TheCapital(GetEntityName(split.OriginalId, state))} splits into " +
                  $"{split.ChildIds.Count} {GetEntityName(split.ChildIds[0], state).ToLower()}s![/color]",
                  ToastCategory.Neutral),
 
             SplitEvent split =>
-                ($"[color=yellow]The {GetEntityName(split.OriginalId, state)} splits![/color]",
+                ($"[color=yellow]{EventWords.TheCapital(GetEntityName(split.OriginalId, state))} splits![/color]",
                  ToastCategory.Neutral),
 
             // Pickup by player = positive; by monster = neutral.
             PickUpEvent pickup when isPlayer =>
-                ($"You pick up {pickup.ItemName}.",
+                ($"You pick up {EventWords.TheItem(pickup.ItemName)}.",
                  ToastCategory.Positive),
 
             PickUpEvent pickup =>
-                ($"{actorName} picks up {pickup.ItemName}.",
+                ($"{actorName} picks up {EventWords.TheItem(pickup.ItemName)}.",
                  ToastCategory.Neutral),
 
             // The player's own item use, announced from the use seam. Plain white and
@@ -291,7 +293,7 @@ public sealed partial class ToastLog : Control
             // the same voice as an ordinary hit line rather than competing with the effect
             // message that follows it.
             PlayerItemUseEvent use =>
-                ($"You {use.Verb} the {use.ItemName}.",
+                ($"You {use.Verb} {EventWords.TheItem(use.ItemName)}.",
                  ToastCategory.Neutral),
 
             ItemUseEvent { Success: true } use =>
@@ -314,56 +316,37 @@ public sealed partial class ToastLog : Control
             // StatusAppliedEvent has no IsNegative flag; in the current design all statuses
             // applied to the player are debuffs (poison, slow, confusion, etc.) so we treat
             // them as Danger. Revisit if positive player buffs are added.
-            StatusAppliedEvent statusApplied when statusApplied.TargetId == _playerId =>
-                ($"[color=orange]You are {statusApplied.EffectName}![/color]",
-                 ToastCategory.Danger),
-
-            StatusAppliedEvent statusApplied =>
-                ($"[color=orange]The {GetEntityName(statusApplied.TargetId, state).ToLower()} is {statusApplied.EffectName}![/color]",
-                 ToastCategory.Neutral),
+            // The sentences themselves are in EventWords: an effect's name is a key, not a word.
+            StatusAppliedEvent applied =>
+                ($"[color=orange]{EventWords.Start(applied.EffectName, who(applied.TargetId))}[/color]",
+                 applied.TargetId == _playerId ? ToastCategory.Danger : ToastCategory.Neutral),
 
             // Expire: player regaining normal status is neutral (it was already bad, now it's over).
-            StatusExpiredEvent expired when expired.EntityId == _playerId && expired.Reason == "duration" =>
-                ($"[color=gray]The {expired.EffectName} fades.[/color]",
-                 ToastCategory.Neutral),
-
-            StatusExpiredEvent expired when expired.EntityId == _playerId =>
-                ($"[color=gray]You are no longer {expired.EffectName}.[/color]",
-                 ToastCategory.Neutral),
-
-            StatusExpiredEvent expired when expired.Reason == "duration" =>
-                ($"[color=gray]The {GetEntityName(expired.EntityId, state).ToLower()} is no longer {expired.EffectName}.[/color]",
-                 ToastCategory.Neutral),
-
             StatusExpiredEvent expired =>
-                ($"[color=gray]{GetEntityName(expired.EntityId, state)} is no longer {expired.EffectName}.[/color]",
+                ($"[color=gray]{EventWords.End(expired.EffectName, who(expired.EntityId))}[/color]",
                  ToastCategory.Neutral),
 
             // DOT damage on player = danger; on monster = neutral background info.
-            DotDamageEvent dot when dot.EntityId == _playerId =>
-                ($"[color=orange]{Capitalize(dot.EffectName)} deals {dot.Damage} damage.[/color]",
-                 ToastCategory.Danger),
-
             DotDamageEvent dot =>
-                ($"[color=orange]{Capitalize(dot.EffectName)} damages the {GetEntityName(dot.EntityId, state).ToLower()}.[/color]",
-                 ToastCategory.Neutral),
+                ($"[color=orange]{EventWords.Damage(dot.EffectName, dot.Damage, who(dot.EntityId))}[/color]",
+                 dot.EntityId == _playerId ? ToastCategory.Danger : ToastCategory.Neutral),
 
             // HOT healing on player = positive; on monster = neutral.
             HotHealEvent hot when hot.EntityId == _playerId =>
-                ($"[color=lime]+{hot.Amount} HP from {hot.EffectName}.[/color]",
+                ($"[color=lime]+{hot.Amount} HP from {EventWords.HealingSource(hot.EffectName)}.[/color]",
                  ToastCategory.Positive),
 
             HotHealEvent hot =>
-                ($"[color=green]{GetEntityName(hot.EntityId, state)} regenerates {hot.Amount} HP.[/color]",
+                ($"[color=green]{EventWords.TheCapital(GetEntityName(hot.EntityId, state))} regenerates {hot.Amount} HP.[/color]",
                  ToastCategory.Neutral),
 
             // Skip-turn on player = danger; on monster = neutral.
             SkipTurnEvent skip when skip.EntityId == _playerId =>
-                ($"[color=yellow]You are {skip.EffectName}![/color]",
+                ($"[color=yellow]{EventWords.LoseTurn(skip.EffectName, null)}[/color]",
                  ToastCategory.Danger),
 
             SkipTurnEvent skip =>
-                ($"[color=gray]The {GetEntityName(skip.EntityId, state).ToLower()} is {skip.EffectName}![/color]",
+                ($"[color=gray]{EventWords.LoseTurn(skip.EffectName, who(skip.EntityId))}[/color]",
                  ToastCategory.Neutral),
 
             // ── Identification events ─────────────────────────────────────────────────
@@ -372,20 +355,16 @@ public sealed partial class ToastLog : Control
                  ToastCategory.Positive),
 
             IdentificationEvent ident =>
-                ($"[color=aqua]You realize this was a {ident.IdentifiedName}![/color]",
+                ($"[color=aqua]{EventWords.Realize(ident.IdentifiedName)}[/color]",
                  ToastCategory.Positive),
 
             _ => (null, ToastCategory.Neutral),
         };
     }
 
-    private static string Capitalize(string s) =>
-        string.IsNullOrEmpty(s) ? s :
-        char.ToUpper(s[0], CultureInfo.InvariantCulture) + s[1..];
-
     private static string GetEntityName(int id, GameState state)
     {
         if (state.Player.Id == id) return "Player";
-        return state.Monsters.FirstOrDefault(m => m.Id == id)?.Name ?? "Unknown";
+        return state.Monsters.FirstOrDefault(m => m.Id == id)?.Name ?? "creature";
     }
 }

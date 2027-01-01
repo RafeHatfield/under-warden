@@ -56,7 +56,7 @@ polite.floor_low:
   subject: "Floor {floor}, recent descent"
   body:
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** Termination filed on Floor {floor}. Descent was, in operational terms, brief.
 
@@ -71,7 +71,7 @@ polite.floor_low:
       With regards,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** A second termination at an early juncture, Floor {floor}. The brevity of the descent is noted.
 
@@ -82,7 +82,7 @@ polite.floor_low:
       With regards,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** {cause_of_death}, Floor {floor}. Another brief descent.
 
@@ -95,7 +95,7 @@ polite.cause_trap:
   subject: "Termination, Floor {floor}, mechanical disposition"
   body:
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** Cause of termination logged as {cause_of_death}. The relevant signage is, per institutional standard, in place.
 
@@ -110,7 +110,7 @@ polite.cause_trap:
       With courtesies,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** Cause of termination, Floor {floor}: {cause_of_death}. Mechanical disposition re-armed.
 
@@ -121,7 +121,7 @@ polite.cause_trap:
       With regards,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** {cause_of_death}, Floor {floor}. Re-armed.
 
@@ -134,11 +134,11 @@ polite.cause_acid:
   subject: "Termination, Floor {floor}, environmental"
   body:
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** Cause of termination logged as {cause_of_death}. Environmental hazards of this class are, by institutional convention, marked through coloration.
 
-      The incident log records that termination on Floor {floor} resulted from contact with a deposit of the corrosive substance commonly catalogued as "{cause_of_death}." This substance, in its natural occurrence within the institution, presents in shades of green or, depending on mineral content, yellow-green to brown-green. It is, by convention and by long practice, visible.
+      The incident log records that termination on Floor {floor} resulted from contact with a deposit of the corrosive substance native to the lower halls. This substance, in its natural occurrence within the institution, presents in shades of green or, depending on mineral content, yellow-green to brown-green. It is, by convention and by long practice, visible.
 
       This office notes, for the record, that the lower floors of certain regions contain similar deposits of differing pigmentation. Visiting parties who have made the descent before this one have, in some cases, found this variation noteworthy. The matter has been discussed in successive editions of the descent advisories.
 
@@ -149,7 +149,7 @@ polite.cause_acid:
       With regards,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** Cause of termination, Floor {floor}: {cause_of_death}. Substance variation continues to be noted.
 
@@ -160,7 +160,7 @@ polite.cause_acid:
       With regards,
       The Under-Warden
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** {cause_of_death}, Floor {floor}.
 
@@ -173,11 +173,11 @@ polite.hall_warden_possession:
   subject: "Floor 13, recent visit"
   body:
     - |
-      Mr. of Reven,
+      Of Reven, Sasha,
 
       **Summary:** The matter of Hall Warden 04-Kessen's brief unavailability has been noted and is under routine review. No response is required.
 
-      I trust this finds you well. The descent has, by all accounts, been productive on your end, and we are pleased that the Boundary continues to be navigable for visiting parties.
+      I trust this finds you well. The descent has, by all accounts, been productive on your end, and we are pleased that the Crossing continues to be navigable for visiting parties.
 
       Number 04-Kessen reports no memory of the interval, which is, as you may appreciate, irregular for a member of his order, who are constitutionally attentive. Kessen took the omission personally. He has asked to be informed if any further intervals occur.
 
@@ -215,12 +215,12 @@ procedural_notice.hall_warden_possession:
 
 formal_complaint.hall_warden_possession:
   register: direct
-  subject: "Continued irregularities on the Floors of the Boundary, with specific reference to repeated possessions of Hall Wardens"
+  subject: "Continued irregularities below the Boundary, with specific reference to repeated possessions of Hall Wardens"
   body:
     - |
       **Summary:** A formal complaint regarding repeated involuntary intervals imposed on Hall Wardens is now on file. The complaint is filed.
 
-      The matter previously raised in correspondence dated the visit prior, and the visit before, and on three occasions before that, has now reached a point at which this office can no longer treat it as a series of unrelated incidents. A pattern is on file.
+      The matter previously raised in correspondence has now reached a point at which this office can no longer treat it as a series of unrelated incidents. A pattern is on file.
 
       Itemized:
 
