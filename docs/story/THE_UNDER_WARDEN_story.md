@@ -91,14 +91,6 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 *Only an idea so far:* Rafe has floated a minor spell for turning undead, which in the handbook would be a formal dismissal. Nothing is to be built for it yet.
 
-**How it ends.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts the debt along the way. At the hearing the Under-Warden reads Anik's file aloud. The Lady compares it with her own, and agrees that the debt was in the wrong place. Anik was never his to keep, so he can let her go, and when she goes home both sets of books balance.
-
-No soul is owed. But Sasha has broken every rule on the way down, and nobody leaves until that file is closed too. **The trials are Sasha's, not Anik's:** the Wardens Sasha possessed, how Sasha dealt with the orcs, the killing Sasha didn't need to do, and Sasha's own deaths. In Rafe's words:
-
-> "lady agrees with uw that debt was in the wrong place. Because it was an extra soul he can allow it to be released, if it passes the trials; which leads to the end boss battles?"
-
-That the trials are Sasha's was Claude's suggestion, and the theme at the top of this document is Rafe's answer to it. They are the guardian fights the game already has (see *The trials against the game's own words*).
-
 **Why the Lady is in the hall.** Sasha didn't look like making it in time, so she came down for Anik herself. It isn't guilt or kindness. In Rafe's words, "this is simply the next option". She is standing there when the Under-Warden reads the file aloud.
 
 **Her tell.** *Rafe's choice. How the game shows it is still to be discussed.* In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing. *Still open:* why she doesn't greet the wand. It isn't guilt.
@@ -108,6 +100,21 @@ That the trials are Sasha's was Claude's suggestion, and the theme at the top of
 **When it comes out** (floors 21 to 25, not built yet). *Rafe's choice. How the game shows it is still to be discussed.* At the very bottom, Sasha reaches Anik, and Anik is humming the song. This time Sasha knows every word. Hollowmark goes quiet, because now she knows what she used to get out of that shop. She braces to confess, and finds that Sasha already knew. Sasha had worked out years ago what she did, and never said, because they'd have picked her up anyway. Until then each of them is holding something back, and no earlier line shows that Sasha knows.
 
 **Does Anik blame Sasha?** She did, for years. She had a long queue to be angry in. Then she forgave them, and she has been waiting for Sasha to catch up. It echoes the wand: Sasha forgave Hollowmark years ago too, and never told her.
+
+**How it ends.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts the debt along the way. Once the real Anik has spoken, the Under-Warden reads Anik's file aloud. The Lady compares it with her own, and agrees that the debt was in the wrong place. Anik was never his to keep, so he can let her go, and when she goes home both sets of books balance.
+
+**The trials.** No soul is owed, and everyone has agreed that Anik can go. That leaves Sasha, who broke every rule on the way down, and nobody leaves until that file is closed too. Four trials answer for what Sasha did, and each is easier or harder depending on how Sasha behaved. They stay as the game has them.
+
+1. The Wardens whose bodies Sasha borrowed.
+2. The orcs, and whether Sasha dealt with them fairly.
+3. The killing Sasha didn't need to do.
+4. Sasha's own dead: every Sasha who died on the way down, in one crowd. **This is the last fight.**
+
+The trials are Sasha's and not Anik's. That was Claude's suggestion, and the theme at the top of this document is Rafe's answer to it. Of the four, with the crowd last, Rafe said: "Yeh I like it. There's probably more to flesh out but that's still 20 floors away."
+
+**The old endings are set aside.** The audit, the theft and the swap. In Rafe's words: "I'm really struggling to make those fit. Let's pretend they don't exist. We made it all the way to the discussion with the lady & uw." Their text is kept under *What's on the line*, and nothing is to be built from it.
+
+*This follows from the change, and isn't Rafe's own word:* the fight over Anik and the ending where Sasha turns back go with them, since Anik is now free to go.
 
 **Why they're together** has three answers.
 
@@ -119,10 +126,10 @@ That the trials are Sasha's was Claude's suggestion, and the theme at the top of
 
 **The joke underneath.** One honest conversation, at any point in twelve years, would have fixed all of it. The Lady didn't say she took the book. Sasha didn't say they kept it. The Under-Warden wrote letter after letter, and nobody ever answered.
 
-**Not settled.** Rafe is still thinking about these, so nothing here should lean on an answer.
+**Left for later.** Nothing here should lean on an answer.
 
-- Why she never greets the wand.
-- Whether the three endings need to change to fit all this. They are written further down as they stood before (see *What's on the line*).
+- The fine detail of the ending, and what it costs them. Those floors are a long way off.
+- Why the Lady never greets the wand.
 
 ### How the player learns how Anik died
 
@@ -197,6 +204,8 @@ So, to build:
 3. **The real Anik speaks,** and she is a good deal less saintly.
 
 *Draft. Not in the game. It goes into the final hearing after the Lady's offer, and Hollowmark's last page and the choice follow it as they do now.*
+
+*Since it was drafted:* the offer and the choice are set aside (see *The old endings are set aside*). This scene now comes first. After it the Under-Warden reads Anik's file, and then come the trials. The words of the scene are unchanged.
 
 > **A voice, in the light:** Sasha. Sasha, stop. Look at you. Look at what you've spent. *(The page that is in the game today, word for word, to "Please. For me. Go home.")*
 >
@@ -294,7 +303,7 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 
 ### For the talk about the telling: what doesn't fit any more
 
-*These lines were written before the history above was settled. Nothing here has been changed.*
+*These lines were written before the history above was settled. Nothing here has been changed. Many of the Lady's lines belong to her offer, the fight over Anik and the old endings, which are now set aside. They are kept in the list so that nobody builds from them by mistake.*
 
 **The handbook is called a scroll or a paper.**
 
@@ -355,18 +364,25 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 
 **The trials against the game's own words.** `config/voice_lines/weighing_audit.yaml` was read against the ending above, and not changed.
 
-*What matches:* four guardians rise, one for each of Sasha's four accounts, in the same order: the Wardens, the Unshriven, killing beyond need, Sasha's own deaths. All four accounts are Sasha's, and none is Anik's. A guardian with no grievance takes Sasha's side, so a clean enough record turns a fight into an ally.
+*What stays:* the four guardians. There is one for each of Sasha's four accounts, in the same order: the Wardens, the Unshriven, killing beyond need, Sasha's own dead. A guardian with no grievance takes Sasha's side, so a clean enough record turns a fight into an ally.
 
-*What doesn't:*
+*What is set aside with the old endings, and still in the file:*
 
-- There is a fifth fight, and it is over Anik. After the four, the Lady rises as the Debt, and the player can "Take her by force." or "Give yourself in her place." If Anik is free to go, there is nobody to fight for her and nothing to trade.
+- The Lady rising as the Debt after the four, and the fight with her over Anik (`debt`, `resolution.loss_debt`, and the lines in which Sasha's allies step back before it, `ally_fallback`).
+- The three choices: "Take her by force.", "Give yourself in her place." and "Turn back. Carry the debt."
+- The endings that follow from them: `resolution.clean_audit`, `resolution.theft`, `resolution.swap` and `resolution.refused`.
+
+*What the file doesn't have yet:*
+
+- The order. Anik comes first now, and then the trials. The game has the trials first and Anik last.
 - Anik's file is never read. The Under-Warden opens with Sasha's: "You have generated a great deal of record. We are going to read it." He never mentions a soul too many, a missing handbook, or a woman with no death.
 - The Lady isn't there while he reads. She comes after the trials, when he has gone quiet: "something rises that he does not announce, because it does not answer to him." The two of them never speak, so nobody compares the books.
-- The ending has Anik's release settled and then the trials. The game has the trials first and Anik last. *The last room* was drafted for the game's order.
+- An ending after the last trial. Nothing is written for Sasha and Anik going home once the crowd of Sasha's own dead is beaten.
+- The line for losing to a guardian still has Anik to be reached: "You fell among your own accounts, with the Debt still unread and Anik still unreached."
 
 **Fits as it is.**
 
-- *The Clean Audit*, below: "Anik is released by procedure."
+- *The Clean Audit*, below: "Anik is released by procedure." That much still holds, though the ending itself is set aside.
 - The Under-Warden, opening the hearing: "This office does not punish; it reconciles."
 - A sign: "Revenese visitors: see the other form. There is no other form."
 - His letters, for the joke underneath: the first about a Warden ends its summary "No response is required." The next says "The previous correspondence on this matter does not appear to have resulted in a clarifying response from your end."
@@ -544,6 +560,8 @@ Other roguelikes give you a build. This one gives you *stories you tell afterwar
 ---
 
 ## What's on the line
+
+*Set aside by Rafe. These three endings are kept here so that nothing is lost, and nothing is to be built from them. See* How it ends *and* The trials *for the ending as it stands.*
 
 Three ways to win, none of them clean.
 
