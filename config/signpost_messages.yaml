@@ -44,6 +44,10 @@ messages:
     - text: "Revenese visitors: see the other form. There is no other form."
       min_depth: 1
 
+    - text: "Now attending to arrivals of twelve years ago. Thank you for your patience."
+      min_depth: 1
+      max_depth: 24
+
   # WARNING: True ones, in the office's manner
   warning:
     - text: "Caution. Slimes. They are not a stain. Do not attempt to clean them."

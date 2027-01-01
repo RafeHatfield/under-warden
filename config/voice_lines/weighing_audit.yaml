@@ -161,19 +161,27 @@ ui.self_confirm:
     text: "You will give yourself into the Long Hour, and she will go up without you, and never know the cost. There is no taking this back. Stay, so that she goes free?"
 
 # ── The Debt — the Lady's terms, unscaled, fires before the gate / auto-resolve.
-# Six pages: narrator scene-set, Lady (3 pages at natural breaks), Anik (ambiguous), Hollowmark threshold.
+# Seven pages: narrator scene-set, Lady's greeting, Hollowmark's joke, Lady (2 more pages), Anik (ambiguous),
+# Hollowmark threshold.
+# HER TELL: the Lady never mentions the wand or speaks to her, here or in any ending. Keep it that way.
+# Hollowmark notices and only jokes about it. She suspects nothing, and the Lady carries on as if nobody spoke.
+# docs/story/THE_UNDER_WARDEN_story.md, "How they got here".
 # Trim priority: the Lady's opening two pages are prime trim candidates once it pages in-game.
-# The ambiguity of Anik's voice (her or the claim wearing her) is intentional and unresolvable.
+# Whether Anik's voice is her or the claim wearing her is unclear on purpose, but only until the humming starts:
+# the Lady doesn't know the song, so it proves Anik. The humming and what follows are drafted, not here yet, in
+# docs/story/THE_UNDER_WARDEN_story.md, "The last room".
 # speaker: "debt" = the Lady; speaker: "anik" = Anik surfacing through the claim.
 debt:
   - speaker: narrator
     text: "The allies have fallen back. You have walked the length of the hall alone. At the head, where the Under-Warden presided, something rises that he does not announce, because it does not answer to him. It is not cold. That is the first wrong thing."
   - speaker: debt
     text: "Ah. There you are. At last, at last. I felt you on the stairs, all that long way down, hurrying so. You did not have to hurry. I would have waited. I have such a great deal of waiting in me; it is most of what I am."
+  - speaker: hollowmark
+    text: "She didn't say hello to me, Boss. And you'd polished me and everything."
   - speaker: debt
     text: "You have come such a long way, and died so many times to do it, and look at you, still warm, still wanting. I do love the wanting ones. They come to me brightest.\n\nLook, there, in the light. Do you see what I keep? I keep her so gently. Her own face. Her own voice, or near enough. You needn't have worried, all this time. Nothing is hurt here. Nothing is ever hurt here. Things only come home, in the end, the way rivers come to the sea, the way you have come to me tonight without quite meaning to. She came to me. You will come to me. It was always only a question of the order, and the order does not matter to me as it matters to you."
   - speaker: debt
-    text: "You always did read the contract, Sasha. Then you signed it. So. Here is what is yours to choose, the small thing the warden promised you. You may take her, if you can, by force, and carry her back up into the cold and the wanting, for a while, until you both come home again, as you will. Or you may stay, and give yourself into her place, and let her go up without you, and rest -- oh, you are so tired, I can feel how tired you are from here. Or you may turn from this room and keep your debt unpaid a little longer, and we will simply wait for each other, you and I, as we have been waiting all along.\n\nThere is no wrong choice. They all end here, with me, eventually. Choose the one that lets you put the burden down."
+    text: "You did read the contract, Sasha. Then you signed it. So. Here is what is yours to choose, the small thing the warden promised you. You may take her, if you can, by force, and carry her back up into the cold and the wanting, for a while, until you both come home again, as you will. Or you may stay, and give yourself into her place, and let her go up without you, and rest -- oh, you are so tired, I can feel how tired you are from here. Or you may turn from this room and keep your debt unpaid a little longer, and we will simply wait for each other, you and I, as we have been waiting all along.\n\nThere is no wrong choice. They all end here, with me, eventually. Choose the one that lets you put the burden down."
   - speaker: anik
     text: "Sasha. Sasha, stop. Look at you. Look at what you've spent. I'm not -- I was never worth all of this. You have to know that by now. Put it down. Go home. Let me go. I would rather be here forever than watch you do this to yourself one more time. Please. For me. Go home."
   - speaker: hollowmark

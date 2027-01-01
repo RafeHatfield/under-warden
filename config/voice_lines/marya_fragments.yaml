@@ -35,6 +35,8 @@ fragments:
     text: "A maker at a bench. Close enough. The last work was a wand of conscience, commissioned by nobody, started the winter the orders finally ran out. You build one to hold a person, Boss. That's the whole craft of it. Marya built well. Take that as a warning or a comfort. She never decided which. Walk on. I'm done for this floor."
     meta: { tier: late, min_depth: 12 }
 
+  # Sasha answers this one, in the silence after it: "How the player learns how Anik died" in
+  # docs/story/THE_UNDER_WARDEN_story.md.
   mf_death:
     text: "Marya died at the bench on a morning with frost on the window. Mid-work. The binding doesn't wait for you to finish your tea. The terms came due, and the wand was right there, open, the way a door is open. That's all it takes. Craft and timing. Give me the rest of the floor, Boss. I'm going to not talk about this."
     meta: { tier: late, min_depth: 14 }

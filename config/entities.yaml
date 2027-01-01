@@ -1833,7 +1833,7 @@ scrolls:
 
   scroll_of_yo_mama:
     name: "Scroll of Yo Mama"
-    description: "Your devastating insult drives the target into a permanent killing frenzy — against you."
+    description: "The target hears the worst thing anyone could say about its mother, and blames you."
     spell_id: "yo_mama"
     targeting: "single_target"
     range: 10

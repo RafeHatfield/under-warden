@@ -72,6 +72,7 @@ hp_threshold.1:
 
 region_first_entry.boundary:
   - "This is the Boundary. The Unshriven hold it because they have to. We pass through because we have to. Try not to make friends."
+  - "Twenty-five floors, Boss, and Anik's at the bottom of them.\n- Twelve years late.\nFrom what you've told me, she'd call that early."
   - "The Boundary, Boss. The orcs keep the line so the deeper things stay deep. Walk like a guest."
 
 region_first_entry.dimhalls:
@@ -160,6 +161,8 @@ long_idle:
   - "Boss. If we're camping, say so. I'll start identifying things."
   - "Are we resting, or are we lost?\n- Resting.\nIn which direction?"
   - "What are you waiting for?\n- An idea.\nI'll get comfortable."
+  - "- A whole shelf at that fence's, and I chose you.\nSo you keep saying, Boss."
+  - "You think I stay because you finish things, Boss. Finish standing there."
 
 # ── Species first-sight (keys = entities.yaml monster ids; excludes troll_probe_* fixtures) ──
 
@@ -171,6 +174,7 @@ species_first_sight.orc_grunt:
 species_first_sight.orc_brute:
   - "Brute. Built like the argument's over, Boss. Don't reopen it."
   - "That's a big one, Boss.\n- They fall the same.\nThey fall on you. Stand back a bit."
+  - "You used to go looking for these, Boss. So I'm told. Let's not look for this one."
 species_first_sight.orc_scout:
   - "Scout, Boss. He's not hiding. He's letting you know they know."
 species_first_sight.orc_veteran:
@@ -239,14 +243,18 @@ item_identified.potion:
   - "Filed, Boss. Somebody taught me to keep a ledger of these. I keep it."
   - "- What was in that?\nWell, you're still standing. That narrows it down.\n- Shut up, Hollowmark.\n~ tink. tink-tink."
 
+# Sasha never reads a scroll out loud, and Hollowmark never teases Sasha about it. No jokes about what
+# a scroll does to its reader, and nothing that says why: Sasha tells it once, floor 14 or deeper.
+# docs/story/THE_UNDER_WARDEN_story.md, "How the player learns how Anik died".
 item_identified.scroll:
   - "Scroll, named, Boss. The words were always there. Now they're yours."
   - "Sorted. Whoever scribed that had a steady hand, Boss. Respect the penmanship."
-  - "That's one more thing you can read, Boss. Literacy pays. Eventually."
+  - "That's another you can read, Boss.\n- You had me copy the first one forty times.\nIt had to be right."
   - "Identified. Careful with the ones that read back, Boss."
-  - "Known, Boss. Ink fades. What it did to the last reader doesn't."
+  - "Known, Boss. That's one you won't have to wonder about again."
   - "Named. The Paths run on paperwork, Boss. Now you hold some."
-  - "- Did I say it right?\nNear enough. Something happened."
+  - "- Did I get that right?\nYou did, Boss. Breathe."
+  - "- Anik used to do the reading.\nI know, Boss. You're doing fine."
 
 item_identified.wand:
   - "Wand, named. Good core, lazy finish, Boss. I'd have sanded it."
@@ -422,6 +430,7 @@ between_runs.died.hazard:
 
 between_runs.died.band_1:
   - "Five floors is still down, Boss. Down doesn't grade on effort. We'll fix the start."
+  - "Twelve years Anik's been in that queue, and now they're in a hurry. So are we. Eat first, Boss."
   - "- That was quick.\nI wasn't going to say it."
   - "Early night, Boss. You'll hate me for saying it, but you needed one."
 between_runs.died.band_2:
@@ -458,8 +467,11 @@ between_runs.survived.swap:
 between_runs:
   - "Run's filed, Boss. Rest. The Paths keep."
   - "Done for today. The account stays open. So do I."
+  - "- I should see to the vines.\nFour years you've said that, Boss. I think the landlord still believes it."
+  - "- Something buzzed, the day I picked you up.\nFlies, Boss."
   - "- How long was I out?\nLong enough. Eat something.\n- You sound tired.\nI'm a wand, Boss."
   - "That's the run, Boss. No summary from me. The memo people have that covered."
+  - "- Anik said no, you know. The first time I asked.\nI know, Boss. Go to sleep."
   - "Rest, Boss. Down there keeps. It always keeps."
   - "- Same bed.\nSame bed. Same boots, too, I'm afraid."
   - "Another one for the ledger. Sleep first. Arithmetic after."

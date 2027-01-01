@@ -180,21 +180,22 @@ public class HollowmarkVoiceBatchTests
             ["hp_threshold.25"] = 6,
             ["hp_threshold.10"] = 5,
             ["hp_threshold.1"] = 3,
-            ["region_first_entry.boundary"] = 2,
+            ["region_first_entry.boundary"] = 3,
             ["region_first_entry.dimhalls"] = 3,
             ["region_first_entry.crossing"] = 3,
             ["region_first_entry.inner_court"] = 3,
             ["region_first_entry.weighing"] = 3,
             ["kill_streak_clean"] = 7,
-            ["long_idle"] = 8,
+            ["long_idle"] = 10,
             ["overnight_identified"] = 13,
         };
         foreach (var trap in FloorTrapComponentRoster)
             expected[$"trap_first.{trap}"] = trap is "fire_trap" or "acid_trap" or "hole_trap" ? 2 : 3;
         foreach (var species in SpeciesFirstSightKeys)
             expected[$"species_first_sight.{species}"] = SpeciesWithExchange.Contains(species) ? 2 : 1;
+        expected["species_first_sight.orc_brute"] = 3;
         expected["item_identified.potion"] = 8;
-        expected["item_identified.scroll"] = 7;
+        expected["item_identified.scroll"] = 8;
         expected["item_identified.wand"] = 9;
         expected["item_identified.ring"] = 9;
         foreach (var species in SpeciesFirstSightKeys)
@@ -210,12 +211,12 @@ public class HollowmarkVoiceBatchTests
         expected["between_runs.died.cultist"] = 3;
         expected["between_runs.died.hazard"] = 3;
         foreach (var band in DiedBandKeys)
-            expected[$"between_runs.died.{band}"] = band is "band_2" or "band_3" ? 2 : 3;
+            expected[$"between_runs.died.{band}"] = band is "band_1" ? 4 : band is "band_2" or "band_3" ? 2 : 3;
         expected["between_runs.weighing_loss"] = 3;
         expected["between_runs.survived.clean_audit"] = 3;
         expected["between_runs.survived.theft"] = 3;
         expected["between_runs.survived.swap"] = 1;
-        expected["between_runs"] = 9;
+        expected["between_runs"] = 12;
 
         var totalLines = 0;
         foreach (var (key, count) in expected)
@@ -225,8 +226,8 @@ public class HollowmarkVoiceBatchTests
             totalLines += pools[key].Count;
         }
 
-        Assert.That(totalLines, Is.EqualTo(259),
-            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges.");
+        Assert.That(totalLines, Is.EqualTo(268),
+            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges, plus 9 about how they got here.");
     }
 
     [Test]
