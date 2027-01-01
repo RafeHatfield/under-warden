@@ -818,6 +818,9 @@ public partial class Main : Node
             var muralYaml = ReadGodotResource("res://config/murals_inscriptions.yaml");
             muralRegistry = UnderWarden.Logic.Content.MuralRegistry.FromYaml(muralYaml);
             GD.Print($"Mural registry loaded: {muralRegistry.Count} entries");
+            // On the lamplit floors a wall painting has no picture yet (#26). Placed there, it is an unseen square that stops
+            // Sasha, in the middle of a corridor too, so none are placed until they can be seen.
+            if (_tileThemeConfig?.OldBelow > 0) { muralRegistry = null; GD.Print("No wall paintings on these floors until they have a picture (#26)"); }
         }
         catch (System.Exception ex)
         {
