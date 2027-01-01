@@ -12,7 +12,7 @@ Now you live above a vineyard you can't keep up with, because the vineyard is a 
 
 Then there's the soul. Not a figurative one. You grew up with a woman named Anik, who never wanted any part of your trade. Twelve years ago the goddess who keeps your ledger had a small job for you: one book, out of her own temple. The shrine was full of holy books, and you couldn't read. Anik could. There was nobody else, so you talked her into it. You came home. She didn't. You have never blamed anybody else for it, and when the goddess told you that a soul was owed and the debt was yours, you didn't argue. Now she has offered a trade: go down into the Paths of the Dead, find Anik before the bottom of the world finishes processing her, and bring her back. Do that, and your account closes.
 
-It has to be now. The dead wait in a very long queue, and after twelve years Anik's file has just reached the top of it. Hurry, the goddess says, before they finish with her. She doesn't say why she's in a hurry too.
+It has to be now. The dead wait in a very long queue, and after twelve years Anik's file has just reached the top of it. Hurry, the goddess says, before they finish with her. She doesn't say why it matters to her.
 
 You know the goddess isn't telling you everything. You go anyway. That's the whole game: a professional walking into a bad situation with his eyes open, noting the details, not lying to himself about what's happening. **The Under-Warden** is a 25-floor descent into a bureaucratic underworld where every fight is a problem to be solved, every NPC's exhaustion took centuries to earn, and the wand on your hip has been paying for your second chances out of her own dwindling life. She can't tell you. She isn't allowed.
 
@@ -49,6 +49,8 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 **The book.** The Under-Warden's staff work from a handbook. It holds the words that open the way into the Paths, the words for taking over a body, and the words for dismissing the dead. It works more than once.
 
+**What drives the Lady.** Balance. She isn't kind and she isn't cruel. She is never sorry, guilty or scared either. In Rafe's words: "it's not contrition or benevolence or anything. It's balance; her whole process has been to balance a scale (from a certain point of view) in whatever way seemed the most clean from her perspective at any time." Writing the debt under Sasha's name, moving the wand, making the offer and coming down herself were each the cleanest fix she could see at the time.
+
 **The Lady took it.** She picked it up one day out of curiosity, walked off with it, and left it in her own temple. In Rafe's words:
 
 > "perhaps out of curiosity she picked it up one day & took it absentmindedly intending to read it"
@@ -63,11 +65,11 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 **She never properly died.** Everyone thinks she did, Sasha included. She is alive in the Paths, and apart from Sasha, who comes and goes, she is the only living person there. That is the loophole: it's why she can be brought back at all.
 
-**Why a soul is owed.** The debt is the Lady's: she asked, and Anik was lost because of it. She told Sasha that a soul was owed, and that the debt was Sasha's. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay. Sasha kept the book.
+**Why a soul is owed.** The debt is the Lady's: she asked, and Anik was lost because of it. That tipped the scale, so somebody had to owe a soul. The cleanest place to write it was under Sasha's name, and that is where she put it. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay. Sasha kept the book.
 
 This one can't be subtle. It has to be plain to somebody who only came to play a dungeon crawler, or the rest doesn't make sense. The clue about the wand can stay quiet.
 
-**The wand was the Lady's doing too, and only the player can find that out.** She watched the three years that followed, and she was sorry. To make amends, she had Hollowmark moved from the ruins of Wend to a shop that Sasha would walk past. That is all she did. The fence knew nothing: a peddler had sold him a job lot. She doesn't know about the tune. She put the two of them in the same room, and they did the rest.
+**The wand was the Lady's doing too, and only the player can find that out.** She watched the three years that followed, and saw that the scale still wasn't level. So she put something on the other side: she had Hollowmark moved from the ruins of Wend to a shop that Sasha would walk past. That is all she did. The fence knew nothing: a peddler had sold him a job lot. She doesn't know about the tune. She put the two of them in the same room, and they did the rest.
 
 **How Sasha and Hollowmark met.** Sasha had been in pain for a long time, and picked a brass wand off a fence's shelf on impulse. It beat in time with Sasha's own pulse. Under that there was a buzz in the brass, gone before Sasha could place it and easy to dismiss. Sasha took the wand partly in case it was a sign of real magic, which Sasha had long wanted and never had, and still tells it as a choice.
 
@@ -79,7 +81,7 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 *For when sound is worked on:* the melody has to be an original one, never an existing alphabet song. No sound or music has been made for it yet.
 
-**Why now.** After twelve years the Under-Warden has reached Anik's file, and it makes no sense: a woman with no death. Once he asks how she got in, he'll find his missing handbook, and then he'll find who took it. So the Lady needs Anik out before he opens that file. She tells Sasha only to hurry, before they finish with Anik. She isn't a villain. She has been sorry for twelve years, and it took being scared to make her act. This is what Sasha means by knowing that she isn't telling them everything.
+**Why now.** After twelve years the Under-Warden has reached Anik's file, and it makes no sense: a woman with no death. Once he asks how she got in, he'll find his missing handbook, and then he'll find who took it. That would put the whole account in someone else's hands. The cleanest thing now is for Anik to be gone before he opens that file, so the Lady offers Sasha the trade. She tells Sasha only to hurry, before they finish with Anik. This is what Sasha means by knowing that she isn't telling them everything.
 
 **Going down.** Sasha goes in by the words from the book. Possession comes from the same book, where it is how a Warden takes a body, and that is why the Under-Warden is so angry about it. Sasha has what the priest didn't: Hollowmark, watching over the body Sasha leaves behind and calling Sasha back to it. Each time Sasha dies, she pulls Sasha back and pays for it with her own remaining time, and she isn't allowed to say so.
 
@@ -87,7 +89,9 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 **Who says the debt was never Sasha's.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts it along the way. At the hearing the Under-Warden reads the file and says it aloud: it was entered under the wrong name. Sasha owes nothing and could go home. So if Sasha stays, it's for Anik.
 
-**Her tell.** *Rafe's choice. How the game shows it is still to be discussed.* In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing.
+**Why the Lady is in the hall.** Sasha didn't look like making it in time, so she came down for Anik herself. It isn't guilt or kindness. In Rafe's words, "this is simply the next option". She is standing there when the Under-Warden reads the file aloud.
+
+**Her tell.** *Rafe's choice. How the game shows it is still to be discussed.* In the last scene the Lady greets Sasha and talks of Anik, and never once acknowledges the wand, in any ending. Hollowmark notices, doesn't know why, and makes a joke of it, right after the Lady's greeting: "She didn't say hello to me, Boss. And you'd polished me and everything." The Lady carries on as if nobody had spoken. It has to sound like a joke and nothing more, because Hollowmark suspects nothing. *Still open:* why she doesn't greet the wand. It isn't guilt.
 
 **Is it really her at the bottom?** Not at first. The song proves it (see *The last room*).
 
@@ -105,8 +109,8 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 **Not settled.** Rafe is still thinking about these, so nothing here should lean on an answer.
 
-- Why the Lady is in the Under-Warden's hall at the end, when the Paths aren't hers and she's hiding from him.
-- What happens to her once he knows.
+- What the Lady does when the file is read aloud, and what happens to her.
+- Why she never greets the wand.
 - Whether the three endings need to change to fit all this. They are written further down as they stood before (see *What's on the line*).
 
 ### How the player learns how Anik died
@@ -302,26 +306,31 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - The Lady: "You did read the contract, Sasha. Then you signed it."
 - The Lady: "keep your debt unpaid a little longer"
 - The Lady, in the clean ending: "the account closes itself, and there is nothing here to fight, because you have already paid me"
-- The Lady, in the swap: "the books are even, and I lose nothing"
 - The Lady, in the theft: "A debt taken by force is still a debt."
 - The narrator: "The debt is paid. They climb." and "the debt unpaid, Anik still held"
 - The button for leaving: "Turn back. Carry the debt."
 - The opening and the close of this document: "You owe a soul, and the only way to pay it is down." and "You owe a soul. You go down to pay it." Both are what Sasha believes, so they may be right as they are.
 - Hollowmark never doubts the debt anywhere in the game. The nearest she comes is "They believe in something. You just owe something."
 
-**The Lady is in no hurry in the final hearing, and she is frightened now.** She was the one who told Sasha to hurry.
+**The Lady is in no hurry in the final hearing.** But she told Sasha to hurry, and she is only there because Sasha didn't look like making it in time.
 
 - "I felt you on the stairs, all that long way down, hurrying so. You did not have to hurry. I would have waited."
 - "I am in no hurry. Go."
 - "There is no hurry. There has never, ever been any hurry."
 
-**The Lady holds Anik in the final hearing, and is at home there.** The Paths are the Under-Warden's, and Anik was never hers to hold. This hangs on why she is in the hall at all, which isn't settled.
+**The Lady holds Anik in the final hearing, and is at home there.** The Paths are the Under-Warden's, Anik was never hers to hold, and she has only just come down for her.
 
 - "Do you see what I keep? I keep her so gently."
 - "I will keep her safe for you. I keep everything safe."
 - "They all end here, with me, eventually."
 - The question before taking Anik by force: "You will tear her free against the Lady's hold."
 - The narrator, after a loss: "The Lady receives you gently, as she receives everything, and holds you a while beside the one you came for".
+
+**The Lady sounds tender in the final hearing.** No line there or in a drafted scene makes her sorry or guilty. But she isn't kind, and these can be heard that way.
+
+- "I do love the wanting ones."
+- "Rest now; you have earned the resting, even if you did not earn the having."
+- "I am always, always glad to see you."
 
 **Possession isn't tied to the handbook.**
 
@@ -334,7 +343,10 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - The Under-Warden, in the final hearing: "This office has processed a great many visiting parties. Most, when they die, have the decency to stay." These ones were alive when they came.
 - Hael, who fences salvage between floors: nothing says whether she is living or dead.
 
-**Fits as it is.** Hollowmark, when Sasha strays too far while wearing another body: "That's the edge. I won't hold it past the edge. Back you come." She is what the priest didn't have.
+**Fits as it is.**
+
+- Hollowmark, when Sasha strays too far while wearing another body: "That's the edge. I won't hold it past the edge. Back you come." She is what the priest didn't have.
+- The Lady, in the swap: "the books are even, and I lose nothing". That is the scale, in her own words.
 
 **A gap in the story itself.** The Lady sent for the book, and Sasha kept it. Did she never ask for it?
 
