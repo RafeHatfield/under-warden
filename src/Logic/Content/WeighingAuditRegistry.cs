@@ -120,7 +120,7 @@ public sealed class WeighingAuditRegistry
     private IReadOnlyList<WeighingDialoguePage> GetSequence(string key) =>
         _sequences.TryGetValue(key, out var seq) ? seq : Array.Empty<WeighingDialoguePage>();
 
-    private sealed class RawPage
+    internal sealed class RawPage
     {
         public string Speaker { get; set; } = "under_warden";
         public string Text { get; set; } = "";

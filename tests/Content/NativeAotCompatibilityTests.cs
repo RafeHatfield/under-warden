@@ -50,4 +50,31 @@ public class NativeAotCompatibilityTests
             "level_templates.yaml contains a type not registered in AotObjectFactory. " +
             "Check the exception message for the missing type and add it to _factories.");
     }
+
+    // Signs, wall paintings and the Weighing load at startup too. They don't stop the app when they fail,
+    // they are just never there: no phone showed a sign or a painting until these were registered.
+
+    [Test]
+    [Category("NativeAot")]
+    public void SignsYaml_DeserializesWithStrictAotFactory()
+    {
+        var signs = SignpostMessageRegistry.FromYaml(File.ReadAllText(ConfigPath("signpost_messages.yaml")), StrictFactory);
+        Assert.That(signs, Is.Not.Null);
+    }
+
+    [Test]
+    [Category("NativeAot")]
+    public void MuralsYaml_DeserializesWithStrictAotFactory()
+    {
+        var murals = MuralRegistry.FromYaml(File.ReadAllText(ConfigPath("murals_inscriptions.yaml")), StrictFactory);
+        Assert.That(murals.GetAllForDepth(1), Is.Not.Empty);
+    }
+
+    [Test]
+    [Category("NativeAot")]
+    public void WeighingYaml_DeserializesWithStrictAotFactory()
+    {
+        var pages = WeighingAuditRegistry.LoadFromYaml(File.ReadAllText(ConfigPath("voice_lines/weighing_audit.yaml")), StrictFactory);
+        Assert.That(pages.GetOpening(), Is.Not.Empty);
+    }
 }
