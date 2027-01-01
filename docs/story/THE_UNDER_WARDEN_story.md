@@ -18,7 +18,8 @@ So anything new has to do one of two things: help "I lost my friend down there, 
 |---|---|
 | The history, from the handbook to the last room | Settled |
 | How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are being built. The first death and the diary are not |
-| How floor 6 and below tell it | Still to be discussed |
+| How floors 6 to 10 tell it: the battle, and the song on floor 10 | The idea, the way in and floor 10's words are settled. The rest is being discussed |
+| How floor 11 and below tell it | Still to be discussed |
 | The orcs | Settled: just orcs |
 | Hael | Open. Rafe hasn't ruled on her |
 | King Borrek and Captain Vesh, the orc tribes, the boundary stones, the three old endings | Set aside, word for word, in the [set-aside file](../archive/story/THE_UNDER_WARDEN_set_aside_2027-01.md) |
