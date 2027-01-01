@@ -21,7 +21,7 @@ version: "1.0"
 messages:
   # LORE: What the place says about itself
   lore:
-    - text: "Visitors are asked not to thank the Unshriven. It upsets them."
+    - text: "Visitors are asked not to thank the orcs. It upsets them."
       min_depth: 1
 
     - text: "The Boundary. Held four hundred years. Please wipe your feet."
@@ -134,7 +134,7 @@ messages:
     - text: "You are here. (Scratched below: why?)"
       min_depth: 1
 
-    - text: "Stairs. Keep left. The Unshriven keep right."
+    - text: "Stairs. Keep left. The orcs keep right."
       min_depth: 1
 
     - text: "All visitors report to floor twenty-five. Bring your file. We have your file."

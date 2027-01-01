@@ -22,11 +22,11 @@ possession_neglect: "vacation of the home vessel during an active inhabitation"
 
 # ── Monster causes ───────────────────────────────────────────────────────────
 
-orc_brute: "engagement with a hostile Unshriven combatant"
-orc_skirmisher: "engagement with an Unshriven irregular"
-orc_shaman: "contact with Unshriven ritual practice"
-iron_orc_captain: "engagement with a ranking Unshriven"
-bone_orc: "engagement with a senior Unshriven"
+orc_brute: "engagement with a hostile orc combatant"
+orc_skirmisher: "engagement with an orc irregular"
+orc_shaman: "contact with orc ritual practice"
+iron_orc_captain: "engagement with a ranking orc"
+bone_orc: "engagement with a senior orc"
 hall_warden: "contact with an institutional officer in the performance of duties"
 oathbreaker: "contact with a non-compliant residual"
 wraith: "exposure to a low-substantive entity"
