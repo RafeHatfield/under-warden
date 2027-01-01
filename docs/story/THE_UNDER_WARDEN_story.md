@@ -2,6 +2,10 @@
 
 *A story background for an in-development mobile roguelike.*
 
+**The theme of the whole story**, in Rafe's own words:
+
+> "Actually that appeals to my sense of the absurd- the entire adventure could have been resolved by a discussion at any point, but Sasha still caused a big mess & has to pay the price for an adventure that probably wasn't necessary"
+
 ---
 
 ## You owe a soul, and the only way to pay it is down.
@@ -65,7 +69,7 @@ Sasha needs to reach the Weighing, find Anik, and get her out before the Under-W
 
 **She never properly died.** Everyone thinks she did, Sasha included. She is alive in the Paths, and apart from Sasha, who comes and goes, she is the only living person there. That is the loophole: it's why she can be brought back at all.
 
-**Why a soul is owed.** The debt is the Lady's: she asked, and Anik was lost because of it. That tipped the scale, so somebody had to owe a soul. The cleanest place to write it was under Sasha's name, and that is where she put it. Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay. Sasha kept the book.
+**Why a soul is owed.** One soul is in the wrong place, and two sets of books are wrong because of it. Reven's dead go to their own gods, so Anik's soul should come to the Lady one day, and it can't. She is one short. The Under-Warden has one too many. In Rafe's words, he "only knows he has one more soul than he should have & can't figure it out, on top of the drama that Sasha is causing with his accounting." The cleanest way for the Lady to write that down was under Sasha's name: Sasha owes her a soul. It came of the Lady's own asking. But Sasha already felt guilty, so Sasha has never questioned it, and going down after Anik is how Sasha means to pay. Sasha kept the book, and hasn't told her.
 
 This one can't be subtle. It has to be plain to somebody who only came to play a dungeon crawler, or the rest doesn't make sense. The clue about the wand can stay quiet.
 
@@ -87,7 +91,13 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 *Only an idea so far:* Rafe has floated a minor spell for turning undead, which in the handbook would be a formal dismissal. Nothing is to be built for it yet.
 
-**Who says the debt was never Sasha's.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts it along the way. At the hearing the Under-Warden reads the file and says it aloud: it was entered under the wrong name. Sasha owes nothing and could go home. So if Sasha stays, it's for Anik.
+**How it ends.** *Rafe's choice. How the game shows it is still to be discussed.* Hollowmark doubts the debt along the way. At the hearing the Under-Warden reads Anik's file aloud. The Lady compares it with her own, and agrees that the debt was in the wrong place. Anik was never his to keep, so he can let her go, and when she goes home both sets of books balance.
+
+No soul is owed. But Sasha has broken every rule on the way down, and nobody leaves until that file is closed too. **The trials are Sasha's, not Anik's:** the Wardens Sasha possessed, how Sasha dealt with the orcs, the killing Sasha didn't need to do, and Sasha's own deaths. In Rafe's words:
+
+> "lady agrees with uw that debt was in the wrong place. Because it was an extra soul he can allow it to be released, if it passes the trials; which leads to the end boss battles?"
+
+That the trials are Sasha's was Claude's suggestion, and the theme at the top of this document is Rafe's answer to it. They are the guardian fights the game already has (see *The trials against the game's own words*).
 
 **Why the Lady is in the hall.** Sasha didn't look like making it in time, so she came down for Anik herself. It isn't guilt or kindness. In Rafe's words, "this is simply the next option". She is standing there when the Under-Warden reads the file aloud.
 
@@ -107,9 +117,10 @@ In truth the wand did the choosing. The buzz was a tune, hummed too low to hear.
 
 **The scrolls.** Sasha isn't a witch. Sasha learned to read after Anik was gone, by the song she had tried to teach with, and then to read scrolls, self-taught, with Hollowmark correcting. Every one of them is because of Anik, and teaching themselves was a kind of penance. Every unknown scroll that Sasha opens is that moment again.
 
+**The joke underneath.** One honest conversation, at any point in twelve years, would have fixed all of it. The Lady didn't say she took the book. Sasha didn't say they kept it. The Under-Warden wrote letter after letter, and nobody ever answered.
+
 **Not settled.** Rafe is still thinking about these, so nothing here should lean on an answer.
 
-- What the Lady does when the file is read aloud, and what happens to her.
 - Why she never greets the wand.
 - Whether the three endings need to change to fit all this. They are written further down as they stood before (see *What's on the line*).
 
@@ -298,7 +309,6 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - Hollowmark, at home: "Twelve years Anik's been in that queue, and now they're in a hurry."
 - The Lady, in the final hearing: "Things only come home, in the end, the way rivers come to the sea [...] She came to me." Anik didn't come to her. She was sent.
 - The Under-Warden, in the final hearing: "when the cold took the one you owe, you went into the cold after them".
-- *The Clean Audit*, below: "Anik is released by procedure."
 - The style bible, for writers: "Anik died reading a scroll out loud, because Sasha asked her to."
 
 **The debt is Sasha's all the way through the final hearing, and nobody there says otherwise.**
@@ -308,7 +318,7 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - The Lady, in the clean ending: "the account closes itself, and there is nothing here to fight, because you have already paid me"
 - The Lady, in the theft: "A debt taken by force is still a debt."
 - The narrator: "The debt is paid. They climb." and "the debt unpaid, Anik still held"
-- The button for leaving: "Turn back. Carry the debt."
+- The button for leaving: "Turn back. Carry the debt." And nobody is meant to leave before Sasha's own file is closed.
 - The opening and the close of this document: "You owe a soul, and the only way to pay it is down." and "You owe a soul. You go down to pay it." Both are what Sasha believes, so they may be right as they are.
 - Hollowmark never doubts the debt anywhere in the game. The nearest she comes is "They believe in something. You just owe something."
 
@@ -343,12 +353,25 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 - The Under-Warden, in the final hearing: "This office has processed a great many visiting parties. Most, when they die, have the decency to stay." These ones were alive when they came.
 - Hael, who fences salvage between floors: nothing says whether she is living or dead.
 
+**The trials against the game's own words.** `config/voice_lines/weighing_audit.yaml` was read against the ending above, and not changed.
+
+*What matches:* four guardians rise, one for each of Sasha's four accounts, in the same order: the Wardens, the Unshriven, killing beyond need, Sasha's own deaths. All four accounts are Sasha's, and none is Anik's. A guardian with no grievance takes Sasha's side, so a clean enough record turns a fight into an ally.
+
+*What doesn't:*
+
+- There is a fifth fight, and it is over Anik. After the four, the Lady rises as the Debt, and the player can "Take her by force." or "Give yourself in her place." If Anik is free to go, there is nobody to fight for her and nothing to trade.
+- Anik's file is never read. The Under-Warden opens with Sasha's: "You have generated a great deal of record. We are going to read it." He never mentions a soul too many, a missing handbook, or a woman with no death.
+- The Lady isn't there while he reads. She comes after the trials, when he has gone quiet: "something rises that he does not announce, because it does not answer to him." The two of them never speak, so nobody compares the books.
+- The ending has Anik's release settled and then the trials. The game has the trials first and Anik last. *The last room* was drafted for the game's order.
+
 **Fits as it is.**
 
+- *The Clean Audit*, below: "Anik is released by procedure."
+- The Under-Warden, opening the hearing: "This office does not punish; it reconciles."
+- A sign: "Revenese visitors: see the other form. There is no other form."
+- His letters, for the joke underneath: the first about a Warden ends its summary "No response is required." The next says "The previous correspondence on this matter does not appear to have resulted in a clarifying response from your end."
 - Hollowmark, when Sasha strays too far while wearing another body: "That's the edge. I won't hold it past the edge. Back you come." She is what the priest didn't have.
 - The Lady, in the swap: "the books are even, and I lose nothing". That is the scale, in her own words.
-
-**A gap in the story itself.** The Lady sent for the book, and Sasha kept it. Did she never ask for it?
 
 ---
 
