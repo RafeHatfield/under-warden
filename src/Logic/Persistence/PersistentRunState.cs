@@ -48,6 +48,7 @@ public sealed class PersistentRunState
     public EncountersData Encounters      => _file.Namespaces.Encounters.Data;
     public HollowmarkSpanData HollowmarkSpan     => _file.Namespaces.HollowmarkSpan.Data;
     public UnderWardenData UnderWarden    => _file.Namespaces.UnderWarden.Data;
+    public StoryData Story                => _file.Namespaces.Story.Data;
 
     // ── Load ─────────────────────────────────────────────────────────────────
 

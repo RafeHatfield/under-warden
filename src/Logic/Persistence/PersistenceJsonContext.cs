@@ -32,6 +32,7 @@ namespace UnderWarden.Logic.Persistence;
 [JsonSerializable(typeof(NamespaceEnvelope<EncountersData>))]
 [JsonSerializable(typeof(NamespaceEnvelope<HollowmarkSpanData>))]
 [JsonSerializable(typeof(NamespaceEnvelope<UnderWardenData>))]
+[JsonSerializable(typeof(NamespaceEnvelope<StoryData>))]
 // Namespace data classes
 [JsonSerializable(typeof(RunCounterData))]
 [JsonSerializable(typeof(PastSashasData))]
@@ -48,6 +49,7 @@ namespace UnderWarden.Logic.Persistence;
 [JsonSerializable(typeof(EncountersData))]
 [JsonSerializable(typeof(HollowmarkSpanData))]
 [JsonSerializable(typeof(UnderWardenData))]
+[JsonSerializable(typeof(StoryData))]
 // Nested record types
 [JsonSerializable(typeof(PendingMemo))]
 [JsonSerializable(typeof(PastSashaRecord))]

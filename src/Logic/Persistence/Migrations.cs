@@ -41,6 +41,7 @@ public static class Migrations
         ["encounters"]        = new(),
         ["hollowmark_span"]   = new(),
         ["under_warden"]      = new(),
+        ["story"]             = new(),
     };
 
     // Latest schema version the current binary knows about for each namespace.
@@ -62,6 +63,7 @@ public static class Migrations
             ["encounters"]        = 1,
             ["hollowmark_span"]   = 1,
             ["under_warden"]      = 1,
+            ["story"]             = 1,
         };
 
     /// <summary>

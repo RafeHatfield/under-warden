@@ -1,0 +1,25 @@
+# What is said where the story is told, word for word as Rafe settled it. Don't reword anything here without asking.
+#
+# A scene is a list of screens, and one tap goes from each to the next. One row of a screen is one turn, and
+# starts with who says it: "Lady: ", "Sasha: " or "Wand: ". Read by src/Logic/Story/StoryScene.cs.
+#
+# These are not voice lines. config/voice_lines is what the two of them say in play, where neither may bring the
+# Lady up.
+
+# First New game ever, and never again. No skip: it has to hook (Rafe, January 1, 2027).
+# She leaves after the third screen. She never acknowledges the wand.
+opening:
+  - |
+    Lady: No more procrastination, dearest. You owe me a soul, and time is now officially running short.
+  - |
+    Sasha: I'm not ready.
+    Lady: Four years among the vines, learning the way down to the dead. You were never here for the grapes.
+  - |
+    Lady: You took Anik with you on a small job of mine, and you came home alone. They've nearly finished with her. Bring her home and we're even.
+  - |
+    Wand: She didn't say please.
+    Sasha: She said dearest. That's worse.
+  - |
+    Wand: So we're going, then.
+    Sasha: Get your coat.
+    Wand: I'm a wand.
