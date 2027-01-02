@@ -17,7 +17,7 @@ So anything new has to do one of two things: help "I lost my friend down there, 
 | Part | State |
 |---|---|
 | The history, from the handbook to the last room | Settled |
-| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are in the game. The first death and the diary are not |
+| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening, the floor pieces and the diary are in the game. The first death is not |
 | How floors 6 to 10 tell it: the battle, the line of the dead, and the song on floor 10 | Settled, apart from two suggestions marked there. Nothing of it is built yet |
 | How floor 11 and below tell it | Still to be discussed |
 | The orcs | Settled: just orcs |
@@ -544,6 +544,8 @@ Rafe: "If we're not going to repeat the pieces then we will need a log or diary 
 - The first page is the deal in the vineyard, for anyone who wants to read it again.
 - The Under-Warden's letters are in it. Sasha burns them, and Hollowmark remembers every word and insists that they're copied in.
 - It opens any time, and is never forced on anyone.
+- In the game it is in the menu, from the first page on. The pages are in `config/story/diary.yaml`, and a test holds them to the ones below.
+- With Hollowmark set never to talk, a floor's piece goes unsaid and straight into it.
 
 Rafe, on these six pages: "Ok great." Hollowmark's interruptions are in italics.
 
