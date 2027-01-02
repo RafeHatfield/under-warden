@@ -1,36 +1,36 @@
-"""Six looks for the Lady, several tries of each, through the art generator (PixelLab). Words only.
+"""Six looks for the Lady, each on the same two boards, twelve tries a look, through the art generator (PixelLab). Words only.
 
-    python3 tools/drawing_method/lady_styles/generate_styles.py                        # lists the 48 pictures. Sends nothing, spends nothing
+    python3 tools/drawing_method/lady_styles/generate_styles.py                        # lists the 72 pictures. Sends nothing, spends nothing
     python3 tools/drawing_method/lady_styles/generate_styles.py --words                # writes PROMPTS.md. Spends nothing
     python3 tools/drawing_method/lady_styles/generate_styles.py --selftest             # proves the limits on a pretend server. Spends nothing
-    python3 tools/drawing_method/lady_styles/generate_styles.py --go --credits 496     # SPENDS, 496 at most. Once, and only on Rafe's own yes to 496
+    python3 tools/drawing_method/lady_styles/generate_styles.py --go --credits 1008    # SPENDS, 1008 at most. Once, and only on Rafe's own yes to 1008
     python3 tools/drawing_method/lady_styles/generate_styles.py --collect              # fetches pictures already paid for that weren't picked up. Spends nothing
     python3 tools/drawing_method/lady_styles/generate_styles.py --sheets               # contact sheets. Spends nothing
 
 Two generators, because nobody here has tried either on a whole scene:
-  plain  create-image-pixen, 384 x 680, 3 credits each (PixelLab: 1 under 192x192, 2 from there, 3 above 448x448). 8 pictures x 2 scenes x 2 seeds = 32
-  pro    generate-image-v2, 384 x 688, 25 credits each at the most we expect. 8 pictures x 2 scenes = 16. PixelLab lists 25 for a 512 square and no price for a tall picture
+  plain  create-image-pixen, 384 x 680, 3 credits each (PixelLab: 1 under 192x192, 2 from there, 3 above 448x448). 6 looks x 3 scenes x 2 seeds = 36
+  pro    generate-image-v2, 384 x 688, 25 credits each at the most we expect. 6 looks x 3 scenes x 2 seeds = 36. PixelLab lists 25 for a 512 square and no price for a tall picture
 The limits:
-- Never more than 496 in all. Before every call the dearest it could be must still fit.
+- Never more than 1008 in all. Before every call the dearest it could be must still fit.
 - It runs once: when raw/ledger.jsonl exists, --go refuses.
 - A refusal stops that generator. The other one still runs. Nothing is sent again, except after "too busy", which costs nothing.
-- A plain picture that costs more than 3 stops the plain ones. A pro picture over 25 and up to 40 means fewer of them, inside the same 496. Over 40 stops everything.
+- A plain picture that costs more than 3 stops the plain ones. A pro picture over 25 and up to 40 means fewer of them, inside the same 1008. Over 40 stops everything.
 """
 import argparse, base64, hashlib, io, json, os, sys, time
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); RAW = os.path.join(HERE, "raw"); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, "tools", "pixellab", "probe_6_4"))
-from looks import LOOKS
-CAP, PRO_TOP = 496, 40
+from looks import LOOKS, SCENES
+CAP, PRO_TOP = 1008, 40
 KIND = dict(plain=dict(path="/create-image-pixen", size=(384, 680), cost=3), pro=dict(path="/generate-image-v2", size=(384, 688), cost=25))
 NEVER = ("batman", "gotham", "phantom", "deionarra", "planescape", "torment", "marvel", "dc comics", "sasha", "hollowmark", "in the style of", "angry", "sorry", "threat", "nude", "naked")
 
 def jobs():
-    """(generator, picture, scene, seed), one round of every picture at a time, so that a run cut short still has some of each"""
-    return [("plain", n, s, q) for q in (2101, 2102) for s in (0, 1) for n in LOOKS] + [("pro", n, s, 2201) for s in (0, 1) for n in LOOKS]
-def tag(k, n, s, q): return f"{n}_{'ab'[s]}_{k}_{q}"
+    """(generator, look, scene, seed). Faces first, because they decide, and one round of all six looks at a time, so that a run cut short still compares them"""
+    return [(k, n, s, q) for k, seeds in (("plain", (2101, 2102)), ("pro", (2201, 2202))) for q in seeds for s in (1, 0, 2) for n in LOOKS]
+def tag(k, n, s, q): return f"{n}_{SCENES[s]}_{k}_{q}"
 def payload(k, n, s, q):
-    w, h = KIND[k]["size"]; p = dict(description=LOOKS[n][1][s], image_size=dict(width=w, height=h), no_background=False, seed=q)
+    w, h = KIND[k]["size"]; p = dict(description=LOOKS[n][1][k][s], image_size=dict(width=w, height=h), no_background=False, seed=q)
     return dict(p, detail="highly detailed") if k == "plain" else p
 def bad(k, p):
     """why this would be refused or is against the rules, or None"""
@@ -39,6 +39,7 @@ def bad(k, p):
     if k == "plain" and (max(w, h) > 768 or min(w, h) < 32 or w*h > 512*512): return f"{w} x {h} is too big for the plain generator"
     if k == "pro" and not (w <= 384 and h <= 688): return f"{w} x {h}: 384 x 688 is the tallest the pro generator takes"
     if not 1 <= len(t) <= 2000: return f"{len(t)} letters; 2000 is the most"
+    if len(t.split()) > dict(plain=90, pro=150)[k]: return f"{len(t.split())} words is long enough that the end may be ignored"
     hit = [x for x in NEVER if x in t.lower()]
     return f"says {hit}" if hit else None
 
@@ -133,20 +134,22 @@ def collect():
             j = wait(v2, r["background_job_id"], most=30); print(r["image_name"], j.get("status"), keep(r["image_name"], j))
 
 def sheets():
-    """one sheet a look: top row scene a, lower row scene b, half size"""
+    """a sheet for each look, a row for each scene, and a sheet for each scene, a row for each look: that one compares like with like"""
     from PIL import ImageDraw
-    for n, (say, _) in LOOKS.items():
-        rows = [[j for j in jobs() if j[1] == n and j[2] == s and os.path.exists(f"{RAW}/{tag(*j)}.png")] for s in (0, 1)]; wide = max(map(len, rows))
-        if not wide: print(n, "has none"); continue
-        sh = Image.new("RGB", (wide*200+8, 2*372), (24, 22, 26)); d = ImageDraw.Draw(sh)
-        for y, r in enumerate(rows):
+    def sheet(name, rows):
+        rows = [(w, [j for j in r if os.path.exists(f"{RAW}/{tag(*j)}.png")]) for w, r in rows]; wide = max(len(r) for _, r in rows)
+        if not wide: print(name, "has none"); return
+        sh = Image.new("RGB", (wide*200+8, len(rows)*372), (24, 22, 26)); d = ImageDraw.Draw(sh)
+        for y, (w, r) in enumerate(rows):
             for x, j in enumerate(r):
-                im = Image.open(f"{RAW}/{tag(*j)}.png").convert("RGB"); im.thumbnail((192, 344)); sh.paste(im, (8+x*200, 20+y*372)); d.text((8+x*200, 6+y*372), tag(*j)[len(n)+1:], fill=(220, 210, 190))
-        sh.save(f"{HERE}/sheet-{n}.png"); print(f"sheet-{n}.png: {say}, {sum(map(len, rows))} pictures")
+                im = Image.open(f"{RAW}/{tag(*j)}.png").convert("RGB"); im.thumbnail((192, 344)); sh.paste(im, (8+x*200, 20+y*372)); d.text((8+x*200, 6+y*372), f"{w} {j[0]} {j[3]}", fill=(220, 210, 190))
+        sh.save(f"{HERE}/sheet-{name}.png"); print(f"sheet-{name}.png: {sum(len(r) for _, r in rows)} pictures")
+    for n in LOOKS: sheet(n, [(SCENES[s], [j for j in jobs() if j[1] == n and j[2] == s]) for s in range(3)])
+    for s in range(3): sheet("all-"+SCENES[s], [(n, [j for j in jobs() if j[1] == n and j[2] == s]) for n in LOOKS])
 def words():
     with open(f"{HERE}/PROMPTS.md", "w") as f:
         f.write("# What the art generator is told\n\nMade by `generate_styles.py --words` from `looks.py`. Words only: no start picture goes in.\n")
-        for n, (say, sc) in LOOKS.items(): f.write(f"\n## {say}\n\n`{n}`\n\n**a.** {sc[0]}\n\n**b.** {sc[1]}\n")
+        for n, (say, sc) in LOOKS.items(): f.write(f"\n## {say}\n"+"".join(f"\n**{w}, {k}.** {t}\n" for i, w in enumerate(SCENES) for k, t in ((k, sc[k][i]) for k in ("pro", "plain"))))
     print("PROMPTS.md written")
 
 def selftest():
@@ -154,7 +157,7 @@ def selftest():
     import contextlib, random, re, tempfile, requests, v2_bitforge as v2
     ok, sent = [], []; say = lambda w, g: (ok.append(bool(g)), print(("ok    " if g else "WRONG ")+w))
     all_ = [(j, payload(*j)) for j in jobs()]
-    say("48 pictures, 496 credits, every name once", len(all_) == 48 and sum(KIND[j[0]]["cost"] for j in jobs()) == CAP and len({tag(*j) for j in jobs()}) == 48)
+    say("72 pictures, 1008 credits, every name once", len(all_) == 72 and sum(KIND[j[0]]["cost"] for j in jobs()) == CAP and len({tag(*j) for j in jobs()}) == 72)
     say("every size is allowed and every wording is clean", not any(bad(j[0], p) for j, p in all_))
     for w, k, sz in (("375 wide", "plain", (375, 680)), ("too big an area", "plain", (512, 688)), ("375 wide, pro", "pro", (375, 688)), ("taller than 688, pro", "pro", (336, 792))): say(f"   a wrong size is caught: {w}", bad(k, dict(image_size=dict(width=sz[0], height=sz[1]), description="x")))
     say("   a name that must not go in is caught", bad("pro", dict(image_size=dict(width=384, height=688), description="like the Phantom")))
@@ -185,11 +188,11 @@ def selftest():
         return o.getvalue()
     def pics(): return len([f for f in os.listdir(RAW) if f.endswith(".png")])
     try:
-        for w, kw, n, cost in (("all goes well: 48 pictures, 496 credits", {}, 48, 496), ("the same when pro answers don't say what they cost", dict(says=False), 48, 496), ("pro costs 40: fewer, never past 496", dict(pro=40.), 42, 496), ("pro costs 60: stops after the first", dict(pro=60.), 33, 156),
-                               ("a plain refusal: the 16 pro ones still run", dict(how=("plain", 1, "refused")), 16, 400), ("a pro refusal: the 32 plain ones are kept", dict(how=("pro", 1, "refused")), 32, 96), ("a pro job that fails stops the pro ones", dict(how=("pro", 3, "fails")), 34, 171),
-                               ("a plain one that costs 5 stops the plain ones", dict(how=("plain", 2, "dear")), 18, 408), ("a call that breaks off stops its generator", dict(how=("plain", 4, "breaks")), 19, 409), ("too busy once: it waits and goes on", dict(how=("plain", 2, "busy")), 48, 496)):
+        for w, kw, n, cost in (("all goes well: 72 pictures, 1008 credits", {}, 72, 1008), ("the same when pro answers don't say what they cost", dict(says=False), 72, 1008), ("pro costs 40: fewer, never past 1008", dict(pro=40.), 58, 988), ("pro costs 60: stops after the first", dict(pro=60.), 37, 168),
+                               ("a plain refusal: the 36 pro ones still run", dict(how=("plain", 1, "refused")), 36, 900), ("a pro refusal: the 36 plain ones are kept", dict(how=("pro", 1, "refused")), 36, 108), ("a pro job that fails stops the pro ones", dict(how=("pro", 3, "fails")), 38, 183),
+                               ("a plain one that costs 5 stops the plain ones", dict(how=("plain", 2, "dear")), 38, 908), ("a call that breaks off stops its generator", dict(how=("plain", 4, "breaks")), 39, 909), ("too busy once: it waits and goes on", dict(how=("plain", 2, "busy")), 72, 1008)):
             with tempfile.TemporaryDirectory() as d:
-                RAW = f"{d}/raw"; paid = server(**kw); out = run(); k = len(sent); say(f"{w} ({pics()}, {paid[0]:g})", pics() == n and paid[0] <= cost and paid[0] <= CAP)
+                RAW = f"{d}/raw"; paid = server(**kw); out = run(); k = len(sent); say(f"{w} ({pics()}, {paid[0]:g})", pics() == n and paid[0] == cost <= CAP)
                 run(); say("   a second --go sends nothing", len(sent) == k)
         with tempfile.TemporaryDirectory() as d:
             RAW = f"{d}/raw"; server(); a, b = run(400), run(500); pool[0] = 300.; e = run(); say("another number, or too few credits, sends nothing", not sent and all("Nothing sent" in q for q in (a, b, e)))
