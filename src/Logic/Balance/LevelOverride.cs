@@ -26,6 +26,10 @@ public sealed class LevelOverride
     [YamlMember(Alias = "encounter_budget")]
     public EncounterBudget? EncounterBudget { get; set; }
 
+    /// <summary>The share of the floor's candles, candelabras and braziers that have gone out, 0 to 1. Those nearest the stairs down go first.</summary>
+    [YamlMember(Alias = "cold_lights")]
+    public float ColdLights { get; set; }
+
     // Deferred — parsed but not processed this milestone
     [YamlMember(Alias = "door_rules")]
     public Dictionary<string, string>? DoorRules { get; set; }
@@ -68,6 +72,10 @@ public sealed class GuaranteedSpawns
 {
     [YamlMember(Alias = "mode")]
     public string Mode { get; set; } = "additional";
+
+    /// <summary>In "additional" mode: each of these monsters takes the place of another, so that the floor holds as many as it would have.</summary>
+    [YamlMember(Alias = "take_places")]
+    public bool TakePlaces { get; set; }
 
     [YamlMember(Alias = "monsters")]
     public List<SpawnEntry> Monsters { get; set; } = new();

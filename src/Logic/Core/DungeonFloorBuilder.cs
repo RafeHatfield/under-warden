@@ -291,6 +291,7 @@ public sealed class DungeonFloorBuilder
             // "additional" mode: guaranteed spawns + procedural fill
             if (guaranteedSpawns!.Mode != "replace")
             {
+                var newcomers = allMonsters.ToList();
                 var filled = EntityPlacer.FillRooms(
                     generatedMap, genParams, _monsterFactory, _consumableFactory,
                     rng, depth, ids,
@@ -309,6 +310,8 @@ public sealed class DungeonFloorBuilder
                     { if (!explorationMode) allMonsters.Add(entity); }
                     else
                         allFloorItems.Add(entity);
+
+                if (guaranteedSpawns.TakePlaces) MakeRoom(newcomers, allMonsters, generatedMap.Map);
             }
         }
         else
@@ -412,7 +415,7 @@ public sealed class DungeonFloorBuilder
             Difficulty = difficulty,
             BoonTracker = finalBoonTracker,
             BoonTable = _boonTable,
-            Props = generatedMap.Props,
+            Props = PutOut(generatedMap, levelOverride?.ColdLights ?? 0),
             MuralTracker = muralTracker,
             PityTracker = finalPityTracker,
             PersistentState = persistentState,
@@ -471,6 +474,35 @@ public sealed class DungeonFloorBuilder
         state.RecomputeFov();
 
         return state;
+    }
+
+    /// <summary>
+    /// Each newcomer takes the place of another: whoever is nearest to it in strength and then on the floor is never there. Nobody is replaced who is
+    /// of its own side. Takes no random numbers.
+    /// </summary>
+    private void MakeRoom(List<Entity> newcomers, List<Entity> all, GameMap map)
+    {
+        foreach (var one in newcomers)
+        {
+            var other = all.Except(newcomers).Where(m => m.Get<AiComponent>()?.Faction != one.Get<AiComponent>()?.Faction)
+                .OrderBy(m => Math.Abs(Strength(m) - Strength(one))).ThenBy(m => Math.Abs(m.X - one.X) + Math.Abs(m.Y - one.Y)).ThenBy(m => m.Id).FirstOrDefault();
+            if (other == null) return;
+            all.Remove(other);
+            map.UnregisterEntity(other);
+        }
+        int Strength(Entity m) => _monsterFactory.TryGetDefinition(m.Get<SpeciesTag>()?.TypeId ?? "", out var def) ? Balance.EtpCalculator.GetEtp(def!) : 0;
+    }
+
+    /// <summary>
+    /// The floor's props, with this share of what burns gone out, those nearest the stairs down first. Takes no random numbers.
+    /// </summary>
+    private IReadOnlyList<PlacedProp> PutOut(GeneratedMap map, float share)
+    {
+        if (share <= 0 || map.StairDownPos is not { } stairs || _propRegistry == null) return map.Props;
+        var burning = map.Props.Where(p => _propRegistry.Get(p.PropId) is { } def && def.Tags.Contains("light") && !def.Tags.Contains("natural")).ToList();
+        var cold = burning.OrderBy(p => Math.Abs(p.X - stairs.X) + Math.Abs(p.Y - stairs.Y)).Take((int)Math.Ceiling(burning.Count * share))
+            .ToHashSet(ReferenceEqualityComparer.Instance);
+        return map.Props.Select(p => cold.Contains(p) ? p with { Cold = true } : p).ToList();
     }
 
     /// <summary>

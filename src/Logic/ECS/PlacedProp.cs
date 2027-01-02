@@ -36,7 +36,9 @@ public sealed record PlacedProp(
     // A prop that EMITS. The orc fire is the game's one tended light (§5.4, B-PROP-003): the
     // sprite receives and the engine emits — a painted glow is §6.3's outlawed rim by another
     // name (#205). Null for every other prop.
-    PropLight? Light = null
+    PropLight? Light = null,
+    // A candle, candelabra or brazier that has gone out: drawn without its flame, and it gives no light.
+    bool Cold = false
 );
 
 /// <summary>A prop's own light: colour as hex, energy, reach in tiles. Values from the scene

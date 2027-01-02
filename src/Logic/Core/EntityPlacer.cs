@@ -58,6 +58,8 @@ public static class EntityPlacer
         if (monsterRooms.Count == 0)
             monsterRooms = map.Rooms.ToList(); // fallback if only 1 room
 
+        var reachable = spawns.Monsters.Count > 0 ? FloodFillReachable(map.Map, map.PlayerSpawn.X, map.PlayerSpawn.Y) : null;
+
         // Place guaranteed monsters
         foreach (var entry in spawns.Monsters)
         {
@@ -67,9 +69,11 @@ public static class EntityPlacer
 
             for (int i = 0; i < count; i++)
             {
-                // Pick a random eligible room
-                var room = monsterRooms[rng.Next(monsterRooms.Count)];
-                var pos = FindFreePosition(map.Map, room, occupied, rng);
+                // Pick a random eligible room, and go on to the next one where it has no square that the player can reach
+                int first = rng.Next(monsterRooms.Count);
+                var pos = Enumerable.Range(0, monsterRooms.Count)
+                    .Select(n => FindFreePosition(map.Map, monsterRooms[(first + n) % monsterRooms.Count], occupied, rng, reachable))
+                    .FirstOrDefault(p => p != null);
                 if (pos == null) continue;
 
                 var entity = monsters.Create(entry.Type, pos.Value.X, pos.Value.Y, depth, rng);
