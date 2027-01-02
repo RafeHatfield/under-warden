@@ -17,7 +17,7 @@ So anything new has to do one of two things: help "I lost my friend down there, 
 | Part | State |
 |---|---|
 | The history, from the handbook to the last room | Settled |
-| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are being built. The first death and the diary are not |
+| How floors 1 to 5 tell it: the opening, the first death, a piece on each floor, Sasha's diary | Settled, words and all. The opening and the floor pieces are in the game. The first death and the diary are not |
 | How floors 6 to 10 tell it: the battle, the line of the dead, and the song on floor 10 | Settled, apart from two suggestions marked there. Nothing of it is built yet |
 | How floor 11 and below tell it | Still to be discussed |
 | The orcs | Settled: just orcs |
@@ -330,16 +330,16 @@ It arrives the first time Sasha frees a past self. No floor has one to free yet,
 
 ### What doesn't fit any more
 
-*These lines were written before the history above was settled. Nothing here has been changed. Many of the Lady's lines belong to her offer, the fight over Anik and the old endings, which are now set aside. They are kept in the list so that nobody builds from them by mistake.*
+*These lines were written before the history above was settled. Nothing here has been changed, unless it says *Solved*. Many of the Lady's lines belong to her offer, the fight over Anik and the old endings, which are now set aside. They are kept in the list so that nobody builds from them by mistake.*
 
 **On floors 1 to 5, against the telling settled for them** (read in the code on January 1, 2027)
 
-- *The start of the first run.* Hollowmark greets the Boundary on the first run and every third one after. One of her three greetings explains the orcs ("The orcs keep the line so the deeper things stay deep"), which is floor 3's piece, and any of them would come on top of floor 1's.
-- *The first orc.* "Unshriven. He'd rather be fighting what's below, Boss." and "Four hundred years on one post, Boss. I'd be cross." can both come on floor 1 and also say what floor 3 is for.
-- *Scrolls.* "Anik used to do the reading." can come on floor 1, and then again on floor 2.
+- *The start of the first run.* Hollowmark greets the Boundary on the first run and every third one after. One of her three greetings explains the orcs ("The orcs keep the line so the deeper things stay deep"), which is floor 3's piece, and any of them would come on top of floor 1's. *Solved:* they wait until floor 3's piece has been told.
+- *The first orc.* "Unshriven. He'd rather be fighting what's below, Boss." and "Four hundred years on one post, Boss. I'd be cross." can both come on floor 1 and also say what floor 3 is for. *Solved:* they wait for the same.
+- *Scrolls.* "Anik used to do the reading." can come on floor 1, and then again on floor 2. *Solved:* it is said on floor 2 only.
 - *The first death.* Her line for the end of the first run ("So that's the shape of it, Boss. Again tomorrow.") would come just before the scene. A line for other nights ("How long was I out?" / "Long enough. Eat something." / "You sound tired." / "I'm a wand, Boss.") is nearly the scene itself.
 - *The first letter.* The one in the game files Sasha as a unit with a replacement on the way: "This office assumes, on the basis of consistent prior pattern, that one will." The settled one says "You were not expected" and asks for an answer. A death on floors 1 to 3 also sends a second letter the same day.
-- *Who the orcs were.* A mural has them as men who were given tusks. No mural shows in the game yet. "Unshriven" means people who died without the rites, and on these floors it is in four of Hollowmark's lines, two signs and five phrases the letters use. *Open:* whether the name stays.
+- *Who the orcs were.* A mural has them as men who were given tusks. No mural shows in the game yet. "Unshriven" means people who died without the rites, and on these floors it is in four of Hollowmark's lines, two signs and five phrases the letters use. *Solved:* all eleven say "orcs" now.
 
 **Sasha as a man, in quoted scenes.** The document's own words have been changed, and the quotes haven't.
 
