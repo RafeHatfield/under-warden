@@ -1,0 +1,79 @@
+# Sasha's diary, word for word as Rafe settled it (December 31, 2026). Don't reword anything here without asking.
+#
+# One page for each piece of the story in scenes.yaml, under the same id, in the order they stand in the book. A page is there from the moment its
+# piece has been told. Every row is a paragraph. It is Sasha's unless it starts with "Wand: ": Hollowmark argues in it.
+# Read by src/Logic/Story/Diary.cs.
+
+opening:
+  - |
+    Found the Lady standing in my vines. She called me dearest, which has never once been free.
+  - |
+    So, the accounts. Twelve years ago she had a small job, and it needed somebody who could read. I brought Anik. I came home and Anik didn't. That's one soul I owe, and the Lady would like it soon.
+  - |
+    I've been planning this for four years. Ways in, ways out, what the dead might take as a bribe. I was waiting for a good week. The rent's due on Friday, so this isn't it.
+  - |
+    Wand: You're going to the land of the dead to get out of paying the rent.
+  - |
+    I'm not ruling it out.
+
+floor_1:
+  - |
+    Forty-one stairs, and no two the same height. Whoever built this had never met a knee.
+  - |
+    Hollowmark says gods don't ask people for favors. People ask gods. I said nobody had told the Lady. Then I thought about it for eleven stairs, and I didn't like where it was going, so I went back to my knee.
+  - |
+    Wand: You were very thorough about the knee.
+  - |
+    It's a bad knee.
+
+floor_2:
+  - |
+    Found a scroll. Read it myself, standing up, with one eye on the door. Nothing caught fire, so I'm calling that a success.
+  - |
+    Anik used to do the reading.
+  - |
+    The torches down here are the cheap kind. They drip.
+  - |
+    Wand: You moved your lips, Boss.
+  - |
+    I was being careful.
+  - |
+    Wand: You were being slow. You're doing fine.
+  - |
+    Don't be nice to me. I'm working.
+
+floor_3:
+  - |
+    Orcs. I had them down as guards, and I was working out what it would cost me to get by. Then I noticed they had their backs to me. Nobody turns their back on a thief unless there's something worse in front.
+  - |
+    Wand: They've been holding it for four hundred years.
+  - |
+    For how much?
+  - |
+    Wand: I don't think they get paid.
+  - |
+    Then I've finally met somebody with a worse contract than mine.
+
+floor_4:
+  - |
+    There's a notice on the wall. It's perfectly straight. I don't trust anyone who measures a notice.
+  - |
+    Their count is one too high, and would everybody kindly check their floors. I checked mine. I was on it.
+  - |
+    Wand: I don't think they mean you, Boss.
+  - |
+    I'm alive, I'm trespassing, and I've been killing the staff. Who else would they mean?
+
+floor_5:
+  - |
+    Hollowmark asked why it's my debt, if it was the Lady's job. I said because I came home.
+  - |
+    The left boot's gone at the toe. I want that seen to before the next floor.
+  - |
+    Wand: Boss.
+  - |
+    It was a good boot.
+  - |
+    Wand: I didn't say anything.
+  - |
+    You said it very loudly.

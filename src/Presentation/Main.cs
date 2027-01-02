@@ -854,6 +854,8 @@ public partial class Main : Node
         // The scenes of the story. Without them the game simply starts.
         try { _scenes = Logic.Story.StoryScene.LoadFromYaml(ReadGodotResource("res://config/story/scenes.yaml")); }
         catch (System.Exception ex) { GD.PrintErr($"[Main] Story scenes load failed (non-fatal, none will be shown): {ex.Message}"); }
+        try { _diary = Logic.Story.Diary.LoadFromYaml(ReadGodotResource("res://config/story/diary.yaml")); }
+        catch (System.Exception ex) { GD.PrintErr($"[Main] Diary load failed (non-fatal, there will be none): {ex.Message}"); }
 
         _floorBuilder = new DungeonFloorBuilder(
             _levelTemplates, _monsterFactory, _itemFactory, _consumableFactory,
@@ -2549,11 +2551,14 @@ public partial class Main : Node
         if (!string.IsNullOrEmpty(notice)) GD.Print($"[Main] menu notice: {notice}");
         var menu = new Play.Menu("The Under-Warden", Play.Ink.Icon("keys"), notice ?? "", overRoom: under);
         menuLayer.AddChild(menu);
+        // Among what there is to read while a run is on, and after the way into one while there is none. Not there until something is written in it.
+        void Diary() { if (_persistentState != null && _diary.Written(_persistentState.Story).Count > 0) menu.Add("Sasha's diary", _ => ShowDiary()); }
         if (under)
         {
             menu.Closed = () => menuLayer.Visible = false;
             menu.Add("Go on", _ => menu.Close(), warm: true);
             menu.Add("What happened", _ => { menu.Close(); ShowPast(); });
+            Diary();
         }
         bool sure = !under;
         menu.Add("New game", key =>
@@ -2561,6 +2566,7 @@ public partial class Main : Node
             if (sure) { OnNewGameRequested(); return; }
             (sure, key.Grave, key.Word) = (true, true, "End this run?");
         }, warm: !under);
+        if (!under) Diary();
         menu.Add("Options", _ => ShowOptions());
         if (OS.IsDebugBuild())
         {
@@ -2568,6 +2574,16 @@ public partial class Main : Node
             menu.Add("Testing", _ => ShowTestMenu(), quiet: true);
         }
         menu.Open();
+    }
+
+    /// <summary>Sasha's diary, where the menu was. Putting it away brings the menu back.</summary>
+    private void ShowDiary()
+    {
+        var menuLayer = GetNode<CanvasLayer>("MenuLayer");
+        ClearMenuLayer(menuLayer);
+        var book = new Play.Book { Closed = () => ShowMainMenu() };
+        menuLayer.AddChild(book);
+        book.Open(_diary.Written(_persistentState!.Story), _persistentState.UnderWarden.KeptMemos);
     }
 
     private void ShowPast() => _past?.Open(_toastLog?.History ?? System.Array.Empty<string>());
@@ -2661,6 +2677,7 @@ public partial class Main : Node
     }
 
     private IReadOnlyDictionary<string, Logic.Story.StoryScene> _scenes = new Dictionary<string, Logic.Story.StoryScene>();
+    private Logic.Story.Diary _diary = Logic.Story.Diary.Empty;
 
     private readonly Logic.Story.FloorStory _floorStory = new();
     /// <summary>A run that counts: not looking round an empty floor, and not a test room.</summary>
@@ -2677,7 +2694,7 @@ public partial class Main : Node
 
     /// <summary>
     /// The story piece of this floor, if this is its moment and the player has never had it. With Hollowmark set never to talk, what they say
-    /// waits, untold, until she may. The old bars have no place for one.
+    /// goes unsaid, straight into the diary. The old bars have no place for one.
     /// </summary>
     private void TellFloorPiece(TurnResult result)
     {
@@ -2690,7 +2707,7 @@ public partial class Main : Node
             WasTold(id);
             return;
         }
-        if (_voiceSettings.Mode == Logic.Voice.VoiceMode.Silent) return;
+        if (_voiceSettings.Mode == Logic.Voice.VoiceMode.Silent) { WasTold(id); return; }
         string line = piece.AsVoiceLine();
         _screen.Tell(line, () => WasTold(id));
         _toastLog?.Note(Logic.Voice.VoiceExchange.ToBbcode(line));

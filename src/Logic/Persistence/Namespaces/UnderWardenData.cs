@@ -71,6 +71,33 @@ public sealed class UnderWardenData
     [JsonPropertyName("pending_memos")]
     public List<PendingMemo> PendingMemos { get; set; } = new();
 
+    /// <summary>
+    /// The letters that have been read, oldest first. Sasha burns them, and Hollowmark remembers every word and insists that they're copied into
+    /// the diary.
+    /// </summary>
+    [JsonPropertyName("kept_memos")]
+    public List<PendingMemo> KeptMemos { get; set; } = new();
+
+    /// <summary>More than anybody will leaf through, and little enough to write to a phone after every floor.</summary>
+    public const int MostKept = 50;
+
+    /// <summary>
+    /// The first letter waiting has been read: it goes from the pile into the diary. One that says what an earlier one said, word for word, isn't
+    /// copied in again. When there are too many, the oldest goes that isn't the first of its kind, so every kind of letter can always be read.
+    /// </summary>
+    public void KeepFirstPending()
+    {
+        if (PendingMemos.Count == 0) return;
+        var read = PendingMemos[0];
+        PendingMemos.RemoveAt(0);
+        if (KeptMemos.Any(k => k.Subject == read.Subject && k.Body == read.Body)) return;
+        KeptMemos.Add(read);
+        if (KeptMemos.Count <= MostKept) return;
+        var kinds = new HashSet<string>();
+        int goes = KeptMemos.FindIndex(k => !kinds.Add(k.Key));
+        KeptMemos.RemoveAt(goes < 0 ? 0 : goes);
+    }
+
     // Lifetime unprovoked cross-faction kills across all runs, keyed by victim faction. Still
     // written (flushed at run end — plan_end_game_impl TASK-003), but INTENTIONALLY no longer read.
     //

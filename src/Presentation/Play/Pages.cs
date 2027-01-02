@@ -17,7 +17,6 @@ internal abstract partial class Page : Sheet
 
     protected Page()
     {
-        _lines.AddThemeConstantOverride("separation", 9);
         _window.AddChild(_lines);
         Body.AddChild(_window);
         _more.Paint = PaintMore;
@@ -35,8 +34,9 @@ internal abstract partial class Page : Sheet
         for (int i = -3; i <= 3; i++) s.DrawRect(new Rect2(at + new Vector2(i * 6 - 3, -Math.Abs(i) * 6), new Vector2(6, 9)), Ink.Brass.Darkened(.15f));
     }
 
-    protected void Write(IEnumerable<string> marked, Color color, bool fromFoot = false)
+    protected void Write(IEnumerable<string> marked, Color color, bool fromFoot = false, int apart = 9)
     {
+        _lines.AddThemeConstantOverride("separation", apart);
         foreach (var old in _lines.GetChildren()) { _lines.RemoveChild(old); old.QueueFree(); }
         foreach (var line in marked)
         {
@@ -109,11 +109,39 @@ internal sealed partial class Past : Page
     }
 }
 
-/// <summary>The Under-Warden's letters, one at a time, on the office's own paper. Each is kept until it is put away.</summary>
+/// <summary>What there is to read on is drawn here: a sheet of paper, and what the office does to one before it sends it.</summary>
+internal static class Paper
+{
+    public static readonly Color Sheet = new("d9c9a3"), Edge = new("a8946c"), Written = new("2a211a");
+    private static readonly Color Wax = new("94302a");
+
+    public static void Plain(Sketch on, Rect2 at)
+    {
+        on.DrawRect(new Rect2(at.Position + new Vector2(9, 12), at.Size), new Color(0, 0, 0, .5f));
+        on.DrawRect(at, Edge);
+        on.DrawRect(at.Grow(-3), Sheet);
+    }
+
+    /// <summary>With the fold across it, and the office's wax.</summary>
+    public static void Letter(Sketch on, Rect2 at)
+    {
+        Plain(on, at);
+        float fold = Mathf.Round(at.GetCenter().Y / 3) * 3;
+        on.DrawRect(new Rect2(at.Position.X + 3, fold, at.Size.X - 6, 3), new Color(Edge, .5f));
+        on.DrawRect(new Rect2(at.Position.X + 3, fold + 3, at.Size.X - 6, 3), new Color(1, 1, 1, .12f));
+        var wax = new Vector2(at.End.X - 66, at.Position.Y + 57);
+        for (int y = -9; y <= 9; y++) { float half = Mathf.Round(Mathf.Sqrt(90 - y * y)); on.DrawRect(new Rect2(wax + new Vector2(-half, y) * 3, new Vector2(half * 6, 3)), y < -5 ? Wax.Lightened(.18f) : y > 5 ? Wax.Darkened(.3f) : Wax); }
+        on.Write("U", wax + new Vector2(0, 12), Wax.Darkened(.45f), Ink.Big, Ink.Side.Middle, edge: false);
+    }
+
+    /// <summary>A letter's words as they go on the page: **so** is meant strongly.</summary>
+    public static IEnumerable<string> Rows(string letter) => System.Text.RegularExpressions.Regex.Replace(letter, @"\*\*(.+?)\*\*", "[b]$1[/b]").Split('\n');
+}
+
+/// <summary>The Under-Warden's letters as they come in, one at a time, on the office's own paper. Put away, each goes into the diary.</summary>
 internal sealed partial class Letters : Page
 {
-    private static readonly Color Paper = new("d9c9a3"), Edge = new("a8946c"), Written = new("2a211a"), Wax = new("94302a");
-    protected override Color Ground => Paper;
+    protected override Color Ground => Paper.Sheet;
     private readonly Key _away = new() { Warm = true };
     private PersistentRunState? _state;
     private IPersistencePathProvider? _where;
@@ -147,13 +175,13 @@ internal sealed partial class Letters : Page
         (_away.Word, _away.Aside) = (_read < _all ? "Next letter" : "Put it away", _all > 1 ? $"{_read} of {_all}" : "");
         _away.QueueRedraw();
         Place();
-        Write(System.Text.RegularExpressions.Regex.Replace(letter.Body, @"\*\*(.+?)\*\*", "[b]$1[/b]").Split('\n'), Written);
+        Write(Paper.Rows(letter.Body), Paper.Written);
     }
 
     private void PutAway()
     {
         if (_state == null || !Up) return;
-        _state.UnderWarden.PendingMemos.RemoveAt(0);
+        _state.UnderWarden.KeepFirstPending();
         _state.MarkDirty();
         _state.Flush(_where!, GD.PrintErr);
         if (_state.UnderWarden.PendingMemos.Count > 0) { Shown.Speed = -5; Next(); return; }
@@ -171,18 +199,9 @@ internal sealed partial class Letters : Page
 
     protected override void Paint(Sketch on)
     {
-        on.DrawRect(new Rect2(_sheet.Position + new Vector2(9, 12), _sheet.Size), new Color(0, 0, 0, .5f));
-        on.DrawRect(_sheet, Edge);
-        on.DrawRect(_sheet.Grow(-3), Paper);
-        // The fold across it, and the office's wax.
-        float fold = Mathf.Round(_sheet.GetCenter().Y / 3) * 3;
-        on.DrawRect(new Rect2(_sheet.Position.X + 3, fold, _sheet.Size.X - 6, 3), new Color(Edge, .5f));
-        on.DrawRect(new Rect2(_sheet.Position.X + 3, fold + 3, _sheet.Size.X - 6, 3), new Color(1, 1, 1, .12f));
-        var wax = new Vector2(_sheet.End.X - 66, _sheet.Position.Y + 57);
-        for (int y = -9; y <= 9; y++) { float half = Mathf.Round(Mathf.Sqrt(90 - y * y)); on.DrawRect(new Rect2(wax + new Vector2(-half, y) * 3, new Vector2(half * 6, 3)), y < -5 ? Wax.Lightened(.18f) : y > 5 ? Wax.Darkened(.3f) : Wax); }
-        on.Write("U", wax + new Vector2(0, 12), Wax.Darkened(.45f), Ink.Big, Ink.Side.Middle, edge: false);
-        for (int i = 0; i < _subject.Count; i++) on.Write(_subject[i], _sheet.Position + new Vector2(42, 60 + i * 33), Written, Ink.Plain, edge: false);
-        on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Edge, .8f));
+        Paper.Letter(on, _sheet);
+        for (int i = 0; i < _subject.Count; i++) on.Write(_subject[i], _sheet.Position + new Vector2(42, 60 + i * 33), Paper.Written, Ink.Plain, edge: false);
+        on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Paper.Edge, .8f));
     }
 }
 
