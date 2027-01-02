@@ -73,6 +73,7 @@ _Last verified: 2026-07-12 against commit 86b6f10_
 ## Story
 
 - [story/THE_UNDER_WARDEN_story.md](story/THE_UNDER_WARDEN_story.md) — Current Under-Warden narrative
+- [archive/story/THE_UNDER_WARDEN_set_aside_2027-01.md](archive/story/THE_UNDER_WARDEN_set_aside_2027-01.md) — What was set aside from it, word for word
 - [under_warden_style_bible.md](under_warden_style_bible.md) — Under-Warden voice/style bible
 - Superseded drafts and unimplemented story proposals have been moved to [archive/](archive/) — see `archive/MANIFEST.md`.
 
