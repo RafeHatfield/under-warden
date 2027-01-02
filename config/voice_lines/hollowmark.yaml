@@ -71,7 +71,7 @@ hp_threshold.1:
 # ── Region first-entry (five floors to a region; the Boundary greets one run in three) ──
 
 region_first_entry.boundary:
-  - "This is the Boundary. The Unshriven hold it because they have to. We pass through because we have to. Try not to make friends."
+  - "This is the Boundary. The orcs hold it because they have to. We pass through because we have to. Try not to make friends."
   - "Twenty-five floors, Boss, and Anik's at the bottom of them.\n- Twelve years late.\nFrom what you've told me, she'd call that early."
   - "The Boundary, Boss. The orcs keep the line so the deeper things stay deep. Walk like a guest."
 
@@ -167,7 +167,7 @@ long_idle:
 # ── Species first-sight (keys = entities.yaml monster ids; excludes troll_probe_* fixtures) ──
 
 species_first_sight.orc:
-  - "Unshriven. He'd rather be fighting what's below, Boss. You'll do."
+  - "An orc. He'd rather be fighting what's below, Boss. You'll do."
   - "Orc.\n- Does he look cross to you?\nFour hundred years on one post, Boss. I'd be cross."
 species_first_sight.orc_grunt:
   - "Orc, Boss. A soldier on the wrong shift. It's not personal. Duck anyway."
@@ -245,7 +245,8 @@ item_identified.potion:
 
 # Sasha never reads a scroll out loud, and Hollowmark never teases Sasha about it. No jokes about what
 # a scroll does to its reader, and nothing that says why: Sasha tells it once, floor 14 or deeper.
-# docs/story/THE_UNDER_WARDEN_story.md, "How the player learns how Anik died".
+# docs/story/THE_UNDER_WARDEN_story.md, "How the player learns how Anik died". "Anik used to do the reading."
+# is floor 2's story piece and is said only there (config/story/scenes.yaml).
 item_identified.scroll:
   - "Scroll, named, Boss. The words were always there. Now they're yours."
   - "Sorted. Whoever scribed that had a steady hand, Boss. Respect the penmanship."
@@ -254,7 +255,6 @@ item_identified.scroll:
   - "Known, Boss. That's one you won't have to wonder about again."
   - "Named. The Paths run on paperwork, Boss. Now you hold some."
   - "- Did I get that right?\nYou did, Boss. Breathe."
-  - "- Anik used to do the reading.\nI know, Boss. You're doing fine."
 
 item_identified.wand:
   - "Wand, named. Good core, lazy finish, Boss. I'd have sanded it."
@@ -298,7 +298,7 @@ overnight_identified:
 # ── On death: killer species (cause "monster" + PlayerDeathKillerSpecies) ──
 
 on_death.orc:
-  - "An Unshriven, Boss. He didn't enjoy it. Small comfort. It's what I have."
+  - "An orc, Boss. He didn't enjoy it. Small comfort. It's what I have."
 on_death.orc_grunt:
   - "The line held, Boss. That's all he was doing. The line held."
 on_death.orc_brute:
@@ -407,7 +407,7 @@ between_runs.milestone.run_50:
 between_runs.died.unshriven:
   - "Soldiers, Boss. It wasn't malice. Somehow that's worse to file."
   - "The line held again. They'll sing about holding it. Not about you. Rest."
-  - "An honest death, as they go. The Unshriven don't do the other kind."
+  - "An honest death, as they go. The orcs don't do the other kind."
   - "They fight like people with something behind them, Boss. We fight like people with something below. Bad trade some days."
 between_runs.died.undead:
   - "The dead won today, Boss. They have the numbers. They always have the numbers."

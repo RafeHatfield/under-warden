@@ -248,6 +248,7 @@ public sealed partial class GameController : Node
 
         _input.SetState(state);
         _input.SetRenderer(_renderer);
+        _input.StairsWait = () => Stage?.Screen?.Tells == true;
         _input.ActionChosen += OnActionChosen;
         _input.TargetChosen += OnTargetChosen;
         _input.LocationChosen += OnLocationChosen;

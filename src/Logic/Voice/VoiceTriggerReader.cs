@@ -105,7 +105,7 @@ public sealed class VoiceTriggerReader
 
         // species_first_sight.<typeId> — a species entering the FOV for the first time this run.
         foreach (var species in VisibleSpecies(state))
-            if (_seenSpecies.Add(species))
+            if (_seenSpecies.Add(species) && !(species == "orc" && OrcsAreUntold(state)))
                 keys.Add($"species_first_sight.{species}");
 
         // spell_break_used — the player broke a spell that was on something. Breaking a possession is its
@@ -141,7 +141,7 @@ public sealed class VoiceTriggerReader
         if (region != _region)
         {
             _region = region;
-            _pendingRegion = region != "boundary" || _runNumber % BoundaryGreetingEveryRuns == 1 ? region : null;
+            _pendingRegion = region != "boundary" || (_runNumber % BoundaryGreetingEveryRuns == 1 && !OrcsAreUntold(state)) ? region : null;
         }
         if (_pendingRegion != null && keys.Count == 0 && _turnsSinceKey >= VoiceScheduler.CooldownTurns)
         {
@@ -152,6 +152,12 @@ public sealed class VoiceTriggerReader
         _turnsSinceKey = keys.Count > 0 ? 0 : _turnsSinceKey + 1;
         return keys;
     }
+
+    /// <summary>
+    /// What the orcs are there for is told on floor 3, once. Until it has been, the lines that give it away are held back: the greeting to the
+    /// Boundary, which would also talk over the first piece of all, and the first sight of a plain orc.
+    /// </summary>
+    private static bool OrcsAreUntold(GameState state) => state.PersistentState is { } kept && !kept.Story.WasTold(Story.FloorStory.IdFor(3));
 
     /// <summary>Count this turn's kills; true when they complete a clean streak (which then starts again).</summary>
     private bool ReadCleanStreak(TurnResult result, int hp, int playerId)

@@ -52,6 +52,7 @@ public sealed class DungeonFloorBuilder
     private readonly Content.LootPolicyConfig? _lootPolicy;
     private readonly Content.InteractivePropsRegistry? _interactivePropsRegistry;
     private readonly Content.FloorTrapRegistry? _floorTrapRegistry;
+    private readonly IReadOnlyDictionary<int, string>? _notices;
 
     /// <summary>
     /// All identifiable item definitions (potions, scrolls, wands, rings) for this run.
@@ -74,7 +75,8 @@ public sealed class DungeonFloorBuilder
         Content.LootTagRegistry? lootTagRegistry = null,
         Content.LootPolicyConfig? lootPolicy = null,
         Content.InteractivePropsRegistry? interactivePropsRegistry = null,
-        Content.FloorTrapRegistry? floorTrapRegistry = null)
+        Content.FloorTrapRegistry? floorTrapRegistry = null,
+        IReadOnlyDictionary<int, string>? notices = null)
     {
         _templates = templates;
         _monsterFactory = monsterFactory;
@@ -90,6 +92,7 @@ public sealed class DungeonFloorBuilder
         _lootPolicy = lootPolicy;
         _interactivePropsRegistry = interactivePropsRegistry;
         _floorTrapRegistry = floorTrapRegistry;
+        _notices = notices;   // what the office puts up by the stairs, by floor
 
         // Collect identifiable item types for AppearancePool construction.
         // Potions come from ConsumableFactory; scrolls/wands come from SpellItemFactory.
@@ -365,6 +368,12 @@ public sealed class DungeonFloorBuilder
                 propsRegistry: _interactivePropsRegistry, trapRegistry: _floorTrapRegistry);
 
             allLockedDoorPlacements = lockedDoorPlacements;
+
+            if (_notices?.TryGetValue(depth, out var written) == true)
+            {
+                foreach (var f in allFeatures) occupied.Add((f.X, f.Y));
+                if (EntityPlacer.PlaceNotice(generatedMap, ids, occupied, written) is { } notice) allFeatures.Add(notice);
+            }
 
             // Don't pass mural tracker for new-run case — Build() doesn't have the old state.
             // Caller (GameController) must thread muralTracker through floor transitions.

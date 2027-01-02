@@ -51,9 +51,22 @@ internal sealed partial class Speech : Control
 
     public Speech() { MouseFilter = MouseFilterEnum.Ignore; SetAnchorsPreset(LayoutPreset.FullRect); }
 
+    private Said[]? _tale;
+    private Action? _told;
+    /// <summary>A piece of the story is waiting to be said or being said. Nobody talks over it.</summary>
+    public bool Tells => _told != null;
+
+    /// <summary>A piece of the story. What is up goes, what waited is dropped, and `told` hears when the last of it has been up long enough to read.</summary>
+    public void Tell(Said[] lines, Action told)
+    {
+        _later.Clear();
+        Hush();
+        (_tale, _told) = (lines, told);
+    }
+
     public void Talk(params Said[] lines)
     {
-        if (lines.Length == 0) return;
+        if (lines.Length == 0 || Tells) return;
         if (_later.Count >= 2) _later.Dequeue();
         _later.Enqueue(lines);
     }
@@ -91,6 +104,8 @@ internal sealed partial class Speech : Control
     {
         _t += (float)delta;
         if (!Waits && _up.Count == 0 && _next.Count == 0 && _later.TryDequeue(out var talk)) foreach (var s in talk) _next.Enqueue(s);
+        if (_tale != null && !Waits && _up.Count == 0) { foreach (var s in _tale) _next.Enqueue(s); _tale = null; }
+        if (_told != null && _tale == null && _next.Count == 0 && _up.Count > 0 && _up[^1].Age > _up[^1].Read) { var told = _told; _told = null; told(); }
         if (_next.Count > 0 && (_up.Count == 0 || (_up[^1].Open.To > .5f && _up[^1].Age > _up[^1].Read))) Raise(_next.Dequeue());
         // Somebody waits to speak, or Sasha has stood there for a long while.
         if (!Stays && _up.Count > 0 && _next.Count == 0 && _up[^1].Age > _up[^1].Read + (_later.Count > 0 ? .4f : 12)) Close();

@@ -133,7 +133,7 @@ public class MemoRegistryTests
     {
         var registry = LoadFromFiles();
         var name = registry.GetCauseDisplayName("orc_brute");
-        Assert.That(name, Is.EqualTo("engagement with a hostile Unshriven combatant"));
+        Assert.That(name, Is.EqualTo("engagement with a hostile orc combatant"));
     }
 
     [Test]

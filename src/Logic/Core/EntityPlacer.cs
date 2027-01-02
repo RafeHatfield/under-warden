@@ -1562,6 +1562,37 @@ public static class EntityPlacer
     }
 
     /// <summary>
+    /// Put up a notice by the stairs down, where everybody passes. Takes no random numbers, so a floor with one is the same floor otherwise. It
+    /// stands on a square that nobody needs to get by, with a wall behind it if there is such a square. Null when there is none at all.
+    /// </summary>
+    public static Entity? PlaceNotice(GeneratedMap map, EntityIdAllocator ids, HashSet<(int, int)> occupied, string text)
+    {
+        const int Near = 4;
+        if (map.StairDownPos is not { } stairs) return null;
+        var spot = (from x in Enumerable.Range(stairs.X - Near, 2 * Near + 1)
+                    from y in Enumerable.Range(stairs.Y - Near, 2 * Near + 1)
+                    let far = Math.Max(Math.Abs(x - stairs.X), Math.Abs(y - stairs.Y))
+                    where far > 0 && Free(x, y) && map.Map.GetTileKind(x, y) == TileKind.Floor && IsOutOfTheWay(x, y)
+                    orderby !map.Map.InBounds(x, y - 1) || map.Map.GetTileKind(x, y - 1) == TileKind.Wall ? 0 : 1, far, y, x
+                    select ((int X, int Y)?)(x, y)).FirstOrDefault();
+        if (spot is not { } at) return null;
+        var notice = FeatureFactory.CreateSignpost(at.X, at.Y, ids, text, Story.FloorStory.NoticeType);
+        map.Map.RegisterEntity(notice);
+        occupied.Add(at);
+        return notice;
+
+        bool Free(int x, int y) => map.Map.InBounds(x, y) && map.Map.IsWalkable(x, y) && !occupied.Contains((x, y));
+        // The squares one can stand on round it are one unbroken row, so that all of them can still be reached from each other.
+        bool IsOutOfTheWay(int x, int y)
+        {
+            (int X, int Y)[] round = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)];
+            var open = round.Select(r => Free(x + r.X, y + r.Y) || (x + r.X, y + r.Y) == (stairs.X, stairs.Y)).ToArray();
+            int breaks = Enumerable.Range(0, 8).Count(i => open[i] && !open[(i + 1) % 8]);
+            return breaks == 1 || open.All(o => o);
+        }
+    }
+
+    /// <summary>
     /// BFS flood fill from (startX, startY) across walkable tiles.
     /// Returns all reachable (X, Y) positions. Used to exclude prop-enclosed
     /// unreachable pockets from entity placement candidates.

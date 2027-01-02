@@ -29,6 +29,34 @@ public class StorySceneTests
     }
 
     [Test]
+    public void TheFirstFiveFloors_HaveOnePieceEach_WordForWord()
+    {
+        // Settled by Rafe on December 31, 2026.
+        var shipped = Shipped();
+        var said = Enumerable.Range(1, FloorStory.LastFloor).Select(f => string.Join(" | ", shipped[FloorStory.IdFor(f)].Screens
+            .Select(s => string.Join(" / ", s.Select(t => $"{t.By}: {t.Words}")))));
+        Assert.That(said, Is.EqualTo(new[]
+        {
+            "Wand: Gods don't ask, Boss. People ask them. / Sasha: She seemed to manage.",
+            "Sasha: Anik used to do the reading. / Wand: I know, Boss. You're doing fine.",
+            "Sasha: Who are they guarding this from? Us? / Wand: Everything underneath us, Boss.",
+            "Notice: To all staff: our count is one higher than it should be. Kindly check your floors.",
+            "Wand: If it was her job, why is it your debt? / Sasha: Because I came home.",
+        }));
+    }
+
+    [Test]
+    public void APiece_IsEitherSaidOrWrittenUp()
+    {
+        var shipped = Shipped();
+        Assert.That(shipped["floor_2"].AsVoiceLine(), Is.EqualTo("- Anik used to do the reading.\nI know, Boss. You're doing fine."));
+        Assert.That(shipped["floor_2"].Notice, Is.Null);
+        Assert.That(shipped["floor_4"].Notice, Does.StartWith("To all staff"));
+        Assert.That(() => shipped["floor_4"].AsVoiceLine(), Throws.InvalidOperationException);
+        Assert.That(() => shipped[StoryScene.Opening].AsVoiceLine(), Throws.InvalidOperationException, "the Lady isn't in the Paths");
+    }
+
+    [Test]
     public void TheLady_NeverAcknowledgesTheWand()
     {
         // Her tell, in every scene there will ever be: they never share a screen, and she never says a word about her.

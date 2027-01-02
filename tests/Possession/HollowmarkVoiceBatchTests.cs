@@ -195,7 +195,7 @@ public class HollowmarkVoiceBatchTests
             expected[$"species_first_sight.{species}"] = SpeciesWithExchange.Contains(species) ? 2 : 1;
         expected["species_first_sight.orc_brute"] = 3;
         expected["item_identified.potion"] = 8;
-        expected["item_identified.scroll"] = 8;
+        expected["item_identified.scroll"] = 7;
         expected["item_identified.wand"] = 9;
         expected["item_identified.ring"] = 9;
         foreach (var species in SpeciesFirstSightKeys)
@@ -226,8 +226,8 @@ public class HollowmarkVoiceBatchTests
             totalLines += pools[key].Count;
         }
 
-        Assert.That(totalLines, Is.EqualTo(268),
-            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges, plus 9 about how they got here.");
+        Assert.That(totalLines, Is.EqualTo(267),
+            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges, plus 9 about how they got here, less 1 that is now floor 2's story piece.");
     }
 
     [Test]

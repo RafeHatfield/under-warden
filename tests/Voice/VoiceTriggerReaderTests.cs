@@ -22,7 +22,8 @@ public class VoiceTriggerReaderTests
     private static Fighter Body(int hp) =>
         new(hp: hp, strength: 10, dexterity: 10, constitution: 10, accuracy: 5, evasion: 0, damageMin: 1, damageMax: 2);
 
-    private static GameState State(out Entity player, out Entity monster, int depth = 1)
+    private static GameState State(out Entity player, out Entity monster, int depth = 1, string species = "orc_grunt",
+        UnderWarden.Logic.Persistence.PersistentRunState? kept = null)
     {
         var map = new GameMap(12, 12);
         for (int x = 0; x < 12; x++)
@@ -33,11 +34,11 @@ public class VoiceTriggerReaderTests
         map.RegisterEntity(player);
 
         monster = new Entity(2, "Orc", 6, 5, blocksMovement: true);
-        monster.Add(new SpeciesTag("orc_grunt"));
+        monster.Add(new SpeciesTag(species));
         monster.Add(Body(30));
 
         return new GameState(player, new List<Entity> { monster }, map, new SeededRandom(1), turnLimit: 1000)
-            { CurrentDepth = depth };
+            { CurrentDepth = depth, PersistentState = kept };
     }
 
     private static TurnResult Turn(params TurnEvent[] events) => new() { Events = new List<TurnEvent>(events) };
@@ -231,6 +232,25 @@ public class VoiceTriggerReaderTests
             var below = State(out _, out _, depth: 6);
             Assert.That(reader.Read(Turn(), below), Is.EqualTo(new[] { "region_first_entry.dimhalls" }));
         }
+    }
+
+    [Test]
+    public void WhatTheOrcsAreThereFor_IsNotGivenAway_BeforeFloor3HasToldIt()
+    {
+        var kept = UnderWarden.Logic.Persistence.PersistentRunState.CreateEmpty();
+        string[] Hears()
+        {
+            var reader = Reader();
+            reader.Reset(runNumber: 1);
+            var state = State(out _, out var monster, species: "orc", kept: kept);
+            var heard = reader.Read(Turn(), state).ToList();
+            state.Map.SetVisible(monster.X, monster.Y);
+            heard.AddRange(reader.Read(Turn(), state));
+            return [.. heard];
+        }
+        Assert.That(Hears(), Is.Empty);
+        kept.Story.MarkTold("floor_3");
+        Assert.That(Hears(), Is.EqualTo(new[] { "region_first_entry.boundary", "species_first_sight.orc" }));
     }
 
     [Test]
