@@ -1023,7 +1023,7 @@ public sealed class DungeonRunHarness
     /// <summary>
     /// Run MemoDeliveryEvaluator against a FRESH in-memory persistent state and return the
     /// memos delivered this run, verbatim. A clean slate means first-fire variants dominate
-    /// (death_first, floor_low) — sufficient for capturing memo text in the transcript;
+    /// (the first letter) — sufficient for capturing memo text in the transcript;
     /// cross-run memo evolution is a separate concern. Returns empty if no registry is wired.
     /// </summary>
     private static IReadOnlyList<MemoRecord> BuildDeliveredMemos(

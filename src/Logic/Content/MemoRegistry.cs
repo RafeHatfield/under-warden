@@ -6,7 +6,7 @@ namespace UnderWarden.Logic.Content;
 /// <summary>
 /// Loads and provides access to Under-Warden memo definitions and cause-of-death display names.
 ///
-/// Memos are keyed by "{tone}.{incident_type}" (e.g. "polite.death_first").
+/// Memos are keyed by "{tone}.{incident_type}" (e.g. "polite.first_letter").
 /// Cause display names are keyed by engine cause strings (e.g. "spike_trap").
 ///
 /// YAML loading uses AotObjectFactory for NativeAOT/iOS safety — no reflection at runtime.
@@ -67,7 +67,7 @@ public sealed class MemoRegistry
     }
 
     /// <summary>
-    /// Retrieve a memo by key (e.g. "polite.death_first").
+    /// Retrieve a memo by key (e.g. "polite.first_letter").
     /// Returns null for unknown keys — never throws.
     ///
     /// fireIndex=0 returns the canonical first-fire body.

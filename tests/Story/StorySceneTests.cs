@@ -46,6 +46,21 @@ public class StorySceneTests
     }
 
     [Test]
+    public void TheFirstDeath_IsFourExchangesAndALetter_WordForWord()
+    {
+        // Settled by Rafe on December 31, 2026. The letter's own words are held in MemoDeliveryEvaluatorTests.
+        var said = Shipped()[StoryScene.FirstDeath].Screens.Select(s => string.Join(" / ", s.Select(t => $"{t.By}: {t.Words}")));
+        Assert.That(said, Is.EqualTo(new[]
+        {
+            "Sasha: How long was I out? / Wand: Long enough. Eat something.",
+            "Sasha: I died. / Wand: You did. You're not finished, so you don't get to stay dead.",
+            "Sasha: You sound tired. / Wand: I'm a wand, Boss.",
+            $"Letter: {UnderWarden.Logic.Content.MemoDeliveryEvaluator.FirstLetter}",
+            "Wand: Are you going to answer that? / Sasha: It'll light the stove.",
+        }));
+    }
+
+    [Test]
     public void APiece_IsEitherSaidOrWrittenUp()
     {
         var shipped = Shipped();
@@ -72,7 +87,7 @@ public class StorySceneTests
     public void Scenes_HaveNoTypographicTells()
     {
         foreach (var (id, scene) in Shipped())
-            foreach (var turn in scene.Screens.SelectMany(s => s))
+            foreach (var turn in scene.Screens.SelectMany(s => s).Where(t => t.By != StorySpeaker.Letter))   // that is a key, not words
                 Assert.That(Regex.IsMatch(turn.Words, "[\u2014\u2013\u2026*`_#]"), Is.False, $"{id}: {turn.Words}");
     }
 

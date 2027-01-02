@@ -42,7 +42,8 @@ public class DiaryTests
     [Test]
     public void EveryPiece_HasItsPage_AndEveryPageItsPiece()
     {
-        Assert.That(Shipped().All.Select(p => p.Id), Is.EquivalentTo(StoryScene.LoadFromYaml(Repo("config", "story", "scenes.yaml")).Keys));
+        Assert.That(Shipped().All.Select(p => p.Id), Is.EquivalentTo(StoryScene.LoadFromYaml(Repo("config", "story", "scenes.yaml")).Keys.Where(k => k != StoryScene.FirstDeath)),
+            "the first death has no page, only its letter");
     }
 
     [Test]
@@ -55,7 +56,7 @@ public class DiaryTests
             var where = new FakePersistencePathProvider(dir);
             var state = PersistentRunState.LoadFromDisk(where);
             state.UnderWarden.PendingMemos.AddRange([Letter("a", 1), Letter("b", 2)]);
-            state.UnderWarden.KeepFirstPending();
+            state.UnderWarden.Keep(Letter("a", 1));
             state.MarkDirty();
             state.Flush(where);
 
@@ -71,7 +72,8 @@ public class DiaryTests
     {
         var data = new UnderWardenData();
         data.PendingMemos.AddRange([Letter("a", 1), Letter("a", 1) with { DeliveredRun = 9 }, Letter("a", 2)]);
-        for (int i = 0; i < 4; i++) data.KeepFirstPending();
+        while (data.PendingMemos.Count > 0) data.Keep(data.PendingMemos[0]);
+        data.Keep(Letter("a", 3));   // never came
         Assert.That(data.PendingMemos, Is.Empty);
         Assert.That(data.KeptMemos.Select(k => k.Subject), Is.EqualTo(new[] { "Subject 1", "Subject 2" }));
     }
@@ -82,7 +84,7 @@ public class DiaryTests
         var data = new UnderWardenData();
         data.PendingMemos.Add(Letter("once", 0));
         for (int i = 1; i <= UnderWardenData.MostKept + 10; i++) data.PendingMemos.Add(Letter("often", i));
-        while (data.PendingMemos.Count > 0) data.KeepFirstPending();
+        while (data.PendingMemos.Count > 0) data.Keep(data.PendingMemos[0]);
         Assert.That(data.KeptMemos, Has.Count.EqualTo(UnderWardenData.MostKept));
         Assert.That(data.KeptMemos.Take(3).Select(k => k.DeliveredRun), Is.EqualTo(new[] { 0, 1, 13 }));
         Assert.That(data.KeptMemos[^1].DeliveredRun, Is.EqualTo(UnderWardenData.MostKept + 10));

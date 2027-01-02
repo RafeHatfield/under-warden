@@ -74,6 +74,6 @@ internal sealed partial class Book : Page
         if (_inLetters) Paper.Letter(on, _sheet); else Paper.Plain(on, _sheet);
         for (int i = 0; i < _head.Count; i++) on.Write(_head[i], _sheet.Position + new Vector2(42, (_inLetters ? 60 : 66) + i * 33), Paper.Written, _inLetters ? Ink.Plain : Ink.Big, edge: false);
         if (Many > 1) on.Write($"{_at + 1} of {Many}", new Vector2(W - 120, Top + 72), Ink.Dust, Ink.Plain, Ink.Side.Right);
-        on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Paper.Edge, .8f));
+        if (_head.Count > 0) on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Paper.Edge, .8f));
     }
 }

@@ -40,7 +40,7 @@ public class MemoRegistryTests
 
         var expectedKeys = new[]
         {
-            "polite.death_first",
+            "polite.first_letter",
             "polite.floor_low",
             "polite.cause_trap",
             "polite.cause_acid",
@@ -57,14 +57,16 @@ public class MemoRegistryTests
     }
 
     [Test]
-    public void GetMemo_PoliteDeath_First_ReturnsCorrectRegisterAndFields()
+    public void GetMemo_InternalCc_ReturnsCorrectRegisterAndFields()
     {
-        var registry = LoadFromFiles();
-        var memo = registry.GetMemo("polite.death_first");
+        var registry = MemoRegistry.LoadFromYaml(
+            "polite.a_copy:\n  register: internal_cc\n  to: \"Occupancy\"\n  subject: \"Unit #{run_number}\"\n  body:\n    - \"Filed.\"\n",
+            File.ReadAllText(GetConfigPath("cause_display_names.yaml")), new AotObjectFactory());
+        var memo = registry.GetMemo("polite.a_copy");
 
         Assert.That(memo, Is.Not.Null);
         Assert.That(memo!.Register, Is.EqualTo(MemoRegister.InternalCc));
-        Assert.That(memo.To, Is.EqualTo("Occupancy Management, Sublevel Correspondence"));
+        Assert.That(memo.To, Is.EqualTo("Occupancy"));
         Assert.That(memo.Subject, Contains.Substring("{run_number}"));
         Assert.That(memo.Body.Count, Is.GreaterThan(0));
     }
@@ -102,7 +104,7 @@ public class MemoRegistryTests
     public void GetMemo_BodyIsNonEmpty()
     {
         var registry = LoadFromFiles();
-        var memo = registry.GetMemo("polite.death_first");
+        var memo = registry.GetMemo("polite.first_letter");
 
         Assert.That(memo!.Body, Is.Not.Empty);
         Assert.That(memo.Body[0], Is.Not.Empty);

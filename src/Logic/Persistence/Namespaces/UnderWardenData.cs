@@ -82,14 +82,12 @@ public sealed class UnderWardenData
     public const int MostKept = 50;
 
     /// <summary>
-    /// The first letter waiting has been read: it goes from the pile into the diary. One that says what an earlier one said, word for word, isn't
+    /// A letter that was waiting has been read: it goes from the pile into the diary. One that says what an earlier one said, word for word, isn't
     /// copied in again. When there are too many, the oldest goes that isn't the first of its kind, so every kind of letter can always be read.
     /// </summary>
-    public void KeepFirstPending()
+    public void Keep(PendingMemo read)
     {
-        if (PendingMemos.Count == 0) return;
-        var read = PendingMemos[0];
-        PendingMemos.RemoveAt(0);
+        if (!PendingMemos.Remove(read)) return;
         if (KeptMemos.Any(k => k.Subject == read.Subject && k.Body == read.Body)) return;
         KeptMemos.Add(read);
         if (KeptMemos.Count <= MostKept) return;
@@ -129,6 +127,15 @@ public sealed class UnderWardenData
     {
         CumulativeUnprovokedKills[factionId] =
             (CumulativeUnprovokedKills.TryGetValue(factionId, out var prev) ? prev : 0) + count;
+    }
+
+    /// <summary>As if a letter had never been sent, so that it is sent again. For testing.</summary>
+    public void Forget(string key)
+    {
+        ProceduralGrievancesLogged.Remove(key);
+        GrievanceFireCounts.Remove(key);
+        PendingMemos.RemoveAll(m => m.Key == key);
+        KeptMemos.RemoveAll(m => m.Key == key);
     }
 
     public bool HasLoggedGrievance(string grievanceId) =>

@@ -122,13 +122,16 @@ internal static class Paper
         on.DrawRect(at.Grow(-3), Sheet);
     }
 
-    /// <summary>With the fold across it, and the office's wax.</summary>
-    public static void Letter(Sketch on, Rect2 at)
+    /// <summary>With the fold across it, unless it is too short to need one, and the office's wax.</summary>
+    public static void Letter(Sketch on, Rect2 at, bool folded = true)
     {
         Plain(on, at);
-        float fold = Mathf.Round(at.GetCenter().Y / 3) * 3;
-        on.DrawRect(new Rect2(at.Position.X + 3, fold, at.Size.X - 6, 3), new Color(Edge, .5f));
-        on.DrawRect(new Rect2(at.Position.X + 3, fold + 3, at.Size.X - 6, 3), new Color(1, 1, 1, .12f));
+        if (folded)
+        {
+            float fold = Mathf.Round(at.GetCenter().Y / 3) * 3;
+            on.DrawRect(new Rect2(at.Position.X + 3, fold, at.Size.X - 6, 3), new Color(Edge, .5f));
+            on.DrawRect(new Rect2(at.Position.X + 3, fold + 3, at.Size.X - 6, 3), new Color(1, 1, 1, .12f));
+        }
         var wax = new Vector2(at.End.X - 66, at.Position.Y + 57);
         for (int y = -9; y <= 9; y++) { float half = Mathf.Round(Mathf.Sqrt(90 - y * y)); on.DrawRect(new Rect2(wax + new Vector2(-half, y) * 3, new Vector2(half * 6, 3)), y < -5 ? Wax.Lightened(.18f) : y > 5 ? Wax.Darkened(.3f) : Wax); }
         on.Write("U", wax + new Vector2(0, 12), Wax.Darkened(.45f), Ink.Big, Ink.Side.Middle, edge: false);
@@ -181,7 +184,7 @@ internal sealed partial class Letters : Page
     private void PutAway()
     {
         if (_state == null || !Up) return;
-        _state.UnderWarden.KeepFirstPending();
+        _state.UnderWarden.Keep(_state.UnderWarden.PendingMemos[0]);
         _state.MarkDirty();
         _state.Flush(_where!, GD.PrintErr);
         if (_state.UnderWarden.PendingMemos.Count > 0) { Shown.Speed = -5; Next(); return; }
@@ -201,7 +204,7 @@ internal sealed partial class Letters : Page
     {
         Paper.Letter(on, _sheet);
         for (int i = 0; i < _subject.Count; i++) on.Write(_subject[i], _sheet.Position + new Vector2(42, 60 + i * 33), Paper.Written, Ink.Plain, edge: false);
-        on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Paper.Edge, .8f));
+        if (_subject.Count > 0) on.DrawRect(new Rect2(Window.Position - new Vector2(0, 21), new Vector2(Window.Size.X, 3)), new Color(Paper.Edge, .8f));
     }
 }
 

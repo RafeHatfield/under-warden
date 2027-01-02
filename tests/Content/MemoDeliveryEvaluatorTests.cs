@@ -57,7 +57,7 @@ public class MemoDeliveryEvaluatorTests
     private static PostRunContext Survived(int floor = 10, int run = 1) =>
         new(Died: false, CauseOfDeath: null, KillerSpecies: null, FloorReached: floor, RunNumber: run);
 
-    // ── death_first ───────────────────────────────────────────────────────────
+    // ── first_letter ───────────────────────────────────────────────────────────
 
     [Test]
     public void Death_QueuesDeath_First_Memo_On_First_Death()
@@ -68,8 +68,8 @@ public class MemoDeliveryEvaluatorTests
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
 
         var memos = state.UnderWarden.PendingMemos;
-        Assert.That(memos.Any(m => m.Key == "polite.death_first"), Is.True,
-            "Expected polite.death_first to be queued on first death");
+        Assert.That(memos.Any(m => m.Key == "polite.first_letter"), Is.True,
+            "Expected polite.first_letter to be queued on first death");
     }
 
     [Test]
@@ -77,18 +77,18 @@ public class MemoDeliveryEvaluatorTests
     {
         var state = FreshState();
         // Manually log the grievance so it looks like it already fired
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 2);
 
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
 
         var deathFirstMemos = state.UnderWarden.PendingMemos
-            .Where(m => m.Key == "polite.death_first")
+            .Where(m => m.Key == "polite.first_letter")
             .ToList();
 
         Assert.That(deathFirstMemos, Is.Empty,
-            "polite.death_first must not re-fire after it has been logged");
+            "polite.first_letter must not re-fire after it has been logged");
     }
 
     // ── floor_low ─────────────────────────────────────────────────────────────
@@ -97,8 +97,8 @@ public class MemoDeliveryEvaluatorTests
     public void Death_QueuesFloorLow_When_DiedOnFloor3()
     {
         var state = FreshState();
-        // Seed death_first so it doesn't interfere with the count assertion
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        // Seed first_letter so it doesn't interfere with the count assertion
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 3, run: 2);
 
@@ -112,7 +112,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_DoesNotQueueFloorLow_When_DiedOnFloor4()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 4, run: 2);
 
@@ -128,7 +128,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_QueuesCauseTrap_For_SpikeTrap()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "spike_trap", run: 2);
 
@@ -142,7 +142,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_QueuesCauseTrap_For_OwnTrap()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "own_trap", run: 2);
 
@@ -156,7 +156,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_DoesNotQueueCauseTrap_For_OrcBrute()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 2);
 
@@ -172,7 +172,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_QueuesCauseAcid_For_AcidPool()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "acid_pool", run: 2);
 
@@ -185,20 +185,53 @@ public class MemoDeliveryEvaluatorTests
     // ── multi-memo fire ───────────────────────────────────────────────────────
 
     [Test]
-    public void Death_CanQueueMultipleMemos_For_FirstDeathOnFloor2ByTrap()
+    public void Death_CanQueueMultipleMemos_For_ALaterDeathOnFloor2ByTrap()
     {
         var state = FreshState();
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
         var ctx = Died(floor: 2, cause: "spike_trap", run: 1);
 
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
 
         var keys = state.UnderWarden.PendingMemos.Select(m => m.Key).ToList();
 
-        Assert.That(keys, Contains.Item("polite.death_first"),  "death_first should fire");
         Assert.That(keys, Contains.Item("polite.floor_low"),    "floor_low should fire (floor 2)");
         Assert.That(keys, Contains.Item("polite.cause_trap"),   "cause_trap should fire (spike_trap)");
-        Assert.That(state.UnderWarden.PendingMemos, Has.Count.EqualTo(3),
-            "Exactly 3 memos: death_first + floor_low + cause_trap");
+        Assert.That(state.UnderWarden.PendingMemos, Has.Count.EqualTo(2),
+            "Exactly 2 memos: floor_low + cause_trap");
+    }
+
+    [Test]
+    public void TheFirstDeath_BringsOneLetter_WordForWord()
+    {
+        // Settled by Rafe on December 31, 2026. A change here is a change to what was settled.
+        var state = FreshState();
+        _evaluator.EvaluateRunEnd(Died(floor: 3, cause: "spike_trap", run: 1), state, _registry);
+
+        var letter = state.UnderWarden.PendingMemos.Single();
+        Assert.That(letter.Key, Is.EqualTo(MemoDeliveryEvaluator.FirstLetter));
+        Assert.That(letter.Subject, Is.Empty);
+        Assert.That(string.Join(' ', letter.Body.Split('\n', StringSplitOptions.RemoveEmptyEntries)), Is.EqualTo(
+            "Dear Visitor, we regret to record your death on Floor 3. You were not expected. If there is a reason for your visit, kindly write back. Cordially, the Under-Warden."));
+        Assert.That(state.UnderWarden.CumulativeDeaths, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TheFirstDeath_IsTheFirstThereIsALetterFor()
+    {
+        var state = FreshState();
+        // A save from before this letter, with deaths in it and the letter there used to be.
+        state.UnderWarden.CumulativeDeaths = 7;
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        var run = Died(floor: 2, cause: "monster", run: 8);
+
+        Assert.That(MemoDeliveryEvaluator.IsFirstDeath(run, state), Is.True);
+        _evaluator.EvaluateRunEnd(run, state, _registry);
+        Assert.That(MemoDeliveryEvaluator.IsFirstDeath(run, state), Is.False);
+
+        Assert.That(MemoDeliveryEvaluator.IsFirstDeath(Survived(), FreshState()), Is.False);
+        Assert.That(MemoDeliveryEvaluator.IsFirstDeath(Died(25, UnderWarden.Logic.Endgame.WeighingConstants.LossRefusedCause), FreshState()), Is.False,
+            "walking out of the Weighing isn't dying");
     }
 
     // ── survival ─────────────────────────────────────────────────────────────
@@ -285,8 +318,8 @@ public class MemoDeliveryEvaluatorTests
     public void FormattedMemo_HasSlotsFilled()
     {
         var state = FreshState();
-        // Seed death_first so we only get floor_low
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        // Seed first_letter so we only get floor_low
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
         // Set a known best floor
         state.RunCounter.UpdateBestFloor(12);
 
@@ -310,12 +343,13 @@ public class MemoDeliveryEvaluatorTests
     public void PendingMemos_Count_IncreasesCorrectly()
     {
         var state = FreshState();
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
-        // Three incidents fire: death_first, floor_low, cause_trap
+        // Two incidents fire: floor_low, cause_trap
         var ctx = Died(floor: 2, cause: "spike_trap", run: 1);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
 
-        Assert.That(state.UnderWarden.PendingMemos.Count, Is.EqualTo(3));
+        Assert.That(state.UnderWarden.PendingMemos.Count, Is.EqualTo(2));
     }
 
     // ── TotalMemosSentEver ────────────────────────────────────────────────────
@@ -330,7 +364,7 @@ public class MemoDeliveryEvaluatorTests
         var ctx = Died(floor: 5, cause: "orc_brute", run: 1);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
 
-        // Only death_first fires (floor > 3, not a trap/acid cause)
+        // Only first_letter fires (floor > 3, not a trap/acid cause)
         Assert.That(state.UnderWarden.TotalMemosSentEver, Is.EqualTo(1),
             "TotalMemosSentEver should be 1 after one memo queued");
     }
@@ -369,7 +403,7 @@ public class MemoDeliveryEvaluatorTests
         // Seed 2 prior deaths by incrementing CumulativeDeaths directly
         // (simulate prior runs without queuing their memos)
         state.UnderWarden.CumulativeDeaths = 2;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 3);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -384,7 +418,7 @@ public class MemoDeliveryEvaluatorTests
         var state = FreshState();
         // Seed 1 prior death — this will be the 2nd death total
         state.UnderWarden.CumulativeDeaths = 1;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 2);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -399,7 +433,7 @@ public class MemoDeliveryEvaluatorTests
         var state = FreshState();
         // Third death via trap — cause_trap fires, death_repeat should be suppressed
         state.UnderWarden.CumulativeDeaths = 2;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "spike_trap", run: 3);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -416,7 +450,7 @@ public class MemoDeliveryEvaluatorTests
         var state = FreshState();
         // Third death via generic orc — no cause-specific suppression
         state.UnderWarden.CumulativeDeaths = 2;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 3);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -431,7 +465,7 @@ public class MemoDeliveryEvaluatorTests
     public void Death_QueuesCausePossessionNeglect()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 6, cause: "possession_neglect", run: 2);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -450,7 +484,7 @@ public class MemoDeliveryEvaluatorTests
         var state = FreshState();
         // Seed 9 prior deaths — this death will be the 10th
         state.UnderWarden.CumulativeDeaths = 9;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         var ctx = Died(floor: 5, cause: "orc_brute", run: 10);
         _evaluator.EvaluateRunEnd(ctx, state, _registry);
@@ -466,7 +500,7 @@ public class MemoDeliveryEvaluatorTests
     {
         var state = FreshState();
         state.UnderWarden.CumulativeDeaths = 10;
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
         // Pre-seed audit_warning as already fired
         state.UnderWarden.RecordMemoSent(newGrievanceId: "procedural_notice.audit_warning");
 
@@ -541,7 +575,7 @@ public class MemoDeliveryEvaluatorTests
     public void CauseTrap_FiresBody1_OnSecondTrapDeath()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         // First trap death (fires body[0] — contains "three centuries")
         _evaluator.EvaluateRunEnd(Died(floor: 5, cause: "spike_trap", run: 2), state, _registry);
@@ -562,7 +596,7 @@ public class MemoDeliveryEvaluatorTests
     public void CauseTrap_FiresBody2_OnThirdTrapDeath()
     {
         var state = FreshState();
-        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.death_first");
+        state.UnderWarden.RecordMemoSent(newGrievanceId: "polite.first_letter");
 
         // First and second trap deaths
         _evaluator.EvaluateRunEnd(Died(floor: 5, cause: "spike_trap", run: 2), state, _registry);

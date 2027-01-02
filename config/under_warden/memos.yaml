@@ -4,7 +4,7 @@
 # Tones (locked): polite | procedural_notice | formal_complaint | final_audit
 #
 # Incident types:
-#   death_first, death_repeat, cause_trap, cause_acid, cause_possession_neglect,
+#   first_letter, death_repeat, cause_trap, cause_acid, cause_possession_neglect,
 #   cause_own_poison, floor_low, floor_milestone, audit_warning, audit_final,
 #   catalog_referenced, item_theft, run_clean, hall_warden_possession
 #
@@ -30,26 +30,16 @@
 
 # ── Polite ───────────────────────────────────────────────────────────────────
 
-polite.death_first:
-  register: internal_cc
-  to: "Occupancy Management, Sublevel Correspondence"
-  subject: "Attrition Record: Unit #{run_number}, Floor {floor}"
+# The first letter, and the only one that day: it comes in the scene after the first death (first_death in
+# config/story/scenes.yaml). Word for word as Rafe settled it. Don't reword it without asking. It has no subject.
+polite.first_letter:
+  register: direct
+  subject: ""
   body:
     - |
-      From: The Under-Warden
-      To: Occupancy Management, Sublevel Correspondence
-      Cc: Unit #{run_number}, as procedural courtesy
+      Dear Visitor, we regret to record your death on Floor {floor}. You were not expected. If there is a reason for your visit, kindly write back.
 
-      **Summary:** Termination filed. Replacement unit anticipated within the standard interval.
-
-      Per Regulation 44-C (Custodial Attrition, Routine), this office logs the termination of Unit #{run_number} on Floor {floor}. Cause of loss: {cause_of_death}. Catalog entry has been generated and filed under the appropriate sub-archive; no review required at this stage.
-
-      Unit #{run_number} is cc'd as a procedural courtesy. We have found, over the operational tenure of this institution, that visiting parties appreciate the gesture, even where the gesture is, strictly speaking, addressed past them.
-
-      No replacement unit has yet presented. This office assumes, on the basis of consistent prior pattern, that one will.
-
-      Signed,
-      The Under-Warden
+      Cordially, the Under-Warden.
 
 polite.floor_low:
   register: direct
