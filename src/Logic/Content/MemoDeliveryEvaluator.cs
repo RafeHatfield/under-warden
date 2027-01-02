@@ -21,7 +21,7 @@ namespace UnderWarden.Logic.Content;
 ///   - Single-shot memos (only body[0]) never re-fire — caller guards via HasLoggedGrievance
 ///
 /// Fire order within EvaluateRunEnd is deterministic:
-///   death_first → floor_low → cause_trap → cause_acid → cause_possession_neglect
+///   first_letter alone on the day of the first death, and after that: floor_low → cause_trap → cause_acid → cause_possession_neglect
 ///   → death_repeat → audit_warning → run_clean
 /// </summary>
 public sealed class MemoDeliveryEvaluator
@@ -49,6 +49,16 @@ public sealed class MemoDeliveryEvaluator
 
     // ── Public API ─────────────────────────────────────────────────────────────
 
+    /// <summary>The letter after the first death.</summary>
+    public const string FirstLetter = "polite.first_letter";
+
+    /// <summary>
+    /// Whether this run ended in the first death, as far as the office knows. Ask before <see cref="EvaluateRunEnd"/> files it. Somebody who had
+    /// died before there was such a letter gets it at the next death. Walking out of the Weighing isn't a death.
+    /// </summary>
+    public static bool IsFirstDeath(PostRunContext ctx, PersistentRunState state) =>
+        ctx.Died && ctx.CauseOfDeath != Endgame.WeighingConstants.LossRefusedCause && !state.UnderWarden.HasLoggedGrievance(FirstLetter);
+
     /// <summary>
     /// Evaluate which memos should fire after a game run ends. Adds formatted memos
     /// to the pending queue and marks state dirty if any were added.
@@ -62,6 +72,7 @@ public sealed class MemoDeliveryEvaluator
     public void EvaluateRunEnd(PostRunContext ctx, PersistentRunState state, MemoRegistry registry)
     {
         var addedAny = false;
+        bool firstDeath = IsFirstDeath(ctx, state);
 
         if (ctx.Died)
         {
@@ -74,12 +85,14 @@ public sealed class MemoDeliveryEvaluator
             // characterful than the general pattern notice.
             var causeSpecificFired = false;
 
-            // ── polite.death_first ─────────────────────────────────────────────
-            // Single-shot. Only fires on the first death ever.
-            if (!state.UnderWarden.HasLoggedGrievance("polite.death_first"))
+            // ── polite.first_letter ────────────────────────────────────────────
+            // Single-shot, and the only letter that day: it has a scene of its own (first_death).
+            if (firstDeath)
             {
-                AddMemo("polite.death_first", ctx, state, registry, ctx.RunNumber);
-                addedAny = true;
+                AddMemo(FirstLetter, ctx, state, registry, ctx.RunNumber);
+                state.UnderWarden.LastRunWasClean = false;
+                state.MarkDirty();
+                return;
             }
 
             // ── polite.floor_low ───────────────────────────────────────────────

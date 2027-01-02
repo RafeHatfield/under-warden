@@ -1,7 +1,8 @@
 # What is said where the story is told, word for word as Rafe settled it. Don't reword anything here without asking.
 #
 # A scene is a list of screens, and one tap goes from each to the next. One row of a screen is one turn, and
-# starts with who says it: "Lady: ", "Sasha: " or "Wand: ", or "Notice: " for what is written up. Read by src/Logic/Story/StoryScene.cs.
+# starts with who says it: "Lady: ", "Sasha: " or "Wand: ", or "Notice: " for what is written up. "Letter: " is a
+# letter to hold up, by its name in config/under_warden/memos.yaml. Read by src/Logic/Story/StoryScene.cs.
 #
 # These are not voice lines. config/voice_lines is what the two of them say in play, where neither may bring the
 # Lady up.
@@ -23,6 +24,24 @@ opening:
     Wand: So we're going, then.
     Sasha: Get your coat.
     Wand: I'm a wand.
+
+# The morning after the first death, at home above the vineyard, and never again (Rafe, December 31, 2026: "Yes I like it").
+# "I'm a wand" is a joke in the opening. Here she is dodging. The letter is the one in config/under_warden/memos.yaml.
+first_death:
+  - |
+    Sasha: How long was I out?
+    Wand: Long enough. Eat something.
+  - |
+    Sasha: I died.
+    Wand: You did. You're not finished, so you don't get to stay dead.
+  - |
+    Sasha: You sound tired.
+    Wand: I'm a wand, Boss.
+  - |
+    Letter: polite.first_letter
+  - |
+    Wand: Are you going to answer that?
+    Sasha: It'll light the stove.
 
 # One piece on each of the first five floors, the first time a player ever reaches it and never again (Rafe,
 # December 31, 2026: tied to depth, not to runs). What sets each of them off is in src/Logic/Story/FloorStory.cs.

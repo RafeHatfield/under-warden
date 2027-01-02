@@ -253,7 +253,7 @@ public class MemoFormatterTests
     // ── Integration: real YAML file ───────────────────────────────────────────
 
     [Test]
-    public void Format_RealMemo_PoliteDeathFirst_SubstitutesExpectedSlots()
+    public void Format_RealMemo_DeathRepeat_SubstitutesExpectedSlots()
     {
         var testDir = TestContext.CurrentContext.TestDirectory;
         var memosYaml = File.ReadAllText(Path.GetFullPath(
@@ -262,7 +262,7 @@ public class MemoFormatterTests
             Path.Combine(testDir, "..", "..", "..", "..", "config", "under_warden", "cause_display_names.yaml")));
 
         var registry = MemoRegistry.LoadFromYaml(memosYaml, causeYaml, new AotObjectFactory());
-        var memo = registry.GetMemo("polite.death_first");
+        var memo = registry.GetMemo("procedural_notice.death_repeat");
         Assert.That(memo, Is.Not.Null);
 
         var slots = new Dictionary<string, string>
@@ -277,7 +277,7 @@ public class MemoFormatterTests
         Assert.That(subject, Contains.Substring("3"));
         Assert.That(subject, Contains.Substring("2"));
         Assert.That(body, Contains.Substring("encounter with a sprung floor trap"));
-        // Verify run_number substitution in body (appears as "Unit #3" in the template)
-        Assert.That(body, Contains.Substring("#3"));
+        Assert.That(subject, Contains.Substring("#3"));
+        Assert.That(body, Contains.Substring("Floor 2"));
     }
 }

@@ -14,6 +14,8 @@ internal sealed partial class Scene : Sheet
 {
     /// <summary>What it looks like there. Until there is one, it is dark and the words stand in the middle.</summary>
     public Texture2D? Picture { get; init; }
+    /// <summary>What a letter says, by its key, for a scene that has one.</summary>
+    public Func<string, string?> Letter { get; init; } = _ => null;
     /// <summary>The last screen has been tapped away. It stays up and dark: whoever put it there takes it down.</summary>
     public Action? Done;
 
@@ -74,6 +76,15 @@ internal sealed partial class Scene : Sheet
         float wide = Mathf.Min(W - 96, 660), left = (W - wide) / 2, y = 0, from = _screen == 0 ? .5f : .15f;
         foreach (var turn in _screens[_screen])
         {
+            if (turn.By == StorySpeaker.Letter)
+            {
+                // Paper, as wide as a letter is anywhere else, with room above the words for the wax.
+                var written = Paper.Rows(Letter(turn.Words)?.Trim() ?? "").SelectMany(r => r == "" ? [""] : Ink.Lines(r, W - 60 - 84, Ink.Plain, Ink.Sans)).ToList();
+                float tall = 120 + written.Count * 36 + 30;
+                _lines.Add(new Line(turn, written, new Rect2(30, y, W - 60, tall), from, from + .8f));
+                (y, from) = (y + tall + Gap, from + .8f + Pause);
+                continue;
+            }
             bool lady = turn.By == StorySpeaker.Lady;
             var (size, font, row) = lady ? (Ink.Big, Ink.Sans, 50f) : (Ink.Plain, Ink.Sans, 36f);
             var rows = Ink.Lines(turn.Words, lady ? wide : wide * .82f - (turn.By == StorySpeaker.Wand ? 102 : 42), size, font);
@@ -114,6 +125,12 @@ internal sealed partial class Scene : Sheet
                     on.Write("Sasha", new Vector2(l.At.End.X - 6, l.At.Position.Y - 9), new Color(Ink.Brass, a), Ink.Plain, Ink.Side.Right, edge: false);
                     on.Stretch(Ink.Frame("speech_sasha"), l.At, 5, 5, tint: new Color(1, 1, 1, a));
                     Words(on, l, l.At.Position + new Vector2(21, 41), 36, new Color(Ink.Bone, a), Ink.Plain, shown);
+                    break;
+                case StorySpeaker.Letter:
+                    // It slides in under the door, and is all there at once.
+                    var sheet = l.At with { Position = l.At.Position + new Vector2(0, Mathf.Round((1 - a) * 12) * 3) };
+                    Paper.Letter(on, sheet, folded: false);
+                    Words(on, l, sheet.Position + new Vector2(42, 132), 36, Paper.Written, Ink.Plain, int.MaxValue);
                     break;
                 default:
                     on.Write("Hollowmark", l.At.Position + new Vector2(6, -9), new Color(Ink.Holl, a), Ink.Plain, edge: false);

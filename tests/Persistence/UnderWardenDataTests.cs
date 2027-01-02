@@ -100,7 +100,7 @@ public class UnderWardenDataTests
         var state = PersistentRunState.LoadFromDisk(provider);
 
         state.UnderWarden.PendingMemos.Add(new PendingMemo(
-            Key: "polite.death_first",
+            Key: "polite.first_letter",
             Subject: "Condolences on your recent fatality",
             Body: "We note with bureaucratic sympathy your untimely demise on floor 3.",
             DeliveredRun: 2
@@ -117,7 +117,7 @@ public class UnderWardenDataTests
 
         var loaded = PersistentRunState.LoadFromDisk(provider);
         Assert.That(loaded.UnderWarden.PendingMemos, Has.Count.EqualTo(2));
-        Assert.That(loaded.UnderWarden.PendingMemos[0].Key, Is.EqualTo("polite.death_first"));
+        Assert.That(loaded.UnderWarden.PendingMemos[0].Key, Is.EqualTo("polite.first_letter"));
         Assert.That(loaded.UnderWarden.PendingMemos[0].DeliveredRun, Is.EqualTo(2));
         Assert.That(loaded.UnderWarden.PendingMemos[1].Key, Is.EqualTo("procedural_notice.hall_warden_possession"));
         Assert.That(loaded.UnderWarden.PendingMemos[1].DeliveredRun, Is.EqualTo(5));

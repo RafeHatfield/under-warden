@@ -140,7 +140,7 @@ public class EnrichedTranscriptTests
     [Description("Invariant 2 (memos): a death run captures Under-Warden memos verbatim in RunSummary")]
     public void DeathRun_CapturesVerbatimMemos()
     {
-        // Seed 1337 dies on floor 3 -> death_first (always) + floor_low (floor <= 3).
+        // Seed 1337 dies on floor 3, and the first death brings the first letter alone.
         var (result, jsonl) = BuildHarness().RunWithTranscript(3, BaseSeed, voiceRegistry: _voice, memoRegistry: _memos);
         Assume.That(result.Outcome, Is.EqualTo(OutcomeClassifier.Died), "Fixture seed expected to die within 3 floors.");
 
@@ -150,7 +150,7 @@ public class EnrichedTranscriptTests
 
         var first = memos[0];
         Assert.That(first.GetProperty("key").GetString(), Is.Not.Empty);
-        Assert.That(first.GetProperty("subject").GetString(), Is.Not.Empty);
+        Assert.That(first.GetProperty("subject").GetString(), Is.Not.Null, "the first letter has no subject, and says so");
         Assert.That(first.GetProperty("body").GetString(), Does.Contain("Under-Warden"),
             "Memo body must be the verbatim formatted text, greppable by analyst text checks.");
     }

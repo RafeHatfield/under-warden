@@ -2329,6 +2329,8 @@ public partial class Main : Node
             : null;
 
         var death = Logic.Voice.RunEndVoice.DeathLine(_voiceRibbonRegistry, run);
+        // The first time, coming home is a scene of its own, and nothing is said before it.
+        if (MemoDeliveryEvaluator.IsFirstDeath(run, _persistentState)) return (death, null);
         var home = Logic.Voice.RunEndVoice.HomecomingLine(_voiceRibbonRegistry, run, killerFaction,
             _persistentState.HollowmarkMeta.BetweenRunsLinesFired);
         _persistentState.MarkDirty();   // a milestone may have been said; flushed with the rest of the run below
@@ -2488,8 +2490,25 @@ public partial class Main : Node
 
     private void OnReplayRequested()
     {
+        if (_veil != null && FirstDeathToTell() is { } morning)
+        {
+            _veil.Over(() => { _ending?.Close(); TellFirst(morning, GoHome); });
+            return;
+        }
         // Hide the game-over screen first in all paths.
         _ending?.Close();
+        GoHome();
+    }
+
+    /// <summary>The scene after the first death, if that has happened and hasn't been told.</summary>
+    private Logic.Story.StoryScene? FirstDeathToTell() =>
+        _persistentState is { } s && !s.Story.WasTold(Logic.Story.StoryScene.FirstDeath)
+        && s.UnderWarden.PendingMemos.Any(m => m.Key == MemoDeliveryEvaluator.FirstLetter)
+            ? _scenes.GetValueOrDefault(Logic.Story.StoryScene.FirstDeath) : null;
+
+    /// <summary>The letters that came, if any, and then the menu.</summary>
+    private void GoHome()
+    {
 
         // If there are pending Under-Warden memos, show the inbox before returning
         // to the main menu. OnInboxClosed handles the menu navigation.
@@ -2673,6 +2692,8 @@ public partial class Main : Node
         if (_veil == null) NewGame();
         else if (_persistentState?.Story.WasTold(Logic.Story.StoryScene.Opening) == false && _scenes.TryGetValue(Logic.Story.StoryScene.Opening, out var opening))
             _veil.Over(() => TellFirst(opening, NewGame));
+        // The app was closed between the first death and the morning after.
+        else if (FirstDeathToTell() is { } morning) _veil.Over(() => TellFirst(morning, NewGame));
         else _veil.Over(NewGame);
     }
 
@@ -2722,10 +2743,15 @@ public partial class Main : Node
         var menuLayer = GetNode<CanvasLayer>("MenuLayer");
         ClearMenuLayer(menuLayer);
         menuLayer.Visible = true;
+        PendingMemo? InThePost(string key) => _persistentState?.UnderWarden.PendingMemos.Find(m => m.Key == key);
         var telling = new Play.Scene
         {
+            Letter = key => InThePost(key)?.Body,
             Done = () =>
             {
+                // A letter held up in it has been read, and goes into the diary with the others.
+                foreach (var turn in scene.Screens.SelectMany(s => s).Where(t => t.By == Logic.Story.StorySpeaker.Letter))
+                    if (InThePost(turn.Words) is { } read) _persistentState!.UnderWarden.Keep(read);
                 WasTold(scene.Id);
                 _veil!.Over(() => { ClearMenuLayer(menuLayer); then(); });
             },
@@ -2797,6 +2823,7 @@ public partial class Main : Node
             {
                 if (_persistentState == null || _persistenceProvider == null) return;
                 _persistentState.Story.Forget();
+                _persistentState.UnderWarden.Forget(MemoDeliveryEvaluator.FirstLetter);
                 _persistentState.MarkDirty();
                 _persistentState.Flush(_persistenceProvider, GD.PrintErr);
                 k.Word = "Story: next new game";

@@ -216,7 +216,7 @@ public class HollowmarkVoiceBatchTests
         expected["between_runs.survived.clean_audit"] = 3;
         expected["between_runs.survived.theft"] = 3;
         expected["between_runs.survived.swap"] = 1;
-        expected["between_runs"] = 12;
+        expected["between_runs"] = 11;
 
         var totalLines = 0;
         foreach (var (key, count) in expected)
@@ -226,8 +226,8 @@ public class HollowmarkVoiceBatchTests
             totalLines += pools[key].Count;
         }
 
-        Assert.That(totalLines, Is.EqualTo(267),
-            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges, plus 9 about how they got here, less 1 that is now floor 2's story piece.");
+        Assert.That(totalLines, Is.EqualTo(266),
+            "Total line count across all taxonomy pools: 244 as first written, less 25 set aside, plus 40 exchanges, plus 9 about how they got here, less 1 that is now floor 2's story piece and 1 that is now the scene after the first death.");
     }
 
     [Test]
