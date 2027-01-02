@@ -550,7 +550,7 @@ monsters:
   skeleton:
     name: "Skeleton"
     threat_archetype: "baseline"   # §2 — textured baseline (ShieldWall + bludgeoning-vuln counter)
-    min_depth: 2
+    min_depth: 6   # on floors 4 and 5 only the ones that config/level_templates.yaml asks for
     spawn_weight: 10
     stats:
       hp: 20

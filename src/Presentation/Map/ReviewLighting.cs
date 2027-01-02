@@ -500,6 +500,7 @@ public sealed class ReviewLighting
             var p = props[i];
             if (!glows.TryGetValue(p.TileId, out var g) || p.Light != null) continue;
             if (!layer.PropSprites.TryGetValue((i, 0), out var cell) || cell.Sprite is not Sprite2D sp || sp.Texture == null) continue;
+            if (p.Cold) { sp.Texture = GoneOut(sp.Texture, g.OwnFrom, g.Ash); continue; }
             var l = new PointLight2D
             {
                 Name = $"Glow_{p.TileId}",
@@ -543,6 +544,37 @@ public sealed class ReviewLighting
     }
 
     private readonly Dictionary<Texture2D, Texture2D> _ownPixels = new();
+
+    private readonly Dictionary<Texture2D, Texture2D> _goneOut = new();
+    /// <summary>
+    /// The same picture with its flame gone. Those pixels are ash, if it has an ash. If not, they are what stands behind the flame, or nothing where it
+    /// stood in the air, and the pale heart of it that is then left hanging there goes too.
+    /// </summary>
+    private Texture2D GoneOut(Texture2D tex, float redder, Color ash)
+    {
+        if (_goneOut.TryGetValue(tex, out var made)) return made;
+        var img = tex.GetImage();
+        if (img.IsCompressed()) img.Decompress();
+        img.Convert(Image.Format.Rgba8);
+        var was = (Image)img.Duplicate();
+        bool Solid(Image i, int x, int y) => x >= 0 && y >= 0 && x < i.GetWidth() && y < i.GetHeight() && i.GetPixel(x, y).A > 0f;
+        bool Flame(int x, int y) => Solid(was, x, y) && was.GetPixel(x, y).R - was.GetPixel(x, y).B >= redder;
+        Color Behind(int x, int y)
+        {
+            int l = x - 1, r = x + 1;
+            while (Flame(l, y)) l--;
+            while (Flame(r, y)) r++;
+            return Solid(was, l, y) && Solid(was, r, y) ? was.GetPixel(l, y) : Colors.Transparent;
+        }
+        for (int y = 0; y < img.GetHeight(); y++)
+            for (int x = 0; x < img.GetWidth(); x++)
+                if (Flame(x, y)) img.SetPixel(x, y, ash.A > 0f ? ash : Behind(x, y));
+        for (int y = 0; y < img.GetHeight(); y++)
+            for (int x = 0; x < img.GetWidth(); x++)
+                if (Solid(img, x, y) && !Solid(img, x - 1, y) && !Solid(img, x + 1, y) && !Solid(img, x, y - 1) && !Solid(img, x, y + 1))
+                    img.SetPixel(x, y, Colors.Transparent);
+        return _goneOut[tex] = ImageTexture.CreateFromImage(img);
+    }
 
     /// <summary>The part of a picture that shines by itself: its flame or embers, or, when <paramref name="redder"/> is 0, what is greener than red.</summary>
     private Texture2D OwnPixels(Texture2D tex, float redder)

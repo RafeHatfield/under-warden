@@ -31,7 +31,8 @@ public sealed class LookChanges
     /// <param name="Own">How much of its own color it keeps whatever the lamp does, 0 to 1.</param>
     /// <param name="OwnFrom">Only the pixels at least this much redder than blue keep it (0 to 1). 0: the greener ones do.</param>
     /// <param name="Y">Where the light sits, in art pixels from the top of the square.</param>
-    public sealed record Glow(Color Color, float Energy, float RadiusTiles, float Y, float Own, float OwnFrom);
+    /// <param name="Ash">What those same pixels are once it has gone out. Clear: nothing is left of them.</param>
+    public sealed record Glow(Color Color, float Energy, float RadiusTiles, float Y, float Own, float OwnFrom, Color Ash);
 
     public IReadOnlyDictionary<int, Glow> Glows { get; private init; } = new Dictionary<int, Glow>();
 
@@ -57,7 +58,8 @@ public sealed class LookChanges
         if (Get("glows") is { } gl)
             foreach (var g in gl.GetProperty("things").EnumerateArray())
                 glows[g.GetProperty("tile").GetInt32()] = new Glow(new Color(g.GetProperty("color").GetString()!), F(g, "energy"),
-                    F(g, "radiusTiles"), F(g, "y"), F(g, "own"), F(g, "ownFrom"));
+                    F(g, "radiusTiles"), F(g, "y"), F(g, "own"), F(g, "ownFrom"),
+                    g.TryGetProperty("ash", out var ash) ? new Color(ash.GetString()!) : Colors.Transparent);
 
         var lift = new Dictionary<int, float>();
         if (Get("lift") is { } li)

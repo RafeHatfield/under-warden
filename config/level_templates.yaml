@@ -59,6 +59,27 @@ levels:
         - type: "healing_potion"
           count: "1-2"
 
+  # ── The battle below, first signs of it ──────────────────────────────────
+  # Floors 6 to 10 are where the orcs fight the undead (docs/story). Above them there are no undead but these, in every run: the first one who
+  # slipped past the orcs, and then two or three. They take the places of others, so a floor holds as many as it did.
+  4:
+    guaranteed_spawns:
+      mode: "additional"
+      take_places: true
+      monsters:
+        - type: "skeleton"
+          count: "1"
+
+  # The lights are starting to go out: this share of the candles, candelabras and braziers is cold, those nearest the stairs down first.
+  5:
+    cold_lights: 0.5
+    guaranteed_spawns:
+      mode: "additional"
+      take_places: true
+      monsters:
+        - type: "skeleton"
+          count: "2-3"
+
   # ── Band 2 start: depth 6 (B2: depths 6-10) ──────────────────────────────
   # ETP ramps to 120 — more varied encounter compositions begin here.
   # Pity thresholds tighten: healing every 5 rooms, weapon/armor every 7.

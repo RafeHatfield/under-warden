@@ -49,11 +49,11 @@
       "pixels": 22
     },
     "glows": {
-      "_why": "Candles, the candelabra and the brazier are drawn with flames or embers, and the big mushroom's text says that it glows, but none of them gave light, and the lamp turned the mushroom olive. Each now gives a small steady one, without shadows, while its square is in sight. y is the flame's row in its 32 px square; own is how much of the flame's color shows whatever the lamp does, and ownFrom picks its pixels (0: the green ones).",
+      "_why": "Candles, the candelabra and the brazier are drawn with flames or embers, and the big mushroom's text says that it glows, but none of them gave light, and the lamp turned the mushroom olive. Each now gives a small steady one, without shadows, while its square is in sight. y is the flame's row in its 32 px square; own is how much of the flame's color shows whatever the lamp does, and ownFrom picks its pixels (0: the green ones). One that has gone out gives no light, and the same pixels are ash, or gone where there is none.",
       "things": [
         { "tile": 9932,  "is": "candle",           "color": "ff9a4c", "energy": 0.42, "radiusTiles": 1.75, "y": 14, "own": 0.9,  "ownFrom": 0.5 },
         { "tile": 9991,  "is": "candelabra",       "color": "ff9a4c", "energy": 0.6,  "radiusTiles": 2.5,  "y": 3,  "own": 0.9,  "ownFrom": 0.5 },
-        { "tile": 9923,  "is": "brazier, embers",  "color": "ff6a1e", "energy": 0.5,  "radiusTiles": 2.25, "y": 8,  "own": 0.9,  "ownFrom": 0.4 },
+        { "tile": 9923,  "is": "brazier, embers",  "color": "ff6a1e", "energy": 0.5,  "radiusTiles": 2.25, "y": 8,  "own": 0.9,  "ownFrom": 0.4, "ash": "3a3330" },
         { "tile": 10086, "is": "glowing mushroom", "color": "5fd0b8", "energy": 0.45, "radiusTiles": 2.0,  "y": 10, "own": 0.5,  "ownFrom": 0.0 }
       ]
     }
